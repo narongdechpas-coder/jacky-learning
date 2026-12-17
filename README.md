@@ -1,6 +1,6 @@
 # Jacky Learning Hub
 
-รวมคอร์สออนไลน์ 4 คอร์สกับหน้า E-Book ไว้ในเว็บเดียว ใช้ดีไซน์เดียวกันทั้งหมด (ยึดตามคอร์ส Data Analysis & Viz)
+รวมคอร์สออนไลน์ 5 คอร์สกับหน้า E-Book ไว้ในเว็บเดียว ใช้ดีไซน์เดียวกันทั้งหมด (ยึดตามคอร์ส Data Analysis & Viz)
 
 - Next.js 16.2.9 (static export) → ได้ไฟล์ HTML ทั้งเว็บในโฟลเดอร์ `out/`
 - เนื้อหาทุกบทเป็นไฟล์ Markdown แก้เนื้อหาได้โดยไม่ต้องแตะโค้ด UI
@@ -16,7 +16,7 @@
 | `/courses/<slug>/phase/<n>/week/<w>/` | บทเรียนรายสัปดาห์ |
 | `/ebooks/` | รวม E-Book (Banner แนวนอน) |
 
-slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`
+slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`
 
 ## โครงโฟลเดอร์
 

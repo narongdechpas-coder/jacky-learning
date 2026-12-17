@@ -1,0 +1,83 @@
+{
+  "slug": "ai-agent-office",
+  "order": 5,
+  "icon": "🤖",
+  "shortTitle": "AI Agent for Office",
+  "title": "AI Agent สำหรับงานออฟฟิศ",
+  "description": "เลิกถามทีละคำถาม แล้วมอบหมายงานให้ AI ทำต่อเองตั้งแต่ต้นจนจบ — 4 Phase · 12 สัปดาห์ · เครื่องมือ: Claude",
+  "footer": "AI Agent สำหรับงานออฟฟิศ — มอบหมายงานให้ AI ด้วย Claude",
+  "phases": [
+    {
+      "id": 1,
+      "title": "จาก Chat สู่ Agent",
+      "icon": "🤖",
+      "color": "#2563EB",
+      "bgColor": "rgba(37,99,235,0.08)",
+      "weeks": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "มอบหมายงานออฟฟิศ",
+      "icon": "📋",
+      "color": "#4F46E5",
+      "bgColor": "rgba(79,70,229,0.08)",
+      "weeks": [
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        },
+        {
+          "id": 6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "สร้างทีม AI ของตัวเอง",
+      "icon": "👥",
+      "color": "#0369A1",
+      "bgColor": "rgba(3,105,161,0.08)",
+      "weeks": [
+        {
+          "id": 7
+        },
+        {
+          "id": 8
+        },
+        {
+          "id": 9
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "ใช้จริงอย่างปลอดภัย",
+      "icon": "🛡️",
+      "color": "#047857",
+      "bgColor": "rgba(4,120,87,0.08)",
+      "weeks": [
+        {
+          "id": 10
+        },
+        {
+          "id": 11
+        },
+        {
+          "id": 12
+        }
+      ]
+    }
+  ]
+}
