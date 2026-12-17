@@ -5,6 +5,23 @@
 - Next.js 16.2.9 (static export) → ได้ไฟล์ HTML ทั้งเว็บในโฟลเดอร์ `out/`
 - เนื้อหาทุกบทเป็นไฟล์ Markdown แก้เนื้อหาได้โดยไม่ต้องแตะโค้ด UI
 
+## ลิงก์เว็บ
+
+**GitHub Pages** (อัปเดตเองทุกครั้งที่ push เข้า `main`): https://narongdechpas-coder.github.io/jacky-learning/
+
+| หน้า | ลิงก์ |
+|---|---|
+| หน้าแรก | https://narongdechpas-coder.github.io/jacky-learning/ |
+| รวมคอร์สออนไลน์ | https://narongdechpas-coder.github.io/jacky-learning/courses/ |
+| Prompt Engineering | https://narongdechpas-coder.github.io/jacky-learning/courses/prompt-engineering/ |
+| Data Analysis & Viz | https://narongdechpas-coder.github.io/jacky-learning/courses/data-analysis-viz/ |
+| Data Storytelling with AI | https://narongdechpas-coder.github.io/jacky-learning/courses/data-storytelling/ |
+| Vibe Coder Training | https://narongdechpas-coder.github.io/jacky-learning/courses/vibe-coder/ |
+| AI Agent สำหรับงานออฟฟิศ | https://narongdechpas-coder.github.io/jacky-learning/courses/ai-agent-office/ |
+| E-Book | https://narongdechpas-coder.github.io/jacky-learning/ebooks/ |
+
+**Netlify:** ยังไม่ได้เชื่อม ได้ลิงก์เมื่อไหร่ให้เพิ่มไว้ตรงนี้ (บน Netlify เว็บอยู่ที่รากโดเมน path เหมือนตารางด้านบนแต่ไม่มี `/jacky-learning`)
+
 ## โครงหน้าเว็บ
 
 | URL | หน้า |
