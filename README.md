@@ -20,7 +20,10 @@
 | AI Agent สำหรับงานออฟฟิศ | https://narongdechpas-coder.github.io/jacky-learning/courses/ai-agent-office/ |
 | E-Book | https://narongdechpas-coder.github.io/jacky-learning/ebooks/ |
 
-**Netlify:** ยังไม่ได้เชื่อม ได้ลิงก์เมื่อไหร่ให้เพิ่มไว้ตรงนี้ (บน Netlify เว็บอยู่ที่รากโดเมน path เหมือนตารางด้านบนแต่ไม่มี `/jacky-learning`)
+**Netlify** (เว็บจริง, deploy เองเมื่อ merge เข้า `main`): https://jack-learning.netlify.app/ — path เหมือนตารางด้านบน แต่ไม่มี `/jacky-learning`
+
+**ขั้นตอนตรวจงานก่อนขึ้นเว็บจริง:** ทุก PR จะได้ลิงก์ Deploy Preview จาก Netlify อัตโนมัติ (รูปแบบ `https://deploy-preview-<เลข PR>--jack-learning.netlify.app/`) เปิดตรวจจากลิงก์นี้ก่อน แล้วค่อย merge
+- Deploy Preview ไม่ใช้เครดิต Netlify แต่ production deploy ใช้ 15 เครดิตต่อครั้ง จึงควรรวมงานหลายชิ้นแล้ว merge ทีเดียว
 
 ## โครงหน้าเว็บ
 
@@ -62,6 +65,7 @@ frontmatter ที่ใช้ได้:
 title: "ชื่อบท"           # แสดงหัวหน้า เมนู และการ์ด
 hours: 2.5               # ชั่วโมงของสัปดาห์ (รวมเป็นชั่วโมง Phase/คอร์สอัตโนมัติ)
 weekLabel: "21–22"       # ใส่เมื่อหน้าเดียวครอบคลุมหลายสัปดาห์
+draft: true              # บทที่ยังเขียนไม่เสร็จ: ขึ้นป้าย "กำลังเขียน" และไม่นับในตัวเลขรวม
 isWorkshop: true         # หน้า Workshop (ป้ายจะเป็น Workshop A/B/C)
 workshopLetter: "A"
 interactive: "chart-types-demo"   # แปะคอมโพเนนต์ Interactive ท้ายบท
@@ -109,7 +113,7 @@ npm run dev      # เปิด http://localhost:3000
 npm run build    # สร้างเว็บไว้ที่ out/
 ```
 
-Netlify: push ขึ้น GitHub แล้วเชื่อม repo ได้เลย ค่า build ตั้งไว้ใน `netlify.toml` แล้ว (`npm run build`, publish `out`)
+Netlify: เชื่อม repo ไว้แล้ว (เว็บชื่อ `jack-learning`) ค่า build ตั้งไว้ใน `netlify.toml` (`npm run build`, publish `out`)
 
 GitHub Pages: push เข้า `main` แล้ว `.github/workflows/pages.yml` จะ build และ deploy ให้เอง เว็บอยู่ที่ `https://narongdechpas-coder.github.io/jacky-learning/` (ต้องตั้ง Settings → Pages → Source เป็น GitHub Actions ไว้ครั้งเดียว)
 

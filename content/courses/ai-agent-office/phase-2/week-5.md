@@ -1,6 +1,7 @@
 ---
 title: "ให้ Agent ทำเอกสาร Excel และสไลด์"
 hours: 3
+draft: true
 ---
 
 ## 📅 สัปดาห์ที่ 5 — ให้ Agent ทำเอกสาร Excel และสไลด์

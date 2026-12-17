@@ -10,7 +10,7 @@ export const metadata = { title: 'ไม่พบหน้านี้' };
 
 export default function NotFound() {
   const art = illustration('not-found');
-  const searchItems = getAllCourses().flatMap((c) => c.phases.flatMap((p) => p.weeks.map((w) => ({
+  const searchItems = getAllCourses().flatMap((c) => c.phases.flatMap((p) => p.weeks.filter((w) => !w.draft).map((w) => ({
     course: c.shortTitle, phase: p.title, phaseId: p.id, label: weekLabel(w), title: w.title, color: p.color,
     href: `/courses/${c.slug}/phase/${p.id}/week/${w.id}/`,
   }))));

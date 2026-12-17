@@ -4,7 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import Crumbs from '@/components/Crumbs';
 import CourseSearch from '@/components/CourseSearch';
-import { getAllCourses, weekLabel, fmtHours } from '@/lib/content';
+import { getAllCourses, courseTagline, weekLabel, fmtHours } from '@/lib/content';
 import { illustration } from '@/lib/illustration';
 
 export const metadata = { title: 'Online Training Course' };
@@ -19,7 +19,7 @@ function Clock() {
 export default function CoursesPage() {
   const courses = getAllCourses();
   const hours = courses.reduce((s, c) => s + c.stats.hours, 0);
-  const searchItems = courses.flatMap((c) => c.phases.flatMap((p) => p.weeks.map((w) => ({
+  const searchItems = courses.flatMap((c) => c.phases.flatMap((p) => p.weeks.filter((w) => !w.draft).map((w) => ({
     course: c.shortTitle, phase: p.title, phaseId: p.id, label: weekLabel(w), title: w.title, color: p.color,
     href: `/courses/${c.slug}/phase/${p.id}/week/${w.id}/`,
   }))));
@@ -50,7 +50,7 @@ export default function CoursesPage() {
               <Link key={c.slug} href={`/courses/${c.slug}/`} className="course-card">
                 <div className="course-card__top">
                   <span className="tag" style={{ background: c.phases[0].bgColor, color: c.phases[0].color }}>
-                    {c.stats.phases} Phase · {c.stats.weeks} สัปดาห์{c.stats.workshops ? ` + ${c.stats.workshops} Workshop` : ''}
+                    {courseTagline(c.stats)}
                   </span>
                   <span className="course-card__hours"><Clock /> ~{fmtHours(c.stats.hours)} ชม.</span>
                 </div>
