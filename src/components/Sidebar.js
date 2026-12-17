@@ -48,7 +48,7 @@ export default function Sidebar({ course }) {
                       className={`docs-sidebar-link${isWeekActive(p.id, w.id) ? ' is-active' : ''}`}
                     >
                       <span className="docs-sidebar-num">{w.isWorkshop ? `Workshop ${w.workshopLetter}` : (w.weekLabel || w.id)}</span>
-                      <span style={{ flex: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{w.title}</span>
+                      <span style={{ flex: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{w.title}{w.draft && <span className="draft-tag">กำลังเขียน</span>}</span>
                     </Link>
                   ))}
                 </div>

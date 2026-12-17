@@ -64,7 +64,7 @@ export default async function PhasePage({ params }) {
                   </span>
                   <span className="lesson-row__text">
                     <span className="lesson-row__label">{weekLabel(w)} · {fmtHours(w.hours)} ชม.</span>
-                    <span className="lesson-row__title">{w.title}</span>
+                    <span className="lesson-row__title">{w.title}{w.draft && <span className="draft-tag">กำลังเขียน</span>}</span>
                   </span>
                   <span className="lesson-row__go" aria-hidden="true">→</span>
                 </Link>

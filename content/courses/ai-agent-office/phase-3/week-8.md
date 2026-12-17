@@ -1,6 +1,7 @@
 ---
 title: "เขียน Instruction + Skill ประจำตัว"
 hours: 3
+draft: true
 ---
 
 ## 📅 สัปดาห์ที่ 8 — เขียน Instruction + Skill ประจำตัว

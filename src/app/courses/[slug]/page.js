@@ -5,7 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import Crumbs from '@/components/Crumbs';
 import IconChip from '@/components/IconChip';
-import { getAllCourses, getCourse, weekLabel, fmtHours } from '@/lib/content';
+import { getAllCourses, getCourse, courseTagline, weekLabel, fmtHours } from '@/lib/content';
 import { illustration } from '@/lib/illustration';
 
 export function generateStaticParams() {
@@ -39,7 +39,7 @@ export default async function CoursePage({ params }) {
         <section className="course-hero">
           <div>
             <span className="tag" style={{ background: first.bgColor, color: first.color }}>
-              {stats.phases} Phase · {stats.weeks} สัปดาห์{stats.workshops ? ` + ${stats.workshops} Workshop` : ''}
+              {courseTagline(stats)}
             </span>
             <h1 className="doc-title course-hero__title">{course.title}</h1>
             <p className="lead">{shortDesc(course.description)}</p>
@@ -79,7 +79,7 @@ export default async function CoursePage({ params }) {
                         <li key={w.id}>
                           <Link href={`/courses/${slug}/phase/${p.id}/week/${w.id}/`}>
                             <span className="path-step__wlabel" style={{ color: p.color }}>{weekLabel(w)}</span>
-                            <span>{w.title}</span>
+                            <span>{w.title}{w.draft && <span className="draft-tag">กำลังเขียน</span>}</span>
                           </Link>
                         </li>
                       ))}

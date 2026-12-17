@@ -36,14 +36,22 @@ export function getCourse(slug) {
     const hours = weeks.reduce((s, w) => s + (w.hours || 0), 0);
     return { ...p, weeks, hours };
   });
+  // นับเฉพาะบทที่เขียนเสร็จแล้ว บทที่มี draft: true (กำลังเขียน) แยกไว้ใน drafts
   const all = course.phases.flatMap((p) => p.weeks);
+  const done = all.filter((w) => !w.draft);
   course.stats = {
     phases: course.phases.length,
-    weeks: all.filter((w) => !w.isWorkshop).reduce((s, w) => s + weekSpan(w), 0),
-    workshops: all.filter((w) => w.isWorkshop).length,
-    hours: all.reduce((s, w) => s + (w.hours || 0), 0),
+    weeks: done.filter((w) => !w.isWorkshop).reduce((s, w) => s + weekSpan(w), 0),
+    workshops: done.filter((w) => w.isWorkshop).length,
+    hours: done.reduce((s, w) => s + (w.hours || 0), 0),
+    drafts: all.filter((w) => w.draft).reduce((s, w) => s + weekSpan(w), 0),
   };
   return course;
+}
+
+// ป้ายสรุปคอร์ส เช่น "4 Phase · 3 สัปดาห์ · กำลังเขียนอีก 9 สัปดาห์"
+export function courseTagline({ phases, weeks, workshops, drafts }) {
+  return `${phases} Phase · ${weeks} สัปดาห์${workshops ? ` + ${workshops} Workshop` : ''}${drafts ? ` · กำลังเขียนอีก ${drafts} สัปดาห์` : ''}`;
 }
 
 export function getAllCourses() {
