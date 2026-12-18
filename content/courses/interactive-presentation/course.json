@@ -1,0 +1,95 @@
+{
+  "slug": "interactive-presentation",
+  "order": 7,
+  "icon": "🎬",
+  "shortTitle": "Interactive Presentation",
+  "title": "Interactive Presentation ด้วย AI",
+  "description": "วาง Storyline ออกแบบหน้า แล้วสร้าง Presentation เป็นไฟล์ HTML แบบ Interactive ที่ผู้บริหารเล่นเองได้ ด้วย Claude — 4 Phase · 12 สัปดาห์ + 4 Workshop · เครื่องมือ: Claude",
+  "footer": "Interactive Presentation ด้วย AI — จาก Storyline สู่ไฟล์ที่ผู้บริหารเล่นเองได้",
+  "phases": [
+    {
+      "id": 1,
+      "title": "เรื่องมาก่อนสไลด์",
+      "icon": "🧩",
+      "color": "#2563EB",
+      "bgColor": "rgba(37,99,235,0.08)",
+      "weeks": [
+        {
+          "id": 1
+        },
+        {
+          "id": 2
+        },
+        {
+          "id": 3
+        },
+        {
+          "id": "a"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Deck HTML ไฟล์เดียว",
+      "icon": "🖥️",
+      "color": "#4F46E5",
+      "bgColor": "rgba(79,70,229,0.08)",
+      "weeks": [
+        {
+          "id": 4
+        },
+        {
+          "id": 5
+        },
+        {
+          "id": 6
+        },
+        {
+          "id": "b"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Output แบบ Interactive",
+      "icon": "🎛️",
+      "color": "#0369A1",
+      "bgColor": "rgba(3,105,161,0.08)",
+      "weeks": [
+        {
+          "id": 7
+        },
+        {
+          "id": 8
+        },
+        {
+          "id": 9
+        },
+        {
+          "id": "c"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "ส่งมอบแบบไฟล์",
+      "icon": "📦",
+      "color": "#047857",
+      "bgColor": "rgba(4,120,87,0.08)",
+      "weeks": [
+        {
+          "id": 10
+        },
+        {
+          "id": 11
+        },
+        {
+          "id": 12
+        },
+        {
+          "id": "d"
+        }
+      ]
+    }
+  ]
+}
