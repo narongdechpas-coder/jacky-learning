@@ -44,14 +44,26 @@ export function getCourse(slug) {
     weeks: done.filter((w) => !w.isWorkshop).reduce((s, w) => s + weekSpan(w), 0),
     workshops: done.filter((w) => w.isWorkshop).length,
     hours: done.reduce((s, w) => s + (w.hours || 0), 0),
-    drafts: all.filter((w) => w.draft).reduce((s, w) => s + weekSpan(w), 0),
+    drafts: all.filter((w) => w.draft && !w.isWorkshop).reduce((s, w) => s + weekSpan(w), 0),
+    draftWorkshops: all.filter((w) => w.draft && w.isWorkshop).length,
   };
   return course;
 }
 
-// ป้ายสรุปคอร์ส เช่น "4 Phase · 3 สัปดาห์ · กำลังเขียนอีก 9 สัปดาห์"
-export function courseTagline({ phases, weeks, workshops, drafts }) {
-  return `${phases} Phase · ${weeks} สัปดาห์${workshops ? ` + ${workshops} Workshop` : ''}${drafts ? ` · กำลังเขียนอีก ${drafts} สัปดาห์` : ''}`;
+// ป้ายสรุปคอร์ส เช่น "4 Phase · 3 สัปดาห์ + 1 Workshop · กำลังเขียนอีก 9 สัปดาห์ + 3 Workshop"
+export function courseTagline({ phases, weeks, workshops, drafts, draftWorkshops }) {
+  const plus = (n) => (n ? ` + ${n} Workshop` : '');
+  const pending = drafts || draftWorkshops
+    ? ` · กำลังเขียนอีก ${[drafts && `${drafts} สัปดาห์`, draftWorkshops && `${draftWorkshops} Workshop`].filter(Boolean).join(' + ')}`
+    : '';
+  return `${phases} Phase · ${weeks} สัปดาห์${plus(workshops)}${pending}`;
+}
+
+// จำนวนบทใน Phase เช่น "3 สัปดาห์ + 1 Workshop" หรือ "3 Workshop"
+export function phaseCount(p) {
+  const workshops = p.weeks.filter((w) => w.isWorkshop).length;
+  const weeks = p.weeks.length - workshops;
+  return [weeks && `${weeks} สัปดาห์`, workshops && `${workshops} Workshop`].filter(Boolean).join(' + ');
 }
 
 export function getAllCourses() {

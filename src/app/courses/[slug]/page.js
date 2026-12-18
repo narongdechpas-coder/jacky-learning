@@ -5,7 +5,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import Crumbs from '@/components/Crumbs';
 import IconChip from '@/components/IconChip';
-import { getAllCourses, getCourse, courseTagline, weekLabel, fmtHours } from '@/lib/content';
+import { getAllCourses, getCourse, courseTagline, phaseCount, weekLabel, fmtHours } from '@/lib/content';
 import { illustration } from '@/lib/illustration';
 
 export function generateStaticParams() {
@@ -61,7 +61,6 @@ export default async function CoursePage({ params }) {
           <h2 className="section-title">Learning Pathway</h2>
           <ol className={`path path--cols-${cols}`}>
             {course.phases.map((p, i) => {
-              const ws = p.weeks.every((w) => w.isWorkshop);
               return (
                 <li key={p.id} className="path-step">
                   <span className="path-step__num" style={{ background: p.color }}>{i + 1}</span>
@@ -73,7 +72,7 @@ export default async function CoursePage({ params }) {
                         <h3 className="path-step__title"><Link href={`/courses/${slug}/phase/${p.id}/`}>{p.title}</Link></h3>
                       </div>
                     </div>
-                    <p className="path-step__meta">{p.weeks.length} {ws ? 'Workshop' : 'สัปดาห์'} · ~{fmtHours(p.hours)} ชม.</p>
+                    <p className="path-step__meta">{phaseCount(p)} · ~{fmtHours(p.hours)} ชม.</p>
                     <ul className="path-step__weeks">
                       {p.weeks.map((w) => (
                         <li key={w.id}>
