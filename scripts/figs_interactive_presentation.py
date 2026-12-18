@@ -418,6 +418,227 @@ def wa_wire_p4():
 
 FIGS['wa-wire-p4'] = row([figure(wa_wire_p4(), 'Wireframe หน้า 4', 'สีเน้นที่แท่งโซน EV · เส้นเกณฑ์สีตัวอักษรหลัก')], 'fig-row--1')
 
+
+# ===================== Phase 2 =====================
+def card(w=W, h=H, fill='#FFFFFF'):
+    return f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="{fill}" stroke="{LINE}"/>'
+
+def stage_in(x, y, w, h):
+    """เวที 16:9 ที่ย่อให้พอดีกรอบ x,y,w,h แล้วจัดกลาง คืน (sx, sy, sw, sh)"""
+    s = min(w / 16, h / 9)
+    sw, sh = 16 * s, 9 * s
+    return x + (w - sw) / 2, y + (h - sh) / 2, sw, sh
+
+def mini_slide(x, y, w, h):
+    k = w / 160
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{BG}" stroke="{ACC}" stroke-width="1.5"/>'
+            + bar(x + 12 * k, y + 10 * k, 50 * k, 5 * k, INK) + bar(x + 12 * k, y + 19 * k, 80 * k, 5 * k, INK)
+            + chart_bars(x + 12 * k, y + 32 * k, 90 * k, 46 * k, [.4, .55, 1, .3], acc=2))
+
+def screen_fig(kind):
+    b = card()
+    if kind == 'laptop':        # 16:10
+        x, y, w, h = 70, 22, 180, 112
+        b += f'<rect x="{x-6}" y="{y-6}" width="{w+12}" height="{h+12}" rx="6" fill="{INK}"/><rect x="40" y="{y+h+6}" width="240" height="10" rx="4" fill="{INK2}"/>'
+    elif kind == 'wide':        # 21:9
+        x, y, w, h = 26, 40, 268, 115
+        b += f'<rect x="{x-6}" y="{y-6}" width="{w+12}" height="{h+12}" rx="6" fill="{INK}"/><rect x="150" y="{y+h+6}" width="20" height="12" fill="{INK2}"/>'
+    else:                       # มือถือแนวตั้ง
+        x, y, w, h = 128, 14, 64, 140
+        b += f'<rect x="{x-5}" y="{y-6}" width="{w+10}" height="{h+12}" rx="10" fill="{INK}"/>'
+    b += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#111418"/>'
+    sx, sy, sw, sh = stage_in(x, y, w, h)
+    b += mini_slide(sx, sy, sw, sh)
+    return svg(b, kind)
+
+FIGS['w4-scale'] = row([
+    figure(screen_fig('laptop'), 'โน้ตบุ๊ก 16:10', 'เหลือแถบมืดบนล่างเล็กน้อย'),
+    figure(screen_fig('wide'), 'จอกว้าง 21:9', 'เหลือแถบมืดซ้ายขวา'),
+    figure(screen_fig('phone'), 'มือถือแนวตั้ง', 'หน้าเล็กมาก ให้หมุนจอเป็นแนวนอน'),
+], 'fig-row--3')
+
+def part_fig(kind):
+    b = card()
+    def code_line(x, y, w, c=DATA): return bar(x, y, w, 6, c)
+    # กรอบไฟล์ HTML
+    b += f'<rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/>'
+    rows = [('style', 26, 3), ('stage', 62, 1), ('slides', 80, 3), ('script', 126, 3)]
+    for name, y, n in rows:
+        on = name == kind
+        c = ACC if on else '#3A414B'
+        for i in range(n):
+            b += code_line(34 + (12 if i else 0), y + i * 11, (150 if on else 120) - i * 20, c)
+    if kind == 'style':
+        b += ''.join(f'<rect x="{220 + i*18}" y="26" width="14" height="14" rx="3" fill="{c}"/>' for i, c in enumerate([BG, INK, DATA, ACC]))
+    if kind == 'stage':
+        b += f'<rect x="216" y="52" width="72" height="40.5" fill="{BG}" stroke="{ACC}" stroke-width="1.5"/>' + text(252, 76, '1920×1080', 9, ACC, 700, 'middle')
+    if kind == 'slides':
+        b += ''.join(f'<rect x="{214 + i*9}" y="{78 + i*6}" width="56" height="31.5" fill="{BG}" stroke="{ACC if i==2 else DATA}"/>' for i in range(3))
+    if kind == 'script':
+        b += text(256, 140, '← →', 16, ACC, 700, 'middle')
+    return svg(b, kind)
+
+FIGS['w4-parts'] = row([
+    figure(part_fig('style'), '1 Design Spec', 'สีและตัวอักษรเป็นตัวแปร CSS ชุดเดียว'),
+    figure(part_fig('stage'), '2 เวที 1920×1080', 'กรอบเดียวที่ย่อขยายตามจอ'),
+    figure(part_fig('slides'), '3 หน้า', 'หนึ่งหน้าคือหนึ่ง section'),
+    figure(part_fig('script'), '4 Script', 'ย่อขยาย เปลี่ยนหน้า เลขหน้า'),
+], 'fig-row--4')
+
+def round_fig(n):
+    b = card()
+    for i in range(9):
+        x, y = 22 + (i % 5) * 58, 34 + (i // 5) * 58
+        done = (n == 1 and i < 3) or (n == 2) or (n == 3)
+        stroke = ACC if (n == 1 and i < 3) or (n == 2 and i >= 3) else LINE
+        fill = BG if done else '#FFFFFF'
+        b += f'<rect x="{x}" y="{y}" width="50" height="28" rx="2" fill="{fill}" stroke="{stroke}" stroke-width="{1.5 if stroke==ACC else 1}"/>'
+        if done:
+            b += bar(x + 4, y + 4, 30, 3, INK) + bar(x + 4, y + 12, 40, 12, DATA if stroke != ACC else '#F3C9B4')
+    if n == 3:
+        b += f'<circle cx="262" cy="106" r="22" fill="{GOOD}"/><path d="M251 106 l8 8 l14 -16" stroke="#fff" stroke-width="4" fill="none"/>'
+    return svg(b, f'รอบ {n}')
+
+FIGS['w4-rounds'] = row([
+    figure(round_fig(1), 'รอบ 1 โครง + 3 หน้า', 'ปก หน้า 1 และหน้า 2 ตั้งค่ากลางให้ถูกก่อน'),
+    figure(round_fig(2), 'รอบ 2 หน้าที่เหลือ', 'ใช้โครงเดิม ไม่สร้างใหม่ทั้งไฟล์'),
+    figure(round_fig(3), 'รอบ 3 ตรวจ', 'ตรวจกับ Checklist แล้วแก้ทีละจุด'),
+], 'fig-row--3')
+
+def frames(kind, good=True):
+    """ภาพ 3 เฟรมเรียงซ้ายไปขวา แสดงการเคลื่อนไหว"""
+    w, h = 480, 150
+    b = card(w, h)
+    fx = [16, 172, 328]
+    defs = f'<defs><marker id="m{kind}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{INK2}"/></marker></defs>'
+    for i, x in enumerate(fx):
+        b += f'<rect x="{x}" y="22" width="136" height="76.5" fill="{BG}" stroke="{LINE}"/>'
+        b += bar(x + 8, 30, 70, 5, INK)
+        if i < 2:
+            b += f'<path d="M{x+140} 60 h12" stroke="{INK2}" stroke-width="2" marker-end="url(#m{kind})"/>'
+        b += text(x + 68, 128, str(i + 1), 18, INK2, 700, 'middle')
+        if kind == 'build':
+            vis = [[0], [0, 1], [0, 1, 2]][i]
+            for j in range(3):
+                if j in vis:
+                    b += bar(x + 10 + j * 42, 44, 36, 44, '#FFFFFF') + bar(x + 14 + j * 42, 50, 22, 4, ACC if j == vis[-1] else INK2) + bar(x + 14 + j * 42, 60, 26, 4, DATA)
+        elif kind == 'grow':
+            hgt = [0, 22, 40][i]
+            for j, v in enumerate([18, 26, 14]):
+                b += bar(x + 14 + j * 30, 92 - v, 20, v, DATA)
+            b += bar(x + 104, 92 - hgt, 20, hgt, ACC)
+            b += f'<line x1="{x+8}" y1="92" x2="{x+130}" y2="92" stroke="{INK}"/>'
+        elif kind == 'keep':
+            # ตัวเลขใหญ่ อยู่ตำแหน่งเดิมทั้ง 3 หน้า เนื้อหาอื่นเปลี่ยน
+            b += text(x + 10, 66, '+1.98', 22, ACC, 700)
+            other = [[.4, .7], [.8, .3, .5], [.5, .5, .5, .5]][i]
+            b += ''.join(bar(x + 80, 46 + k * 10, 46 * v, 5, DATA) for k, v in enumerate(other))
+        elif kind == 'bounce':
+            ys = [30, 60, 40][i]
+            ang = [0, 25, -15][i]
+            b += f'<g transform="rotate({ang} {x+68} {ys+20})">' + bar(x + 40, ys + 10, 56, 22, BAD) + '</g>'
+        elif kind == 'all':
+            off = [16, 8, 0][i]
+            op = [.25, .6, 1][i]
+            b += f'<g opacity="{op}">' + ''.join(bar(x + 10 + j * 30, 44 + off + (j % 2) * 6, 24, 40, DATA) for j in range(4)) + '</g>'
+        elif kind == 'count':
+            b += text(x + 68, 74, ['0.00', '0.87', '1.98'][i], 26, BAD if i < 2 else INK, 700, 'middle')
+    return svg(defs + b, kind, w, h)
+
+FIGS['w5-good'] = row([
+    figure(frames('build'), 'ปรากฏตามลำดับ', 'ชิ้นที่กำลังพูดถึงโผล่ทีละชิ้น ตามจังหวะที่พูด'),
+    figure(frames('grow'), 'โชว์การเปลี่ยน', 'แท่งยืดจาก 0 ไปค่าจริง เมื่อหัวสไลด์พูดถึงการเพิ่ม'),
+    figure(frames('keep'), 'คงตำแหน่งข้ามหน้า', 'ตัวเลขหลักอยู่ที่เดิม ผู้ฟังไม่ต้องหาใหม่'),
+], 'fig-row--3')
+
+FIGS['w5-bad'] = row([
+    figure(frames('bounce'), 'เด้ง หมุน บินเข้า', 'ดึงสายตาไปที่การเคลื่อนไหว ไม่ใช่ข้อมูล'),
+    figure(frames('all'), 'ทุกอย่างขยับพร้อมกัน', 'ไม่รู้ว่าต้องดูอะไรก่อน'),
+    figure(frames('count'), 'ตัวเลขวิ่ง', 'ผู้ฟังต้องรอ และเห็นตัวเลขผิดระหว่างทาง'),
+], 'fig-row--3')
+
+def timing_fig():
+    w, h = 480, 140
+    b = card(w, h)
+    x0, sc = 40, 400  # 1 วินาที = 400 px
+    b += f'<line x1="{x0}" y1="80" x2="{x0+sc}" y2="80" stroke="{INK2}"/>'
+    b += ''.join(f'<line x1="{x0+t*sc}" y1="76" x2="{x0+t*sc}" y2="84" stroke="{INK2}"/>' + text(x0 + t * sc, 100, f'{t:.1f} วิ', 11, INK2, 400, 'middle') for t in (0, .2, .4, .6, .8, 1.0))
+    b += bar(x0 + .2 * sc, 60, .2 * sc, 16, ACC, 3) + text(x0 + .3 * sc, 52, 'ใช้ช่วงนี้', 12, ACC, 700, 'middle')
+    b += bar(x0 + .6 * sc, 60, .4 * sc, 16, DATA, 3) + text(x0 + .8 * sc, 52, 'ช้าจนต้องรอ', 12, INK2, 600, 'middle')
+    b += text(x0, 126, 'ต่ำกว่า 0.2 วิ แทบไม่เห็นว่าขยับ', 11, INK2)
+    return svg(b, 'ระยะเวลาของ Motion', w, h)
+
+FIGS['w5-timing'] = row([figure(timing_fig(), 'ระยะเวลาที่คอร์สนี้ใช้', '0.2–0.4 วินาที ค่อยๆ ช้าลงตอนจบ (ease-out)')], 'fig-row--1')
+
+def use_fig(kind):
+    b = card()
+    b += f'<rect x="20" y="16" width="280" height="148" fill="{BG}" stroke="{LINE}"/>'
+    if kind == 'cover':
+        b += f'<rect x="160" y="16" width="140" height="148" fill="#E4E7EC"/><circle cx="250" cy="60" r="22" fill="#F3C9B4"/><rect x="190" y="110" width="80" height="24" rx="12" fill="{INK}"/>'
+        b += bar(34, 70, 100, 10, INK) + bar(34, 86, 80, 10, INK) + bar(34, 104, 70, 5, INK2)
+    elif kind == 'section':
+        b += f'<rect x="20" y="16" width="280" height="148" fill="#E4E7EC"/><rect x="20" y="16" width="280" height="148" fill="{INK}" opacity=".55"/>'
+        b += text(40, 96, 'ส่วนที่ 2', 22, '#FFFFFF', 700) + bar(40, 106, 90, 5, '#FFFFFF')
+    elif kind == 'concept':
+        b += bar(34, 28, 120, 7, INK) + bar(34, 40, 90, 7, INK)
+        b += f'<rect x="34" y="60" width="160" height="90" fill="#E4E7EC"/><rect x="44" y="96" width="60" height="44" fill="{ACC}" opacity=".85"/><rect x="114" y="96" width="70" height="44" fill="{DATA}"/>'
+        b += bar(210, 70, 76, 5, INK2) + bar(210, 82, 60, 5, DATA) + bar(210, 94, 70, 5, DATA)
+    else:  # ข้อมูล ไม่ใช้ภาพ
+        b += bar(34, 28, 120, 7, INK) + bar(34, 40, 90, 7, INK)
+        b += f'<rect x="34" y="60" width="160" height="90" fill="#E4E7EC"/>' + ''.join(f'<circle cx="{60+i*34}" cy="104" r="{8+i*3}" fill="{DATA}"/>' for i in range(4))
+        b += f'<line x1="40" y1="64" x2="190" y2="146" stroke="{BAD}" stroke-width="4"/><line x1="190" y1="64" x2="40" y2="146" stroke="{BAD}" stroke-width="4"/>'
+        b += chart_bars(210, 64, 76, 80, [.4, .7, 1, .3], acc=2)
+    return svg(b, kind)
+
+FIGS['w6-use'] = row([
+    figure(use_fig('cover'), 'ปก', 'ภาพอยู่ฝั่งขวา หัวเรื่องอยู่ฝั่งซ้าย'),
+    figure(use_fig('section'), 'หน้าคั่นส่วน', 'ภาพเต็มหน้า มีชั้นสีเข้มทับให้อ่านชื่อส่วน'),
+    figure(use_fig('concept'), 'ภาพแนวคิด', 'ช่วยให้เห็นสิ่งที่ยังไม่มีจริง เช่น ผังโซน EV'),
+    figure(use_fig('data'), 'อย่าใช้แทนข้อมูล', 'ตัวเลขต้องเป็นกราฟ ไม่ใช่ภาพวาดตัวเลข'),
+], 'fig-row--4')
+
+def compose_fig(kind):
+    b = card()
+    b += f'<rect x="20" y="16" width="280" height="148" fill="#E4E7EC"/>'
+    if kind in ('space', 'shade'):
+        b += f'<circle cx="250" cy="56" r="26" fill="#F3C9B4"/><rect x="190" y="112" width="96" height="28" rx="14" fill="{INK}"/><rect x="150" y="122" width="44" height="18" rx="9" fill="{INK2}"/>'
+    if kind == 'space':
+        x, w = 20, span(1, 5)[1] * 1.0
+        b += f'<rect x="20" y="16" width="{140}" height="148" fill="none" stroke="{ACC}" stroke-width="2" stroke-dasharray="5 4"/>'
+    if kind == 'shade':
+        b += f'<defs><linearGradient id="sh" x1="0" x2="1"><stop offset=".35" stop-color="{BG}"/><stop offset=".7" stop-color="{BG}" stop-opacity="0"/></linearGradient></defs><rect x="20" y="16" width="280" height="148" fill="url(#sh)"/>'
+        b += bar(34, 70, 100, 10, INK) + bar(34, 86, 80, 10, INK)
+    if kind == 'text':
+        b += f'<circle cx="160" cy="70" r="30" fill="#F3C9B4"/>' + text(160, 130, 'DRlVANA ยอดขาย', 18, INK, 700, 'middle') + text(160, 150, 'ปร26 เพิมม', 12, INK2, 600, 'middle')
+    if kind == 'busy':
+        import random
+        random.seed(7)
+        for _ in range(26):
+            b += f'<rect x="{random.uniform(20,270):.0f}" y="{random.uniform(16,140):.0f}" width="{random.uniform(14,40):.0f}" height="{random.uniform(10,30):.0f}" rx="4" fill="{random.choice([ACC, GOOD, "#4C78A8", INK2, "#F58518"])}" opacity=".8"/>'
+        b += bar(34, 70, 100, 10, INK) + bar(34, 86, 80, 10, INK)
+    return svg(b, kind)
+
+FIGS['w6-compose'] = row([
+    figure(compose_fig('space'), 'สั่งให้เว้นที่ว่าง', 'บอกในคำสั่งว่าซีกซ้ายต้องโล่ง'),
+    figure(compose_fig('shade'), 'ไล่สีพื้นทับ', 'ตัวหนังสืออ่านชัด แม้ภาพมีรายละเอียด'),
+    figure(compose_fig('text'), 'ห้ามมีตัวหนังสือในภาพ', 'ภาษาไทยในภาพมักสะกดผิด ใส่ข้อความด้วย HTML แทน'),
+    figure(compose_fig('busy'), 'ภาพรกแย่งสายตา', 'สีเยอะชนกับสีเน้นของ deck'),
+], 'fig-row--4')
+
+def deckmap():
+    items = [('ปก', 'cover', ''), ('1', 'ask', ''), ('2', 'chart', 'ทีละชิ้น'), ('3', 'two', 'ทีละชิ้น'), ('4', 'chart', 'เปลี่ยนสี'),
+             ('5', 'big', 'ทีละชิ้น'), ('6', 'chart', 'ทีละชิ้น'), ('7', 'ask', 'ทีละชิ้น'), ('8', 'steps', 'ทีละชิ้น')]
+    figs = []
+    for n, kind, mo in items:
+        if kind == 'cover':
+            s = svg(page(f'<rect x="170" y="0.5" width="149" height="179" fill="#E4E7EC"/><circle cx="270" cy="60" r="24" fill="#F3C9B4"/><rect x="200" y="120" width="96" height="28" rx="14" fill="{INK}"/>' + bar(MX, 70, 120, 10, INK) + bar(MX, 86, 100, 10, INK) + bar(MX, 110, 90, 5, INK2)), 'ปก')
+        else:
+            s = mini(kind)
+        figs.append(figure(s, f'หน้า {n}' if n != 'ปก' else 'ปก · ภาพประกอบ', f'Motion: {mo}' if mo else 'ไม่มี Motion'))
+    return row(figs, 'fig-row--3')
+
+FIGS['wb-map'] = deckmap()
+
 # ---------- แทรกลงไฟล์ ----------
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'content/courses/interactive-presentation'
 pat = re.compile(r'<!-- fig:([\w-]+) -->.*?<!-- /fig -->', re.S)
