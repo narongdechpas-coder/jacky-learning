@@ -49,7 +49,7 @@ hours: 3
 
 **Breakpoints มาตรฐานที่ใช้กันทั่วโลก:**
 
-```
+```code CSS
 /* Mobile-first: เขียน Style สำหรับมือถือก่อน */
 /* แล้วค่อย Override สำหรับหน้าจอใหญ่ขึ้น */
 
@@ -102,7 +102,7 @@ Design System แก้ปัญหานี้โดยกำหนด "กฎ"
 
 **Design Token ครบชุด — Copy ไปใช้ได้เลย:**
 
-```
+```code CSS
 :root {
   /* ===== Color Palette (โทนสี) ===== */
   --color-primary-50:  #EEF2FF;
@@ -216,7 +216,7 @@ Desktop → 1280px ขึ้นไป
 
 **Prompt 1 — ทำ Portfolio Responsive**
 
-```
+```prompt claude
 [Context] ต่อจาก Portfolio Homepage ที่สร้างไว้แล้ว
 [Task] เพิ่ม Responsive Design ให้ทำงานได้ทุกขนาดหน้าจอ
 [Spec] ใช้ Mobile-first approach:
@@ -238,7 +238,7 @@ Desktop (> 1024px):
 
 **Prompt 2 — สร้าง Design System ใหม่ให้โปรเจกต์**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้าง [ชื่อโปรเจกต์] เว็บสำหรับ [กลุ่มเป้าหมาย]
 [Task] สร้าง CSS Design System ที่เหมาะกับโปรเจกต์นี้
 [Spec]
@@ -253,7 +253,7 @@ Desktop (> 1024px):
 
 **Prompt ฉุกเฉิน — Layout พังบน Mobile**
 
-```
+```prompt claude
 [Context] Layout บนมือถือแตกหรือดูไม่ดี
 [Task] ช่วย Debug และแก้ไข Responsive
 [Spec] ปัญหาที่เห็น:
@@ -292,8 +292,9 @@ Desktop (> 1024px):
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Prompt 1: Upgrade Design System ===
+**Prompt 1: Upgrade Design System**
+
+```prompt claude
 [Context] ต่อจาก Portfolio ที่มีอยู่ ต้องการ Upgrade Design System
 [Task] แทนที่ CSS Variable เดิมด้วย Design Token ครบชุด
 [Spec]
@@ -304,8 +305,11 @@ Desktop (> 1024px):
 - Shadow: 4 ระดับ
 [Constraint] ต้องเป็น CSS Custom Property ใน :root เท่านั้น
 อัพเดต style.css ไม่เปลี่ยน index.html
+```
 
-=== Prompt 2: Mobile Responsive ===
+**Prompt 2: Mobile Responsive**
+
+```prompt claude
 [Context] ต่อจาก Design System ที่ Upgrade แล้ว
 [Task] เพิ่ม Media Query ให้ทุก Section ดูดีบน Mobile (< 768px)
 [Spec]
@@ -314,8 +318,11 @@ Desktop (> 1024px):
 - Projects: 1 คอลัมน์, Card เต็มความกว้าง
 - Footer: Stack แนวตั้ง
 [Constraint] Mobile-first — เขียน Default Style สำหรับ Mobile ก่อน
+```
 
-=== Prompt 3: Tablet Breakpoint ===
+**Prompt 3: Tablet Breakpoint**
+
+```prompt claude
 [Context] ต่อจาก Mobile Responsive
 [Task] เพิ่ม Media Query สำหรับ Tablet (768px–1024px)
 [Spec]
@@ -323,8 +330,11 @@ Desktop (> 1024px):
 - Projects: 2 คอลัมน์
 - Hero: Layout 2 คอลัมน์ ข้อความซ้าย รูปขวา
 [Constraint] ใช้ min-width Media Query เท่านั้น
+```
 
-=== Prompt 4: Polish + Animation ===
+**Prompt 4: Polish + Animation**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] เพิ่ม Micro Animation และ Polish รายละเอียด
 [Spec]

@@ -122,7 +122,7 @@ VISUAL PLAN — [ชื่อ deck]
 
 #### Template 1: เลือก Visual ให้ทุกหน้า
 
-```
+```prompt claude
 นี่คือ Ghost Deck และ Layout ที่เลือกไว้
 [วางตาราง หน้า / คำถาม / หัวสไลด์ / Layout]
 
@@ -137,7 +137,7 @@ VISUAL PLAN — [ชื่อ deck]
 
 #### Template 2: ปรับกราฟ 6 ขั้น
 
-```
+```prompt claude
 กราฟปัจจุบันของหน้า [เลข]: [อธิบายกราฟ หรือแนบรูป]
 หัวสไลด์ของหน้านี้: [หัวสไลด์]
 
@@ -149,7 +149,7 @@ VISUAL PLAN — [ชื่อ deck]
 
 #### Template 3: ตรวจที่มาทั้ง deck
 
-```
+```prompt claude
 นี่คือ Visual Plan ของ deck ฉัน
 [วาง Visual Plan]
 

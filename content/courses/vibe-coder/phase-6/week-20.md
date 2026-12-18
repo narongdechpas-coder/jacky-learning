@@ -15,7 +15,7 @@ hours: 3
 
 เปิด Terminal ใน Folder โปรเจกต์แล้วพิมพ์:
 
-```
+```git
 git log --oneline --graph --all
 ```
 
@@ -54,7 +54,7 @@ main          ← Production Code เสถียรเสมอ
 
 **Workflow จริงๆ ทุกวัน:**
 
-```
+```git
 # 1. เริ่ม Feature ใหม่จาก dev
 git checkout dev
 git pull                          # อัพเดต dev ให้ล่าสุดก่อน
@@ -168,7 +168,7 @@ Nice-to-have (ทำถ้าเวลาเหลือ):
 
 **Prompt 1 — ให้ Claude ช่วยวาง Project Plan**
 
-```
+```prompt claude
 [Context] ฉันกำลังจะสร้าง [ชื่อ Final Project]
 Stack: [Stack ที่เลือก]
 เวลาที่มี: 6 ชั่วโมง แบ่งเป็น 2 Session ละ 3 ชั่วโมง
@@ -187,7 +187,7 @@ Stack: [Stack ที่เลือก]
 
 **Prompt 2 — สร้าง Git Setup สำหรับโปรเจกต์**
 
-```
+```prompt claude
 [Context] เริ่ม Final Project ใหม่
 [Task] เขียน Commands ทั้งหมดสำหรับ Git Setup
 [Spec]
@@ -223,7 +223,7 @@ Stack: [Stack ที่เลือก]
 
 **ขั้นตอน Setup (ทำตามลำดับ):**
 
-```
+```terminal
 # 1. สร้าง React Project ใหม่
 npx create-vite@latest [ชื่อ project] -- --template react-ts
 cd [ชื่อ project]
@@ -257,7 +257,7 @@ git checkout -b feature/auth
 
 **Prompt สำเร็จรูป — สร้าง Folder Structure ที่ถูกต้อง**
 
-```
+```prompt claude
 [Context] เพิ่ง Setup React + Vite + TypeScript Project ใหม่
 [Task] สร้าง Folder Structure และไฟล์เริ่มต้นที่ถูกต้อง
 [Spec]

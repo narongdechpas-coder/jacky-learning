@@ -34,7 +34,7 @@ Linux:
 
 **ทดสอบว่า Terminal พร้อมใช้:**
 
-```
+```git
 # พิมพ์คำสั่งนี้แล้วกด Enter
 git --version
 
@@ -79,7 +79,7 @@ Git คือ "เครื่องบันทึก Version" ของโค�
 
 > 💡 **เรียนทีละคำสั่ง อย่าพยายามจำทั้งหมดในครั้งเดียว**
 
-```
+```git
 # Command 1: git init
 # ความหมาย: "เริ่มต้น Git ในโฟลเดอร์นี้"
 # ใช้ตอน: สร้างโปรเจกต์ใหม่ครั้งแรก
@@ -182,7 +182,7 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 **Prompt 1 — ถาม Claude Chat วิธีตั้งค่า Git**
 
-```
+```prompt claude
 [Context] ฉันใช้ [Windows / Mac / Linux]
           เพิ่งเปิด Terminal เป็นครั้งแรกในชีวิต
 [Task] เขียน Step-by-step Instructions สำหรับ:
@@ -199,7 +199,7 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 **Prompt 2 — สร้าง .gitignore**
 
-```
+```prompt claude
 [Context] โปรเจกต์ของฉันใช้ HTML + CSS + JavaScript
 [Task] สร้างไฟล์ .gitignore ที่เหมาะสม
 [Spec] โปรเจกต์นี้:
@@ -213,7 +213,7 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 **Prompt 3 — ใช้ใน `Claude Code`**
 
-```
+```prompt claude-code
 [Context] ฉันมีโปรเจกต์ HTML อยู่ใน Folder นี้แล้ว
 [Task] ช่วย Initialize Repository และทำ First Commit
 [Spec]
@@ -259,8 +259,9 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` ทีละ Prompt แล้ว Commit ทันที**
 
-```
-=== Prompt 1: About Section ===
+**Prompt 1: About Section**
+
+```prompt claude
 [Context] ต่อจาก Landing Page ที่มีอยู่แล้ว
 [Task] เพิ่ม About Section ระหว่าง Hero กับ Features
 [Spec]
@@ -269,8 +270,11 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 - Body Text: แนะนำตัว 3–4 บรรทัด
 - Layout: Image ซ้าย Text ขวา (Mobile: Image บน Text ล่าง)
 [Constraint] Style ต้อง Consistent กับ Section อื่น
+```
 
-=== Prompt 2: Contact Form ===
+**Prompt 2: Contact Form**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] เพิ่ม Contact Section ก่อน Footer
 [Spec]
@@ -279,8 +283,11 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 - On Submit: Alert "ได้รับข้อความแล้ว ขอบคุณครับ/ค่ะ"
 - Form Width: Max 600px, Center Aligned
 [Constraint] No Backend — Alert เท่านั้น
+```
 
-=== Prompt 3: Mobile Responsive ===
+**Prompt 3: Mobile Responsive**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] แก้ทุก Section ให้ดูดีบน Mobile (< 768px)
 [Spec]
@@ -295,7 +302,7 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 **Git Workflow หลังแต่ละ Prompt — รันใน Terminal**
 
-```
+```git
 # ✅ ทำทันทีหลังแต่ละ Prompt — อย่ารอทำพร้อมกัน
 
 # หลัง Prompt 1

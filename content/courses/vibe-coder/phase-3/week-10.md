@@ -15,7 +15,7 @@ hours: 3
 
 เปิด Budget Tracker จากสัปดาห์ 9 ใน Chrome กด F12 แล้วพิมพ์ใน Console:
 
-```
+```code Console (DevTools)
 console.log("DevTools ทำงานได้แล้ว ✅")
 ```
 
@@ -94,7 +94,7 @@ Step 6: ถ้ายังแก้ไม่ได้ ถาม Claude
 
 **1\. SyntaxError — โค้ดเขียนผิด**
 
-```
+```code JavaScript
 // ❌ ลืมปิด bracket
 const user = {
   name: "สมชาย"
@@ -109,7 +109,7 @@ const user = {
 
 **2\. ReferenceError — ใช้ตัวแปรที่ไม่มี**
 
-```
+```code JavaScript
 // ❌
 console.log(userName)   // userName ไม่ได้ประกาศ
 
@@ -120,7 +120,7 @@ console.log(userName)
 
 **3\. TypeError — ใช้ Method กับ Type ที่ไม่รองรับ**
 
-```
+```code JavaScript
 // ❌
 const users = null
 users.map(u => u.name)   // Cannot read property 'map' of null
@@ -132,7 +132,7 @@ users?.map(u => u.name)  // Optional Chaining — ถ้า null จะ Return u
 
 **4\. Network Error — API ล้มเหลว**
 
-```
+```code JavaScript
 // ดู Network Tab ใน DevTools:
 // Status 200 = สำเร็จ ✅
 // Status 404 = ไม่พบ Resource
@@ -167,7 +167,7 @@ Console Testing:
 
 ### 📝 Console.log อย่างมีประสิทธิภาพ
 
-```
+```code JavaScript
 // แบบธรรมดา (บอกแค่ว่าเกิดอะไร)
 console.log(user)
 
@@ -224,7 +224,7 @@ console.trace("ฟังก์ชันนี้ถูกเรียกจา�
 
 **Prompt 1 — Debug อย่างเป็นระบบ**
 
-```
+```prompt claude
 [Context] มีปัญหาใน React App
 [Task] ช่วย Debug อย่างเป็นระบบ
 [Spec]
@@ -248,7 +248,7 @@ Error Message จาก Console:
 
 **Prompt 2 — สร้าง Edge Case Test List**
 
-```
+```prompt claude
 [Context] ฉันสร้าง [ชื่อ App / Feature] เสร็จแล้ว
 [Task] ช่วยสร้าง Manual Test Checklist
 [Spec]
@@ -264,7 +264,7 @@ Feature ที่สร้าง: [อธิบาย]
 
 **Prompt ฉุกเฉิน — Bug แก้ไม่ได้สักที**
 
-```
+```prompt claude
 [Context] ฉันพยายาม Debug มาแล้ว [X] นาที แต่ยังแก้ไม่ได้
 [Task] ช่วย Debug แบบ Step-by-step
 [Spec]
@@ -308,8 +308,9 @@ Feature ที่สร้าง: [อธิบาย]
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Prompt 1: เพิ่ม Form เพิ่ม Transaction ===
+**Prompt 1: เพิ่ม Form เพิ่ม Transaction**
+
+```prompt claude
 [Context] ต่อจาก Budget Tracker ที่มีอยู่
 [Task] เพิ่ม Form สำหรับเพิ่ม Transaction ใหม่
 [Spec]
@@ -326,8 +327,11 @@ Validation:
 - ถ้า Validation ไม่ผ่านแสดง Error Message ใต้ Field
 - ถ้าสำเร็จแสดง Success Toast และ Reset Form
 [Constraint] ไม่ใช้ Form Library เช่น React Hook Form
+```
 
-=== Prompt 2: สร้าง Test Checklist ===
+**Prompt 2: สร้าง Test Checklist**
+
+```prompt claude
 [Context] Budget Tracker ใกล้เสร็จแล้ว
 [Task] สร้าง Manual Test Checklist ครบถ้วน
 [Spec]
@@ -337,8 +341,11 @@ Validation:
 - Error Cases: ค่าว่าง, Type ไม่ถูกต้อง
 - UI Cases: Mobile 375px, Responsive ทุก Breakpoint
 [Constraint] เรียง Priority Critical → High → Medium → Low
+```
 
-=== Prompt 3: Debug และ Fix ===
+**Prompt 3: Debug และ Fix**
+
+```prompt claude
 [Context] ทดสอบตาม Checklist แล้วพบปัญหา
 [Task] ช่วย Debug และ Fix ทุก Issue ที่พบ
 [Spec]
@@ -353,7 +360,7 @@ Issue ที่พบ: [บอกทุก Issue จาก Checklist]
 
 **ขั้นตอน Final Commit:**
 
-```
+```git
 # ลบ console.log ทั้งหมดก่อน Commit
 # ตรวจสอบ .env ไม่ได้ถูก Track โดย Git
 

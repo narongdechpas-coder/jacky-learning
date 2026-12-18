@@ -84,13 +84,13 @@ Firestore
 
 **ติดตั้ง Firebase SDK:**
 
-```
+```terminal
 npm install firebase
 ```
 
 **ไฟล์ firebase.js — ตั้งค่า Config:**
 
-```
+```code src/firebase.js
 // src/firebase.js
 import { initializeApp } from 'firebase/app'
 import { getFirestore } from 'firebase/firestore'
@@ -114,7 +114,7 @@ export const auth = getAuth(app)
 
 **ไฟล์ .env:**
 
-```
+```code .env
 VITE_FIREBASE_API_KEY=AIzaSy...
 VITE_FIREBASE_AUTH_DOMAIN=myapp.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=myapp-12345
@@ -127,7 +127,7 @@ VITE_FIREBASE_APP_ID=1:123456789:web:abc123
 
 ### 📝 Firestore CRUD Operations
 
-```
+```code CSS
 import {
   collection, doc,
   getDocs, getDoc,
@@ -191,7 +191,7 @@ await deleteDoc(doc(db, 'posts', 'post_001'))
 
 ### 🔐 Firebase Authentication
 
-```
+```code CSS
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -233,7 +233,7 @@ useEffect(() => {
 
 ### 🔒 Firebase Security Rules เบื้องต้น
 
-```
+```code JavaScript
 // Firestore → Rules Tab
 
 // ❌ อย่าใช้แบบนี้ใน Production (ทุกคนเข้าถึงได้หมด)
@@ -314,7 +314,7 @@ service cloud.firestore {
 
 **Prompt 1 — ตั้งค่า Firebase และ CRUD แรก**
 
-```
+```prompt claude
 [Context] ฉันมี Firebase Project สร้างแล้ว และมี Config พร้อม
 [Task] ช่วย Setup Firebase ในโปรเจกต์ React + Vite
 [Spec]
@@ -332,7 +332,7 @@ service cloud.firestore {
 
 **Prompt 2 — Firebase Authentication**
 
-```
+```prompt claude
 [Context] ต่อจาก Firebase Setup ที่มีอยู่
 [Task] เพิ่มระบบ Authentication ด้วย Email/Password
 [Spec]
@@ -353,7 +353,7 @@ Flow:
 
 **Prompt ฉุกเฉิน — Firebase Permission Denied**
 
-```
+```prompt claude
 [Context] เรียก Firestore แล้วได้ Error
 [Task] ช่วย Debug Firebase Security Rules
 [Spec]
@@ -386,7 +386,7 @@ Security Rules ปัจจุบัน: [Copy Rules มา]
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
+```terminal
 npm install firebase
 # สร้างไฟล์ .env ใส่ Firebase Config ครบ
 # ตรวจว่า .env อยู่ใน .gitignore แล้ว
@@ -396,8 +396,9 @@ npm install firebase
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Iteration 1: Firebase Setup + Auth ===
+**Iteration 1: Firebase Setup + Auth**
+
+```prompt claude
 [Context] สร้าง Note App เชื่อม Firebase
 [Task] Setup Firebase และระบบ Login
 [Spec]
@@ -408,8 +409,11 @@ npm install firebase
 
 ทุก Field ดึงจาก import.meta.env.VITE_FIREBASE_*
 [Constraint] React + Firebase SDK เท่านั้น
+```
 
-=== Iteration 2: Notes CRUD ===
+**Iteration 2: Notes CRUD**
+
+```prompt claude
 [Context] ต่อจาก Auth Setup
 [Task] สร้างระบบ CRUD Notes เชื่อม Firestore
 [Spec]
@@ -429,8 +433,11 @@ Operations:
              ใช้ onSnapshot (Real-time)
              Filter เฉพาะ userId == currentUser.uid
 [Constraint] แสดงเฉพาะ Notes ของ User ที่ Login เท่านั้น
+```
 
-=== Iteration 3: UI + Real-time ===
+**Iteration 3: UI + Real-time**
+
+```prompt claude
 [Context] ต่อจาก CRUD Logic
 [Task] สร้าง UI ครบ
 [Spec]
@@ -440,8 +447,11 @@ Operations:
 - Empty State: ถ้าไม่มี Note แสดงข้อความชวนสร้าง
 - Real-time: Note ใหม่ปรากฏทันทีโดยไม่ต้อง Refresh
 [Constraint] CSS Module สำหรับ Styling
+```
 
-=== Iteration 4: Security Rules ===
+**Iteration 4: Security Rules**
+
+```prompt claude
 [Context] ต่อจาก App ที่ทำงานได้แล้ว
 [Task] เขียน Firestore Security Rules ที่ปลอดภัย
 [Spec]
@@ -457,7 +467,7 @@ Rules ที่ต้องการ:
 
 **ขั้นตอน Commit:**
 
-```
+```git
 git add .
 git commit -m "feat: note app with firebase auth and firestore"
 git push

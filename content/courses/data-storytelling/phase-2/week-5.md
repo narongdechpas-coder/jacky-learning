@@ -148,7 +148,7 @@ Chart แต่ละประเภทเหมาะกับคำถาม�
 
 **Prompt 1 — ให้ AI แนะนำ Chart ที่เหมาะสม**
 
-```
+```prompt claude
 [Context] ฉันมีข้อมูลนี้ที่ต้องนำเสนอ:
 [วางข้อมูล]
 Key Message ที่ต้องการสื่อ: [Key Message]
@@ -165,7 +165,7 @@ Key Message ที่ต้องการสื่อ: [Key Message]
 
 **Prompt 2 — ให้ AI ช่วยเตรียมข้อมูลสำหรับ Chart**
 
-```
+```prompt claude
 [Context] ฉันมีข้อมูลดิบนี้:
 [วางข้อมูลดิบ]
 [Task] ช่วยจัดเรียงข้อมูลให้พร้อมสำหรับใส่ใน Google Sheets

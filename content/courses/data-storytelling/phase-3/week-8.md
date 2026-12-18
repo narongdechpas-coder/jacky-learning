@@ -15,7 +15,7 @@ hours: 3
 
 เปิด Google Slides → คลิก ✨ Gemini แล้วพิมพ์:
 
-```
+```prompt gemini
 "สร้างสไลด์สรุปยอดขาย Q3 ที่มีตัวเลขหลัก 3 ตัว
 และ 2 bullet points สำหรับ Next Steps"
 ```
@@ -68,7 +68,7 @@ Pattern 5: Constraint Driven
 
 **สำหรับ Monthly Report:**
 
-```
+```prompt gemini
 สร้างสไลด์ Monthly Report สำหรับเดือน [เดือน]
 ข้อมูลที่มี: [วางตัวเลขหลัก]
 Audience: ทีมผู้บริหาร
@@ -81,7 +81,7 @@ Format:
 
 **สำหรับ Project Update:**
 
-```
+```prompt gemini
 สร้างสไลด์ Project Status Update
 Project: [ชื่อ]
 สถานะ: [On Track / At Risk / Delayed]
@@ -93,7 +93,7 @@ Format: ใช้สีเขียว/เหลือง/แดงแสดง�
 
 **สำหรับ Executive Summary:**
 
-```
+```prompt gemini
 สร้าง Executive Summary สำหรับผู้บริหาร
 เนื้อหาทั้งหมด: [สรุปเนื้อหาที่มี]
 ต้องการ:

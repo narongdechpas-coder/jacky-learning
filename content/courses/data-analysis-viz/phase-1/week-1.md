@@ -109,7 +109,7 @@ hours: 2.5
 
 ใช้ใน **Claude Chat** เพื่อช่วยตรวจสอบ Data Type ของชุดข้อมูล:
 
-```
+```prompt claude
 [Context] ฉันมีตารางข้อมูลยอดขายใน Google Sheets มีคอลัมน์: วันที่, สาขา, สินค้า, จำนวน, ยอดขาย
 [Task] ช่วยตรวจสอบว่าแต่ละคอลัมน์ควรเป็น Data Type อะไร (Text/Number/Date/Categorical)
 [Spec] ฉันจะ copy ข้อมูลตัวอย่าง 5 แถวแรกมาให้ดู

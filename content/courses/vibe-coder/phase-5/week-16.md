@@ -84,7 +84,7 @@ SheetDB คือ Service ที่แปลง Google Sheet ให้กลา�
 
 ### 📝 SheetDB CRUD Operations
 
-```
+```code JavaScript
 const SHEETDB_URL = import.meta.env.VITE_SHEETDB_URL
 // เช่น: https://sheetdb.io/api/v1/abc123def456
 
@@ -136,7 +136,7 @@ const remove = async (column, value) => {
 
 **ข้อควรระวังเรื่อง Type:**
 
-```
+```code JavaScript
 // Google Sheets เก็บทุกอย่างเป็น String!
 // ต้องแปลงประเภทข้อมูลเองหลังดึงมา
 
@@ -216,7 +216,7 @@ Row 2+: ข้อมูลจริง
 
 **Prompt 1 — ต่อ App กับ SheetDB**
 
-```
+```prompt claude
 [Context] ฉันมี Google Sheet ที่มี Column: [ชื่อ Columns ทั้งหมด]
 SheetDB Endpoint: ดึงจาก import.meta.env.VITE_SHEETDB_URL
 [Task] สร้าง React App แสดงข้อมูลจาก Sheet
@@ -233,7 +233,7 @@ SheetDB Endpoint: ดึงจาก import.meta.env.VITE_SHEETDB_URL
 
 **Prompt 2 — Sync ข้อมูลระหว่าง Sheet และ App**
 
-```
+```prompt claude
 [Context] ทีมแก้ข้อมูลใน Google Sheet โดยตรง
 ต้องการให้ App แสดงข้อมูลล่าสุดเสมอ
 [Task] สร้าง Auto-sync ระหว่าง Sheet และ App
@@ -249,7 +249,7 @@ SheetDB Endpoint: ดึงจาก import.meta.env.VITE_SHEETDB_URL
 
 **Prompt ฉุกเฉิน — SheetDB Return ข้อมูลผิด**
 
-```
+```prompt claude
 [Context] SheetDB Return ข้อมูลไม่ตรงกับใน Sheet
 [Task] ช่วย Debug ว่าปัญหาอยู่ที่ไหน
 [Spec]
@@ -293,8 +293,9 @@ SheetDB Endpoint: ดึงจาก import.meta.env.VITE_SHEETDB_URL
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Iteration 1: Data Layer ===
+**Iteration 1: Data Layer**
+
+```prompt claude
 [Context] สร้าง Product Catalog จาก Google Sheet ผ่าน SheetDB
 [Task] สร้าง Data Layer ครบ
 [Spec]
@@ -311,8 +312,11 @@ Functions:
 - updateProduct(id, data): PATCH ไป SheetDB
 - deleteProduct(id): DELETE จาก SheetDB
 [Constraint] Handle Rate Limit: ถ้าเกิน 500 req ให้แสดง Error ชัดเจน
+```
 
-=== Iteration 2: Product UI ===
+**Iteration 2: Product UI**
+
+```prompt claude
 [Context] ต่อจาก Data Layer
 [Task] สร้าง UI ทั้งหมด
 [Spec]
@@ -327,8 +331,11 @@ Components:
 - CategoryFilter: กรองตาม category
 - AddProductForm: Modal เพิ่มสินค้าใหม่
 [Constraint] ใช้ CSS Module ทุก Component
+```
 
-=== Iteration 3: Admin Mode ===
+**Iteration 3: Admin Mode**
+
+```prompt claude
 [Context] ต่อจาก Product UI
 [Task] เพิ่ม Admin Mode สำหรับแก้ไขข้อมูล
 [Spec]

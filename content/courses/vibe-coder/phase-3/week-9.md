@@ -46,7 +46,7 @@ Todo {
 
 ### 🗃️ Data Types พื้นฐาน
 
-```
+```code JavaScript
 // ประเภทข้อมูลที่ใช้บ่อยใน JavaScript / TypeScript
 
 string   → ข้อความ        "สมชาย", "Bangkok", "2025-01-01"
@@ -226,7 +226,7 @@ OrderItem {    ← Junction ระหว่าง Order กับ Product
 
 **Prompt 1 — ให้ Claude ช่วยออกแบบ Data Model**
 
-```
+```prompt claude
 [Context] ฉันกำลังจะสร้าง [ชื่อ App]
 App นี้ทำอะไร: [อธิบายสั้นๆ]
 ผู้ใช้ทำอะไรได้บ้าง: [List Feature]
@@ -246,7 +246,7 @@ App นี้ทำอะไร: [อธิบายสั้นๆ]
 
 **Prompt 2 — ตรวจสอบ Data Model ก่อนสร้าง**
 
-```
+```prompt claude
 [Context] ฉันออกแบบ Data Model นี้สำหรับ [ชื่อ App]
 [Data Model ที่ออกแบบ]:
 [วาง Model ที่ออกแบบมา]
@@ -264,7 +264,7 @@ App นี้ทำอะไร: [อธิบายสั้นๆ]
 
 **Prompt 3 — แปลง Data Model เป็น TypeScript Types**
 
-```
+```prompt claude
 [Context] มี Data Model นี้แล้ว
 [Task] แปลงเป็น TypeScript Interface
 [Spec]
@@ -313,8 +313,9 @@ App นี้ทำอะไร: [อธิบายสั้นๆ]
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Step 1: ออกแบบ Data Model ===
+**Step 1: ออกแบบ Data Model**
+
+```prompt claude
 [Context] ฉันจะสร้าง Personal Budget Tracker App
 Features:
 - บันทึก Income และ Expense
@@ -330,8 +331,11 @@ Features:
 - อธิบาย Reasoning ว่าทำไมถึงออกแบบแบบนี้
 [Constraint] ออกแบบให้ขยายได้ในอนาคต
              อธิบาย Trade-off ของแต่ละ Decision
+```
 
-=== Step 2: สร้าง TypeScript Types ===
+**Step 2: สร้าง TypeScript Types**
+
+```prompt claude
 [Context] ต่อจาก Data Model ที่ออกแบบแล้ว
 [Task] แปลง Data Model เป็น TypeScript Interface
 [Spec]
@@ -340,8 +344,11 @@ Features:
 - Type สำหรับ Transaction Type (income/expense)
 - Helper Type: Summary, MonthlyReport
 [Constraint] ไม่ใช้ Library ใดๆ
+```
 
-=== Step 3: สร้าง Mock Data ===
+**Step 3: สร้าง Mock Data**
+
+```prompt claude
 [Context] ต่อจาก TypeScript Types
 [Task] สร้าง Mock Data ตาม Model ที่ออกแบบ
 [Spec]
@@ -349,8 +356,11 @@ Features:
 - categories: 6 หมวดหมู่ พร้อม Icon Emoji
 - ข้อมูลครอบคลุมอย่างน้อย 2 เดือน
 [Constraint] ข้อมูลต้องสมจริง ใช้ Date จริงๆ
+```
 
-=== Step 4: สร้าง React App ===
+**Step 4: สร้าง React App**
+
+```prompt claude
 [Context] ต่อจาก Mock Data
 [Task] สร้าง Budget Tracker UI ด้วย React
 [Spec]
@@ -368,7 +378,7 @@ Components:
 
 **ขั้นตอน Commit:**
 
-```
+```git
 git add .
 git commit -m "feat: budget tracker with data model"
 git push

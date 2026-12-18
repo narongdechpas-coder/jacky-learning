@@ -39,7 +39,7 @@ hours: 3
 
 เปิด [claude.ai](https://claude.ai) แล้วพิมพ์ Prompt นี้:
 
-```
+```prompt claude
 เขียน Hello World เป็น HTML แล้วแสดงผลเป็น Artifact
 ```
 
@@ -177,7 +177,7 @@ my-project/              ← Root Folder (โฟลเดอร์หลัก�
 
 **Prompt 1 — ทดสอบ Artifact**
 
-```
+```prompt claude
 [Context] ฉันกำลังทดสอบการใช้งาน Claude ครั้งแรก
 [Task] สร้าง Profile Card (การ์ดแนะนำตัว) เป็น HTML
 [Spec]
@@ -193,7 +193,7 @@ my-project/              ← Root Folder (โฟลเดอร์หลัก�
 
 **Prompt 2 — ฝึก Mental Model คิด 3 ข้อก่อนสร้าง**
 
-```
+```prompt claude
 [Context] ฉันอยากสร้าง [บอกสิ่งที่อยากสร้าง]
 [Task] ก่อนเริ่มเขียนโค้ด ช่วยถามฉันตาม Mental Model นี้:
 1. DATA (ข้อมูล): ข้อมูลที่แสดงในเว็บมาจากไหน?
@@ -206,7 +206,7 @@ my-project/              ← Root Folder (โฟลเดอร์หลัก�
 
 **Prompt ฉุกเฉิน — ใช้เมื่อติด ไม่เข้าใจ หรืองงตรงไหนก็ได้**
 
-```
+```prompt claude
 ฉันกำลังเรียนเรื่อง [หัวข้อที่งง]
 ไม่เข้าใจตรงที่ [จุดที่สับสน]
 ช่วยอธิบายใหม่แบบที่เด็ก 10 ขวบเข้าใจได้
@@ -245,7 +245,7 @@ my-project/              ← Root Folder (โฟลเดอร์หลัก�
 
 **Prompt สำเร็จรูป** — Copy ไปใช้ใน `Claude Chat` แก้เฉพาะ \[ \]
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้าง Profile Card (การ์ดแนะนำตัว) ส่วนตัว
 
 [Task] สร้าง HTML 1 ไฟล์ แสดง Card อยู่กลางหน้าจอ

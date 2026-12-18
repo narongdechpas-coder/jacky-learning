@@ -237,7 +237,7 @@ Step 4: ระบุ API ที่ต้องใช้
 
 **Prompt เริ่มต้น Session — ตั้ง Context ให้ Claude รู้จักโปรเจกต์**
 
-```
+```prompt claude
 [Context]
 ฉันกำลังสร้าง [ชื่อ App] — [อธิบาย 1 ประโยค]
 Stack: React + Vite + [Firebase หรือ Supabase] + Vercel
@@ -265,7 +265,7 @@ External APIs:
 
 **Prompt สำหรับแต่ละ Feature:**
 
-```
+```prompt claude
 [Context] ต่อจาก [Feature ก่อนหน้า] ที่สร้างไว้แล้ว
 [Task] สร้าง [Feature ถัดไป]
 [Spec]
@@ -280,7 +280,7 @@ External APIs:
 
 **Prompt ตรวจสอบก่อน Deploy:**
 
-```
+```prompt claude
 [Context] App เสร็จแล้ว ก่อน Deploy ขอ Review
 [Task] ตรวจสอบ Production Readiness ครบ
 [Spec]
@@ -331,8 +331,9 @@ External APIs:
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` ทีละระลอก**
 
-```
-=== ระลอกที่ 1: Database Schema + Auth ===
+**ระลอกที่ 1: Database Schema + Auth**
+
+```prompt claude
 [Context]
 ฉันกำลังสร้าง Recipe Saver App
 Stack: React + Vite + Supabase + Vercel
@@ -358,8 +359,11 @@ React Setup:
 
 [Constraint] SQL รันใน Supabase SQL Editor
 อธิบาย RLS แต่ละ Policy ด้วย Comment
+```
 
-=== ระลอกที่ 2: Recipe CRUD ===
+**ระลอกที่ 2: Recipe CRUD**
+
+```prompt claude
 [Context] ต่อจาก Auth Setup ที่มีอยู่
 [Task] สร้าง Recipe CRUD ครบ
 [Spec]
@@ -376,8 +380,11 @@ Component:
 - RecipeForm: Modal สำหรับ Add/Edit (Title, Description,
               Ingredients เพิ่มทีละบรรทัด, Steps, Category, Image URL)
 [Constraint] ใช้ Supabase RLS ดึงเฉพาะข้อมูลของ User
+```
 
-=== ระลอกที่ 3: TheMealDB Integration ===
+**ระลอกที่ 3: TheMealDB Integration**
+
+```prompt claude
 [Context] ต่อจาก CRUD ที่มีอยู่
 [Task] เชื่อม TheMealDB API หาแรงบันดาลใจ
 [Spec]
@@ -392,8 +399,11 @@ Features:
 - Loading / Error / Empty State ครบ
 [Constraint] ไม่ต้อง Serverless (TheMealDB ไม่มี Key)
 เรียก API โดยตรงจาก Frontend ได้เลย
+```
 
-=== ระลอกที่ 4: UI + Styling + Deploy ===
+**ระลอกที่ 4: UI + Styling + Deploy**
+
+```prompt claude
 [Context] ต่อจากทุก Feature ที่มีอยู่
 [Task] ทำ UI สมบูรณ์ + ตรวจ Pre-deploy
 [Spec]
@@ -421,8 +431,9 @@ Pre-deploy Checklist:
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` ทีละระลอก**
 
-```
-=== ระลอกที่ 1: Firebase Setup + Auth ===
+**ระลอกที่ 1: Firebase Setup + Auth**
+
+```prompt claude
 [Context]
 ฉันกำลังสร้าง Reading List App
 Stack: React + Vite + Firebase + Vercel
@@ -452,8 +463,11 @@ React:
 - AuthContext: currentUser, loginEmail, loginGoogle, register, logout
 - ProtectedRoute
 [Constraint] Google Sign-in ต้องตั้ง Authorized Domain ใน Firebase Console
+```
 
-=== ระลอกที่ 2: Books CRUD + Real-time ===
+**ระลอกที่ 2: Books CRUD + Real-time**
+
+```prompt claude
 [Context] ต่อจาก Firebase Setup
 [Task] สร้าง Books CRUD ด้วย onSnapshot
 [Spec]
@@ -474,8 +488,11 @@ Components:
 - BookForm: Modal สำหรับ Add/Edit
 - Stats: นับจำนวนหนังสือแต่ละ Status
 [Constraint] ใช้ onSnapshot ไม่ใช่ getDocs
+```
 
-=== ระลอกที่ 3: Open Library API ผ่าน Serverless ===
+**ระลอกที่ 3: Open Library API ผ่าน Serverless**
+
+```prompt claude
 [Context] ต่อจาก CRUD ที่มีอยู่
 [Task] สร้าง Serverless Function + Search UI
 [Spec]
@@ -492,8 +509,11 @@ Search UI:
 - เมื่อกดปุ่ม → addBook() บันทึกลง Firestore ทันที
 [Constraint] เรียก Open Library ผ่าน Serverless เท่านั้น
 แม้จะไม่ต้องซ่อน Key แต่ฝึก Pattern ที่ถูกต้อง
+```
 
-=== ระลอกที่ 4: UI + Deploy ===
+**ระลอกที่ 4: UI + Deploy**
+
+```prompt claude
 [Context] ต่อจากทุก Feature
 [Task] ทำ UI สมบูรณ์ + ตรวจ Pre-deploy
 [Spec]
@@ -521,8 +541,9 @@ Pre-deploy:
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` ทีละระลอก**
 
-```
-=== ระลอกที่ 1: Database Schema + Auth ===
+**ระลอกที่ 1: Database Schema + Auth**
+
+```prompt claude
 [Context]
 ฉันกำลังสร้าง Link Saver App
 Stack: React + Vite + Supabase + Vercel
@@ -547,8 +568,11 @@ React:
 - ProtectedRoute
 
 [Constraint] SQL รันใน Supabase SQL Editor
+```
 
-=== ระลอกที่ 2: Link CRUD + Metadata Fetch ===
+**ระลอกที่ 2: Link CRUD + Metadata Fetch**
+
+```prompt claude
 [Context] ต่อจาก Schema + Auth
 [Task] สร้าง Serverless Function ดึง Metadata + CRUD
 
@@ -568,8 +592,11 @@ React Hooks:
 - deleteLink(id): ลบ
 
 [Constraint] Metadata Fetch ต้องผ่าน Serverless เท่านั้น
+```
 
-=== ระลอกที่ 3: UI ครบ ===
+**ระลอกที่ 3: UI ครบ**
+
+```prompt claude
 [Context] ต่อจาก CRUD ที่มีอยู่
 [Task] สร้าง UI ทั้งหมด
 [Spec]
@@ -587,8 +614,11 @@ States:
 - URL ซ้ำ: แสดง Error "บันทึกไว้แล้ว"
 - Image โหลดไม่ได้: แสดง CSS Gradient Placeholder
 [Constraint] CSS Module ทุก Component
+```
 
-=== ระลอกที่ 4: Polish + Deploy ===
+**ระลอกที่ 4: Polish + Deploy**
+
+```prompt claude
 [Context] ต่อจาก UI ทั้งหมด
 [Task] ทำ Polish สุดท้าย + ตรวจ Pre-deploy + Deploy
 [Spec]
@@ -611,7 +641,7 @@ Pre-deploy:
 
 **Prompt ฉุกเฉิน — ติดตรงไหนก็ได้ระหว่าง Workshop**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้าง [ตัวเลือก A/B/C] ติดปัญหา
 [Task] ช่วย Debug / อธิบาย
 [Spec]

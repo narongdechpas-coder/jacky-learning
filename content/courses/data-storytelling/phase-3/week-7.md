@@ -96,7 +96,7 @@ Layout ที่ใช้บ่อยที่สุด (ควรสร้า�
 
 **Prompt 1 — ออกแบบ Template Structure**
 
-```
+```prompt claude
 [Context] ฉันต้องการสร้าง Presentation Template สำหรับ
 ใช้ใน [บริษัท/ทีม/บริบท]
 นำเสนอบ่อยที่สุดคือ: [ประเภทการนำเสนอ เช่น Monthly Report, Project Update]

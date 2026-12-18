@@ -80,7 +80,7 @@ n8n:
 
 **ส่ง Webhook จาก App ของเรา:**
 
-```
+```code JavaScript
 // เมื่อเกิด Event สำคัญใน App → ส่งไปที่ Webhook URL
 const notifyWebhook = async (event, data) => {
   const webhookUrl = import.meta.env.VITE_WEBHOOK_URL
@@ -108,7 +108,7 @@ await notifyWebhook('new_order', {
 
 **รับ Webhook ใน Vercel Serverless:**
 
-```
+```code api/webhook.js
 // api/webhook.js — รับข้อมูลจาก Service ภายนอก
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -224,7 +224,7 @@ Action: Gmail → Send Email (ส่ง Daily Digest)
 
 **Prompt 1 — สร้าง Webhook Sender จาก App**
 
-```
+```prompt claude
 [Context] ฉันมี [App ที่สร้างไว้] และต้องการส่ง Event ไป Make.com
 [Task] สร้าง Webhook Integration ใน App
 [Spec]
@@ -245,7 +245,7 @@ Webhook URL: ดึงจาก import.meta.env.VITE_WEBHOOK_URL
 
 **Prompt 2 — สร้าง Webhook Receiver ใน Serverless**
 
-```
+```prompt claude
 [Context] ต้องการรับ Webhook จาก [ชื่อ Service เช่น Stripe, GitHub]
 [Task] สร้าง Vercel Serverless Function รับ Webhook
 [Spec]
@@ -264,7 +264,7 @@ Events ที่รับ: [รายการ Events]
 
 **Prompt ฉุกเฉิน — Webhook ไม่ทำงาน**
 
-```
+```prompt claude
 [Context] ส่ง Webhook แล้วไม่มีอะไรเกิดขึ้นใน Make.com
 [Task] ช่วย Debug Webhook
 [Spec]
@@ -335,8 +335,9 @@ Scenario ที่ต้องสร้าง:
 
 **Part B — เชื่อม Contact Form กับ Webhook (ใช้ใน `Claude Chat`)**
 
-```
-=== Prompt: เพิ่ม Webhook ใน Contact Form ===
+**Prompt: เพิ่ม Webhook ใน Contact Form**
+
+```prompt claude
 [Context] ต่อจาก Portfolio Contact Form ที่มีอยู่
 [Task] เพิ่ม Webhook ส่งข้อมูลไป Make.com เมื่อ Submit
 [Spec]

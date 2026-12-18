@@ -131,7 +131,7 @@ DESIGN SPEC — [ชื่อ deck]
 
 #### Template 1: เลือก Layout ให้ทุกหน้า
 
-```
+```prompt claude
 นี่คือ Ghost Deck ของฉัน
 [วางตาราง หน้า / คำถาม / หัวสไลด์ / หลักฐาน]
 
@@ -144,7 +144,7 @@ DESIGN SPEC — [ชื่อ deck]
 
 #### Template 2: ร่าง Wireframe เป็นข้อความ
 
-```
+```prompt claude
 ใช้ Design Spec นี้:
 [วาง Design Spec]
 
@@ -156,7 +156,7 @@ DESIGN SPEC — [ชื่อ deck]
 
 #### Template 3: ตรวจ Design Spec
 
-```
+```prompt claude
 ช่วยตรวจ Design Spec นี้ สำหรับ deck ภาษาไทยที่จะฉายในห้องประชุม และเปิดบนโน้ตบุ๊ก
 [วาง Design Spec]
 
