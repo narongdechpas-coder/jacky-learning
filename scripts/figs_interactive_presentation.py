@@ -280,22 +280,18 @@ FIGS['w3-makeover'] = row([
 ], 'fig-row--3')
 
 def funnel_fig():
-    data = [('รถคันแรก', [23.3, 42.9, 62.2]), ('ครอบครัว', [45.0, 53.3, 83.3]), ('EV', [40.0, 29.2, 84.2]), ('องค์กร', [60.0, 85.7, 88.9])]
+    data = [('องค์กร', 86), ('ครอบครัว', 53), ('รถคันแรก', 43), ('EV', 29)]
     w, h = 480, 200
     b = f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="#FFFFFF" stroke="{LINE}"/>'
-    heads = ['Lead → ทดลองขับ', 'ทดลองขับ → จอง', 'จอง → ส่งมอบ']
-    for j, hd in enumerate(heads):
-        b += text(130 + j * 115, 24, hd, 10, INK2, 600)
-    for i, (n, vals) in enumerate(data):
-        y = 40 + i * 38
-        b += text(120, y + 14, n, 11, ACC if n == 'EV' else INK, 700 if n == 'EV' else 400, 'end')
-        for j, v in enumerate(vals):
-            on = n == 'EV' and j == 1
-            b += bar(130 + j * 115, y, 90 * v / 100, 20, ACC if on else DATA)
-            b += text(134 + j * 115 + 90 * v / 100, y + 14, f'{v:.0f}%', 10, ACC if on else INK, 700 if on else 400)
-    return svg(b, 'อัตราแปลงแยก segment', w, h)
+    for i, (n, v) in enumerate(data):
+        y = 24 + i * 42
+        on = n == 'EV'
+        b += text(130, y + 22, n, 20, ACC if on else INK, 700 if on else 400, 'end')
+        b += bar(144, y, 260 * v / 100, 30, ACC if on else DATA)
+        b += text(152 + 260 * v / 100, y + 22, f'{v}%', 20, ACC if on else INK, 700 if on else 400)
+    return svg(b, 'อัตราจองหลังทดลองขับแยก segment', w, h)
 
-FIGS['w3-funnel'] = row([figure(funnel_fig(), 'หน้า Appendix: อัตราแปลง 3 ขั้น', 'EV หลุดมากที่สุดหลังทดลองขับ (29%)')], 'fig-row--1')
+FIGS['w3-funnel'] = row([figure(funnel_fig(), 'หน้า Appendix: จองหลังทดลองขับ', 'จอง ÷ ทดลองขับ เรียงจากมากไปน้อย · EV ต่ำที่สุด 29%')], 'fig-row--1')
 
 # ===== Workshop A =====
 def payback_fig():

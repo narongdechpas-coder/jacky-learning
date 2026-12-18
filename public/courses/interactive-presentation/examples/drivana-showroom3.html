@@ -28,6 +28,7 @@
   .group{margin-bottom:20px}
   .ctrl label{display:flex;justify-content:space-between;align-items:baseline;font:600 28px/1.3 var(--body)}
   .ctrl .val{font:700 38px/1 var(--head);color:var(--accent)}
+  .ctrl .val.neg{color:var(--bad)} .ctrl input[type=range].neg{accent-color:var(--bad)}
   .ctrl .sub{font:400 22px/1.4 var(--body);color:var(--ink2);margin-top:2px}
   .ctrl input[type=range]{width:100%;height:44px;margin:6px 0 0;accent-color:var(--accent);cursor:pointer}
 
@@ -74,9 +75,9 @@
         <input type="range" id="ev" min="0" max="60" step="1" value="20">
       </div>
       <div class="group">
-        <label for="fam">ลูกค้าครอบครัวลด <span class="val" id="fam-v"></span></label>
+        <label for="fam">ลูกค้าครอบครัวที่หายไป <span class="val neg" id="fam-v"></span></label>
         <p class="sub" id="fam-s"></p>
-        <input type="range" id="fam" min="0" max="30" step="1" value="0">
+        <input type="range" id="fam" class="neg" min="0" max="30" step="1" value="0">
       </div>
       <div class="group">
         <label for="as">กำไรงานบริการหลังการขาย EV <span class="val" id="as-v"></span></label>
@@ -146,10 +147,10 @@
     var pay = net > 0 ? I/net : Infinity, ok = pay <= RULE;
 
     $('inv-v').textContent = (+inv.value).toFixed(1)+' ล้าน';
-    $('ev-v').textContent = Math.round(e*100)+'%';
-    $('ev-s').textContent = '215 คัน × '+Math.round(e*100)+'% = +'+evU+' คัน';
-    $('fam-v').textContent = Math.round(f*100)+'%';
-    $('fam-s').textContent = famU === 0 ? 'ไม่มีลูกค้าครอบครัวหาย' : '170 คัน × '+Math.round(f*100)+'% ≈ −'+famU+' คัน';
+    $('ev-v').textContent = '+'+Math.round(e*100)+'%';
+    $('ev-s').textContent = 'ขายเพิ่ม 215 คัน × '+Math.round(e*100)+'% = +'+evU+' คัน · กำไร +'+(gEV/1e6).toFixed(2)+' ล้าน';
+    $('fam-v').textContent = (famU === 0 ? '' : '−')+Math.round(f*100)+'%';
+    $('fam-s').textContent = famU === 0 ? 'ไม่มีลูกค้าครอบครัวหาย' : 'ขายลด 170 คัน × '+Math.round(f*100)+'% ≈ −'+famU+' คัน · กำไร −'+(-gFam/1e6).toFixed(2)+' ล้าน';
     var av = +as.value; $('as-v').textContent = (Math.round(av*1000) % 10 ? av.toFixed(3) : av.toFixed(2))+' ล้าน';
 
     var big = $('big'), vd = $('verdict');
