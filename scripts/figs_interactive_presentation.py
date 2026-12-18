@@ -564,7 +564,7 @@ def timing_fig():
     b += text(x0, 126, 'ต่ำกว่า 0.2 วิ แทบไม่เห็นว่าขยับ', 11, INK2)
     return svg(b, 'ระยะเวลาของ Motion', w, h)
 
-FIGS['w5-timing'] = row([figure(timing_fig(), 'ระยะเวลาที่คอร์สนี้ใช้', '0.2–0.4 วินาที ค่อยๆ ช้าลงตอนจบ (ease-out)')], 'fig-row--1')
+FIGS['w5-timing'] = row([figure(timing_fig(), 'ระยะเวลาที่คอร์สนี้ใช้', 'ไม่ถึงครึ่งวินาที (0.2–0.4) เร็วตอนเริ่ม แล้วค่อยๆ ช้าลงตอนจบ')], 'fig-row--1')
 
 def use_fig(kind):
     b = card()

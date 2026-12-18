@@ -16,20 +16,26 @@ examples:
 
 ### 🎯 สิ่งที่ทำได้เมื่อจบสัปดาห์นี้
 
-- เข้าใจว่า deck HTML ไฟล์เดียวมี **4 ส่วน** อะไรบ้าง และแต่ละส่วนทำหน้าที่อะไร
+- รู้ว่าไฟล์ deck HTML มี **4 ส่วน** อะไรบ้าง (HTML คือไฟล์หน้าเว็บที่เปิดด้วยเบราว์เซอร์ เช่น Chrome)
 - สั่ง Claude สร้าง deck จาก **Design Spec + Visual Plan** ที่ทำไว้ใน Phase 1 โดยไม่ต้องอธิบายหน้าตาใหม่
-- ทำให้หน้า 1920×1080 **ย่อขยายตามจอ** ได้ทุกขนาด โดยตัวอักษรไม่ล้นกรอบ
+- ทำให้ deck **ย่อขยายตามจอ** ได้ทุกขนาด โดยหน้าตาไม่เพี้ยน
 - ตรวจ deck ด้วย **Checklist 8 ข้อ** ก่อนส่งให้คนอื่นเปิด
 
 ---
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
-ถ้าสั่ง Claude ว่า "ทำ presentation เรื่องงบการตลาดให้หน่อย" Claude จะทำให้ได้ แต่ได้หน้าตาที่ Claude เลือกเอง เรื่องที่ Claude เรียงเอง และตัวเลขที่อาจเติมเอง เราจะเสียเวลาแก้มากกว่าทำเอง
+ถ้าสั่ง Claude แค่ว่า "ทำ presentation เรื่องงบการตลาดให้หน่อย" Claude ทำได้ แต่จะเลือกหน้าตาเอง เรียงเรื่องเอง และอาจเติมตัวเลขเอง เราจะเสียเวลาแก้มากกว่าทำเอง
 
-สามสัปดาห์ที่ผ่านมาเราเตรียมของไว้ครบแล้ว Ghost Deck บอกว่าแต่ละหน้าพูดอะไร Design Spec บอกว่าหน้าตาเป็นยังไง Visual Plan บอกว่าแต่ละหน้าใช้กราฟอะไรและที่มาคืออะไร สัปดาห์นี้แค่ส่งทั้งสามอย่างให้ Claude แล้วสั่งเป็นรอบ ไม่สั่งรวดเดียวทั้ง deck
+สามสัปดาห์ที่ผ่านมาเราเตรียมของครบแล้ว
 
-อีกเรื่องที่ต่างจาก PowerPoint คือ deck HTML ไม่รู้ล่วงหน้าว่าจะถูกเปิดบนจอขนาดไหน เราจึงออกแบบบนพื้นที่ 1920×1080 ที่เดียว แล้วให้โค้ดย่อขยายทั้งหน้าให้พอดีจอ ตัวอักษรและกราฟจะอยู่ตำแหน่งเดิมเสมอ
+- Ghost Deck บอกว่าแต่ละหน้าพูดอะไร
+- Design Spec บอกว่าหน้าตาเป็นยังไง
+- Visual Plan บอกว่าแต่ละหน้าใช้กราฟอะไร
+
+สัปดาห์นี้แค่ส่งทั้งสามอย่างให้ Claude แล้วสั่งทีละรอบ
+
+อีกเรื่องที่ต่างจาก PowerPoint คือ เราไม่รู้ว่าคนจะเปิดไฟล์บนจอขนาดไหน เราจึงออกแบบบนพื้นที่ 1920×1080 ที่เดียว แล้วย่อขยายทั้งหน้าให้พอดีจอ
 
 ---
 
@@ -41,7 +47,9 @@ examples:
 2. ย่อหน้าต่างเบราว์เซอร์ให้แคบ แล้วขยายกลับ
 3. กดปุ่ม `F` เพื่อเต็มจอ แล้วกด `F` อีกครั้งเพื่อออก
 
-→ ถ้าหน้าทั้งหน้าย่อขยายพร้อมกัน ตัวอักษรไม่ตกบรรทัดใหม่ และมีแถบมืดเติมช่องที่เหลือ นับว่าผ่าน Quick Win แล้ว 🎉 นี่คือสิ่งที่เราจะสร้างในสัปดาห์นี้
+→ ถ้าทั้งหน้าย่อขยายพร้อมกัน ตัวอักษรไม่ตกบรรทัดใหม่ และมีแถบมืดเติมช่องที่เหลือ นับว่าผ่าน Quick Win แล้ว 🎉
+
+นี่คือสิ่งที่เราจะสร้างในสัปดาห์นี้
 
 ---
 
@@ -51,16 +59,16 @@ examples:
 
 | ส่วน | ทำอะไร | มาจากไหน |
 | --- | --- | --- |
-| **Design Spec** | ตัวแปร CSS ของสี ฟอนต์ ขนาดตัวอักษร ขอบ | Design Spec สัปดาห์ที่ 2 |
+| **กติกาหน้าตา** | สี ฟอนต์ ขนาดตัวอักษร ขอบ เก็บไว้ที่เดียวด้านบนไฟล์ | Design Spec สัปดาห์ที่ 2 |
 | **เวที 1920×1080** | กรอบเดียวที่ทุกหน้าวางอยู่ข้างใน | Grid สัปดาห์ที่ 2 |
-| **หน้า** | หนึ่งหน้าคือหนึ่ง `<section>` มีคำถาม หัวสไลด์ เนื้อหา ที่มา | Ghost Deck และ Visual Plan |
-| **Script** | ย่อขยายเวที เปลี่ยนหน้าด้วยคีย์บอร์ด แสดงเลขหน้า | Claude เขียนให้ |
+| **หน้า** | แต่ละหน้ามีคำถาม หัวสไลด์ เนื้อหา ที่มา | Ghost Deck และ Visual Plan |
+| **คำสั่งควบคุม** (Script) | ย่อขยายเวที เปลี่ยนหน้าด้วยคีย์บอร์ด แสดงเลขหน้า | Claude เขียนให้ |
 
 <!-- fig:w4-parts -->
 <div class="fig-row fig-row--4"><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="style" xmlns="http://www.w3.org/2000/svg"><title>style</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/><rect x="34.0" y="26.0" width="150.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="46.0" y="37.0" width="130.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="46.0" y="48.0" width="110.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="34.0" y="62.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="80.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="91.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="102.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="126.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="137.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="148.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="220" y="26" width="14" height="14" rx="3" fill="#F5F6F8"/><rect x="238" y="26" width="14" height="14" rx="3" fill="#1B1F24"/><rect x="256" y="26" width="14" height="14" rx="3" fill="#C9CED6"/><rect x="274" y="26" width="14" height="14" rx="3" fill="#E8622C"/></svg><figcaption><b>1 Design Spec</b><span>สีและตัวอักษรเป็นตัวแปร CSS ชุดเดียว</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="stage" xmlns="http://www.w3.org/2000/svg"><title>stage</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/><rect x="34.0" y="26.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="37.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="48.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="62.0" width="150.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="34.0" y="80.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="91.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="102.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="126.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="137.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="148.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="216" y="52" width="72" height="40.5" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><text x="252.0" y="76.0" font-size="9" fill="#E8622C" font-weight="700" text-anchor="middle">1920×1080</text></svg><figcaption><b>2 เวที 1920×1080</b><span>กรอบเดียวที่ย่อขยายตามจอ</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="slides" xmlns="http://www.w3.org/2000/svg"><title>slides</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/><rect x="34.0" y="26.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="37.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="48.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="62.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="80.0" width="150.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="46.0" y="91.0" width="130.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="46.0" y="102.0" width="110.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="34.0" y="126.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="137.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="148.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="214" y="78" width="56" height="31.5" fill="#F5F6F8" stroke="#C9CED6"/><rect x="223" y="84" width="56" height="31.5" fill="#F5F6F8" stroke="#C9CED6"/><rect x="232" y="90" width="56" height="31.5" fill="#F5F6F8" stroke="#E8622C"/></svg><figcaption><b>3 หน้า</b><span>หนึ่งหน้าคือหนึ่ง section</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="script" xmlns="http://www.w3.org/2000/svg"><title>script</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/><rect x="34.0" y="26.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="37.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="48.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="62.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="80.0" width="120.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="91.0" width="100.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="46.0" y="102.0" width="80.0" height="6.0" rx="1.5" fill="#3A414B"/><rect x="34.0" y="126.0" width="150.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="46.0" y="137.0" width="130.0" height="6.0" rx="1.5" fill="#E8622C"/><rect x="46.0" y="148.0" width="110.0" height="6.0" rx="1.5" fill="#E8622C"/><text x="256.0" y="140.0" font-size="16" fill="#E8622C" font-weight="700" text-anchor="middle">← →</text></svg><figcaption><b>4 Script</b><span>ย่อขยาย เปลี่ยนหน้า เลขหน้า</span></figcaption></figure></div>
 <!-- /fig -->
 
-ไฟล์เดียวแปลว่าส่งทางอีเมลหรือ LINE ได้ทันที ผู้รับดับเบิลคลิกเปิดในเบราว์เซอร์ได้เลย ไม่ต้องติดตั้งโปรแกรม เรื่องส่งมอบไฟล์จะเรียนละเอียดใน Phase 4
+ทั้ง 4 ส่วนอยู่ในไฟล์เดียว ผู้รับดับเบิลคลิกเปิดได้เลย ไม่ต้องติดตั้งโปรแกรม
 
 #### 2. ย่อขยายทั้งเวที ไม่ย่อขยายทีละชิ้น
 
@@ -70,24 +78,9 @@ examples:
 <div class="fig-row fig-row--3"><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="laptop" xmlns="http://www.w3.org/2000/svg"><title>laptop</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="64" y="16" width="192" height="124" rx="6" fill="#1B1F24"/><rect x="40" y="140" width="240" height="10" rx="4" fill="#5F6773"/><rect x="70" y="22" width="180" height="112" fill="#111418"/><rect x="70.0" y="27.4" width="180.0" height="101.2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="83.5" y="38.6" width="56.2" height="5.6" rx="1.5" fill="#1B1F24"/><rect x="83.5" y="48.8" width="90.0" height="5.6" rx="1.5" fill="#1B1F24"/><rect x="88.1" y="94.4" width="16.2" height="20.7" rx="1.5" fill="#C9CED6"/><rect x="113.4" y="86.7" width="16.2" height="28.5" rx="1.5" fill="#C9CED6"/><rect x="138.7" y="63.4" width="16.2" height="51.8" rx="1.5" fill="#E8622C"/><rect x="164.0" y="99.6" width="16.2" height="15.5" rx="1.5" fill="#C9CED6"/></svg><figcaption><b>โน้ตบุ๊ก 16:10</b><span>เหลือแถบมืดบนล่างเล็กน้อย</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="wide" xmlns="http://www.w3.org/2000/svg"><title>wide</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="34" width="280" height="127" rx="6" fill="#1B1F24"/><rect x="150" y="161" width="20" height="12" fill="#5F6773"/><rect x="26" y="40" width="268" height="115" fill="#111418"/><rect x="57.8" y="40.0" width="204.4" height="115.0" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="73.1" y="52.8" width="63.9" height="6.4" rx="1.5" fill="#1B1F24"/><rect x="73.1" y="64.3" width="102.2" height="6.4" rx="1.5" fill="#1B1F24"/><rect x="78.3" y="116.2" width="18.4" height="23.5" rx="1.5" fill="#C9CED6"/><rect x="107.0" y="107.3" width="18.4" height="32.3" rx="1.5" fill="#C9CED6"/><rect x="135.8" y="80.9" width="18.4" height="58.8" rx="1.5" fill="#E8622C"/><rect x="164.5" y="122.0" width="18.4" height="17.6" rx="1.5" fill="#C9CED6"/></svg><figcaption><b>จอกว้าง 21:9</b><span>เหลือแถบมืดซ้ายขวา</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="phone" xmlns="http://www.w3.org/2000/svg"><title>phone</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="123" y="8" width="74" height="152" rx="10" fill="#1B1F24"/><rect x="128" y="14" width="64" height="140" fill="#111418"/><rect x="128.0" y="66.0" width="64.0" height="36.0" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="132.8" y="70.0" width="20.0" height="2.0" rx="1.5" fill="#1B1F24"/><rect x="132.8" y="73.6" width="32.0" height="2.0" rx="1.5" fill="#1B1F24"/><rect x="134.4" y="89.8" width="5.8" height="7.4" rx="1.5" fill="#C9CED6"/><rect x="143.4" y="87.1" width="5.8" height="10.1" rx="1.5" fill="#C9CED6"/><rect x="152.4" y="78.8" width="5.8" height="18.4" rx="1.5" fill="#E8622C"/><rect x="161.4" y="91.7" width="5.8" height="5.5" rx="1.5" fill="#C9CED6"/></svg><figcaption><b>มือถือแนวตั้ง</b><span>หน้าเล็กมาก ให้หมุนจอเป็นแนวนอน</span></figcaption></figure></div>
 <!-- /fig -->
 
-ถ้าใช้วิธีให้แต่ละชิ้นปรับขนาดเอง (responsive แบบเว็บไซต์) หัวสไลด์ภาษาไทยจะตกบรรทัดไม่เหมือนกันในแต่ละจอ กราฟจะเลื่อนไปอยู่ใต้ข้อความ สิ่งที่วางแผนใน Wireframe จะหายไป deck จึงใช้วิธีย่อทั้งเวทีแทน
+เว็บไซต์ทั่วไปให้แต่ละชิ้นจัดตำแหน่งใหม่เองตามขนาดจอ ถ้าใช้วิธีนั้นกับ deck หัวสไลด์จะตกบรรทัดไม่เหมือนกันในแต่ละจอ และกราฟอาจเลื่อนไปอยู่ใต้ข้อความ deck จึงย่อทั้งเวทีแทน
 
-โค้ดย่อขยายมีแค่นี้ Claude จะเขียนให้เอง แต่ควรอ่านออกว่าทำอะไร
-
-```code JavaScript
-function fit() {
-  // ย่อเท่าไหร่ถึงจะพอดีทั้งกว้างและสูง เลือกค่าที่น้อยกว่า
-  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
-  // เลื่อนเวทีมาไว้กลางจอ
-  var x = (innerWidth - 1920 * s) / 2;
-  var y = (innerHeight - 1080 * s) / 2;
-  stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
-}
-addEventListener('resize', fit);
-fit();
-```
-
-> 💡 บนมือถือแนวตั้ง หน้าจะเล็กมาก เพราะจอแคบกว่า 16:9 เยอะ ให้บอกผู้ชมว่าหมุนจอเป็นแนวนอน ถ้าต้องการให้อ่านบนมือถือแนวตั้งได้จริง ต้องออกแบบอีกแบบ ซึ่งอยู่นอกขอบเขตคอร์สนี้
+> 💡 บนมือถือแนวตั้ง หน้าจะเล็กมาก ให้บอกผู้ชมว่าหมุนจอเป็นแนวนอน
 
 #### 3. ปุ่มที่ deck ทุกไฟล์ควรมี
 
@@ -101,17 +94,7 @@ fit();
 | ปัดจอ | เปลี่ยนหน้าบนมือถือ | ผู้บริหารหลายคนเปิดไฟล์บนมือถือ |
 | พิมพ์ | ได้ทุกหน้า หน้าละแผ่น | บางคนยังอยากได้กระดาษก่อนประชุม |
 
-#### 4. ฟอนต์
-
-ไฟล์ตัวอย่างใช้ฟอนต์ที่มีในเครื่อง ถ้าอยากให้ทุกเครื่องเห็นฟอนต์เดียวกัน ให้โหลดจาก Google Fonts โดยใส่บรรทัดนี้ในส่วน `<head>` ของไฟล์
-
-```code HTML
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
-```
-
-วิธีนี้ต้องต่ออินเทอร์เน็ตตอนเปิดไฟล์ ถ้าไม่มีอินเทอร์เน็ต เบราว์เซอร์จะใช้ฟอนต์สำรองแทน หน้าตาจะต่างไปเล็กน้อยแต่ยังอ่านได้ การฝังฟอนต์ไว้ในไฟล์เพื่อเปิดแบบ offline จะทำในสัปดาห์ที่ 11
-
-#### 5. สั่ง Claude เป็น 3 รอบ
+#### 4. สั่ง Claude เป็น 3 รอบ
 
 <!-- fig:w4-rounds -->
 <div class="fig-row fig-row--3"><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="รอบ 1" xmlns="http://www.w3.org/2000/svg"><title>รอบ 1</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="22" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="26.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="26.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="80" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="84.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="84.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="138" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="142.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="142.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="196" y="34" width="50" height="28" rx="2" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="254" y="34" width="50" height="28" rx="2" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="22" y="92" width="50" height="28" rx="2" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="80" y="92" width="50" height="28" rx="2" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="138" y="92" width="50" height="28" rx="2" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="196" y="92" width="50" height="28" rx="2" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/></svg><figcaption><b>รอบ 1 โครง + 3 หน้า</b><span>ปก หน้า 1 และหน้า 2 ตั้งค่ากลางให้ถูกก่อน</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="รอบ 2" xmlns="http://www.w3.org/2000/svg"><title>รอบ 2</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="22" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="26.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="26.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="80" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="84.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="84.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="138" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="142.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="142.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="196" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="200.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="200.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="254" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="258.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="258.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="22" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="26.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="26.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="80" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="84.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="84.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="138" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="142.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="142.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/><rect x="196" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#E8622C" stroke-width="1.5"/><rect x="200.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="200.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#F3C9B4"/></svg><figcaption><b>รอบ 2 หน้าที่เหลือ</b><span>ใช้โครงเดิม ไม่สร้างใหม่ทั้งไฟล์</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="รอบ 3" xmlns="http://www.w3.org/2000/svg"><title>รอบ 3</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="22" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="26.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="26.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="80" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="84.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="84.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="138" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="142.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="142.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="196" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="200.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="200.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="254" y="34" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="258.0" y="38.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="258.0" y="46.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="22" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="26.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="26.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="80" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="84.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="84.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="138" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="142.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="142.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><rect x="196" y="92" width="50" height="28" rx="2" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><rect x="200.0" y="96.0" width="30.0" height="3.0" rx="1.5" fill="#1B1F24"/><rect x="200.0" y="104.0" width="40.0" height="12.0" rx="1.5" fill="#C9CED6"/><circle cx="262" cy="106" r="22" fill="#1F9D6B"/><path d="M251 106 l8 8 l14 -16" stroke="#fff" stroke-width="4" fill="none"/></svg><figcaption><b>รอบ 3 ตรวจ</b><span>ตรวจกับ Checklist แล้วแก้ทีละจุด</span></figcaption></figure></div>
@@ -123,7 +106,7 @@ fit();
 | **2 หน้าที่เหลือ** | หน้า 3–8 ใช้ CSS เดิม | หัวสไลด์ไม่เกิน 2 บรรทัด · ตัวเลขตรงกับ Visual Plan |
 | **3 ตรวจ** | ให้ Claude ตรวจกับ Checklist แล้วแก้เฉพาะจุด | ตรวจด้วยตาตัวเองซ้ำทุกข้อ |
 
-ทำไมไม่สั่งรวดเดียว: ถ้ารอบแรกสีหรือขอบผิด แล้วเราสั่งทั้ง 8 หน้าไปแล้ว ต้องแก้ 8 จุด แต่ถ้าแก้ตั้งแต่ 3 หน้าแรก หน้าที่เหลือจะใช้ค่าที่ถูกตั้งแต่ต้น
+ทำไมไม่สั่งรวดเดียว: ถ้าสีผิดตั้งแต่แรกแล้วสั่งไปทั้ง 8 หน้า ต้องแก้ 8 หน้า แต่ถ้าแก้ตั้งแต่ 3 หน้าแรก หน้าที่เหลือจะถูกตั้งแต่ต้น
 
 ---
 
@@ -184,9 +167,9 @@ fit();
 
 ### 💼 ทำไมเรื่องนี้สำคัญในงาน
 
-deck ที่ส่งเป็นไฟล์ HTML เปิดได้ทั้งบนโน้ตบุ๊ก จอห้องประชุม และมือถือ โดยหน้าตาไม่เพี้ยน ผู้บริหารที่เปิดดูบนมือถือระหว่างเดินทางจะเห็นหน้าเดียวกับที่เราฉายในห้อง
+deck HTML เปิดได้ทั้งโน้ตบุ๊ก จอห้องประชุม และมือถือ หน้าตาไม่เพี้ยน ผู้บริหารที่เปิดบนมือถือระหว่างเดินทางจะเห็นหน้าเดียวกับที่เราฉายในห้อง
 
-อีกเรื่องคือความเร็วในการแก้ ก่อนประชุมมักมีคนขอเปลี่ยนตัวเลขหรือหัวสไลด์ ไฟล์ที่ใช้ตัวแปร CSS ชุดเดียวและโครงเดียวกันทุกหน้า แก้จุดเดียวแล้วทั้ง deck เปลี่ยนตาม
+อีกเรื่องคือแก้เร็ว กติกาหน้าตาอยู่ที่เดียวด้านบนไฟล์ อยากเปลี่ยนสีเน้น แก้จุดเดียวแล้วเปลี่ยนทั้ง deck
 
 ---
 
@@ -211,14 +194,14 @@ deck ที่ส่งเป็นไฟล์ HTML เปิดได้ทั
 | ปัญหา | ประโยคสั่งแก้ที่ได้ผล |
 | --- | --- |
 | หัวสไลด์ตกเป็น 3 บรรทัด | "หน้า 2 หัวสไลด์ต้องตัดบรรทัดหลังคำว่า 11.5% เท่านั้น ใช้ `<br>` และห้ามให้เบราว์เซอร์ตัดเอง" |
-| ทั้งหน้าย่อแต่ตัวอักษรไม่ย่อ | "ตัวอักษรใช้หน่วย px บนเวที 1920×1080 ห้ามใช้ vw หรือ rem ที่อิงหน้าจอ" |
-| แท่ง EV ไม่ใช่สีเน้น | "หน้า 2 แท่ง EV เท่านั้นที่ใช้ `--accent` แท่งอื่นใช้ `--data`" |
+| ทั้งหน้าย่อแต่ตัวอักษรไม่ย่อ | "ขนาดตัวอักษรต้องย่อขยายไปพร้อมเวที ห้ามตั้งขนาดตามหน้าจอ" |
+| แท่ง EV ไม่ใช่สีเน้น | "หน้า 2 แท่ง EV เท่านั้นที่ใช้สีเน้น แท่งอื่นใช้สีข้อมูลทั่วไป" |
 | Claude เติมกราฟวงกลมให้หน้า 1 | "หน้า 1 เป็น Layout สิ่งที่ขอ มีแค่กล่อง 3 กล่อง ไม่มีกราฟ" |
 | ที่มาหายไป | "ทุกหน้าที่มีตัวเลขต้องมีบรรทัดที่มาตาม Visual Plan มุมซ้ายล่าง 20 px" |
 
 **สิ่งที่ควรสังเกต:**
 
-- ประโยคสั่งแก้ที่ได้ผลจะบอก **หน้าไหน ชิ้นไหน ค่าที่ถูกคืออะไร** ถ้าสั่งแค่ "หัวสไลด์ยาวไป" Claude อาจไปลดขนาดตัวอักษร ซึ่งผิด Spec
+- ประโยคสั่งแก้ที่ได้ผลบอก **หน้าไหน ชิ้นไหน ที่ถูกคืออะไร** ถ้าสั่งแค่ "หัวสไลด์ยาวไป" Claude อาจไปลดขนาดตัวอักษร ซึ่งผิด Spec
 - ไฟล์ตัวอย่างมีปก 1 หน้าก่อนหน้า 1 ปกไม่มีเลขหน้า และไม่นับเป็นหนึ่งใน 8 หน้า
 
 ---
@@ -256,10 +239,31 @@ deck ที่ส่งเป็นไฟล์ HTML เปิดได้ทั
 | --- | --- | --- |
 | Claude ส่งโค้ดมาแค่บางส่วน | ไฟล์ยาว หรือสั่งแก้เฉพาะจุด | สั่ง "ส่งไฟล์ทั้งไฟล์กลับมา" หรือขอเป็นไฟล์แนบ |
 | เปิดไฟล์แล้วเห็นแต่โค้ด | บันทึกเป็น `.txt` | บันทึกใหม่ให้นามสกุลเป็น `.html` |
-| หน้าจอขาวทั้งหน้า | Script มีข้อผิดพลาด | กด F12 เปิด Console คัดลอกข้อความสีแดงส่งให้ Claude |
+| หน้าจอขาวทั้งหน้า | คำสั่งในไฟล์มีข้อผิดพลาด | กด F12 เลือกแท็บ Console คัดลอกข้อความสีแดงส่งให้ Claude |
 | กดลูกศรแล้วหน้าไม่เปลี่ยน | คลิกอยู่ในกล่องข้อความหรือ iframe | คลิกที่หน้า deck หนึ่งครั้ง แล้วกดใหม่ |
-| ตัวอักษรไทยเพี้ยน สระลอย | ไม่ได้ใส่ `<meta charset="utf-8">` | สั่ง Claude เพิ่มบรรทัดนี้ใน `<head>` |
-| พิมพ์ออกมาแล้วหน้าเดียว | ไม่มี CSS สำหรับพิมพ์ | สั่ง "ทำ @media print ให้พิมพ์หน้าละแผ่น แนวนอน" |
+| ตัวอักษรไทยเพี้ยน สระลอย | ไฟล์ไม่ได้บอกว่าเป็นภาษาไทยแบบ UTF-8 | สั่ง Claude ว่า "เพิ่ม meta charset utf-8" |
+| พิมพ์ออกมาแล้วหน้าเดียว | ไฟล์ไม่ได้ตั้งค่าการพิมพ์ | สั่ง "ตอนสั่งพิมพ์ ให้ได้หน้าละสไลด์ แนวนอน" |
+
+---
+
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+**คำสั่งย่อขยายเวที** Claude เขียนให้เองทุกครั้ง ไม่ต้องจำ หน้าตาประมาณนี้
+
+```
+function fit() {
+  // ย่อเท่าไหร่ถึงจะพอดีทั้งกว้างและสูง เลือกค่าที่น้อยกว่า
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  // เลื่อนเวทีมาไว้กลางจอ
+  var x = (innerWidth - 1920 * s) / 2;
+  var y = (innerHeight - 1080 * s) / 2;
+  stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+}
+addEventListener('resize', fit);
+fit();
+```
+
+**ฟอนต์** ไฟล์ตัวอย่างใช้ฟอนต์ที่มีในเครื่อง ถ้าอยากให้ทุกเครื่องเห็นฟอนต์ Prompt และ Sarabun เหมือนกัน ให้บอก Claude ว่า "ใช้ฟอนต์ Prompt และ Sarabun จาก Google Fonts" วิธีนี้ต้องต่อเน็ตตอนเปิดไฟล์ ส่วนวิธีฝังฟอนต์ให้เปิดได้แม้ไม่มีเน็ต อยู่ในสัปดาห์ที่ 11
 
 ---
 
