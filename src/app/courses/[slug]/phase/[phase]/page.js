@@ -6,7 +6,7 @@ import SiteFooter from '@/components/SiteFooter';
 import Crumbs from '@/components/Crumbs';
 import IconChip from '@/components/IconChip';
 import PhaseRail from '@/components/PhaseRail';
-import { getAllCourses, getCourse, getPhase, weekLabel, fmtHours } from '@/lib/content';
+import { getAllCourses, getCourse, getPhase, weekLabel, fmtHours, phaseCount } from '@/lib/content';
 
 export function generateStaticParams() {
   return getAllCourses().flatMap((c) => c.phases.map((p) => ({ slug: c.slug, phase: String(p.id) })));
@@ -46,7 +46,7 @@ export default async function PhasePage({ params }) {
             </div>
           </div>
           <div className="phase-head__bar">
-            <p className="phase-head__meta">{p.weeks.length} {ws ? 'Workshop' : 'สัปดาห์'} · ~{fmtHours(p.hours)} ชม.</p>
+            <p className="phase-head__meta">{phaseCount(p)} · ~{fmtHours(p.hours)} ชม.</p>
             <Link href={`${base}/week/${first.id}/`} className="btn-primary" style={{ background: p.color, boxShadow: `0 6px 16px ${p.color}40` }}>
               เริ่ม{weekLabel(first)} →
             </Link>
@@ -54,7 +54,7 @@ export default async function PhasePage({ params }) {
         </header>
 
         <section>
-          <h2 className="section-title">{ws ? 'Workshop ทั้งหมด' : 'สัปดาห์ทั้งหมด'}</h2>
+          <h2 className="section-title">{ws ? 'Workshop ทั้งหมด' : p.weeks.some((w) => w.isWorkshop) ? 'บทเรียนทั้งหมด' : 'สัปดาห์ทั้งหมด'}</h2>
           <ol className="lesson-list">
             {p.weeks.map((w) => (
               <li key={w.id}>

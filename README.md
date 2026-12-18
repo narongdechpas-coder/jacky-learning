@@ -1,13 +1,13 @@
 # Jacky Learning Hub
 
-รวมคอร์สออนไลน์ 5 คอร์สกับหน้า E-Book ไว้ในเว็บเดียว ใช้ดีไซน์เดียวกันทั้งหมด (ยึดตามคอร์ส Data Analysis & Viz)
+รวมคอร์สออนไลน์ 6 คอร์สกับหน้า E-Book ไว้ในเว็บเดียว ใช้ดีไซน์เดียวกันทั้งหมด (ยึดตามคอร์ส Data Analysis & Viz)
 
 - Next.js 16.2.9 (static export) → ได้ไฟล์ HTML ทั้งเว็บในโฟลเดอร์ `out/`
 - เนื้อหาทุกบทเป็นไฟล์ Markdown แก้เนื้อหาได้โดยไม่ต้องแตะโค้ด UI
 
 ## ลิงก์เว็บ
 
-**GitHub Pages** (อัปเดตเองทุกครั้งที่ push เข้า `main`): https://narongdechpas-coder.github.io/jacky-learning/
+**GitHub Pages — เว็บตรวจงาน** (อัปเดตเองทุกครั้งที่ push เข้า `main` หรือ branch ที่กำลังเขียนงาน ฟรีไม่จำกัดครั้ง): https://narongdechpas-coder.github.io/jacky-learning/
 
 | หน้า | ลิงก์ |
 |---|---|
@@ -36,7 +36,7 @@
 | `/courses/<slug>/phase/<n>/week/<w>/` | บทเรียนรายสัปดาห์ |
 | `/ebooks/` | รวม E-Book (Banner แนวนอน) |
 
-slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`
+slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`, `ai-business-planning`
 
 ## โครงโฟลเดอร์
 
@@ -115,7 +115,7 @@ npm run build    # สร้างเว็บไว้ที่ out/
 
 Netlify: เชื่อม repo ไว้แล้ว (เว็บชื่อ `jack-learning`) ค่า build ตั้งไว้ใน `netlify.toml` (`npm run build`, publish `out`)
 
-GitHub Pages: push เข้า `main` แล้ว `.github/workflows/pages.yml` จะ build และ deploy ให้เอง เว็บอยู่ที่ `https://narongdechpas-coder.github.io/jacky-learning/` (ต้องตั้ง Settings → Pages → Source เป็น GitHub Actions ไว้ครั้งเดียว)
+GitHub Pages: push เข้า `main` หรือ branch ที่กำลังเขียนงาน (ตั้งไว้ใน `.github/workflows/pages.yml`) แล้วจะ build และ deploy ให้เอง ถ้า deploy จาก branch ไม่ผ่าน ให้เพิ่มชื่อ branch ใน Settings → Environments → github-pages → Deployment branches and tags เว็บอยู่ที่ `https://narongdechpas-coder.github.io/jacky-learning/` (ต้องตั้ง Settings → Pages → Source เป็น GitHub Actions ไว้ครั้งเดียว)
 
 เว็บบน GitHub Pages อยู่ใต้ `/jacky-learning/` ไม่ได้อยู่ที่ราก ตอน build จึงตั้ง `BASE_PATH=/jacky-learning` ถ้าจะทดสอบแบบเดียวกันในเครื่อง:
 

@@ -1,10 +1,11 @@
-# Deploy เว็บขึ้น GitHub Pages ทุกครั้งที่ push เข้า main
+# Deploy เว็บขึ้น GitHub Pages ทุกครั้งที่ push เข้า main หรือ branch ที่กำลังเขียนงาน
+# GitHub Pages ใช้เป็นเว็บตรวจงาน (ฟรี ไม่จำกัดครั้ง) ส่วน Netlify เป็นเว็บจริง (merge เข้า main เท่านั้น)
 # ต้องตั้ง Settings → Pages → Source เป็น "GitHub Actions" ก่อน (ครั้งเดียว)
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/nifty-wozniak-bnhzud]
   workflow_dispatch:
 
 permissions:
