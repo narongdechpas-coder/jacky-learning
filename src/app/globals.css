@@ -498,3 +498,20 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
   .fig-row--1 { grid-template-columns: 1fr; }
   .fig-row--2 { grid-template-columns: 1fr; }
 }
+
+/* ===== ภาพฉากประกอบบท (Low Poly) ใต้หัวข้อ "Jacky ขออธิบายเพิ่มเติมว่า" ===== */
+.scene-fig { margin: 14px 0 22px; }
+.scene-fig img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line, #e4e7ec);
+  background: #F7FAFF;
+}
+.scene-fig figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; max-width: 760px; }
+.scene-fig figcaption b { display: block; color: #1B1F24; }
+.scene-fig figcaption span { display: block; color: #5F6773; font-size: 13px; }

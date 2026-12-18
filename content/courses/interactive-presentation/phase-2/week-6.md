@@ -25,6 +25,8 @@ examples:
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/interactive-presentation/images/ip-w6.webp" alt="Image Prompt ที่ดีบอกตำแหน่ง สี และสิ่งที่ห้าม"><figcaption><b>Image Prompt ที่ดีบอกตำแหน่ง สี และสิ่งที่ห้าม</b><span>ภาพจะเข้ากับ deck</span></figcaption></figure>
+
 Claude วาดกราฟและไอคอนในไฟล์ได้ดี แต่ถ้าอยากได้ภาพบรรยากาศ เช่น โชว์รูมที่มีโซน EV ต้องใช้เครื่องมือสร้างภาพอย่าง ChatGPT หรือ Gemini
 
 ปัญหาที่เจอบ่อยไม่ใช่ภาพไม่สวย แต่สวยคนละแบบกับ deck

@@ -30,6 +30,16 @@
 - เขียนเป็น HTML ในไฟล์ .md: `<div class="fig-row fig-row--N"><figure class="fig"><svg …/><figcaption><b>ชื่อ</b><span>คำอธิบาย</span></figcaption></figure>…</div>` (N = 1–5 ภาพต่อแถว ห้ามมีบรรทัดว่างภายใน) CSS อยู่ท้าย `src/app/globals.css`
 - คอร์ส Interactive Presentation สร้างภาพด้วย `scripts/figs_interactive_presentation.py` ในไฟล์ .md ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ
 
+## ภาพฉากประกอบบท (Low Poly)
+
+ภาพบรรยากาศที่ช่วยปูเรื่องก่อนเนื้อหาหลัก แยกจากภาพ SVG ที่ใช้อธิบาย
+
+- วางใต้หัวข้อ `### 😊 Jacky ขออธิบายเพิ่มเติมว่า` ก่อนย่อหน้าแรก บทละ 1 ภาพ
+- สไตล์ Low Poly 3D isometric สีพาสเทล สัดส่วน 16:9 ตัวละครชุดเดิมทั้งคอร์ส
+- **ห้ามมีตัวหนังสือหรือตัวเลขในภาพ** ป้ายและคำอธิบายเขียนในคำบรรยายใต้ภาพ
+- ไฟล์ webp 1280×720 ไม่เกินราว 120 KB เก็บที่ `public/courses/<slug>/images/`
+- เขียนในไฟล์ .md เป็นบรรทัดเดียว: `<figure class="scene-fig"><img src="/courses/<slug>/images/<ชื่อ>.webp" alt="ชื่อ"><figcaption><b>ชื่อ</b><span>คำอธิบาย</span></figcaption></figure>` CSS อยู่ท้าย `src/app/globals.css`
+
 ## ระดับภาษาและจำนวนตัวเลข (ใช้ทุกคอร์ส ทุกบท)
 
 ผู้เรียนเป็นคนทำงานที่ไม่ใช่โปรแกรมเมอร์ เขียนให้อ่านครั้งเดียวเข้าใจ

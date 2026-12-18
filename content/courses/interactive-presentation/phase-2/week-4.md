@@ -25,6 +25,8 @@ examples:
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/interactive-presentation/images/ip-w4.webp" alt="ส่งของ 3 อย่างให้ Claude"><figcaption><b>ส่งของ 3 อย่างให้ Claude</b><span>ได้ deck ไฟล์เดียวที่ย่อขยายตามทุกจอ</span></figcaption></figure>
+
 ถ้าสั่ง Claude แค่ว่า "ทำ presentation เรื่องงบการตลาดให้หน่อย" Claude ทำได้ แต่จะเลือกหน้าตาเอง เรียงเรื่องเอง และอาจเติมตัวเลขเอง เราจะเสียเวลาแก้มากกว่าทำเอง
 
 สามสัปดาห์ที่ผ่านมาเราเตรียมของครบแล้ว

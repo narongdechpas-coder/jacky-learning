@@ -25,6 +25,8 @@ examples:
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/interactive-presentation/images/ip-w5.webp" alt="Motion คุมว่าผู้ฟังดูอะไรตอนไหน"><figcaption><b>Motion คุมว่าผู้ฟังดูอะไรตอนไหน</b><span>แต่ละชิ้นโผล่ตอนที่เราพูดถึง</span></figcaption></figure>
+
 พอทำ deck เป็น HTML ได้ หลายคนอยากใส่ลูกเล่นเต็มที่ ตัวหนังสือบินเข้า กราฟหมุน ผู้บริหารดูแล้วจำได้ว่า deck สวย แต่จำไม่ได้ว่าเราขออะไร
 
 Motion ที่ดีในห้องประชุมทำหน้าที่เดียว คือ **คุมว่าผู้ฟังดูอะไรตอนไหน**
