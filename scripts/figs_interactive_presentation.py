@@ -639,6 +639,187 @@ def deckmap():
 
 FIGS['wb-map'] = deckmap()
 
+
+# ===================== Phase 3 =====================
+def hbars(x, y, w, vals, hl=None, bh=20, gap=10, names=None, size=15):
+    """แท่งแนวนอนตามค่า 0–1 คืน svg ของแท่ง"""
+    out = ''
+    for i, v in enumerate(vals):
+        yy = y + i * (bh + gap)
+        out += bar(x, yy, w * v, bh, ACC if i == hl else DATA)
+        if names:
+            out += text(x - 8, yy + bh * 0.75, names[i], size, ACC if i == hl else INK, 700 if i == hl else 400, 'end')
+    return out
+
+def cursor(x, y, c=INK):
+    return f'<path d="M{x} {y} l0 22 l6 -6 l5 11 l4 -2 l-5 -11 l8 0 z" fill="#FFFFFF" stroke="{c}" stroke-width="1.6" stroke-linejoin="round"/>'
+
+def finger(x, y, n=None):
+    s = f'<circle cx="{x}" cy="{y}" r="14" fill="{ACC}" opacity=".25"/><circle cx="{x}" cy="{y}" r="7" fill="{ACC}"/>'
+    if n: s += f'<circle cx="{x+16}" cy="{y-16}" r="10" fill="{INK}"/>' + text(x + 16, y - 11, n, 13, '#FFFFFF', 700, 'middle')
+    return s
+
+RATIO = [12.7, 8.0, 3.4, 2.0]        # กำไรขั้นต้นต่องบ 1 บาท ตามหน้า 4 (ครอบครัว องค์กร คันแรก EV)
+def explore_fig(kind):
+    b = card()
+    if kind == 'tip':
+        b += hbars(30, 34, 260, [r / 12.7 for r in RATIO], hl=3)
+        b += f'<rect x="166" y="52" width="140" height="66" rx="8" fill="{INK}"/>'
+        b += text(180, 80, 'EV', 18, '#FFFFFF', 700) + text(180, 106, '2.0 เท่า', 22, '#FFFFFF', 700)
+        b += cursor(58, 126)
+    elif kind == 'drill':
+        b += hbars(20, 40, 90, [r / 12.7 for r in RATIO], hl=3, bh=16, gap=10)
+        b += f'<path d="M126 80 h34" stroke="{INK2}" stroke-width="3"/><path d="M156 72 l10 8 l-10 8 z" fill="{INK2}"/>'
+        f = [6500, 2600, 760, 640]
+        for i, v in enumerate(f):
+            h = max(4, v / 6500 * 110)
+            b += bar(182 + i * 30, 146 - h, 22, h, ACC if i == 2 else DATA)
+        b += text(243, 30, '29%', 20, ACC, 700, 'middle')
+    else:  # back
+        b += f'<rect x="20" y="20" width="132" height="34" rx="17" fill="{ACC}"/>' + text(86, 43, '← ภาพรวม', 16, '#FFFFFF', 700, 'middle')
+        b += text(168, 43, 'Esc', 16, INK, 700) + text(214, 43, 'Back', 16, INK, 700)
+        f = [6500, 2600, 760, 640]
+        for i, v in enumerate(f):
+            h = max(4, v / 6500 * 90)
+            b += bar(40 + i * 64, 156 - h, 44, h, DATA)
+    return svg(b, kind)
+
+FIGS['w7-patterns'] = row([
+    figure(explore_fig('tip'), 'Tooltip', 'ชี้แท่ง EV (แท่งล่างสุด) แล้วเห็นตัวเลขละเอียด หน้าหลักไม่รก'),
+    figure(explore_fig('drill'), 'Drill-down', 'กดแท่ง EV แล้วไปหน้า Funnel ของ EV'),
+    figure(explore_fig('back'), 'ทางกลับ 3 ทาง', 'ปุ่ม · Esc · ปุ่ม Back ของเบราว์เซอร์'),
+], 'fig-row--3')
+
+def input_fig(kind):
+    b = card()
+    if kind == 'mouse':
+        b += bar(30, 56, 160, 22, ACC) + cursor(150, 62)
+        b += f'<rect x="196" y="30" width="104" height="54" rx="8" fill="{INK}"/>' + text(248, 64, '2.0 เท่า', 18, '#FFFFFF', 700, 'middle')
+        b += text(30, 130, 'ชี้ = ดู', 20, INK, 700) + text(30, 158, 'คลิก = เจาะดู', 20, INK, 700)
+    else:
+        b += bar(30, 56, 160, 22, ACC) + finger(120, 67, '1')
+        b += f'<rect x="196" y="30" width="104" height="54" rx="8" fill="{INK}"/>' + text(248, 64, '2.0 เท่า', 18, '#FFFFFF', 700, 'middle')
+        b += text(30, 130, 'แตะครั้งที่ 1 = ดู', 20, INK, 700) + text(30, 158, 'แตะครั้งที่ 2 = เจาะดู', 20, INK, 700)
+    return svg(b, kind)
+
+FIGS['w7-input'] = row([
+    figure(input_fig('mouse'), 'เมาส์', 'ชี้ค้างไว้ Tooltip ขึ้น คลิกเพื่อเจาะดู'),
+    figure(input_fig('touch'), 'มือถือ', 'ไม่มีการชี้ จึงแบ่งเป็นแตะ 2 ครั้ง'),
+], 'fig-row--2')
+
+def slider_fig(kind):
+    b = card()
+    x0, x1, y = 30, 290, 112
+    pos = lambda v: x0 + (x1 - x0) * v / 4
+    if kind == 'warn':
+        b += f'<rect x="{pos(2):.1f}" y="{y-14}" width="{x1-pos(2):.1f}" height="28" fill="#FFF4E5"/>'
+    b += f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{DATA}" stroke-width="6" stroke-linecap="round"/>'
+    v = 3.2 if kind == 'warn' else 2.4
+    b += f'<line x1="{x0}" y1="{y}" x2="{pos(v):.1f}" y2="{y}" stroke="{ACC if kind != "mark" else INK2}" stroke-width="6" stroke-linecap="round"/>'
+    b += f'<circle cx="{pos(v):.1f}" cy="{y}" r="11" fill="#FFFFFF" stroke="{ACC if kind != "mark" else INK2}" stroke-width="4"/>'
+    if kind == 'value':
+        b += text(x0, 70, '2.4 ล้าน', 40, ACC, 700)
+    if kind == 'mark':
+        b += text(x0, 70, '2.4 ล้าน', 40, DATA, 700)
+        b += text(pos(2.4), 152, '▲ ข้อเสนอ', 18, ACC, 700, 'middle')
+    if kind == 'warn':
+        b += text(x0, 70, '3.2 ล้าน', 40, INK, 700)
+        b += f'<line x1="{pos(2):.1f}" y1="{y-22}" x2="{pos(2):.1f}" y2="{y+22}" stroke="{INK}" stroke-width="2" stroke-dasharray="4 3"/>'
+        b += text(pos(2), 156, 'ทดลองไว้ถึง 2', 16, INK, 700, 'middle')
+        b += text(pos(3.2), 70, '⚠', 34, ACC, 700, 'middle')
+    return svg(b, kind)
+
+FIGS['w8-slider'] = row([
+    figure(slider_fig('value'), 'ค่าปัจจุบันตัวใหญ่', 'รู้ทันทีว่ากำลังลองค่าไหน'),
+    figure(slider_fig('mark'), 'เครื่องหมายข้อเสนอ', 'ลากไปไกลแค่ไหนก็ยังเห็นค่าที่เสนอ'),
+    figure(slider_fig('warn'), 'เตือนเมื่อเกินช่วงที่ทดลอง', 'เกิน 2 ล้านต่อ segment ตัวเลขเชื่อได้น้อยลง'),
+], 'fig-row--3')
+
+WF = [(-1.85, 'คันแรก'), (-0.90, 'EV'), (3.65, 'ครอบครัว'), (1.08, 'องค์กร'), (1.98, 'รวม')]
+def wf_fig(upto):
+    b = card()
+    base, k, x0, cw = 86, 22, 22, 60
+    b += f'<line x1="14" y1="{base}" x2="306" y2="{base}" stroke="{INK}" stroke-width="1.5"/>'
+    run = 0
+    for i, (v, n) in enumerate(WF):
+        total = i == 4
+        frm, to = (0, v) if total else (run, run + v)
+        if not total: run += v
+        if i > upto: continue
+        top = base - max(frm, to) * k; h = abs(to - frm) * k
+        c = ACC if total else (DATA if v < 0 else INK2)
+        if i == upto and not total: c = ACC if upto < 4 else c
+        b += bar(x0 + i * cw, top, 40, h, c)
+        lab = ('+' if v > 0 else '−') + f'{abs(v):.2f}'
+        b += text(x0 + i * cw + 20, top - 8, lab, 19, ACC if i == upto else INK, 700, 'middle')
+    return svg(b, f'ขั้น {upto+1}')
+
+FIGS['w8-explain'] = row([
+    figure(wf_fig(0), 'ขั้น 1', 'รถคันแรก −1.85 ล้าน มีแท่งเดียวบนจอ'),
+    figure(wf_fig(2), 'ขั้น 3', 'ต่อด้วย EV −0.90 แล้วครอบครัว +3.65 ก้อนใหญ่ที่สุด'),
+    figure(wf_fig(4), 'ขั้น 5', 'องค์กร +1.08 แล้วจบที่รวม +1.98 สีเน้น'),
+], 'fig-row--3')
+
+def dash_fig(part):
+    b = card()
+    c = lambda k, base: ACC if k == part else base
+    # ตัวกรอง
+    for i in range(5):
+        b += f'<rect x="{20 + i*34}" y="16" width="28" height="16" rx="8" fill="{c("filter", INK) if i == 0 else "#FFFFFF"}" stroke="{c("filter", LINE)}"/>'
+    # KPI
+    for i in range(4):
+        x = 20 + i * 71
+        b += f'<rect x="{x}" y="40" width="64" height="36" rx="4" fill="#FFFFFF" stroke="{c("kpi", LINE)}" stroke-width="{2 if part=="kpi" else 1}"/>'
+        b += bar(x + 6, 46, 30, 4, INK2) + bar(x + 6, 56, 44, 10, c('kpi', INK))
+    # ข้อความสรุป
+    b += f'<rect x="20" y="82" width="277" height="16" rx="3" fill="{"#FFF4E5" if part=="insight" else "#FFFFFF"}" stroke="{c("insight", LINE)}" stroke-width="{2 if part=="insight" else 1}"/>'
+    b += f'<rect x="20" y="82" width="4" height="16" fill="{c("insight", DATA)}"/>' + bar(30, 87, 180, 6, c('insight', INK2))
+    # กราฟ 2 ชิ้น
+    b += f'<rect x="20" y="104" width="170" height="62" rx="4" fill="#FFFFFF" stroke="{c("cross", LINE)}" stroke-width="{2 if part=="cross" else 1}"/>'
+    for i in range(12):
+        h = 18 + (i % 4) * 6 + (i // 9) * 10
+        b += bar(28 + i * 13.5, 160 - h, 9, h, DATA) + bar(28 + i * 13.5, 160 - h * .3, 9, h * .3, c('cross', INK2) if part == 'cross' else ACC)
+    b += f'<rect x="196" y="104" width="101" height="62" rx="4" fill="#FFFFFF" stroke="{c("cross", LINE)}" stroke-width="{2 if part=="cross" else 1}"/>'
+    for i in range(4):
+        b += bar(204, 112 + i * 13, [80, 76, 68, 60][i], 9, ACC if (part == 'cross' and i == 2) else DATA)
+    if part == 'cross':
+        b += cursor(262, 136, ACC)
+    return svg(b, part)
+
+FIGS['w9-parts'] = row([
+    figure(dash_fig('filter'), 'ตัวกรอง', 'เลือกโชว์รูมและช่วงเวลา ทุกส่วนเปลี่ยนตาม'),
+    figure(dash_fig('kpi'), 'KPI 4 ตัว', 'ตัวเลขที่ผู้บริหารถามบ่อยที่สุด อยู่บนสุด'),
+    figure(dash_fig('insight'), 'ข้อความสรุป', 'ประโยคเดียว เปลี่ยนตามตัวกรอง'),
+    figure(dash_fig('cross'), 'กราฟกรองไขว้', 'กดแท่งโชว์รูม 3 กราฟรายเดือนเหลือแค่โชว์รูม 3'),
+], 'fig-row--4')
+
+PB = [('โซน EV', 1.7, GOOD), ('ครึ่งเดียว', 3.3, GOOD), ('ทั้งโชว์รูม', 4.6, BAD)]
+def sr_fig(part):
+    b = card()
+    if part == 'preset':
+        for i, (n, _, _) in enumerate(PB):
+            y = 28 + i * 44
+            on = i == 0
+            b += f'<rect x="60" y="{y}" width="200" height="34" rx="17" fill="{INK if on else "#FFFFFF"}" stroke="{INK}" stroke-width="2"/>'
+            b += text(160, y + 23, n, 17, '#FFFFFF' if on else INK, 700, 'middle')
+    elif part == 'payback':
+        k, x0 = 38, 96
+        for i, (n, v, c) in enumerate(PB):
+            y = 30 + i * 38
+            b += text(x0 - 8, y + 19, n, 16, INK, 400, 'end') + bar(x0, y, v * k, 26, c) + text(x0 + v * k + 6, y + 19, f'{v}', 17, c, 700)
+        b += f'<line x1="{x0 + 4*k}" y1="22" x2="{x0 + 4*k}" y2="148" stroke="{INK}" stroke-width="2" stroke-dasharray="5 4"/>'
+        b += text(x0 + 4 * k, 168, 'เกณฑ์ 4 ปี', 16, INK, 700, 'middle')
+    else:  # need
+        b += f'<rect x="20" y="40" width="280" height="100" rx="6" fill="#FFF4E5"/><rect x="20" y="40" width="8" height="100" fill="{ACC}"/>'
+        b += text(44, 78, 'จุดคุ้มทุน 4 ปี', 18, INK2, 600) + text(44, 116, 'EV +15 คัน', 30, ACC, 700)
+    return svg(b, part)
+
+FIGS['wc-parts'] = row([
+    figure(sr_fig('preset'), 'ปุ่มทางเลือก', 'กดแล้วช่องเลื่อนทุกช่องไปที่ค่าของทางนั้น'),
+    figure(sr_fig('payback'), 'ระยะคืนทุนเทียบเกณฑ์', 'โซน EV 1.7 ปี · ครึ่งเดียว 3.3 ปี · ทั้งโชว์รูม 4.6 ปี'),
+    figure(sr_fig('need'), 'จุดคุ้มทุน', 'กรณีครึ่งเดียว ขาย EV เพิ่มแค่ 15 คันก็คืนทุนใน 4 ปี'),
+], 'fig-row--3')
+
 # ---------- แทรกลงไฟล์ ----------
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'content/courses/interactive-presentation'
 pat = re.compile(r'<!-- fig:([\w-]+) -->.*?<!-- /fig -->', re.S)

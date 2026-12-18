@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — โชว์รูม 3 คืนทุนกี่ปี</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --ink:#1B1F24; --ink2:#5F6773; --data:#C9CED6; --accent:#E8622C; --line:#E3E6EB;
+    --good:#1F9D6B; --bad:#D64545; --warn:#FFF4E5;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#111418}
+  body{font-family:var(--body);color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+  .q{position:absolute;left:120px;top:96px;font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .h{position:absolute;left:120px;top:144px;width:1200px;font:700 62px/1.25 var(--head)}
+  .src{position:absolute;left:120px;bottom:96px;width:1680px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .content{position:absolute;left:120px;top:320px;width:1680px;height:620px}
+
+  .presets{position:absolute;right:120px;top:90px;display:flex;gap:12px}
+  .presets button{font:600 24px/1 var(--body);border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:14px 24px;cursor:pointer;min-height:52px}
+  .presets button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+  .ctrl{position:absolute;left:0;top:0;width:700px}
+  .group{margin-bottom:20px}
+  .ctrl label{display:flex;justify-content:space-between;align-items:baseline;font:600 28px/1.3 var(--body)}
+  .ctrl .val{font:700 38px/1 var(--head);color:var(--accent)}
+  .ctrl .sub{font:400 22px/1.4 var(--body);color:var(--ink2);margin-top:2px}
+  .ctrl input[type=range]{width:100%;height:44px;margin:6px 0 0;accent-color:var(--accent);cursor:pointer}
+
+  .out{position:absolute;left:820px;top:0;width:860px}
+  .lbl{font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .big{font:700 120px/1 var(--head);letter-spacing:-2px;margin-top:4px}
+  .big small{font-size:50px;letter-spacing:0;margin-left:12px}
+  .big.ok{color:var(--good)} .big.no{color:var(--bad)}
+  .verdict{font:600 32px/1.4 var(--body);margin:8px 0 14px}
+  .verdict.ok{color:var(--good)} .verdict.no{color:var(--bad)}
+  .pb{width:860px;height:130px;display:block}
+  .pb text{font-family:var(--body)}
+  .rows{margin-top:18px}
+  .row{display:flex;align-items:center;gap:14px;font:400 26px/1.2 var(--body);margin-bottom:10px}
+  .row .n{width:300px}
+  .row .axis{flex:1;height:36px;position:relative;background:linear-gradient(var(--ink),var(--ink)) 40% 0/2px 100% no-repeat}
+  .row .b{position:absolute;top:4px;height:28px;border-radius:3px;transition:left .2s ease-out,width .2s ease-out}
+  .row .v{width:150px;text-align:right;font-weight:600}
+  .row.total{font-weight:700;border-top:2px solid var(--line);padding-top:10px}
+  .need{margin-top:14px;background:var(--warn);border-left:8px solid var(--accent);padding:12px 20px;font:400 24px/1.4 var(--body);border-radius:0 10px 10px 0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  #note{position:fixed;left:12px;bottom:10px;color:#9AA3AE;font:400 13px/1.4 var(--body)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="presets" role="group" aria-label="ตั้งค่าตามทางเลือก">
+    <button type="button" data-p="zone" aria-pressed="false">โซน EV</button>
+    <button type="button" data-p="full" aria-pressed="false">ปรับทั้งโชว์รูม</button>
+    <button type="button" data-p="half" aria-pressed="false">โซน EV ได้ครึ่งเดียว</button>
+  </div>
+  <p class="q">ถ้าตัวเลขที่ผู้จัดการโชว์รูม 3 คาดไว้ไม่เป็นอย่างนั้น ยังคุ้มไหม</p>
+  <h2 class="h" id="head"></h2>
+
+  <div class="content">
+    <div class="ctrl">
+      <div class="group">
+        <label for="inv">เงินลงทุน <span class="val" id="inv-v"></span></label>
+        <input type="range" id="inv" min="0.5" max="8" step="0.1" value="2">
+      </div>
+      <div class="group">
+        <label for="ev">ยอด EV เพิ่ม <span class="val" id="ev-v"></span></label>
+        <p class="sub" id="ev-s"></p>
+        <input type="range" id="ev" min="0" max="60" step="1" value="20">
+      </div>
+      <div class="group">
+        <label for="fam">ลูกค้าครอบครัวลด <span class="val" id="fam-v"></span></label>
+        <p class="sub" id="fam-s"></p>
+        <input type="range" id="fam" min="0" max="30" step="1" value="0">
+      </div>
+      <div class="group">
+        <label for="as">กำไรงานบริการหลังการขาย EV <span class="val" id="as-v"></span></label>
+        <p class="sub">ต่อปี</p>
+        <input type="range" id="as" min="0" max="2" step="0.025" value="0.55">
+      </div>
+      <p class="need" id="need"></p>
+    </div>
+
+    <div class="out">
+      <p class="lbl">ระยะคืนทุน</p>
+      <p class="big" id="big"></p>
+      <p class="verdict" id="verdict"></p>
+      <svg class="pb" id="pb" viewBox="0 0 860 130" role="img" aria-label="ระยะคืนทุนเทียบเกณฑ์ 4 ปี"></svg>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+  <p class="src">ประมาณการจากข้อเสนอผู้จัดการโชว์รูม 3 และกำไรขั้นต้นต่อคันปี 2025 ของ DRIVANA (ข้อมูลสมมติ) · ระยะคืนทุน = เงินลงทุน ÷ กำไรขั้นต้นที่เพิ่มต่อปี (ไม่ใช่กระแสเงินสด)</p>
+</div>
+<p id="note">ข้อมูลสมมติ</p>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  function fit(){
+    var s = Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform = 'translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize', fit); fit();
+
+  // ข้อมูลสมมติ: โชว์รูม 3 ปี 2025 และกำไรขั้นต้นต่อคัน
+  var EV_BASE = 215, FAM_BASE = 170, GP_EV = 15000, GP_FAM = 38000, RULE = 4;
+  var P = {
+    zone: {inv:2.0, ev:20, fam:0,  as:0.55},
+    full: {inv:6.5, ev:40, fam:15, as:1.1},
+    half: {inv:2.0, ev:10, fam:0,  as:0.275}
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var inv = $('inv'), ev = $('ev'), fam = $('fam'), as = $('as');
+
+  // แถบระยะคืนทุน 0–8 ปี พร้อมเส้นเกณฑ์ 4 ปี
+  var svg = $('pb'), NS = 'http://www.w3.org/2000/svg', X0 = 20, PX = 100; // 1 ปี = 100 px
+  function el(t, a, txt){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+  el('rect', {x:X0, y:40, width:8*PX, height:44, fill:'#E3E6EB', rx:4});
+  var bar = el('rect', {x:X0, y:40, width:0, height:44, rx:4});
+  for (var y = 0; y <= 8; y += 2) el('text', {x:X0 + y*PX, y:116, 'text-anchor':'middle', 'font-size':22, fill:'#5F6773'}, y + (y === 8 ? '+ ปี' : ''));
+  el('line', {x1:X0 + RULE*PX, y1:30, x2:X0 + RULE*PX, y2:96, stroke:'#1B1F24', 'stroke-width':3, 'stroke-dasharray':'8 6'});
+  el('text', {x:X0 + RULE*PX, y:24, 'text-anchor':'middle', 'font-size':22, 'font-weight':700, fill:'#1B1F24'}, 'เกณฑ์ 4 ปี');
+
+  var rowBox = $('rows');
+  var R = [['EV ที่ขายเพิ่ม','r0'],['ครอบครัวที่หายไป','r1'],['งานบริการหลังการขาย','r2'],['กำไรขั้นต้นสุทธิต่อปี','r3']];
+  rowBox.innerHTML = R.map(function(r, i){ return '<div class="row'+(i === 3 ? ' total' : '')+'"><span class="n">'+r[0]+'</span><span class="axis"><span class="b" id="'+r[1]+'"></span></span><span class="v" id="'+r[1]+'v"></span></div>'; }).join('');
+
+  function m(v, sign){ var x = v/1e6; return (sign ? (x > 0 ? '+' : x < 0 ? '−' : '') : '') + Math.abs(x).toFixed(2) + ' ล้าน'; }
+  function setRow(id, v, color){
+    // แกนศูนย์อยู่ที่ 40% ของความกว้าง ฝั่งบวกยาวสุด 60% = 2 ล้าน
+    var w = Math.min(Math.abs(v)/2e6, 1)*60, b = $(id);
+    if (v < 0) w = Math.min(w, 40);
+    b.style.left = (v >= 0 ? 40 : 40 - w)+'%'; b.style.width = w+'%'; b.style.background = color;
+    $(id+'v').textContent = m(v, true);
+  }
+
+  function update(){
+    var I = +inv.value*1e6, e = +ev.value/100, f = +fam.value/100, A = +as.value*1e6;
+    var evU = Math.round(EV_BASE*e), famU = Math.round(FAM_BASE*f);   // ปัดยอดคันเป็นจำนวนเต็ม แบบเดียวกับเฉลย Workshop A
+    var gEV = evU*GP_EV, gFam = -famU*GP_FAM, net = gEV + gFam + A;
+    var pay = net > 0 ? I/net : Infinity, ok = pay <= RULE;
+
+    $('inv-v').textContent = (+inv.value).toFixed(1)+' ล้าน';
+    $('ev-v').textContent = Math.round(e*100)+'%';
+    $('ev-s').textContent = '215 คัน × '+Math.round(e*100)+'% = +'+evU+' คัน';
+    $('fam-v').textContent = Math.round(f*100)+'%';
+    $('fam-s').textContent = famU === 0 ? 'ไม่มีลูกค้าครอบครัวหาย' : '170 คัน × '+Math.round(f*100)+'% ≈ −'+famU+' คัน';
+    var av = +as.value; $('as-v').textContent = (Math.round(av*1000) % 10 ? av.toFixed(3) : av.toFixed(2))+' ล้าน';
+
+    var big = $('big'), vd = $('verdict');
+    big.className = 'big ' + (ok ? 'ok' : 'no'); vd.className = 'verdict ' + (ok ? 'ok' : 'no');
+    if (pay === Infinity){
+      big.innerHTML = 'ไม่คืนทุน';
+      vd.textContent = 'กำไรขั้นต้นต่อปีไม่เพิ่ม ❌';
+      $('head').innerHTML = 'ถ้าเป็นแบบนี้<br>ลงทุนแล้วไม่คืนทุน';
+    } else {
+      big.innerHTML = pay.toFixed(1)+'<small>ปี</small>';
+      vd.textContent = ok ? 'ภายในเกณฑ์ 4 ปี ✅' : 'เกินเกณฑ์ 4 ปี ❌';
+      $('head').innerHTML = 'ลงทุน '+(+inv.value).toFixed(1)+' ล้าน<br>คืนทุนราว '+pay.toFixed(1)+' ปี '+(ok ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์');
+    }
+    var w = Math.min(pay, 8)*PX;
+    bar.setAttribute('width', w); bar.setAttribute('fill', ok ? '#1F9D6B' : '#D64545');
+
+    setRow('r0', gEV, '#5F6773'); setRow('r1', gFam, '#C9CED6'); setRow('r2', A, '#5F6773'); setRow('r3', net, '#1B1F24');
+
+    // จุดคุ้มทุน: ต้องขาย EV เพิ่มอย่างน้อยกี่คันจึงคืนทุนใน 4 ปี (ค่าอื่นคงไว้)
+    var needU = Math.ceil((I/RULE - A - gFam)/GP_EV);
+    var nd = $('need');
+    if (needU <= 0) nd.textContent = 'แม้ยอด EV ไม่เพิ่มเลย ก็ยังคืนทุนใน 4 ปี';
+    else if (needU > EV_BASE) nd.textContent = 'คืนทุนใน 4 ปี ต้องขาย EV เพิ่ม '+needU+' คัน มากกว่ายอดทั้งปีตอนนี้';
+    else nd.textContent = 'คืนทุนใน 4 ปี ต้องขาย EV เพิ่ม '+needU+' คัน ('+Math.ceil(needU/EV_BASE*100)+'%) ขึ้นไป';
+
+    // ปุ่มทางเลือกติดอยู่ถ้าค่าตรงกับทางนั้นพอดี
+    var cur = null;
+    Object.keys(P).forEach(function(k){
+      var p = P[k], same = Math.abs(p.inv - +inv.value) < 1e-9 && p.ev === +ev.value && p.fam === +fam.value && Math.abs(p.as - +as.value) < 0.001;
+      if (same && !cur) cur = k;
+    });
+    document.querySelectorAll('.presets button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.p === cur ? 'true' : 'false'); });
+    history.replaceState(null, '', cur ? '#'+cur : location.pathname + location.search);
+  }
+
+  function apply(k){
+    var p = P[k]; if (!p) return;
+    inv.value = p.inv; ev.value = p.ev; fam.value = p.fam; as.value = p.as;
+    update();
+  }
+
+  [inv, ev, fam, as].forEach(function(i){ i.addEventListener('input', update); });
+  document.querySelectorAll('.presets button').forEach(function(b){ b.onclick = function(){ apply(b.dataset.p); }; });
+  apply(P[location.hash.slice(1)] ? location.hash.slice(1) : 'zone');
+})();
+</script>
+</body>
+</html>

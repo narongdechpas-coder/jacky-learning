@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — กราฟที่ชี้ดูและเจาะดูได้</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --ink:#1B1F24; --ink2:#5F6773; --data:#C9CED6; --accent:#E8622C; --line:#E3E6EB;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#111418}
+  body{font-family:var(--body);color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+  .q{position:absolute;left:120px;top:96px;font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .h{position:absolute;left:120px;top:144px;width:1680px;font:700 62px/1.25 var(--head)}
+  .src{position:absolute;left:120px;bottom:96px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .content{position:absolute;left:120px;top:340px;width:1680px;height:600px}
+  .lbl{font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .t{font:400 30px/1.5 var(--body)}
+  .acc{color:var(--accent)}
+  .view{position:absolute;inset:0;transition:opacity .25s ease-out}
+  .view[hidden]{display:block;opacity:0;visibility:hidden}
+
+  /* breadcrumb และปุ่มย้อนกลับ อยู่บนเวที ผู้ชมเห็นเสมอว่าอยู่ตรงไหน */
+  .crumb{position:absolute;right:120px;top:90px;display:flex;gap:16px;align-items:center;font:600 26px/1 var(--body)}
+  .crumb button{font:600 26px/1 var(--body);border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:14px 28px;cursor:pointer}
+  .crumb .where{color:var(--ink2)}
+
+  /* แท่งที่กดได้ ต้องดูออกว่ากดได้: เคอร์เซอร์มือ ขอบเมื่อชี้ และป้าย "กดดูรายละเอียด" */
+  .row{display:flex;align-items:center;gap:16px;margin-bottom:22px;cursor:pointer;border-radius:10px;padding:6px 8px;margin-left:-8px;outline:none}
+  .row .n{width:300px;font:400 30px/1.3 var(--body)}
+  .row .track{flex:1;height:64px}
+  .row .fill{display:block;height:100%;background:var(--data);border-radius:0 6px 6px 0;transition:filter .15s}
+  .row .v{width:160px;font:600 32px/1 var(--body)}
+  .row .go{width:56px;font:700 30px/1 var(--body);color:var(--ink2);text-align:center}
+  .row.ev .fill{background:var(--accent)} .row.ev .n,.row.ev .v{color:var(--accent);font-weight:700}
+  .row:hover,.row:focus-visible{background:#fff;box-shadow:0 0 0 3px var(--ink) inset}
+  .hint{position:absolute;left:0;top:480px;font:400 26px/1.4 var(--body);color:var(--ink2)}
+
+  /* Funnel ของหน้ารายละเอียด */
+  .fun{display:flex;gap:28px;align-items:flex-end;height:430px}
+  .stepcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+  .stepcol .bar{background:var(--data);border-radius:6px 6px 0 0;transition:height .4s ease-out}
+  .stepcol .num{font:600 30px/1.3 var(--body);margin-bottom:10px}
+  .stepcol .name{font:400 26px/1.3 var(--body);color:var(--ink2);margin-top:14px}
+  .conv{position:absolute;top:-6px;font:700 30px/1 var(--body)}
+  .rates{display:flex;gap:28px;margin-top:6px}
+  .rates span{flex:1;font:600 28px/1.3 var(--body)}
+  .rates .bad{color:var(--accent)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* Tooltip อยู่นอกเวที จึงขนาดคงที่ อ่านได้ทุกจอ */
+  #tip{position:fixed;pointer-events:none;background:#1B1F24;color:#fff;font:400 15px/1.5 var(--body);padding:10px 14px;border-radius:8px;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .12s;z-index:5}
+  #tip.on{opacity:1}
+  #tip b{font-weight:700}
+  #note{position:fixed;left:12px;bottom:10px;color:#9AA3AE;font:400 13px/1.4 var(--body)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- มุมมองหลัก -->
+  <section class="view" id="v-main">
+    <p class="q">งบการตลาดคุ้มไหม</p>
+    <h2 class="h">EV ใช้งบ 40% แต่ทำกำไรขั้นต้นแค่ 15.5%<br>ได้ 2 บาทต่องบ 1 บาท</h2>
+    <div class="content">
+      <p class="lbl" style="margin-bottom:24px">กำไรขั้นต้นต่องบการตลาด 1 บาท ปี 2025 (เท่า) · ชี้หรือแตะแท่งเพื่อดูตัวเลข · กดเพื่อดู Funnel</p>
+      <div id="bars"></div>
+    </div>
+    <p class="src">ที่มา: คำนวณจากระบบขาย ระบบ CRM และงบการตลาด DRIVANA ปี 2025 (ข้อมูลสมมติ)</p>
+  </section>
+
+  <!-- มุมมองรายละเอียด -->
+  <section class="view" id="v-detail" hidden>
+    <p class="q" id="d-q"></p>
+    <h2 class="h" id="d-h"></h2>
+    <div class="crumb"><span class="where" id="d-where"></span><button type="button" id="back">← ภาพรวม</button></div>
+    <div class="content">
+      <div class="fun" id="fun"></div>
+      <div class="rates" id="rates"></div>
+    </div>
+    <p class="src">ที่มา: ระบบ CRM DRIVANA ปี 2025 (ข้อมูลสมมติ)</p>
+  </section>
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+<p id="note">ข้อมูลสมมติ · ← หรือ Esc ย้อนกลับ</p>
+
+<script>
+(function(){
+  // ข้อมูลจากไฟล์ drivana-segments-2025.csv (ข้อมูลสมมติ)
+  var D = [
+    {id:'family', n:'ครอบครัวเปลี่ยนรถ', units:800, gp:30400000, mk:2400000, f:[4000,1800,960,800]},
+    {id:'corp',   n:'องค์กร / SME',      units:320, gp: 9600000, mk:1200000, f:[700,420,360,320]},
+    {id:'first',  n:'ซื้อรถคันแรก',      units:560, gp:12320000, mk:3600000, f:[9000,2100,900,560]},
+    {id:'ev',     n:'ย้ายมาใช้ EV',      units:640, gp: 9600000, mk:4800000, f:[6500,2600,760,640]}
+  ];
+  var STEPS = ['Lead','ทดลองขับ','จอง','ส่งมอบ'];
+  var HEAD = {
+    family:'ครอบครัวหลุดมากที่สุดตอนเป็น Lead<br>ทดลองขับ 45% หลังจากนั้นแปลงได้ดี',
+    corp:'องค์กร / SME แปลงได้ดีทุกขั้น<br>ขั้นที่ต่ำที่สุดยังได้ 60%',
+    first:'รถคันแรกหลุดมากที่สุดตอนเป็น Lead<br>ทดลองขับแค่ 23%',
+    ev:'ลูกค้า EV ทดลองขับแล้วจองแค่ 29%<br>ต่ำที่สุดในทุก segment'
+  };
+  var stage = document.getElementById('stage'), tip = document.getElementById('tip');
+  var scale = 1;
+  function fit(){
+    scale = Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform = 'translate('+(innerWidth-1920*scale)/2+'px,'+(innerHeight-1080*scale)/2+'px) scale('+scale+')';
+  }
+  function fmt(n){ return n.toLocaleString('th-TH'); }
+  function mill(n){ return (n/1e6).toFixed(1)+' ล้าน'; }
+
+  // ---- แท่งหลัก ----
+  var armed = null, lastPointer = 'mouse', lastId = null;
+  var max = 12.7, box = document.getElementById('bars');
+  D.forEach(function(d){
+    var r = d.gp/d.mk;
+    var row = document.createElement('div');
+    row.className = 'row' + (d.id==='ev' ? ' ev' : '');
+    row.tabIndex = 0;
+    row.setAttribute('role','button');
+    row.setAttribute('aria-label', d.n+' '+r.toFixed(1)+' เท่า กดเพื่อดู Funnel');
+    row.innerHTML = '<span class="n">'+d.n+'</span><span class="track"><span class="fill" style="width:'+(r/max*100)+'%"></span></span><span class="v">'+r.toFixed(1)+' เท่า</span><span class="go" aria-hidden="true">›</span>';
+    var html = '<b>'+d.n+'</b><br>งบการตลาด '+mill(d.mk)+'<br>กำไรขั้นต้น '+mill(d.gp)+'<br>ยอดขาย '+fmt(d.units)+' คัน<br>กดเพื่อดู Funnel';
+    row.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') showTip(html, e.clientX, e.clientY); });
+    row.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse') moveTip(e.clientX, e.clientY); });
+    row.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') hideTip(); });
+    // คีย์บอร์ด: Tab มาที่แท่งแล้ว tooltip ขึ้น Enter เพื่อเจาะดู
+    row.addEventListener('focus', function(){ if (lastPointer === 'touch') return; var b = row.getBoundingClientRect(); showTip(html, b.right - 40, b.top); });
+    row.addEventListener('blur', function(){ if (lastPointer !== 'touch') hideTip(); });
+    row.addEventListener('click', function(){
+      if (lastPointer === 'touch' && armed !== row){
+        armed = row; var b = row.getBoundingClientRect(); showTip(html, b.left + b.width/2, b.top); return;
+      }
+      hideTip(); drilled = true; location.hash = d.id;
+    });
+    row.addEventListener('keydown', function(e){ if (e.key==='Enter' || e.key===' '){ e.preventDefault(); hideTip(); drilled = true; location.hash = d.id; } });
+    box.appendChild(row);
+  });
+  var hint = document.createElement('p'); hint.className='hint';
+  hint.textContent = 'บนมือถือ: แตะครั้งแรกดูตัวเลข แตะอีกครั้งเพื่อเจาะดู';
+  box.appendChild(hint);
+
+  // มือถือไม่มีการชี้ แตะครั้งแรกให้ tooltip ขึ้นก่อน แตะซ้ำที่แท่งเดิมค่อยเจาะดู
+  document.addEventListener('pointerdown', function(e){
+    lastPointer = e.pointerType;
+    if (!e.target.closest('.row')){ armed = null; hideTip(); }
+  }, true);
+
+  function showTip(html, x, y){ tip.innerHTML = html; tip.classList.add('on'); moveTip(x, y); }
+  function moveTip(x, y){
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(x + 16, innerWidth - w - 8), top = y - h - 12;
+    if (top < 8) top = y + 20;
+    tip.style.left = left+'px'; tip.style.top = top+'px';
+  }
+  function hideTip(){ tip.classList.remove('on'); }
+
+  // ---- หน้ารายละเอียด ----
+  function drawDetail(d){
+    document.getElementById('d-q').textContent = 'ลูกค้า'+d.n+' หลุดตรงไหน';
+    document.getElementById('d-h').innerHTML = HEAD[d.id];
+    document.getElementById('d-where').textContent = 'ภาพรวม › '+d.n;
+    var fun = document.getElementById('fun'), rates = document.getElementById('rates');
+    fun.innerHTML = ''; rates.innerHTML = '';
+    var top = d.f[0];
+    d.f.forEach(function(v, i){
+      var col = document.createElement('div'); col.className = 'stepcol';
+      col.innerHTML = '<p class="num">'+fmt(v)+'</p><div class="bar" style="height:0"></div><p class="name">'+STEPS[i]+'</p>';
+      fun.appendChild(col);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ col.querySelector('.bar').style.height = Math.max(6, v/top*300)+'px'; }); });
+    });
+    // อัตราแปลงแต่ละขั้น ขั้นที่ต่ำที่สุดของ segment นี้ใช้สีเน้น
+    var conv = [d.f[1]/d.f[0], d.f[2]/d.f[1], d.f[3]/d.f[2]];
+    var low = conv.indexOf(Math.min.apply(null, conv));
+    rates.innerHTML = '<span></span>' + conv.map(function(c, i){
+      return '<span class="'+(i===low?'bad':'')+'">→ '+(c*100).toFixed(1)+'%</span>';
+    }).join('');
+  }
+
+  // ---- ย้อนกลับได้ 3 ทาง: ปุ่ม, Esc หรือลูกศรซ้าย, ปุ่ม Back ของเบราว์เซอร์ (ใช้ #hash) ----
+  function route(){
+    var id = location.hash.slice(1), d = D.filter(function(x){ return x.id===id; })[0];
+    document.getElementById('v-main').hidden = !!d;
+    document.getElementById('v-detail').hidden = !d;
+    if (d){ drawDetail(d); var h = document.getElementById('d-h'); h.tabIndex = -1; h.focus(); }
+    else {
+      armed = null;
+      // กลับมาภาพรวมแล้ว ให้โฟกัสอยู่ที่แท่งเดิม คนที่ใช้คีย์บอร์ดจะไม่หลงตำแหน่ง
+      var rows = document.querySelectorAll('.row'), i = D.map(function(x){ return x.id; }).indexOf(lastId);
+      if (i >= 0 && lastPointer !== 'touch') rows[i].focus({preventScroll:true});
+    }
+    if (d) lastId = d.id;
+  }
+  // ถ้าเปิดลิงก์ที่มี #ev มาตรงๆ จะไม่มีหน้าก่อนหน้าให้ย้อน จึงล้าง #hash แทน
+  var drilled = false;
+  function goBack(){ if (drilled){ drilled = false; history.back(); } else { location.hash = ''; } }
+  document.getElementById('back').onclick = goBack;
+  document.addEventListener('keydown', function(e){
+    if ((e.key==='Escape' || e.key==='ArrowLeft') && location.hash.length > 1){ goBack(); }
+  });
+  addEventListener('hashchange', route);
+  addEventListener('resize', fit);
+  fit(); route();
+})();
+</script>
+</body>
+</html>

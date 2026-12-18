@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — Dashboard ยอดขาย 2025</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --card:#FFFFFF; --ink:#1B1F24; --ink2:#5F6773; --data:#C9CED6; --accent:#E8622C; --line:#E3E6EB;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:24px 16px 40px}
+  .wrap{max-width:1280px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+  h1{font:700 26px/1.3 var(--head)}
+  .sub{color:var(--ink2);font-size:14px}
+
+  /* ตัวกรอง */
+  .filters{display:flex;flex-wrap:wrap;gap:10px 20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;align-items:center}
+  .fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .fgroup > span{font-weight:600;font-size:14px;color:var(--ink2);margin-right:4px}
+  .chip{font:600 14px/1 var(--body);border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:38px;cursor:pointer}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .reset{margin-left:auto;font:600 14px/1 var(--body);border:0;background:none;color:var(--accent);cursor:pointer;padding:9px 4px;text-decoration:underline}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .k{font-size:14px;color:var(--ink2)}
+  .kpi .v{font:700 32px/1.2 var(--head);margin:4px 0}
+  .kpi .c{font-size:13px;color:var(--ink2)}
+  .kpi.hl .v{color:var(--accent)}
+
+  .insight{background:#FFF4E5;border-left:6px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;margin-bottom:16px;font-weight:600}
+
+  /* กราฟ */
+  .grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:12px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h2{font:600 17px/1.4 var(--head);margin-bottom:2px}
+  .card .hint{font-size:13px;color:var(--ink2);margin-bottom:8px}
+  svg{display:block;width:100%;height:auto;font-family:var(--body)}
+  .sbar{cursor:pointer}
+  .sbar:hover rect.b,.sbar:focus rect.b{stroke:var(--ink);stroke-width:2}
+  .sbar:focus{outline:none}
+  .legend{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin-top:6px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{font-weight:600;color:var(--ink2);text-align:right;padding:8px 6px;border-bottom:2px solid var(--ink)}
+  th:first-child,td:first-child{text-align:left}
+  td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+  tr.ev td{color:var(--accent);font-weight:700}
+  tfoot td{font-weight:700;border-bottom:0}
+  .foot{font-size:13px;color:var(--ink2);margin-top:14px}
+  .foot a{color:var(--ink)}
+  #tip{position:fixed;pointer-events:none;background:#1B1F24;color:#fff;font-size:14px;line-height:1.5;padding:8px 12px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:5;max-width:240px}
+  #tip.on{opacity:1}
+  @media (max-width:900px){ .grid{grid-template-columns:1fr} }
+  @media (max-width:640px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .kpi .v{font-size:26px} h1{font-size:22px} .reset{margin-left:0} }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{ .filters .chip:not([aria-pressed="true"]),.reset{display:none} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>DRIVANA — ยอดขายและกำไรขั้นต้น ปี 2025</h1>
+      <p class="sub">ข้อมูลสมมติของบริษัทสมมติ ใช้เพื่อการเรียนเท่านั้น</p>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="ตัวกรอง">
+    <div class="fgroup" id="f-show"><span>โชว์รูม</span></div>
+    <div class="fgroup" id="f-q"><span>ช่วงเวลา</span></div>
+    <button class="reset" type="button" id="reset">ล้างตัวกรอง</button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><p class="k">ยอดขาย</p><p class="v" id="k-units"></p><p class="c" id="k-units-c"></p></div>
+    <div class="kpi"><p class="k">กำไรขั้นต้น</p><p class="v" id="k-gp"></p><p class="c" id="k-gp-c"></p></div>
+    <div class="kpi hl"><p class="k">สัดส่วน EV ของยอดขาย</p><p class="v" id="k-ev"></p><p class="c" id="k-ev-c"></p></div>
+    <div class="kpi"><p class="k">กำไรขั้นต้นต่อคัน</p><p class="v" id="k-per"></p><p class="c" id="k-per-c"></p></div>
+  </div>
+
+  <p class="insight" id="insight" aria-live="polite"></p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>ยอดขายรายเดือน (คัน)</h2>
+      <p class="hint">ชี้หรือแตะแท่งเพื่อดูตัวเลข</p>
+      <svg id="c-month" viewBox="0 0 700 300" preserveAspectRatio="xMinYMin meet" role="img" aria-label="ยอดขายรายเดือน"></svg>
+      <div class="legend"><span><i style="background:var(--accent)"></i>EV</span><span><i style="background:var(--data)"></i>segment อื่น</span></div>
+    </section>
+    <section class="card">
+      <h2>เทียบโชว์รูม (คัน)</h2>
+      <p class="hint">กดแท่งเพื่อกรองเฉพาะโชว์รูมนั้น กดซ้ำเพื่อยกเลิก</p>
+      <svg id="c-show" viewBox="0 0 460 300" role="img" aria-label="ยอดขายแยกโชว์รูม"></svg>
+      <div class="legend"><span><i style="background:var(--accent)"></i>EV</span><span><i style="background:var(--data)"></i>segment อื่น</span></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>แยก segment</h2>
+    <table>
+      <thead><tr><th>Segment</th><th>คัน</th><th>สัดส่วนคัน</th><th>กำไรขั้นต้น (ล้าน)</th><th>สัดส่วนกำไร</th></tr></thead>
+      <tbody id="t-body"></tbody>
+      <tfoot><tr><td>รวม</td><td id="t-u"></td><td>100%</td><td id="t-g"></td><td>100%</td></tr></tfoot>
+    </table>
+  </section>
+
+  <p class="foot">ที่มา: ระบบขาย DRIVANA ปี 2025 (ข้อมูลสมมติ) · ข้อมูลชุดเดียวกับไฟล์ <a href="../downloads/drivana-monthly-2025.csv" download>drivana-monthly-2025.csv</a> · ใส่ตัวกรองแล้วคัดลอกลิงก์ส่งต่อได้ ลิงก์จะเปิดด้วยตัวกรองเดิม</p>
+</div>
+<div id="tip" role="status"></div>
+
+<script>
+// ข้อมูลฝังในไฟล์: [เดือน, โชว์รูม, segment, คัน]  segment 0 รถคันแรก 1 ครอบครัว 2 EV 3 องค์กร
+var ROWS = [[1,1,0,15],[2,1,0,13],[3,1,0,16],[4,1,0,14],[5,1,0,13],[6,1,0,12],[7,1,0,12],[8,1,0,13],[9,1,0,13],[10,1,0,15],[11,1,0,16],[12,1,0,18],[1,1,1,20],[2,1,1,18],[3,1,1,21],[4,1,1,19],[5,1,1,17],[6,1,1,17],[7,1,1,17],[8,1,1,17],[9,1,1,18],[10,1,1,20],[11,1,1,21],[12,1,1,25],[1,1,2,10],[2,1,2,10],[3,1,2,12],[4,1,2,12],[5,1,2,11],[6,1,2,11],[7,1,2,11],[8,1,2,13],[9,1,2,14],[10,1,2,16],[11,1,2,18],[12,1,2,22],[1,1,3,7],[2,1,3,7],[3,1,3,8],[4,1,3,6],[5,1,3,6],[6,1,3,7],[7,1,3,7],[8,1,3,6],[9,1,3,7],[10,1,3,7],[11,1,3,6],[12,1,3,6],[1,2,0,14],[2,2,0,13],[3,2,0,15],[4,2,0,13],[5,2,0,12],[6,2,0,11],[7,2,0,11],[8,2,0,12],[9,2,0,13],[10,2,0,14],[11,2,0,15],[12,2,0,17],[1,2,1,21],[2,2,1,19],[3,2,1,22],[4,2,1,20],[5,2,1,18],[6,2,1,17],[7,2,1,17],[8,2,1,18],[9,2,1,19],[10,2,1,21],[11,2,1,22],[12,2,1,26],[1,2,2,8],[2,2,2,7],[3,2,2,9],[4,2,2,9],[5,2,2,9],[6,2,2,9],[7,2,2,9],[8,2,2,10],[9,2,2,11],[10,2,2,13],[11,2,2,14],[12,2,2,17],[1,2,3,8],[2,2,3,8],[3,2,3,9],[4,2,3,7],[5,2,3,7],[6,2,3,8],[7,2,3,8],[8,2,3,7],[9,2,3,9],[10,2,3,8],[11,2,3,8],[12,2,3,8],[1,3,0,11],[2,3,0,10],[3,3,0,11],[4,3,0,10],[5,3,0,9],[6,3,0,9],[7,3,0,8],[8,3,0,9],[9,3,0,9],[10,3,0,10],[11,3,0,11],[12,3,0,13],[1,3,1,15],[2,3,1,13],[3,3,1,16],[4,3,1,14],[5,3,1,13],[6,3,1,12],[7,3,1,12],[8,3,1,13],[9,3,1,13],[10,3,1,15],[11,3,1,16],[12,3,1,18],[1,3,2,13],[2,3,2,13],[3,3,2,16],[4,3,2,16],[5,3,2,15],[6,3,2,15],[7,3,2,15],[8,3,2,17],[9,3,2,19],[10,3,2,22],[11,3,2,24],[12,3,2,30],[1,3,3,5],[2,3,3,5],[3,3,3,5],[4,3,3,4],[5,3,3,4],[6,3,3,5],[7,3,3,5],[8,3,3,4],[9,3,3,5],[10,3,3,5],[11,3,3,4],[12,3,3,4],[1,4,0,10],[2,4,0,9],[3,4,0,10],[4,4,0,9],[5,4,0,8],[6,4,0,8],[7,4,0,8],[8,4,0,8],[9,4,0,9],[10,4,0,9],[11,4,0,10],[12,4,0,12],[1,4,1,14],[2,4,1,13],[3,4,1,15],[4,4,1,13],[5,4,1,12],[6,4,1,11],[7,4,1,11],[8,4,1,12],[9,4,1,13],[10,4,1,14],[11,4,1,15],[12,4,1,17],[1,4,2,9],[2,4,2,9],[3,4,2,10],[4,4,2,10],[5,4,2,10],[6,4,2,10],[7,4,2,10],[8,4,2,11],[9,4,2,12],[10,4,2,14],[11,4,2,16],[12,4,2,19],[1,4,3,8],[2,4,3,8],[3,4,3,9],[4,4,3,7],[5,4,3,7],[6,4,3,8],[7,4,3,7],[8,4,3,7],[9,4,3,8],[10,4,3,7],[11,4,3,7],[12,4,3,7]];
+var SEG = [{n:'ซื้อรถคันแรก',gp:22000},{n:'ครอบครัวเปลี่ยนรถ',gp:38000},{n:'ย้ายมาใช้ EV',gp:15000},{n:'องค์กร / SME',gp:30000}];
+var MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+var Q = [{id:0,n:'ทั้งปี',m:[1,12]},{id:1,n:'Q1',m:[1,3]},{id:2,n:'Q2',m:[4,6]},{id:3,n:'Q3',m:[7,9]},{id:4,n:'Q4',m:[10,12]}];
+
+// ---- สถานะของตัวกรองเก็บไว้ที่เดียว ทุกส่วนวาดใหม่จากสถานะนี้ ----
+var state = {show:0, q:0};
+function readHash(){
+  var h = new URLSearchParams(location.hash.slice(1));
+  state.show = Math.max(0, Math.min(4, +h.get('s') || 0));
+  state.q = Math.max(0, Math.min(4, +h.get('q') || 0));
+}
+function writeHash(){ history.replaceState(null, '', '#s='+state.show+'&q='+state.q); }
+
+function pick(opts){
+  var o = opts || {}, show = 'show' in o ? o.show : state.show, q = Q['q' in o ? o.q : state.q].m;
+  return ROWS.filter(function(r){ return (show === 0 || r[1] === show) && r[0] >= q[0] && r[0] <= q[1]; });
+}
+function sum(rows){
+  var u = 0, g = 0, ev = 0, seg = [0,0,0,0];
+  rows.forEach(function(r){ u += r[3]; g += r[3]*SEG[r[2]].gp; seg[r[2]] += r[3]; if (r[2] === 2) ev += r[3]; });
+  return {u:u, g:g, ev:ev, seg:seg};
+}
+function fmt(n){ return Math.round(n).toLocaleString('th-TH'); }
+function pct(a, b){ return b ? (a/b*100).toFixed(1)+'%' : '–'; }
+
+var NS = 'http://www.w3.org/2000/svg';
+function el(svg, t, a, txt){ var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; }
+
+// ---- ตัวกรอง ----
+function chips(box, items, key){
+  items.forEach(function(it){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = it.n; b.dataset.v = it.id;
+    b.onclick = function(){ state[key] = it.id; render(); };
+    box.appendChild(b);
+  });
+}
+chips(document.getElementById('f-show'), [{id:0,n:'ทั้งหมด'},{id:1,n:'1'},{id:2,n:'2'},{id:3,n:'3'},{id:4,n:'4'}], 'show');
+chips(document.getElementById('f-q'), Q, 'q');
+document.getElementById('reset').onclick = function(){ state.show = 0; state.q = 0; render(); };
+
+// ---- Tooltip ----
+var tip = document.getElementById('tip');
+function tipOn(html, e){ tip.innerHTML = html; tip.classList.add('on'); tipMove(e); }
+function tipMove(e){ var x = e.clientX, y = e.clientY; tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8)+'px'; tip.style.top = Math.max(8, y - tip.offsetHeight - 12)+'px'; }
+function tipOff(){ tip.classList.remove('on'); }
+document.addEventListener('pointerdown', function(e){ if (!e.target.closest('[data-tip]')) tipOff(); });
+
+function render(){
+  writeHash();
+  document.querySelectorAll('#f-show .chip').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.v === state.show); });
+  document.querySelectorAll('#f-q .chip').forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.v === state.q); });
+
+  var cur = sum(pick()), all = sum(pick({show:0}));
+  var label = (state.show ? 'โชว์รูม '+state.show : 'ทุกโชว์รูม') + ' · ' + Q[state.q].n;
+  document.getElementById('k-units').textContent = fmt(cur.u)+' คัน';
+  document.getElementById('k-units-c').textContent = state.show ? pct(cur.u, all.u)+' ของยอดทั้งบริษัท' : label;
+  document.getElementById('k-gp').textContent = (cur.g/1e6).toFixed(2)+' ล้าน';
+  document.getElementById('k-gp-c').textContent = state.show ? pct(cur.g, all.g)+' ของกำไรทั้งบริษัท' : label;
+  document.getElementById('k-ev').textContent = pct(cur.ev, cur.u);
+  document.getElementById('k-ev-c').textContent = state.show ? 'ทั้งบริษัท '+pct(all.ev, all.u) : label;
+  document.getElementById('k-per').textContent = fmt(cur.g/cur.u)+' บาท';
+  document.getElementById('k-per-c').textContent = state.show ? 'ทั้งบริษัท '+fmt(all.g/all.u)+' บาท' : label;
+
+  // ข้อความสรุปเปลี่ยนตามตัวกรอง เขียนจากตัวเลขจริงเท่านั้น
+  var evS = cur.ev/cur.u, evA = all.ev/all.u, perS = cur.g/cur.u, perA = all.g/all.u;
+  var ins;
+  if (!state.show) ins = label+': EV '+pct(cur.ev, cur.u)+' ของยอดขาย แต่ได้กำไรขั้นต้นแค่ '+pct(cur.ev*SEG[2].gp, cur.g);
+  else ins = 'โชว์รูม '+state.show+' มีสัดส่วน EV '+pct(cur.ev, cur.u)+(evS > evA ? ' สูงกว่า' : ' ต่ำกว่า')+'ทั้งบริษัท ('+pct(all.ev, all.u)+') และกำไรขั้นต้นต่อคัน'+(perS < perA ? 'ต่ำกว่า' : 'สูงกว่า')+'ค่าเฉลี่ย '+fmt(Math.abs(perA - perS))+' บาท';
+  document.getElementById('insight').textContent = ins;
+
+  drawMonth(); drawShow(); drawTable(cur);
+}
+
+function drawMonth(){
+  var svg = document.getElementById('c-month'); svg.innerHTML = '';
+  var rows = pick({q:0}), m = [], qr = Q[state.q].m;
+  for (var i = 0; i < 12; i++) m.push({u:0, ev:0});
+  rows.forEach(function(r){ m[r[0]-1].u += r[3]; if (r[2] === 2) m[r[0]-1].ev += r[3]; });
+  // วาดตามความกว้างจริงของกล่อง ตัวอักษรจึงเท่าเดิมทุกจอ ไม่หดตามกราฟ
+  var VW = Math.max(300, svg.clientWidth || 700), narrow = VW < 480;
+  svg.setAttribute('viewBox', '0 0 '+VW+' 300');
+  var max = Math.max.apply(null, m.map(function(d){ return d.u; })) * 1.15, H = 240, x0 = 4, bw = (VW - x0)/12;
+  el(svg, 'line', {x1:x0, y1:H+10, x2:VW, y2:H+10, stroke:'#1B1F24'});
+  m.forEach(function(d, i){
+    var inQ = i+1 >= qr[0] && i+1 <= qr[1];
+    var g = el(svg, 'g', {'data-tip':1, opacity: inQ ? 1 : .35});
+    var x = x0 + i*bw + bw*0.12, w = bw*0.76, hu = d.u/max*H, he = d.ev/max*H;
+    el(g, 'rect', {x:x, y:H+10-hu, width:w, height:hu-he, fill:'#C9CED6'});
+    el(g, 'rect', {x:x, y:H+10-he, width:w, height:he, fill:'#E8622C'});
+    el(g, 'text', {x:x+w/2, y:H+10-hu-6, 'text-anchor':'middle', 'font-size': narrow ? 10 : 12, fill:'#1B1F24'}, d.u);
+    el(g, 'text', {x:x+w/2, y:H+30, 'text-anchor':'middle', 'font-size':12, fill:'#5F6773'}, narrow ? i+1 : MONTHS[i]);
+    var html = '<b>'+MONTHS[i]+' 2025</b><br>รวม '+fmt(d.u)+' คัน<br>EV '+fmt(d.ev)+' คัน ('+pct(d.ev, d.u)+')';
+    g.addEventListener('pointerenter', function(e){ tipOn(html, e); });
+    g.addEventListener('pointermove', tipMove);
+    g.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') tipOff(); });
+  });
+}
+
+function drawShow(){
+  var svg = document.getElementById('c-show'); svg.innerHTML = '';
+  var max = 0, data = [1,2,3,4].map(function(s){ var t = sum(pick({show:s})); max = Math.max(max, t.u); return {s:s, t:t}; });
+  var VW = Math.max(300, svg.clientWidth || 460);
+  svg.setAttribute('viewBox', '0 0 '+VW+' 290');
+  var x0 = 96, W = VW - x0 - 56, bh = 44;
+  data.forEach(function(d, i){
+    var y = 20 + i*66, on = state.show === d.s, dim = state.show && !on;
+    var g = el(svg, 'g', {class:'sbar', tabindex:0, role:'button', 'aria-pressed':on, 'aria-label':'โชว์รูม '+d.s+' '+d.t.u+' คัน', opacity: dim ? .35 : 1, 'data-tip':1});
+    var wu = d.t.u/max*W, we = d.t.ev/max*W;
+    el(g, 'text', {x:x0-10, y:y+bh/2+5, 'text-anchor':'end', 'font-size':15, 'font-weight': on ? 700 : 400, fill:'#1B1F24'}, 'โชว์รูม '+d.s);
+    el(g, 'rect', {class:'b', x:x0, y:y, width:wu, height:bh, fill:'#C9CED6', rx:3});
+    el(g, 'rect', {x:x0, y:y, width:we, height:bh, fill:'#E8622C', rx:3});
+    el(g, 'text', {x:x0+wu+8, y:y+bh/2+5, 'font-size':15, 'font-weight':600, fill:'#1B1F24'}, fmt(d.t.u));
+    var html = '<b>โชว์รูม '+d.s+' · '+Q[state.q].n+'</b><br>'+fmt(d.t.u)+' คัน · EV '+pct(d.t.ev, d.t.u)+'<br>กำไรขั้นต้น '+(d.t.g/1e6).toFixed(2)+' ล้าน';
+    function toggle(){ state.show = on ? 0 : d.s; tipOff(); render(); }
+    g.addEventListener('click', toggle);
+    g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); var n = document.querySelectorAll('.sbar')[i]; if (n) n.focus(); } });
+    g.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') tipOn(html, e); });
+    g.addEventListener('pointermove', tipMove);
+    g.addEventListener('pointerleave', tipOff);
+  });
+}
+
+function drawTable(cur){
+  var body = document.getElementById('t-body');
+  body.innerHTML = SEG.map(function(s, i){
+    var u = cur.seg[i], g = u*s.gp;
+    return '<tr class="'+(i === 2 ? 'ev' : '')+'"><td>'+s.n+'</td><td>'+fmt(u)+'</td><td>'+pct(u, cur.u)+'</td><td>'+(g/1e6).toFixed(2)+'</td><td>'+pct(g, cur.g)+'</td></tr>';
+  }).join('');
+  document.getElementById('t-u').textContent = fmt(cur.u);
+  document.getElementById('t-g').textContent = (cur.g/1e6).toFixed(2);
+}
+
+readHash();
+addEventListener('hashchange', function(){ readHash(); render(); });
+var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(function(){ drawMonth(); drawShow(); }, 150); });
+render();
+</script>
+</body>
+</html>
