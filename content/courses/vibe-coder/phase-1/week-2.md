@@ -116,7 +116,7 @@ Prompt 4 → JavaScript Interaction (การโต้ตอบ)
 
 **Prompt ฝึกสูตร 4 ส่วน**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้างเว็บ [ชื่อโปรเจกต์] สำหรับ [Target Audience / กลุ่มเป้าหมาย]
 [Task] สร้าง [Component ที่ต้องการ]
 [Spec]
@@ -132,7 +132,7 @@ Prompt 4 → JavaScript Interaction (การโต้ตอบ)
 
 **Prompt เริ่ม Chaining Session**
 
-```
+```prompt claude
 ฉันจะส่ง Prompt ทีละ Iteration ใน Conversation นี้
 ทุกรอบให้รับ Context และต่อยอดจากรอบก่อนเสมอ
 ห้าม Reset โค้ดจากศูนย์
@@ -151,7 +151,7 @@ Iteration 1 — Structure (โครงสร้าง):
 
 **Prompt ฉุกเฉิน — เมื่อ Chaining แล้วโค้ดพัง**
 
-```
+```prompt claude
 โค้ดล่าสุดที่คุณสร้างมี Error / ไม่ทำงานตามที่ต้องการ
 ปัญหาที่เห็น: [อธิบายอาการ]
 ช่วย Fix โดยไม่เปลี่ยน Feature อื่นที่ทำงานอยู่แล้ว
@@ -196,18 +196,22 @@ Iteration 1 — Structure (โครงสร้าง):
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` ทีละ Iteration ในหน้าต่างเดิม**
 
-```
-=== Iteration 1: Structure ===
+**Iteration 1: Structure**
+
+```prompt claude
 [Context] ฉันกำลังสร้าง Landing Page สำหรับคลาส [ชื่อคลาส]
 [Task] สร้าง HTML Skeleton 4 Section
 [Spec] Section: Navbar, Hero, Features, Footer
        ใส่ Placeholder Text ทุกที่
 [Constraint] HTML ล้วน ยังไม่มี CSS หรือ JavaScript เลย
 แสดงผลเป็น Artifact
+```
 
---- พิมพ์ต่อใน Conversation เดิม ---
+_พิมพ์ต่อใน Conversation เดิม_
 
-=== Iteration 2: Content ===
+**Iteration 2: Content**
+
+```prompt claude
 [Context] ต่อจาก HTML Skeleton ที่มีอยู่
 [Task] เพิ่ม Real Content เข้าไปทุก Section
 [Spec]
@@ -220,10 +224,13 @@ Iteration 1 — Structure (โครงสร้าง):
 - Features: 3 จุดเด่น พร้อม Emoji
 - Footer: เบอร์โทร, อีเมล, เวลาทำการ
 [Constraint] ยังไม่มี CSS
+```
 
---- พิมพ์ต่อใน Conversation เดิม ---
+_พิมพ์ต่อใน Conversation เดิม_
 
-=== Iteration 3: Styling ===
+**Iteration 3: Styling**
+
+```prompt claude
 [Context] ต่อจาก Content ที่มีอยู่
 [Task] เพิ่ม CSS ให้ทั้งหน้า
 [Spec]
@@ -233,10 +240,13 @@ Iteration 1 — Structure (โครงสร้าง):
 - Feature Cards: Box Shadow, Border Radius
 - Buttons: Rounded, สีชัดเจน
 [Constraint] ยังไม่มี JavaScript
+```
 
---- พิมพ์ต่อใน Conversation เดิม ---
+_พิมพ์ต่อใน Conversation เดิม_
 
-=== Iteration 4: Interaction ===
+**Iteration 4: Interaction**
+
+```prompt claude
 [Context] ต่อจาก Styling ที่มีอยู่
 [Task] เพิ่ม JavaScript Interaction
 [Spec]

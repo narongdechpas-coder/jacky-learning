@@ -51,7 +51,7 @@ Apps Script คือ Smart Home Controller
 
 **1\. อ่านและเขียนข้อมูลใน Google Sheet**
 
-```
+```code Apps Script
 // เปิดใช้งานจาก Extensions → Apps Script ใน Sheet
 
 function readAndProcessData() {
@@ -84,7 +84,7 @@ function writeToSheet(rowData) {
 
 **2\. ส่ง Email อัตโนมัติ**
 
-```
+```code Apps Script
 function sendEmailReport() {
   const sheet = SpreadsheetApp.getActiveSheet()
   const data  = sheet.getRange("A2:C10").getValues()
@@ -111,7 +111,7 @@ function sendEmailReport() {
 
 **3\. Trigger อัตโนมัติตามเวลา**
 
-```
+```code JavaScript
 // ตั้ง Trigger ผ่าน UI: Triggers (นาฬิกา) → Add Trigger
 // หรือสร้างผ่านโค้ด:
 
@@ -134,7 +134,7 @@ function createTimeTrigger() {
 
 **4\. รับข้อมูลจาก Google Form (onFormSubmit)**
 
-```
+```code Apps Script
 // Trigger: onFormSubmit
 // สร้างใน Form → Linked Sheet → Extensions → Apps Script
 
@@ -158,7 +158,7 @@ function onFormSubmit(e) {
 
 **5\. เชื่อม API ภายนอกจาก Apps Script**
 
-```
+```code Apps Script
 function fetchExternalData() {
   // Apps Script ใช้ UrlFetchApp แทน fetch()
   const url = "https://api.exchangerate-api.com/v4/latest/THB"
@@ -237,7 +237,7 @@ function fetchExternalData() {
 
 **Prompt 1 — สร้าง Apps Script ครั้งแรก**
 
-```
+```prompt claude
 [Context] ฉันกำลังใช้ Google Sheet เก็บข้อมูล [ประเภทข้อมูล]
 Sheet มี Columns: [รายชื่อ Columns]
 [Task] เขียน Apps Script สำหรับ [งานที่ต้องการ Automate]
@@ -255,7 +255,7 @@ Sheet มี Columns: [รายชื่อ Columns]
 
 **Prompt 2 — Form → Sheet → Email อัตโนมัติ**
 
-```
+```prompt claude
 [Context] มี Google Form เชื่อมกับ Sheet แล้ว
 Form Fields: [รายชื่อ Fields ในฟอร์ม]
 [Task] เขียน onFormSubmit Script
@@ -273,7 +273,7 @@ Form Fields: [รายชื่อ Fields ในฟอร์ม]
 
 **Prompt ฉุกเฉิน — Script Error**
 
-```
+```prompt claude
 [Context] Apps Script รันแล้วได้ Error
 [Task] ช่วย Debug Script
 [Spec]
@@ -320,8 +320,9 @@ Sheet Structure:
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` แล้ว Copy ไปใส่ Script Editor**
 
-```
-=== Script 1: onFormSubmit Handler ===
+**Script 1: onFormSubmit Handler**
+
+```prompt claude
 [Context] Google Form เชื่อมกับ Sheet แล้ว
 Form Fields ตามลำดับ: Timestamp, ชื่อ, อีเมล, หัวข้อ, ข้อความ
 [Task] เขียน onFormSubmit Function ครบ
@@ -344,8 +345,11 @@ Form Fields ตามลำดับ: Timestamp, ชื่อ, อีเมล, 
 - ใส่ Comment อธิบายทุกส่วนสำคัญ
 - Handle Error ถ้า Email ไม่ถูก Format
 - บอกวิธีตั้ง Trigger onFormSubmit
+```
 
-=== Script 2: Weekly Summary Report ===
+**Script 2: Weekly Summary Report**
+
+```prompt claude
 [Context] ต่อจาก Script เดิม
 [Task] เขียน Function ส่ง Weekly Summary ทุกวันจันทร์
 [Spec]
@@ -358,8 +362,11 @@ Form Fields ตามลำดับ: Timestamp, ชื่อ, อีเมล, 
 [Constraint]
 - บอกวิธีสร้าง Time-driven Trigger ทุกวันจันทร์ 8:00
 - อธิบายวิธีดู Execution Log ถ้า Script พัง
+```
 
-=== Script 3: ทดสอบทุกอย่าง ===
+**Script 3: ทดสอบทุกอย่าง**
+
+```prompt claude
 [Context] ต่อจาก Scripts ทั้งสอง
 [Task] เขียน Test Function สำหรับทดสอบโดยไม่ต้องกรอก Form จริง
 [Spec]

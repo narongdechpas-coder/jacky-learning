@@ -84,7 +84,7 @@ Step 5: ทดสอบกับคนใหม่ (20 นาที)
 
 **Prompt — Gemini ช่วยแก้ไขตาม Feedback**
 
-```
+```prompt gemini
 [ใช้ใน Gemini ใน Google Slides]
 
 สไลด์นี้ได้รับ Feedback ว่า: [วาง Feedback]

@@ -89,7 +89,7 @@ hours: 3
 
 **Prompt 1 — เตรียมตอบ Q&A**
 
-```
+```prompt claude
 [Context] ฉันกำลังจะนำเสนอเรื่อง [หัวข้อ] ต่อ [Audience]
 [Task] ช่วยเตรียม Q&A ที่น่าจะถูกถาม
 [Spec]
@@ -105,7 +105,7 @@ hours: 3
 
 **Prompt 2 — วิเคราะห์ Feedback ที่ได้รับ**
 
-```
+```prompt claude
 [Context] ฉันเพิ่งนำเสนอและได้ Feedback มาดังนี้:
 [วาง Feedback ที่ได้รับ]
 [Task] ช่วยวิเคราะห์ Feedback และสรุปสิ่งที่ต้องปรับปรุง

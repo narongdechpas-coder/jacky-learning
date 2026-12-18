@@ -15,7 +15,7 @@ hours: 3
 
 เปิด [claude.ai](https://claude.ai) แล้วพิมพ์:
 
-```
+```prompt claude
 สร้าง Navbar มีโลโก้ "MyBrand" และเมนู 3 ข้อ
 ใช้ HTML + CSS แสดงผลเป็น Artifact
 ```
@@ -54,7 +54,7 @@ JS   = ระบบไฟฟ้าและเครื่องใช้
 
 **Tags ที่ใช้บ่อยที่สุด — ต้องรู้จักหน้าตา**
 
-```
+```code HTML
 <!-- โครงสร้างหลัก (Structure) -->
 <html>        ← ครอบทุกอย่าง
 <head>        ← ข้อมูล Meta ไม่แสดงบนหน้าเว็บ
@@ -100,7 +100,7 @@ JS   = ระบบไฟฟ้าและเครื่องใช้
 
 **วิธีเขียน CSS — 3 แบบ รู้ไว้อย่างน้อย 1**
 
-```
+```code CSS
 /* แบบที่ 1: External CSS (แนะนำ) — ไฟล์ style.css แยกต่างหาก */
 /* ใน HTML เรียกใช้ด้วย: <link rel="stylesheet" href="style.css"> */
 
@@ -115,7 +115,7 @@ JS   = ระบบไฟฟ้าและเครื่องใช้
 
 **CSS Properties ที่ใช้บ่อยที่สุด:**
 
-```
+```code CSS
 /* สี (Color) */
 color: #333333;                /* สีตัวอักษร */
 background-color: #F0F4FF;     /* สีพื้นหลัง */
@@ -154,7 +154,7 @@ gap: 24px;
 
 **CSS Variable (ตัวแปร CSS) — ใช้สร้าง Design System:**
 
-```
+```code CSS
 /* กำหนดตัวแปรใน :root ใช้ได้ทั้งไฟล์ */
 :root {
   --primary: #3B82F6;      /* สีหลัก */
@@ -253,7 +253,7 @@ gap: 24px;
 
 **Prompt 1 — ฝึกบอกชื่อ UI Element แล้วขอสร้าง**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้างเว็บ Portfolio ส่วนตัว
 [Task] สร้าง UI Components ต่อไปนี้แยกทีละชิ้น:
 1. Navbar มีโลโก้และเมนู 4 ข้อ พร้อม Hover Effect
@@ -270,7 +270,7 @@ gap: 24px;
 
 **Prompt 2 — ให้ Claude อธิบาย Component ที่ไม่รู้จัก**
 
-```
+```prompt claude
 ฉันเห็น UI แบบนี้บนเว็บ: [อธิบายสิ่งที่เห็น]
 1. ชื่อ Component นี้คืออะไร?
 2. มันทำงานอย่างไร? (Behavior)
@@ -282,7 +282,7 @@ gap: 24px;
 
 **Prompt ฉุกเฉิน — เมื่อไม่รู้จักคำศัพท์ CSS**
 
-```
+```prompt claude
 ฉันเห็นโค้ด CSS นี้แล้วไม่เข้าใจ:
 [วาง CSS ที่ไม่เข้าใจ]
 ช่วยอธิบายทีละ Property ว่าทำอะไร
@@ -332,8 +332,9 @@ gap: 24px;
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` Chaining 5 รอบ**
 
-```
-=== Iteration 1: Design System ===
+**Iteration 1: Design System**
+
+```prompt claude
 [Context] ฉันกำลังสร้าง Portfolio Website ส่วนตัว
 [Task] สร้าง CSS Design System ไว้ใน style.css
 [Spec] กำหนด CSS Variable ครบดังนี้:
@@ -343,15 +344,21 @@ gap: 24px;
 - Border Radius: --radius-sm(4px), md(8px), lg(16px), full(9999px)
 - Shadow: --shadow-sm, md, lg
 [Constraint] CSS ล้วน ยังไม่มี HTML
+```
 
-=== Iteration 2: HTML Structure ===
+**Iteration 2: HTML Structure**
+
+```prompt claude
 [Context] ต่อจาก Design System ที่มีอยู่
 [Task] สร้าง HTML Skeleton ใน index.html
 [Spec] มี Section: header/nav, hero, projects, footer
        ใส่ Placeholder Text แต่ใช้ Semantic HTML Tag ที่ถูกต้อง
 [Constraint] ยังไม่ต้องเพิ่ม CSS Class หรือ Style
+```
 
-=== Iteration 3: Navbar + Hero ===
+**Iteration 3: Navbar + Hero**
+
+```prompt claude
 [Context] ต่อจาก HTML ที่มีอยู่
 [Task] เพิ่ม Content และ Style ให้ Navbar และ Hero
 [Spec]
@@ -368,8 +375,11 @@ Hero:
 - Subtext: "[คำอธิบาย 1 บรรทัด]"
 - CTA Button: "ดูผลงานของฉัน" → Scroll ไป Projects
 [Constraint] ใช้ CSS Variable ที่สร้างไว้ใน Design System เท่านั้น
+```
 
-=== Iteration 4: Projects Section ===
+**Iteration 4: Projects Section**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] สร้าง Projects Section แสดง 3 Project Cards
 [Spec]
@@ -383,8 +393,11 @@ Hero:
   - ปุ่ม "ดูโปรเจกต์"
 - Layout: CSS Grid 3 คอลัมน์ Gap 24px
 [Constraint] ใช้ CSS Variable เท่านั้น
+```
 
-=== Iteration 5: Footer + Interactions ===
+**Iteration 5: Footer + Interactions**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] เพิ่ม Footer และ JavaScript Interactions
 [Spec]

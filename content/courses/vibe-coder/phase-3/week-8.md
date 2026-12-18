@@ -72,7 +72,7 @@ const API_KEY = import.meta.env.VITE_API_KEY
 
 **Pattern มาตรฐาน — ใช้ async/await + useState + useEffect:**
 
-```
+```code CSS
 import { useState, useEffect } from 'react'
 
 function UserList() {
@@ -144,7 +144,7 @@ VITE_API_BASE_URL=https://api.example.com
 
 **วิธีใช้ใน React:**
 
-```
+```code JavaScript
 // เรียกใช้ผ่าน import.meta.env
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY
 const BASE_URL = import.meta.env.VITE_API_BASE_URL
@@ -204,7 +204,7 @@ NEXT_PUBLIC_API_KEY=xxx
 
 **Prompt 1 — สร้าง Data Fetching Component**
 
-```
+```prompt claude
 [Context] กำลังฝึก Fetch API ใน React
 [Task] สร้าง Component ดึงข้อมูลจาก PokeAPI
 [Spec]
@@ -222,7 +222,7 @@ NEXT_PUBLIC_API_KEY=xxx
 
 **Prompt 2 — ซ่อน API Key ด้วย .env**
 
-```
+```prompt claude
 [Context] ฉันมี API Key ที่ต้องใช้ในโปรเจกต์ Vite + React
 [Task] ช่วยตั้งค่า Environment Variable อย่างปลอดภัย
 [Spec]
@@ -239,7 +239,7 @@ NEXT_PUBLIC_API_KEY=xxx
 
 **Prompt 3 — จัดการ Loading และ Error State**
 
-```
+```prompt claude
 [Context] ต่อจาก Component ที่ Fetch API แล้ว
 [Task] เพิ่ม Professional Loading และ Error UI
 [Spec]
@@ -261,7 +261,7 @@ Empty State:
 
 **Prompt ฉุกเฉิน — CORS Error**
 
-```
+```prompt claude
 [Context] Fetch API แล้วเจอ CORS Error ใน Console
 [Task] อธิบายว่า CORS คืออะไรและวิธีแก้
 [Spec]
@@ -301,8 +301,9 @@ https://wttr.in/Bangkok?format=j1
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Iteration 1: App Structure ===
+**Iteration 1: App Structure**
+
+```prompt claude
 [Context] สร้าง Weather App ด้วย React + Vite
 [Task] สร้างโครงสร้าง Component และ State
 [Spec]
@@ -321,8 +322,11 @@ State ใน App:
 
 API: https://wttr.in/{city}?format=j1
 [Constraint] React + Vite ยังไม่ต้องมี Style
+```
 
-=== Iteration 2: Fetch Logic ===
+**Iteration 2: Fetch Logic**
+
+```prompt claude
 [Context] ต่อจาก Structure ที่มีอยู่
 [Task] เพิ่ม Fetch Logic ครบ
 [Spec]
@@ -333,8 +337,11 @@ API: https://wttr.in/{city}?format=j1
   (เช่น Sunny = แดดจ้า, Cloudy = มีเมฆ, Rain = ฝนตก)
 - ถ้าหาเมืองไม่เจอให้แสดง Error "ไม่พบเมืองนี้"
 [Constraint] ใช้ async/await + try/catch เท่านั้น
+```
 
-=== Iteration 3: UI + Styling ===
+**Iteration 3: UI + Styling**
+
+```prompt claude
 [Context] ต่อจาก Logic ที่มีอยู่
 [Task] เพิ่ม UI ที่สมบูรณ์
 [Spec]
@@ -344,8 +351,11 @@ API: https://wttr.in/{city}?format=j1
 - Error Message มีปุ่ม Retry
 - Responsive ดีทั้ง Mobile และ Desktop
 [Constraint] CSS Module หรือ Inline Style เท่านั้น
+```
 
-=== Iteration 4: Search History ===
+**Iteration 4: Search History**
+
+```prompt claude
 [Context] ต่อจาก UI ที่มีอยู่
 [Task] เพิ่ม Search History
 [Spec]
@@ -360,7 +370,7 @@ API: https://wttr.in/{city}?format=j1
 
 **ขั้นตอน Commit:**
 
-```
+```git
 git add .
 git commit -m "feat: weather app with api fetch and search history"
 git push

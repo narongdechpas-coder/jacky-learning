@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — งบการตลาด 2026</title>
+<style>
+  /* ===== Design Spec ของ DRIVANA (สัปดาห์ที่ 2) ===== */
+  :root{
+    --bg:#F5F6F8; --ink:#1B1F24; --ink2:#5F6773; --data:#C9CED6; --accent:#E8622C;
+    --good:#1F9D6B; --bad:#D64545; --line:#E3E6EB;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --dur:.4s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#111418}
+  body{font-family:var(--body);color:var(--ink)}
+
+  /* ===== เวที 1920×1080 ที่ย่อขยายตามจอ (สัปดาห์ที่ 4) ===== */
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s ease}
+  .slide.on{opacity:1;visibility:visible}
+
+  .q{position:absolute;left:120px;top:96px;font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .h{position:absolute;left:120px;top:144px;width:1680px;font:700 62px/1.25 var(--head)}
+  .src{position:absolute;left:120px;bottom:96px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .pg{position:absolute;right:120px;bottom:96px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .content{position:absolute;left:120px;top:340px;width:1680px;height:600px}
+  .acc{color:var(--accent)}
+  .t{font:400 30px/1.5 var(--body)}
+  .lbl{font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .side{position:absolute;left:1184px;top:40px;width:496px}
+  .side .t{margin-top:24px}
+  .t b{white-space:nowrap}
+
+  /* ปก */
+  .cover-art{position:absolute;right:0;top:0;width:1100px;height:1080px}
+  .cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 42%,rgba(245,246,248,0) 70%)}
+  .cover-k{position:absolute;left:120px;top:300px;font:600 30px/1.4 var(--body);color:var(--accent)}
+  .cover-h{position:absolute;left:120px;top:350px;width:900px;font:700 76px/1.25 var(--head)}
+  .cover-s{position:absolute;left:120px;top:620px;width:820px;font:400 30px/1.5 var(--body);color:var(--ink2)}
+  .art-note{position:absolute;right:40px;bottom:36px;font:400 18px/1.4 var(--body);color:var(--ink2);background:rgba(255,255,255,.85);padding:6px 12px;border-radius:6px}
+
+  /* กล่องสิ่งที่ขอ */
+  .ask{display:flex;gap:32px}
+  .box{flex:1;background:#fff;border-radius:16px;padding:40px;border-top:8px solid var(--data)}
+  .box.main{border-top-color:var(--accent)}
+  .box > b{display:block;font:700 34px/1.4 var(--head);margin-bottom:12px}
+
+  /* แท่งแนวนอน */
+  .hb{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+  .hb .n{width:290px;font:400 28px/1.3 var(--body)}
+  .hb .track{flex:1;height:60px}
+  .hb .fill{display:block;height:100%;background:var(--data);border-radius:0 6px 6px 0}
+  .hb .v{width:150px;font:600 32px/1 var(--body)}
+  .hb.on .fill{background:var(--accent)}
+  .hb.on .v,.hb.on .n{color:var(--accent);font-weight:700}
+  .two{display:flex;gap:32px}
+  .two .col{flex:1}
+  .two h3{font:600 32px/1.4 var(--head);margin-bottom:28px}
+  .two .hb .n{width:250px}
+  .two .hb .v{width:90px;text-align:right}
+
+  /* ตัวเลขใหญ่ */
+  .big{position:absolute;left:0;top:10px;width:832px;font:700 190px/1 var(--head);color:var(--accent);letter-spacing:-2px}
+  .big small{font-size:64px;letter-spacing:0;margin-left:12px}
+  .bigdesc{position:absolute;left:0;top:250px;width:832px;font:400 32px/1.5 var(--body)}
+  .mini{position:absolute;left:928px;top:20px;width:740px;border-collapse:collapse;font:400 28px/1.4 var(--body)}
+  .mini th{font-weight:600;text-align:right;color:var(--ink2);padding:12px 0;border-bottom:2px solid var(--ink)}
+  .mini th:first-child,.mini td:first-child{text-align:left}
+  .mini td{text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}
+  .mini tr.sum td{font-weight:700;border-bottom:0}
+
+  /* เงื่อนไข และขั้นตอน */
+  .cond{display:flex;gap:32px;align-items:flex-start}
+  .cond .box{border-top-width:8px}
+  .cond .box.go{border-top-color:var(--good)}
+  .cond .box.stop{border-top-color:var(--bad)}
+  .steps{display:flex;gap:32px;align-items:flex-start}
+  .step{flex:1;background:#fff;border-radius:16px;padding:36px;min-height:300px}
+  .step .no{font:700 28px/1 var(--head);color:var(--ink2);margin-bottom:20px}
+  .step > b{display:block;font:700 34px/1.35 var(--head);margin-bottom:12px}
+  .step.on{outline:4px solid var(--accent)}
+  .step.on .no{color:var(--accent)}
+
+  /* ===== Motion (สัปดาห์ที่ 5) =====
+     1) ปรากฏตามลำดับ: ชิ้นที่มี data-step จะโผล่เมื่อกดถัดไป
+     2) โชว์การเปลี่ยน: แท่ง .grow ยืดจาก 0 ไปค่าจริง
+     ทุกอย่างสั้น 0.25–0.4 วินาที ไม่เด้ง ไม่หมุน */
+  [data-step]{opacity:0;transform:translateY(16px);transition:opacity var(--dur) ease-out,transform var(--dur) ease-out}
+  [data-step].shown{opacity:1;transform:none}
+  .grow{transform:scaleX(0);transform-origin:left center;transition:transform var(--dur) ease-out}
+  svg .grow{transform:scaleY(0);transform-box:fill-box}
+  svg .grow.up{transform-origin:center bottom}
+  svg .grow.down{transform-origin:center top}
+  .slide.on .grow:not([data-step]),.grow.shown{transform:none}
+  .slide.on [data-step]:not(.shown) .grow{transform:scaleX(0)}
+  .hb.hl .fill{transition:background-color var(--dur) ease-out}
+  .slide.hl-on .hb.hl .fill{background:var(--accent)}
+  .slide.hl-on .hb.hl .v,.slide.hl-on .hb.hl .n{color:var(--accent);font-weight:700}
+  .hb.hl .v,.hb.hl .n{transition:color var(--dur) ease-out}
+  body.nomotion *{transition:none!important}
+
+  /* ===== แถบควบคุม (อยู่นอกเวที ไม่ติดไปตอนพิมพ์) ===== */
+  #ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;font:500 14px/1 var(--body);color:#E9ECF0;opacity:.35;transition:opacity .2s}
+  #ui:hover,#ui:focus-within{opacity:1}
+  #ui button{font:600 14px/1 var(--body);min-width:44px;min-height:44px;padding:9px 12px;border-radius:8px;border:0;background:#2A2F36;color:#fff;cursor:pointer}
+  #ui button[aria-pressed="true"]{background:var(--accent)}
+  #ui #count{min-width:64px;text-align:center}
+  #help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:var(--ink);padding:24px 28px;border-radius:12px;font:400 16px/1.7 var(--body);box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;max-width:92vw}
+  #help.open{display:block}
+  #help b{font-family:var(--head)}
+  #help kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1px solid #C9CED6;border-bottom-width:2px;border-radius:5px;font:600 14px/1.6 var(--body);text-align:center}
+  @media print{
+    html,body{overflow:visible;background:#fff}
+    #ui,#help{display:none!important}
+    #stage{position:static;transform:none!important;width:1920px;height:auto;background:none}
+    .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;page-break-after:always;background:var(--bg)}
+    [data-step]{opacity:1;transform:none}
+    .grow,svg .grow,.slide [data-step]:not(.shown) .grow{transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- ปก: ภาพประกอบอยู่ขวา เว้นซ้ายไว้ให้หัวเรื่อง (สัปดาห์ที่ 6) -->
+  <section class="slide" data-name="ปก">
+    <!-- ภาพนี้เป็น SVG ที่วาดแทนภาพจริง ใน Workshop B ให้เปลี่ยนเป็นภาพจากเครื่องมือสร้างภาพ -->
+    <svg class="cover-art" viewBox="0 0 1100 1080" aria-hidden="true">
+      <rect width="1100" height="1080" fill="#E9ECF0"/>
+      <circle cx="820" cy="330" r="170" fill="#F3C9B4"/>
+      <path d="M0 760 C260 700 520 690 1100 720 V1080 H0Z" fill="#D9DDE3"/>
+      <path d="M180 1080 C420 900 620 820 1100 790 V860 C700 880 520 960 360 1080Z" fill="#C9CED6"/>
+      <path d="M470 1080 C620 960 800 900 1100 880" stroke="#F5F6F8" stroke-width="10" stroke-dasharray="40 34" fill="none"/>
+      <g transform="translate(560 640)">
+        <rect x="0" y="40" width="380" height="90" rx="40" fill="#1B1F24"/>
+        <path d="M70 40 C110 -10 260 -12 310 40Z" fill="#1B1F24"/>
+        <path d="M110 36 C140 6 240 6 270 36Z" fill="#9AA3AE"/>
+        <circle cx="90" cy="132" r="34" fill="#5F6773"/><circle cx="90" cy="132" r="14" fill="#E9ECF0"/>
+        <circle cx="290" cy="132" r="34" fill="#5F6773"/><circle cx="290" cy="132" r="14" fill="#E9ECF0"/>
+        <rect x="346" y="64" width="26" height="14" rx="7" fill="#E8622C"/>
+      </g>
+      <g transform="translate(250 690) scale(.72)" opacity=".8">
+        <rect x="0" y="40" width="380" height="90" rx="40" fill="#5F6773"/>
+        <path d="M70 40 C110 -10 260 -12 310 40Z" fill="#5F6773"/>
+        <circle cx="90" cy="132" r="34" fill="#1B1F24"/><circle cx="290" cy="132" r="34" fill="#1B1F24"/>
+      </g>
+    </svg>
+    <div class="cover-shade"></div>
+    <p class="cover-k">งบการตลาดปี 2026 · เสนอกรรมการผู้จัดการ</p>
+    <h1 class="cover-h">ย้ายงบไปหาลูกค้า<br>ที่ทำกำไรให้เรามากที่สุด</h1>
+    <p class="cover-s">ฝ่ายวางแผน DRIVANA · ตัวเลขทั้งหมดเป็นข้อมูลสมมติ ใช้เพื่อการเรียนเท่านั้น</p>
+    <p class="art-note">ภาพวาดแทนภาพจริง เปลี่ยนเป็นภาพของคุณใน Workshop B</p>
+  </section>
+
+  <!-- 1 สิ่งที่ขอ -->
+  <section class="slide" data-name="1">
+    <p class="q">เราขออะไร</p>
+    <h2 class="h">ขอย้ายงบการตลาด <span class="acc">2.4 ล้าน</span><br>ไปลูกค้าครอบครัวและองค์กร ทดลอง 1 ไตรมาส</h2>
+    <div class="content ask">
+      <div class="box main"><b>1. อนุมัติย้ายงบ</b><p class="t">ลดงบ EV และรถคันแรก ฝั่งละ 1.2 ล้าน ไปเพิ่มลูกค้าครอบครัว 1.6 ล้าน และองค์กร 0.8 ล้าน</p></div>
+      <div class="box"><b>2. ทดลอง 1 ไตรมาส</b><p class="t">งบรวมเท่าเดิม 12 ล้านบาทต่อปี ไม่ขอเงินเพิ่ม</p></div>
+      <div class="box"><b>3. ทบทวนหลังไตรมาส 1</b><p class="t">ถ้ากำไรขั้นต้นไม่เพิ่มตามเกณฑ์ กลับไปใช้งบเดิม</p></div>
+    </div>
+    <p class="src">ที่มา: ระบบขายและงบการตลาด DRIVANA ปี 2025 (ข้อมูลสมมติ)</p><p class="pg">1</p>
+  </section>
+
+  <!-- 2 กราฟ + ข้อสรุป · แท่งสีเทาโผล่ก่อน กดอีกครั้งแท่ง EV ถึงโผล่ -->
+  <section class="slide" data-name="2">
+    <p class="q">ปีนี้ขายดีขึ้นไหม</p>
+    <h2 class="h">ขายได้ 2,320 คัน เพิ่ม 11.5%<br>และยอดที่เพิ่ม 240 คันมาจาก EV ทั้งหมด</h2>
+    <div class="content">
+      <svg viewBox="0 0 1120 600" width="1120" height="600" role="img" aria-label="ยอดขายที่เปลี่ยนจากปี 2024: รถคันแรก ลบ 60 คัน ครอบครัว บวก 40 EV บวก 240 องค์กร บวก 20">
+        <line x1="0" y1="400" x2="1120" y2="400" stroke="#1B1F24" stroke-width="2"/>
+        <rect class="grow down" x="40" y="400" width="200" height="75" fill="#C9CED6"/>
+        <rect class="grow up" x="320" y="350" width="200" height="50" fill="#C9CED6"/>
+        <rect class="grow up" x="880" y="375" width="200" height="25" fill="#C9CED6"/>
+        <rect class="grow up" data-step="1" x="600" y="100" width="200" height="300" fill="#E8622C"/>
+        <g font-family="Sarabun, 'Noto Sans Thai', sans-serif" font-size="32" font-weight="600" text-anchor="middle" fill="#1B1F24">
+          <text x="140" y="515">−60</text><text x="420" y="335">+40</text><text x="980" y="360">+20</text>
+        </g>
+        <text data-step="1" x="700" y="80" font-family="Sarabun, 'Noto Sans Thai', sans-serif" font-size="40" font-weight="700" fill="#E8622C" text-anchor="middle">+240</text>
+        <g font-family="Sarabun, 'Noto Sans Thai', sans-serif" font-size="28" fill="#5F6773" text-anchor="middle">
+          <text x="140" y="580">ซื้อรถคันแรก</text><text x="420" y="450">ครอบครัวเปลี่ยนรถ</text>
+          <text x="700" y="450" fill="#E8622C" font-weight="700">ย้ายมาใช้ EV</text><text x="980" y="450">องค์กร / SME</text>
+        </g>
+      </svg>
+      <div class="side">
+        <p class="lbl">ยอดขายที่เปลี่ยนจากปี 2024 (คัน)</p>
+        <p class="t">อีก 3 segment รวมกันเท่าเดิม<br>รถคันแรกลด 60 คัน</p>
+        <p class="t" data-step="1">EV เพิ่ม <b class="acc">240 คัน</b><br>เท่ากับยอดที่เพิ่มทั้งหมด</p>
+      </div>
+    </div>
+    <p class="src">ที่มา: ระบบขาย DRIVANA ปี 2024–2025 (ข้อมูลสมมติ)</p><p class="pg">2</p>
+  </section>
+
+  <!-- 3 เทียบสองฝั่ง · ฝั่งขวาโผล่เมื่อกด -->
+  <section class="slide" data-name="3">
+    <p class="q">แล้วกำไรมาจากไหน</p>
+    <h2 class="h">ลูกค้าครอบครัวมีแค่ 34% ของยอดคัน<br>แต่ทำกำไรขั้นต้นเกือบครึ่ง (49%)</h2>
+    <div class="content two">
+      <div class="col">
+        <h3>สัดส่วนยอดคัน</h3>
+        <div class="hb"><span class="n">ซื้อรถคันแรก</span><span class="track"><span class="fill grow" style="width:48.2%"></span></span><span class="v">24%</span></div>
+        <div class="hb on"><span class="n">ครอบครัวเปลี่ยนรถ</span><span class="track"><span class="fill grow" style="width:69%"></span></span><span class="v">34%</span></div>
+        <div class="hb"><span class="n">ย้ายมาใช้ EV</span><span class="track"><span class="fill grow" style="width:55.2%"></span></span><span class="v">28%</span></div>
+        <div class="hb"><span class="n">องค์กร / SME</span><span class="track"><span class="fill grow" style="width:27.6%"></span></span><span class="v">14%</span></div>
+      </div>
+      <div class="col" data-step="1">
+        <h3>สัดส่วนกำไรขั้นต้น</h3>
+        <div class="hb"><span class="n">ซื้อรถคันแรก</span><span class="track"><span class="fill" style="width:39.8%"></span></span><span class="v">20%</span></div>
+        <div class="hb on"><span class="n">ครอบครัวเปลี่ยนรถ</span><span class="track"><span class="fill" style="width:98.2%"></span></span><span class="v">49%</span></div>
+        <div class="hb"><span class="n">ย้ายมาใช้ EV</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="v">16%</span></div>
+        <div class="hb"><span class="n">องค์กร / SME</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="v">16%</span></div>
+      </div>
+    </div>
+    <p class="src">ที่มา: ระบบขาย DRIVANA ปี 2025 (ข้อมูลสมมติ) · ปัดเศษ ผลรวมอาจไม่ครบ 100%</p><p class="pg">3</p>
+  </section>
+
+  <!-- 4 อันดับ · แท่งเทาทั้งหมดก่อน กดแล้ว EV เปลี่ยนเป็นสีเน้น -->
+  <section class="slide" data-name="4" data-hl="1">
+    <p class="q">งบการตลาดคุ้มไหม</p>
+    <h2 class="h">EV ใช้งบ 40% แต่ทำกำไรขั้นต้นแค่ 15.5%<br>ได้ 2 บาทต่องบ 1 บาท</h2>
+    <div class="content">
+      <div style="position:absolute;left:0;top:0;width:1120px">
+        <p class="lbl" style="margin-bottom:28px">กำไรขั้นต้นต่องบการตลาด 1 บาท ปี 2025 (เท่า)</p>
+        <div class="hb"><span class="n">ครอบครัวเปลี่ยนรถ</span><span class="track"><span class="fill grow" style="width:100%"></span></span><span class="v">12.7 เท่า</span></div>
+        <div class="hb"><span class="n">องค์กร / SME</span><span class="track"><span class="fill grow" style="width:63%"></span></span><span class="v">8.0 เท่า</span></div>
+        <div class="hb"><span class="n">ซื้อรถคันแรก</span><span class="track"><span class="fill grow" style="width:26.8%"></span></span><span class="v">3.4 เท่า</span></div>
+        <div class="hb hl"><span class="n">ย้ายมาใช้ EV</span><span class="track"><span class="fill grow" style="width:15.7%"></span></span><span class="v">2.0 เท่า</span></div>
+      </div>
+      <div class="side">
+        <p class="t" data-step="1">EV ได้น้อยที่สุด<br>แม้ใช้งบมากที่สุด <b class="acc">4.8 ล้าน</b></p>
+        <p class="t" data-step="1">ครอบครัวได้มากกว่า EV ราว 6 เท่า</p>
+      </div>
+    </div>
+    <p class="src">ที่มา: คำนวณจากระบบขายและงบการตลาด DRIVANA ปี 2025 (ข้อมูลสมมติ)</p><p class="pg">4</p>
+  </section>
+
+  <!-- 5 ตัวเลขใหญ่ · ตารางโผล่เมื่อกด -->
+  <section class="slide" data-name="5">
+    <p class="q">ย้ายงบแล้วได้อะไร</p>
+    <h2 class="h">ยอดขายลดแค่ 12 คัน<br>แต่กำไรขั้นต้นเพิ่มราว 2 ล้านบาทต่อปี</h2>
+    <div class="content">
+      <p class="big">+1.98<small>ล้านบาท</small></p>
+      <p class="bigdesc">กำไรขั้นต้นที่เพิ่มต่อปี ถ้าผลโฆษณาเป็นไปตามผลทดลอง</p>
+      <table class="mini" data-step="1">
+        <thead><tr><th>Segment</th><th>งบที่ย้าย</th><th>คัน</th><th>กำไรขั้นต้น</th></tr></thead>
+        <tbody>
+          <tr><td>ซื้อรถคันแรก</td><td>−1.2 ล้าน</td><td>−84</td><td>−1.85 ล้าน</td></tr>
+          <tr><td>ครอบครัวเปลี่ยนรถ</td><td>+1.6 ล้าน</td><td>+96</td><td>+3.65 ล้าน</td></tr>
+          <tr><td>ย้ายมาใช้ EV</td><td>−1.2 ล้าน</td><td>−60</td><td>−0.90 ล้าน</td></tr>
+          <tr><td>องค์กร / SME</td><td>+0.8 ล้าน</td><td>+36</td><td>+1.08 ล้าน</td></tr>
+          <tr class="sum"><td>รวม</td><td>0</td><td>−12</td><td class="acc">+1.98 ล้าน</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">ประมาณการ: ผลทดลองโฆษณาไตรมาส 4 ปี 2025 และกำไรขั้นต้นต่อคันปี 2025 ของ DRIVANA (ข้อมูลสมมติ)</p><p class="pg">5</p>
+  </section>
+
+  <!-- 6 เทียบ · แท่ง EV ก่อน กดแล้วแท่งครอบครัวโผล่ -->
+  <section class="slide" data-name="6">
+    <p class="q">ทำไมไม่เพิ่มงบ EV ตามที่ฝ่ายขายเสนอ</p>
+    <h2 class="h">งบ EV ที่เพิ่ม 1 ล้าน ได้กำไรขั้นต้นราว 0.75 ล้าน<br>น้อยกว่าลูกค้าครอบครัว 3 เท่า</h2>
+    <div class="content">
+      <div style="position:absolute;left:0;top:0;width:1120px">
+        <p class="lbl" style="margin-bottom:28px">กำไรขั้นต้นที่ได้ ถ้าเพิ่มงบ 1 ล้านบาท (ล้านบาทต่อปี)</p>
+        <div class="hb on"><span class="n">ย้ายมาใช้ EV</span><span class="track"><span class="fill grow" style="width:32.9%"></span></span><span class="v">0.75</span></div>
+        <div class="hb" data-step="1"><span class="n">ครอบครัวเปลี่ยนรถ</span><span class="track"><span class="fill grow" style="width:100%"></span></span><span class="v">2.28</span></div>
+      </div>
+      <div class="side">
+        <p class="t">EV: 50 คัน × 15,000 บาท</p>
+        <p class="t" data-step="1">ครอบครัว: 60 คัน × 38,000 บาท</p>
+      </div>
+    </div>
+    <p class="src">ประมาณการ: ผลทดลองโฆษณาไตรมาส 4 ปี 2025 ของ DRIVANA (ข้อมูลสมมติ)</p><p class="pg">6</p>
+  </section>
+
+  <!-- 7 ความเสี่ยง · เงื่อนไขสองทาง -->
+  <section class="slide" data-name="7">
+    <p class="q">ถ้าผิดจะเป็นยังไง</p>
+    <h2 class="h">ผลทดลองมาจากไตรมาสเดียว จึงขอทดลอง 1 ไตรมาสก่อน<br>ถ้ากำไรไม่ถึงเกณฑ์ กลับไปใช้งบเดิม</h2>
+    <div class="content cond">
+      <div class="box"><b>เกณฑ์ทบทวนเดือนเมษายน</b><p class="t">กำไรขั้นต้นไตรมาส 1<br>เพิ่มอย่างน้อย <b class="acc">0.25 ล้าน</b><br>หรือครึ่งหนึ่งของที่คาดต่อไตรมาส</p></div>
+      <div class="box go" data-step="1"><b>ถึงเกณฑ์</b><p class="t">ใช้การแบ่งงบใหม่ต่ออีก 3 ไตรมาส</p></div>
+      <div class="box stop" data-step="1"><b>ไม่ถึงเกณฑ์</b><p class="t">กลับไปใช้งบเดิมตั้งแต่ไตรมาส 2 เสียโอกาสไม่เกิน 1 ไตรมาส</p></div>
+    </div>
+    <p class="src">ที่มา: แผนงานฝ่ายการตลาด DRIVANA (ข้อมูลสมมติ) · ที่คาดต่อไตรมาส = 1.98 ล้าน ÷ 4 ≈ 0.5 ล้าน</p><p class="pg">7</p>
+  </section>
+
+  <!-- 8 ขั้นตอน · กล่องโผล่ทีละกล่อง -->
+  <section class="slide" data-name="8">
+    <p class="q">ต้องทำอะไรต่อ</p>
+    <h2 class="h">เริ่มไตรมาส 1 รายงานผลทุกเดือน และขอมติวันนี้</h2>
+    <div class="content steps">
+      <div class="step on"><p class="no">วันนี้</p><b class="acc">ขอมติวันนี้</b><p class="t">อนุมัติย้ายงบ 2.4 ล้าน ทดลอง 1 ไตรมาส</p></div>
+      <div class="step" data-step="1"><p class="no">ม.ค.</p><b>เริ่มใช้งบใหม่</b><p class="t">ปรับแผนโฆษณาทั้ง 4 segment</p></div>
+      <div class="step" data-step="2"><p class="no">ม.ค.–มี.ค.</p><b>รายงานทุกเดือน</b><p class="t">ยอดคันและกำไรขั้นต้นแยก segment</p></div>
+      <div class="step" data-step="3"><p class="no">เม.ย.</p><b>ทบทวนผล</b><p class="t">ถึงเกณฑ์ใช้ต่อ ไม่ถึงกลับไปใช้งบเดิม</p></div>
+    </div>
+    <p class="src">ที่มา: แผนงานฝ่ายการตลาด DRIVANA (ข้อมูลสมมติ)</p><p class="pg">8</p>
+  </section>
+
+</div>
+
+<div id="ui">
+  <button id="prev" type="button" aria-label="หน้าก่อน">←</button>
+  <span id="count" aria-live="polite"></span>
+  <button id="next" type="button" aria-label="ถัดไป">→</button>
+  <button id="motion" type="button" aria-pressed="true">Motion</button>
+  <button id="helpBtn" type="button">?</button>
+</div>
+
+<div id="help" role="dialog" aria-label="วิธีใช้">
+  <b>วิธีใช้ deck นี้</b><br>
+  <kbd>→</kbd> <kbd>Space</kbd> ถัดไป (ถ้าหน้านั้นมีชิ้นที่ยังไม่โผล่ จะโผล่ก่อน แล้วค่อยไปหน้าถัดไป)<br>
+  <kbd>←</kbd> ย้อนกลับ · <kbd>Home</kbd> <kbd>End</kbd> หน้าแรก / หน้าสุดท้าย<br>
+  <kbd>F</kbd> เต็มจอ · <kbd>M</kbd> เปิดปิด Motion · <kbd>?</kbd> เปิดปิดหน้านี้<br>
+  ใส่ <b>#3</b> ท้ายลิงก์เพื่อเปิดที่หน้า 3 · สั่งพิมพ์ได้ทุกหน้าในครั้งเดียว<br>
+  ตัวเลขทั้งหมดเป็นข้อมูลสมมติ
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var cur = 0, step = 0;
+
+  // ---- ย่อขยายเวที 1920×1080 ให้พอดีจอ และจัดกลาง ----
+  function fit(){
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    var x = (innerWidth - 1920 * s) / 2, y = (innerHeight - 1080 * s) / 2;
+    stage.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')';
+  }
+
+  function maxStep(i){
+    var m = 0;
+    slides[i].querySelectorAll('[data-step]').forEach(function(el){ m = Math.max(m, +el.dataset.step); });
+    if (slides[i].dataset.hl) m = Math.max(m, +slides[i].dataset.hl);
+    return m;
+  }
+
+  function show(){
+    slides.forEach(function(sl, i){ sl.classList.toggle('on', i === cur); });
+    var sl = slides[cur];
+    sl.querySelectorAll('[data-step]').forEach(function(el){ el.classList.toggle('shown', +el.dataset.step <= step); });
+    if (sl.dataset.hl) sl.classList.toggle('hl-on', step >= +sl.dataset.hl);
+    document.getElementById('count').textContent = (sl.dataset.name === 'ปก' ? 'ปก' : sl.dataset.name + ' / 8');
+    history.replaceState(null, '', '#' + cur);
+  }
+
+  function next(){
+    if (step < maxStep(cur)) step++;
+    else if (cur < slides.length - 1){ cur++; step = 0; }
+    show();
+  }
+  function prev(){
+    if (step > 0) step--;
+    else if (cur > 0){ cur--; step = maxStep(cur); }
+    show();
+  }
+  function go(i){ cur = Math.max(0, Math.min(slides.length - 1, i)); step = 0; show(); }
+
+  function setMotion(on){
+    document.body.classList.toggle('nomotion', !on);
+    document.getElementById('motion').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  // ถ้าเครื่องผู้ชมตั้งให้ลดการเคลื่อนไหว ปิด Motion ตั้งแต่แรก
+  setMotion(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter'){ e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp'){ e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'f' || k === 'F'){
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    }
+    else if (k === 'm' || k === 'M') setMotion(document.body.classList.contains('nomotion'));
+    else if (k === '?') document.getElementById('help').classList.toggle('open');
+    else if (k === 'Escape') document.getElementById('help').classList.remove('open');
+  });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('motion').onclick = function(){ setMotion(document.body.classList.contains('nomotion')); };
+  document.getElementById('helpBtn').onclick = function(){ document.getElementById('help').classList.toggle('open'); };
+
+  // ปัดหน้าจอบนมือถือ
+  var sx = null;
+  addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  addEventListener('touchend', function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40){ dx < 0 ? next() : prev(); }
+  });
+
+  // ก่อนพิมพ์ ให้ทุกชิ้นโผล่ครบ
+  addEventListener('beforeprint', function(){ document.querySelectorAll('[data-step]').forEach(function(el){ el.classList.add('shown'); }); slides.forEach(function(s){ s.classList.add('hl-on'); }); });
+  addEventListener('afterprint', show);
+
+  addEventListener('hashchange', function(){ var n = parseInt(location.hash.slice(1), 10); if (!isNaN(n) && n !== cur) go(n); });
+  addEventListener('resize', fit);
+  fit();
+  var h = parseInt(location.hash.slice(1), 10);
+  if (!isNaN(h)) cur = Math.max(0, Math.min(slides.length - 1, h));
+  show();
+})();
+</script>
+</body>
+</html>

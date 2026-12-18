@@ -108,7 +108,7 @@ File → Share → Publish to web → Embed
 
 **Prompt — เตรียม Presentation Checklist ก่อนนำเสนอ**
 
-```
+```prompt claude
 [Context] ฉันต้องนำเสนอสไลด์นี้ [พรุ่งนี้/ในอีก X ชั่วโมง]
 [Task] สร้าง Checklist สำหรับตรวจสอบก่อนนำเสนอ
 [Spec]

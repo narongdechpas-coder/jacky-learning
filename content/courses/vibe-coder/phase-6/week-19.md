@@ -15,7 +15,7 @@ hours: 3
 
 เปิด Claude Chat ใหม่แล้วพิมพ์:
 
-```
+```prompt claude
 ฉันกำลังสร้าง E-commerce App ด้วย React + Supabase
 Stack: React, Vite, Tailwind CSS, Supabase
 Color Palette: Primary #6366F1, Secondary #10B981
@@ -114,7 +114,7 @@ src/
 
 **Pattern 1: Role Assignment (กำหนดบทบาท)**
 
-```
+```prompt claude
 ตลอด Session นี้ คุณคือ Senior Frontend Engineer
 ที่เชี่ยวชาญ React + TypeScript มา 5 ปี
 เมื่อเขียนโค้ดให้:
@@ -126,7 +126,7 @@ src/
 
 **Pattern 2: Output Format (กำหนดรูปแบบ Output)**
 
-```
+```prompt claude
 เมื่อสร้างโค้ด ให้แสดงในรูปแบบนี้เสมอ:
 
 📁 FILES TO CREATE/MODIFY:
@@ -144,7 +144,7 @@ src/
 
 **Pattern 3: Incremental Building (สร้างต่อยอด)**
 
-```
+```prompt claude
 เราจะสร้าง [App] ทีละขั้น
 แต่ละขั้นจะมีเลขกำกับ เช่น Step 1, Step 2
 
@@ -157,7 +157,7 @@ src/
 
 **Pattern 4: Review Mode (ตรวจโค้ด)**
 
-```
+```prompt claude
 ตลอด Session นี้ ก่อนตอบทุกครั้ง
 ให้ตรวจสอบ Output ก่อนส่งโดยถามตัวเองว่า:
 1. โค้ดนี้ Build ผ่านไหม?
@@ -222,7 +222,7 @@ src/
 
 **Prompt 1 — Context Template สำหรับโปรเจกต์ Final**
 
-```
+```prompt claude
 [Task] ช่วยสร้าง Context Template สำหรับโปรเจกต์ของฉัน
 [Spec]
 App ที่จะสร้าง: [อธิบาย App สั้นๆ]
@@ -241,7 +241,7 @@ Coding Style: [TypeScript / JavaScript]
 
 **Prompt 2 — Review Session ที่ยาวเกินไป**
 
-```
+```prompt claude
 [Context] Session นี้ยาวมากแล้ว
 [Task] ช่วยสรุป Context และโค้ดที่สร้างไปทั้งหมด
 [Spec]
@@ -267,8 +267,9 @@ Coding Style: [TypeScript / JavaScript]
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Step 1: เลือกและออกแบบ Final Project ===
+**Step 1: เลือกและออกแบบ Final Project**
+
+```prompt claude
 [Context] ฉันกำลังจะเริ่ม Final Project ของ Vibe Coder Course
 [Task] ช่วยออกแบบ Project ที่เหมาะกับระดับความสามารถฉัน
 [Spec]
@@ -283,8 +284,11 @@ Skills ที่มี: React, Supabase/Firebase, API, Responsive Design
 3. Out of scope (ไม่ทำ)
 4. Tech Stack ที่แนะนำและเหตุผล
 5. ประมาณเวลาแต่ละ Feature
+```
 
-=== Step 2: สร้าง Context Template ===
+**Step 2: สร้าง Context Template**
+
+```prompt claude
 [Context] ต่อจาก Project ที่ออกแบบไว้
 [Task] สร้าง Context Template ที่ครบสมบูรณ์
 [Spec]
@@ -296,8 +300,11 @@ Skills ที่มี: React, Supabase/Firebase, API, Responsive Design
 - CODING CONVENTIONS
 - CONSTRAINTS
 [Constraint] Template ต้องใช้ได้จริง Copy วางแล้วใช้ได้เลย
+```
 
-=== Step 3: ทดสอบ Context ===
+**Step 3: ทดสอบ Context**
+
+```prompt claude
 [Context] ใช้ Template ที่สร้าง วาง Context เต็มๆ
 [Task] ทดสอบโดยสั่ง Claude สร้าง Feature แรก
 [Spec] สร้าง [Feature เล็กๆ ของ Final Project]

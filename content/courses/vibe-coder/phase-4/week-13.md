@@ -59,7 +59,7 @@ my-project/
 
 **ตัวอย่าง Serverless Function — ซ่อน API Key:**
 
-```
+```code api/weather.js
 // api/weather.js
 export default async function handler(req, res) {
   // ดึง Query Parameter จาก Request
@@ -98,7 +98,7 @@ export default async function handler(req, res) {
 
 **เรียกจาก Frontend:**
 
-```
+```code JavaScript
 // ❌ อย่าเรียก External API โดยตรง (Key โชว์)
 const res = await fetch(
   `https://api.openweather.org/...&appid=${API_KEY}`
@@ -166,7 +166,7 @@ WEATHER_API_KEY=abc123   # Server-side เท่านั้น
 
 **2\. CORS — ควบคุมใครเรียก API เราได้:**
 
-```
+```code api/weather.js
 // api/weather.js
 export default async function handler(req, res) {
   // อนุญาตเฉพาะ Domain ของเรา
@@ -193,7 +193,7 @@ export default async function handler(req, res) {
 
 **3\. Rate Limiting — ป้องกัน Abuse:**
 
-```
+```code JavaScript
 // ใช้ Vercel KV หรือ Upstash Redis สำหรับ Rate Limit
 // สำหรับมือใหม่ ใช้วิธีง่ายๆ ก่อน:
 // ตรวจว่า Request มาจาก Header ที่ถูกต้อง
@@ -249,7 +249,7 @@ export default async function handler(req, res) {
 
 **Prompt 1 — สร้าง Serverless Function**
 
-```
+```prompt claude
 [Context] ฉันมี React App บน Vercel ต้องการซ่อน API Key
 [Task] สร้าง Serverless Function สำหรับ [ชื่อ API ที่ใช้]
 [Spec]
@@ -267,7 +267,7 @@ Output ที่ส่งกลับ: [Structure ของ Response]
 
 **Prompt 2 — ตรวจสอบความปลอดภัยก่อน Deploy**
 
-```
+```prompt claude
 [Context] App ใกล้พร้อม Deploy แล้ว
 [Task] ช่วย Security Checklist ก่อน Go Live
 [Spec] App ที่สร้าง: [อธิบาย App สั้นๆ]
@@ -285,7 +285,7 @@ Output ที่ส่งกลับ: [Structure ของ Response]
 
 **Prompt ฉุกเฉิน — Deploy แล้วพัง**
 
-```
+```prompt claude
 [Context] Deploy ขึ้น Vercel แล้ว App พัง
 [Task] ช่วย Debug Build Error
 [Spec]
@@ -325,8 +325,9 @@ Error จาก Vercel Build Log:
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Prompt 1: Serverless Function ===
+**Prompt 1: Serverless Function**
+
+```prompt claude
 [Context] Weather App ที่มีอยู่เรียก API โดยตรงจาก Frontend
 [Task] ย้ายการเรียก API ไปไว้ใน Serverless Function
 [Spec]
@@ -340,8 +341,11 @@ Error จาก Vercel Build Log:
 
 Frontend: เปลี่ยนจากเรียก API โดยตรง → เรียก /api/weather?city=...
 [Constraint] API Key ต้องไม่โชว์ในโค้ด Frontend เลย
+```
 
-=== Prompt 2: Environment Variables Setup ===
+**Prompt 2: Environment Variables Setup**
+
+```prompt claude
 [Context] ต่อจาก Serverless Function
 [Task] สร้าง .env.example และ README สำหรับ Setup
 [Spec]
@@ -354,8 +358,11 @@ README.md Section "Setup":
 - วิธีสร้างไฟล์ .env จาก .env.example
 - วิธี Deploy ขึ้น Vercel พร้อมตั้ง Environment Variables
 [Constraint] README ต้องอ่านแล้วทำตามได้โดยไม่ต้องถามใคร
+```
 
-=== Prompt 3: Pre-deploy Checklist ===
+**Prompt 3: Pre-deploy Checklist**
+
+```prompt claude
 [Context] App ใกล้พร้อม Deploy แล้ว
 [Task] ตรวจสอบ Security และ Production Readiness
 [Spec]
@@ -372,7 +379,7 @@ README.md Section "Setup":
 
 **ขั้นตอน Deploy:**
 
-```
+```git
 # 1. Commit และ Push ขึ้น GitHub
 git add .
 git commit -m "feat: serverless weather api + production ready"

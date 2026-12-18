@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — Layout 5 แบบ</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --ink:#1B1F24; --ink2:#5F6773; --data:#C9CED6; --accent:#E8622C;
+    --good:#1F9D6B; --bad:#D64545; --line:#E3E6EB;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2A2F36;color:var(--ink);font-family:var(--body);padding:16px 16px 48px}
+  .bar{max-width:1280px;margin:0 auto 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#E9ECF0}
+  .bar h1{font:600 18px/1.4 var(--head);flex:1;min-width:220px}
+  .bar button{font:600 15px/1 var(--body);padding:10px 16px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+  .bar button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+  .bar p{width:100%;font-size:14px;color:#B9C0CA}
+  .frame{max-width:1280px;margin:0 auto 20px}
+  .tag{color:#B9C0CA;font-size:14px;margin-bottom:6px}
+  .holder{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--bg)}
+  .slide{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg)}
+
+  /* ส่วนที่ทุกหน้ามีเหมือนกัน
+     หัวสไลด์ตัดบรรทัดเองด้วย <br> เพราะเบราว์เซอร์อาจตัดคำไทยกลางคำ */
+  .q{position:absolute;left:120px;top:96px;font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .h{position:absolute;left:120px;top:144px;width:1680px;font:700 62px/1.25 var(--head);color:var(--ink)}
+  .src{position:absolute;left:120px;bottom:96px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .pg{position:absolute;right:120px;bottom:96px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .content{position:absolute;left:120px;top:340px;width:1680px;height:600px}
+  .acc{color:var(--accent)}
+  .t{font:400 30px/1.5 var(--body)}
+  .lbl{font:400 28px/1.4 var(--body);color:var(--ink2)}
+
+  /* Grid และขอบปลอดภัย */
+  .grid{position:absolute;inset:0;pointer-events:none;display:none}
+  .show-grid .grid{display:block}
+  .grid .safe{position:absolute;left:120px;top:96px;width:1680px;height:888px;outline:3px dashed rgba(232,98,44,.9)}
+  .grid .cols{position:absolute;left:120px;top:0;width:1680px;height:1080px;display:flex;gap:32px}
+  .grid .cols span{flex:1;background:rgba(37,99,235,.10);border-left:1px solid rgba(37,99,235,.35);border-right:1px solid rgba(37,99,235,.35);position:relative}
+  .grid .cols span::after{content:attr(data-n);position:absolute;top:24px;left:0;right:0;text-align:center;font:600 20px var(--body);color:rgba(37,99,235,.8)}
+
+  /* 1 สิ่งที่ขอ */
+  .ask{display:flex;gap:32px;align-items:flex-start}
+  .ask .box{flex:1;background:#fff;border-radius:16px;padding:40px;border-top:8px solid var(--data)}
+  .ask .box.main{border-top-color:var(--accent)}
+  .ask .box b{display:block;font:700 34px/1.4 var(--head);margin-bottom:12px}
+
+  /* 2 กราฟ + ข้อสรุป */
+  .chart{position:absolute;left:0;top:0;width:1120px;height:600px}
+  .side{position:absolute;left:1184px;top:40px;width:496px}
+  .side .t+.t{margin-top:24px}
+
+  /* 3 เทียบสองฝั่ง */
+  .two{display:flex;gap:32px;height:100%}
+  .two .col{flex:1}
+  .two h3{font:600 32px/1.4 var(--head);margin-bottom:28px}
+  .hb{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+  .hb .n{width:250px;font:400 28px/1.3 var(--body)}
+  .hb .track{flex:1;height:56px;position:relative}
+  .hb .fill{height:100%;background:var(--data);border-radius:0 6px 6px 0}
+  .hb .v{width:110px;text-align:right;font:600 32px/1 var(--body)}
+  .hb.on .fill{background:var(--accent)}
+  .hb.on .v,.hb.on .n{color:var(--accent);font-weight:700}
+
+  /* 5 ตัวเลขใหญ่ */
+  .big{position:absolute;left:0;top:10px;width:832px;font:700 190px/1 var(--head);color:var(--accent);letter-spacing:-2px}
+  .big small{font-size:64px;letter-spacing:0;margin-left:12px}
+  .bigdesc{position:absolute;left:0;top:250px;width:832px;font:400 32px/1.5 var(--body)}
+  .mini{position:absolute;left:928px;top:20px;width:740px;border-collapse:collapse;font:400 28px/1.4 var(--body)}
+  .mini th{font-weight:600;text-align:right;color:var(--ink2);padding:12px 0;border-bottom:2px solid var(--ink)}
+  .mini th:first-child,.mini td:first-child{text-align:left}
+  .mini td{text-align:right;padding:14px 0;border-bottom:1px solid var(--line)}
+  .mini tr.sum td{font-weight:700;border-bottom:0}
+
+  /* 8 ขั้นตอน */
+  .steps{display:flex;gap:32px}
+  .step{flex:1;background:#fff;border-radius:16px;padding:36px;min-height:300px;position:relative}
+  .step .no{font:700 28px/1 var(--head);color:var(--ink2);margin-bottom:20px}
+  .step b{display:block;font:700 34px/1.35 var(--head);margin-bottom:12px}
+  .step.on{outline:4px solid var(--accent)}
+  .step.on .no{color:var(--accent)}
+
+  @media (prefers-reduced-motion:no-preference){ .holder{transition:box-shadow .2s} }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>DRIVANA — Layout 5 แบบ บนพื้นที่ 1920×1080</h1>
+  <button id="gridBtn" type="button" aria-pressed="false">แสดง Grid</button>
+  <p>ตัวเลขทั้งหมดเป็นข้อมูลสมมติของบริษัทสมมติ DRIVANA ใช้เพื่อการเรียนเท่านั้น · ไฟล์นี้ใช้ฟอนต์ที่มีในเครื่อง หน้าตาจึงต่างกันเล็กน้อยในแต่ละเครื่อง</p>
+</div>
+
+<!-- หน้า 1: สิ่งที่ขอ -->
+<section class="frame"><p class="tag">หน้า 1 · Layout สิ่งที่ขอ</p><div class="holder"><div class="slide">
+  <p class="q">เราขออะไร</p>
+  <h2 class="h">ขอย้ายงบการตลาด <span class="acc">2.4 ล้าน</span><br>ไปลูกค้าครอบครัวและองค์กร ทดลอง 1 ไตรมาส</h2>
+  <div class="content ask">
+    <div class="box main"><b>1. อนุมัติย้ายงบ</b><p class="t">ลดงบ EV และรถคันแรก ฝั่งละ 1.2 ล้าน ไปเพิ่มลูกค้าครอบครัว 1.6 ล้าน และองค์กร 0.8 ล้าน</p></div>
+    <div class="box"><b>2. ทดลอง 1 ไตรมาส</b><p class="t">งบรวมเท่าเดิม 12 ล้านบาทต่อปี ไม่ขอเงินเพิ่ม</p></div>
+    <div class="box"><b>3. ทบทวนหลังไตรมาส 1</b><p class="t">ถ้ากำไรขั้นต้นไม่เพิ่มตามคาด กลับไปใช้งบเดิม</p></div>
+  </div>
+  <p class="src">ที่มา: ระบบขายและงบการตลาด DRIVANA ปี 2025 (ข้อมูลสมมติ)</p><p class="pg">1</p>
+  <div class="grid" aria-hidden="true"></div>
+</div></div></section>
+
+<!-- หน้า 2: กราฟ + ข้อสรุป -->
+<section class="frame"><p class="tag">หน้า 2 · Layout กราฟ + ข้อสรุป</p><div class="holder"><div class="slide">
+  <p class="q">ปีนี้ขายดีขึ้นไหม</p>
+  <h2 class="h">ขายได้ 2,320 คัน เพิ่ม 11.5%<br>และยอดที่เพิ่ม 240 คันมาจาก EV ทั้งหมด</h2>
+  <div class="content">
+    <svg class="chart" viewBox="0 0 1120 600" role="img" aria-label="ยอดขายที่เปลี่ยนจากปี 2024 แยก segment: รถคันแรก ลบ 60 คัน ครอบครัว บวก 40 EV บวก 240 องค์กร บวก 20">
+      <line x1="0" y1="400" x2="1120" y2="400" stroke="#1B1F24" stroke-width="2"/>
+      <!-- สเกล 1 คัน = 1.25 px -->
+      <rect x="40"  y="400" width="200" height="75"  fill="#C9CED6"/>
+      <rect x="320" y="350" width="200" height="50"  fill="#C9CED6"/>
+      <rect x="600" y="100" width="200" height="300" fill="#E8622C"/>
+      <rect x="880" y="375" width="200" height="25"  fill="#C9CED6"/>
+      <g font-family="Sarabun, 'Noto Sans Thai', sans-serif" font-size="32" font-weight="600" text-anchor="middle">
+        <text x="140" y="515" fill="#1B1F24">−60</text>
+        <text x="420" y="335" fill="#1B1F24">+40</text>
+        <text x="700" y="80"  fill="#E8622C" font-size="40" font-weight="700">+240</text>
+        <text x="980" y="360" fill="#1B1F24">+20</text>
+      </g>
+      <g font-family="Sarabun, 'Noto Sans Thai', sans-serif" font-size="28" fill="#5F6773" text-anchor="middle">
+        <text x="140" y="580">ซื้อรถคันแรก</text>
+        <text x="420" y="450">ครอบครัวเปลี่ยนรถ</text>
+        <text x="700" y="450" fill="#E8622C" font-weight="700">ย้ายมาใช้ EV</text>
+        <text x="980" y="450">องค์กร / SME</text>
+      </g>
+    </svg>
+    <div class="side">
+      <p class="lbl">ยอดขายที่เปลี่ยนจากปี 2024 (คัน)</p>
+      <p class="t" style="margin-top:24px">EV เพิ่ม <b class="acc">240 คัน</b> เท่ากับยอดที่เพิ่มทั้งหมด</p>
+      <p class="t">อีก 3 segment รวมกันเท่าเดิม รถคันแรกลด 60 คัน</p>
+    </div>
+  </div>
+  <p class="src">ที่มา: ระบบขาย DRIVANA ปี 2024–2025 (ข้อมูลสมมติ)</p><p class="pg">2</p>
+  <div class="grid" aria-hidden="true"></div>
+</div></div></section>
+
+<!-- หน้า 3: เทียบสองฝั่ง -->
+<section class="frame"><p class="tag">หน้า 3 · Layout เทียบสองฝั่ง</p><div class="holder"><div class="slide">
+  <p class="q">แล้วกำไรมาจากไหน</p>
+  <h2 class="h">ลูกค้าครอบครัวมีแค่ 34% ของยอดคัน<br>แต่ทำกำไรขั้นต้นเกือบครึ่ง (49%)</h2>
+  <div class="content two">
+    <div class="col">
+      <h3>สัดส่วนยอดคัน</h3>
+      <div class="hb"><span class="n">ซื้อรถคันแรก</span><span class="track"><span class="fill" style="display:block;width:48.2%"></span></span><span class="v">24%</span></div>
+      <div class="hb on"><span class="n">ครอบครัวเปลี่ยนรถ</span><span class="track"><span class="fill" style="display:block;width:69%"></span></span><span class="v">34%</span></div>
+      <div class="hb"><span class="n">ย้ายมาใช้ EV</span><span class="track"><span class="fill" style="display:block;width:55.2%"></span></span><span class="v">28%</span></div>
+      <div class="hb"><span class="n">องค์กร / SME</span><span class="track"><span class="fill" style="display:block;width:27.6%"></span></span><span class="v">14%</span></div>
+    </div>
+    <div class="col">
+      <h3>สัดส่วนกำไรขั้นต้น</h3>
+      <div class="hb"><span class="n">ซื้อรถคันแรก</span><span class="track"><span class="fill" style="display:block;width:39.8%"></span></span><span class="v">20%</span></div>
+      <div class="hb on"><span class="n">ครอบครัวเปลี่ยนรถ</span><span class="track"><span class="fill" style="display:block;width:98.2%"></span></span><span class="v">49%</span></div>
+      <div class="hb"><span class="n">ย้ายมาใช้ EV</span><span class="track"><span class="fill" style="display:block;width:31%"></span></span><span class="v">16%</span></div>
+      <div class="hb"><span class="n">องค์กร / SME</span><span class="track"><span class="fill" style="display:block;width:31%"></span></span><span class="v">16%</span></div>
+    </div>
+  </div>
+  <p class="src">ที่มา: ระบบขาย DRIVANA ปี 2025 (ข้อมูลสมมติ) · ปัดเศษ ผลรวมอาจไม่ครบ 100%</p><p class="pg">3</p>
+  <div class="grid" aria-hidden="true"></div>
+</div></div></section>
+
+<!-- หน้า 5: ตัวเลขใหญ่ -->
+<section class="frame"><p class="tag">หน้า 5 · Layout ตัวเลขใหญ่</p><div class="holder"><div class="slide">
+  <p class="q">ย้ายงบแล้วได้อะไร</p>
+  <h2 class="h">ยอดขายลดแค่ 12 คัน<br>แต่กำไรขั้นต้นเพิ่มราว 2 ล้านบาทต่อปี</h2>
+  <div class="content">
+    <p class="big">+1.98<small>ล้านบาท</small></p>
+    <p class="bigdesc">กำไรขั้นต้นที่เพิ่มต่อปี ถ้าผลโฆษณาเป็นไปตามผลทดลอง</p>
+    <table class="mini">
+      <thead><tr><th>Segment</th><th>งบที่ย้าย</th><th>คัน</th><th>กำไรขั้นต้น</th></tr></thead>
+      <tbody>
+        <tr><td>ซื้อรถคันแรก</td><td>−1.2 ล้าน</td><td>−84</td><td>−1.85 ล้าน</td></tr>
+        <tr><td>ครอบครัวเปลี่ยนรถ</td><td>+1.6 ล้าน</td><td>+96</td><td>+3.65 ล้าน</td></tr>
+        <tr><td>ย้ายมาใช้ EV</td><td>−1.2 ล้าน</td><td>−60</td><td>−0.90 ล้าน</td></tr>
+        <tr><td>องค์กร / SME</td><td>+0.8 ล้าน</td><td>+36</td><td>+1.08 ล้าน</td></tr>
+        <tr class="sum"><td>รวม</td><td>0</td><td>−12</td><td class="acc">+1.98 ล้าน</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">ที่มา: ผลทดลองโฆษณาไตรมาส 4 ปี 2025 และกำไรขั้นต้นต่อคันปี 2025 ของ DRIVANA (ข้อมูลสมมติ)</p><p class="pg">5</p>
+  <div class="grid" aria-hidden="true"></div>
+</div></div></section>
+
+<!-- หน้า 8: ขั้นตอน -->
+<section class="frame"><p class="tag">หน้า 8 · Layout ขั้นตอน</p><div class="holder"><div class="slide">
+  <p class="q">ต้องทำอะไรต่อ</p>
+  <h2 class="h">เริ่มไตรมาส 1 รายงานผลทุกเดือน และขอมติวันนี้</h2>
+  <div class="content steps">
+    <div class="step on"><p class="no">วันนี้</p><b class="acc">ขอมติวันนี้</b><p class="t">อนุมัติย้ายงบ 2.4 ล้าน ทดลอง 1 ไตรมาส</p></div>
+    <div class="step"><p class="no">ม.ค.</p><b>เริ่มใช้งบใหม่</b><p class="t">ปรับแผนโฆษณาทั้ง 4 segment</p></div>
+    <div class="step"><p class="no">ม.ค.–มี.ค.</p><b>รายงานทุกเดือน</b><p class="t">ยอดคันและกำไรขั้นต้นแยก segment</p></div>
+    <div class="step"><p class="no">เม.ย.</p><b>ทบทวนผล</b><p class="t">กำไรเพิ่มตามคาด ใช้ต่อ ไม่ถึง กลับไปใช้งบเดิม</p></div>
+  </div>
+  <p class="src">ที่มา: แผนงานฝ่ายการตลาด DRIVANA (ข้อมูลสมมติ)</p><p class="pg">8</p>
+  <div class="grid" aria-hidden="true"></div>
+</div></div></section>
+
+<script>
+  // ใส่เส้น Grid 12 คอลัมน์ และกรอบขอบปลอดภัยให้ทุกหน้า
+  var gridHTML = '<div class="safe"></div><div class="cols">' +
+    Array.from({length:12}, function(_, i){ return '<span data-n="' + (i+1) + '"></span>'; }).join('') + '</div>';
+  document.querySelectorAll('.grid').forEach(function(g){ g.innerHTML = gridHTML; });
+
+  // ย่อขยายหน้า 1920×1080 ให้พอดีกรอบ
+  function fit(){
+    document.querySelectorAll('.holder').forEach(function(h){
+      h.querySelector('.slide').style.transform = 'scale(' + (h.clientWidth / 1920) + ')';
+    });
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // ปุ่มแสดง/ซ่อน Grid (กดปุ่ม G บนคีย์บอร์ดก็ได้)
+  var btn = document.getElementById('gridBtn');
+  function toggle(){
+    var on = document.body.classList.toggle('show-grid');
+    btn.setAttribute('aria-pressed', on);
+    btn.textContent = on ? 'ซ่อน Grid' : 'แสดง Grid';
+  }
+  btn.addEventListener('click', toggle);
+  document.addEventListener('keydown', function(e){ if (e.key === 'g' || e.key === 'G') toggle(); });
+</script>
+</body>
+</html>

@@ -140,7 +140,7 @@ Font ที่อ่านง่ายบนสไลด์ (แนะนำ):
 
 **Prompt 1 — ให้ AI แนะนำ Color Palette**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้างสไลด์นำเสนองานใน [ประเภทบริษัท/อุตสาหกรรม]
 ต่อ [Audience: หัวหน้า/ทีม/ลูกค้า]
 [Task] แนะนำ Color Palette ที่เหมาะสม
@@ -155,7 +155,7 @@ Font ที่อ่านง่ายบนสไลด์ (แนะนำ):
 
 **Prompt 2 — ตรวจสอบ Design ของสไลด์**
 
-```
+```prompt claude
 [Context] ฉันสร้างสไลด์แล้ว อยากให้ตรวจ Design
 [Task] ตรวจสอบตาม CARP Principle
 [Spec]

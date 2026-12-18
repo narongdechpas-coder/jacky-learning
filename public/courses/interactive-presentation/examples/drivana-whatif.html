@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — What-if และ Animated Explainer</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --ink:#1B1F24; --ink2:#5F6773; --data:#C9CED6; --accent:#E8622C; --line:#E3E6EB;
+    --good:#1F9D6B; --bad:#D64545; --warn:#FFF4E5;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:#111418}
+  body{font-family:var(--body);color:var(--ink)}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+  .q{position:absolute;left:120px;top:96px;font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .h{position:absolute;left:120px;top:144px;width:1300px;font:700 62px/1.25 var(--head)}
+  .src{position:absolute;left:120px;bottom:96px;width:1680px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  .content{position:absolute;left:120px;top:340px;width:1680px;height:600px}
+  .lbl{font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .acc{color:var(--accent)}
+  .view[hidden]{display:none}
+
+  .tabs{position:absolute;right:120px;top:90px;display:flex;gap:12px}
+  .tabs button{font:600 24px/1 var(--body);border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:14px 26px;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+
+  /* ---------- What-if ---------- */
+  .ctrl{position:absolute;left:0;top:0;width:760px}
+  .ctrl label{display:block;font:600 30px/1.3 var(--body);margin-bottom:8px}
+  .ctrl .val{font:700 44px/1 var(--head);color:var(--accent)}
+  .ctrl .sub{font:400 24px/1.4 var(--body);color:var(--ink2);margin-top:6px}
+  .ctrl input[type=range]{width:100%;height:48px;margin:14px 0 4px;accent-color:var(--accent);cursor:pointer}
+  .ticks{position:relative;height:62px;font:400 22px/1 var(--body);color:var(--ink2)}
+  .ticks span{position:absolute;transform:translateX(-50%)}
+  .ticks .mark{color:var(--accent);font-weight:700;top:32px;white-space:nowrap}
+  .group{margin-bottom:36px}
+  .warn{margin-top:20px;background:var(--warn);border-left:8px solid var(--accent);padding:14px 20px;font:400 24px/1.4 var(--body);border-radius:0 10px 10px 0}
+  .warn[hidden]{display:none}
+  .out{position:absolute;left:880px;top:0;width:800px}
+  .big{font:700 150px/1 var(--head);letter-spacing:-2px}
+  .big small{font-size:52px;letter-spacing:0;margin-left:10px}
+  .big.pos{color:var(--accent)} .big.neg{color:var(--bad)}
+  .bigsub{font:400 30px/1.5 var(--body);margin:10px 0 34px}
+  .seg{display:flex;align-items:center;gap:14px;margin-bottom:12px;font:400 26px/1.2 var(--body)}
+  .seg .n{width:250px}
+  .seg .axis{flex:1;height:40px;position:relative;background:linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat}
+  .seg .b{position:absolute;top:4px;height:32px;background:var(--data);border-radius:3px;transition:left .2s ease-out,width .2s ease-out}
+  .seg .v{width:150px;text-align:right;font-weight:600}
+
+  /* ---------- Explainer ---------- */
+  .wf{position:absolute;left:0;top:0;width:1200px;height:560px}
+  .wf .bar{transition:y .45s ease-out,height .45s ease-out,opacity .3s}
+  .wf text{font-family:var(--body)}
+  .cap{position:absolute;left:1260px;top:20px;width:420px}
+  .cap .stepno{font:600 26px/1 var(--body);color:var(--ink2);margin-bottom:14px}
+  .cap .say{font:400 32px/1.5 var(--body);min-height:290px}
+  .cap .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .cap button{font:600 24px/1 var(--body);border:0;background:var(--accent);color:#fff;border-radius:10px;padding:16px 22px;cursor:pointer}
+  .cap button.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  #note{position:fixed;left:12px;bottom:10px;color:#9AA3AE;font:400 13px/1.4 var(--body)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-whatif" aria-selected="true">What-if</button>
+    <button type="button" role="tab" id="t-explain" aria-selected="false">+1.98 มาจากไหน</button>
+  </div>
+
+  <!-- ===== What-if ===== -->
+  <section class="view" id="v-whatif">
+    <p class="q">ถ้าย้ายงบมากหรือน้อยกว่าที่เสนอ จะเป็นยังไง</p>
+    <h2 class="h" id="w-h"></h2>
+    <div class="content">
+      <div class="ctrl">
+        <div class="group">
+          <label for="move">งบที่ย้ายออกจาก EV และรถคันแรก (ฝั่งละครึ่ง)</label>
+          <div><span class="val" id="move-v"></span></div>
+          <input type="range" id="move" min="0" max="4" step="0.1" value="2.4">
+          <div class="ticks" id="move-t"></div>
+        </div>
+        <div class="group">
+          <label for="mix">ส่วนที่ให้ลูกค้าครอบครัว (ที่เหลือให้องค์กร)</label>
+          <div><span class="val" id="mix-v"></span></div><p class="sub" id="mix-s"></p>
+          <input type="range" id="mix" min="0" max="100" step="1" value="67">
+          <div class="ticks" id="mix-t"></div>
+        </div>
+      </div>
+      <div class="out">
+        <p class="lbl">กำไรขั้นต้นที่เปลี่ยนต่อปี</p>
+        <p class="big" id="gp"></p>
+        <p class="bigsub" id="units"></p>
+        <div id="segs"></div>
+        <p class="warn" id="warn" hidden></p>
+      </div>
+    </div>
+    <p class="src">ประมาณการ: ผลทดลองโฆษณาไตรมาส 4 ปี 2025 ของ DRIVANA (ข้อมูลสมมติ) · สมมติยอดเปลี่ยนตามงบแบบเส้นตรง ทดลองไว้ไม่เกิน 2 ล้านต่อ segment</p>
+  </section>
+
+  <!-- ===== Explainer ===== -->
+  <section class="view" id="v-explain" hidden>
+    <p class="q">กำไรขั้นต้นที่เพิ่ม 1.98 ล้าน มาจากไหน</p>
+    <h2 class="h">ครอบครัวและองค์กรได้เพิ่ม 4.73 ล้าน<br>มากกว่าที่ EV และรถคันแรกเสียไป 2.75 ล้าน</h2>
+    <div class="content">
+      <svg class="wf" id="wf" viewBox="0 0 1200 560" role="img" aria-label="กำไรขั้นต้นที่เปลี่ยน: รถคันแรก ลบ 1.85 ล้าน EV ลบ 0.90 ครอบครัว บวก 3.65 องค์กร บวก 1.08 รวม บวก 1.98 ล้าน"></svg>
+      <div class="cap">
+        <p class="stepno" id="stepno"></p>
+        <p class="say" id="say" aria-live="polite"></p>
+        <div class="btns">
+          <button type="button" id="play">▶ เล่นทั้งหมด</button>
+          <button type="button" class="ghost" id="nextStep">ขั้นถัดไป →</button>
+          <button type="button" class="ghost" id="reset">เริ่มใหม่</button>
+        </div>
+      </div>
+    </div>
+    <p class="src">ประมาณการ: ผลทดลองโฆษณาไตรมาส 4 ปี 2025 และกำไรขั้นต้นต่อคันปี 2025 ของ DRIVANA (ข้อมูลสมมติ)</p>
+  </section>
+</div>
+<p id="note">ข้อมูลสมมติ</p>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  function fit(){
+    var s = Math.min(innerWidth/1920, innerHeight/1080);
+    stage.style.transform = 'translate('+(innerWidth-1920*s)/2+'px,'+(innerHeight-1080*s)/2+'px) scale('+s+')';
+  }
+  addEventListener('resize', fit); fit();
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ข้อมูลสมมติ: ยอดที่เปลี่ยนต่องบ 1 ล้าน และกำไรขั้นต้นต่อคัน
+  var S = [
+    {n:'ซื้อรถคันแรก',      per:70, gp:22000},
+    {n:'ครอบครัวเปลี่ยนรถ', per:60, gp:38000},
+    {n:'ย้ายมาใช้ EV',       per:50, gp:15000},
+    {n:'องค์กร / SME',       per:45, gp:30000}
+  ];
+  var LIMIT = 2.0;   // ช่วงที่ทดลอง: เปลี่ยนงบไม่เกิน 2 ล้านต่อ segment
+
+  // ---------- What-if ----------
+  var move = document.getElementById('move'), mix = document.getElementById('mix');
+  function ticks(el, items){ el.innerHTML = items.map(function(t){ return '<span class="'+(t[2]||'')+'" style="left:'+t[0]+'%">'+t[1]+'</span>'; }).join(''); }
+  ticks(document.getElementById('move-t'), [[0,'0'],[25,'1'],[50,'2'],[75,'3'],[100,'4'],[60,'▲ ข้อเสนอ 2.4 ล้าน','mark']]);
+  ticks(document.getElementById('mix-t'), [[0,'0%'],[50,'50%'],[100,'100%'],[67,'▲ ข้อเสนอ 67%','mark']]);
+  var segBox = document.getElementById('segs');
+  segBox.innerHTML = S.map(function(s, i){ return '<div class="seg"><span class="n">'+s.n+'</span><span class="axis"><span class="b" id="b'+i+'"></span></span><span class="v" id="sv'+i+'"></span></div>'; }).join('');
+
+  function money(v){ var m = v/1e6; if (Math.abs(m) < 0.005) return '0.00'; return (m > 0 ? '+' : '−') + Math.abs(m).toFixed(2); }
+  function update(){
+    var x = +move.value, p = +mix.value/100;
+    // ข้อเสนอคือ ครอบครัว 1.6 องค์กร 0.8 จากงบที่ย้าย 2.4 ล้าน = 2 ใน 3 หรือราว 67%
+    var budget = [-x/2, x*p, -x/2, x*(1-p)];
+    var units = 0, gp = 0, seg = [];
+    S.forEach(function(s, i){
+      var u = Math.round(budget[i]*s.per);        // ปัดยอดคันเป็นจำนวนเต็ม แบบเดียวกับเฉลยสัปดาห์ที่ 1
+      units += u; gp += u*s.gp; seg.push(u*s.gp);
+    });
+    document.getElementById('move-v').textContent = x.toFixed(1)+' ล้านบาท';
+    document.getElementById('mix-v').textContent = Math.round(p*100)+'%';
+    document.getElementById('mix-s').textContent = 'ครอบครัว '+(x*p).toFixed(2)+' ล้าน · องค์กร '+(x*(1-p)).toFixed(2)+' ล้าน';
+    var big = document.getElementById('gp');
+    big.className = 'big ' + (gp >= 0 ? 'pos' : 'neg');
+    big.innerHTML = money(gp)+'<small>ล้านบาท</small>';
+    document.getElementById('units').textContent = units === 0 ? 'ยอดขายเท่าเดิม' : 'ยอดขาย ' + (units > 0 ? '+' : '−') + Math.abs(units) + ' คัน';
+    var maxAbs = 4e6;
+    seg.forEach(function(v, i){
+      var w = Math.min(Math.abs(v)/maxAbs, 1)*50;
+      var b = document.getElementById('b'+i);
+      b.style.left = (v >= 0 ? 50 : 50 - w)+'%'; b.style.width = w+'%';
+      b.style.background = v >= 0 ? 'var(--ink2)' : 'var(--data)';
+      document.getElementById('sv'+i).textContent = money(v);
+    });
+    var over = budget.some(function(b){ return Math.abs(b) > LIMIT + 1e-9; });
+    var warn = document.getElementById('warn');
+    warn.hidden = !over;
+    warn.textContent = 'มี segment ที่งบเปลี่ยนเกิน 2 ล้าน ซึ่งเกินช่วงที่ทดลองไว้ ตัวเลขด้านขวาเชื่อได้น้อยลง';
+    document.getElementById('w-h').innerHTML = x === 0 ? 'ถ้าไม่ย้ายงบ<br>กำไรขั้นต้นเท่าเดิม'
+      : 'ย้ายงบ '+x.toFixed(1)+' ล้าน<br>กำไรขั้นต้น'+(gp >= 0 ? 'เพิ่ม' : 'ลด')+'ราว '+Math.abs(gp/1e6).toFixed(1)+' ล้านต่อปี';
+  }
+  move.addEventListener('input', update); mix.addEventListener('input', update);
+  update();
+
+  // ---------- Explainer: Waterfall ที่สร้างทีละขั้น ----------
+  var W = [
+    {n:'รถคันแรก', v:-1848000, say:'ลดงบรถคันแรก 1.2 ล้าน ขายลด 84 คัน คันละ 22,000 บาท กำไรขั้นต้นหายไป 1.85 ล้าน'},
+    {n:'EV',       v: -900000, say:'ลดงบ EV 1.2 ล้าน ขายลด 60 คัน แต่ EV กำไรต่อคันแค่ 15,000 บาท จึงหายไปแค่ 0.90 ล้าน'},
+    {n:'ครอบครัว', v:3648000, say:'เพิ่มงบครอบครัว 1.6 ล้าน ขายเพิ่ม 96 คัน คันละ 38,000 บาท ได้เพิ่ม 3.65 ล้าน ก้อนนี้ใหญ่ที่สุด'},
+    {n:'องค์กร',   v:1080000, say:'เพิ่มงบองค์กร 0.8 ล้าน ขายเพิ่ม 36 คัน คันละ 30,000 บาท ได้เพิ่ม 1.08 ล้าน'},
+    {n:'รวม',      v:1980000, total:true, say:'รวมแล้วกำไรขั้นต้นเพิ่ม 1.98 ล้านบาทต่อปี ขณะที่ยอดขายลดแค่ 12 คัน'}
+  ];
+  var svg = document.getElementById('wf'), NS = 'http://www.w3.org/2000/svg';
+  var x0 = 60, colW = 220, base = 300, k = 60/1e6; // 1 ล้าน = 60 px
+  function el(t, a){ var e = document.createElementNS(NS, t); for (var key in a) e.setAttribute(key, a[key]); svg.appendChild(e); return e; }
+  el('line', {x1:20, y1:base, x2:1180, y2:base, stroke:'#1B1F24', 'stroke-width':2});
+  var run = 0, items = [];
+  W.forEach(function(d, i){
+    var from = d.total ? 0 : run, to = d.total ? d.v : run + d.v;
+    var top = base - Math.max(from, to)*k, h = Math.abs(to - from)*k;
+    var x = x0 + i*colW;
+    var color = d.total ? '#E8622C' : (d.v < 0 ? '#C9CED6' : '#5F6773');
+    var bar = el('rect', {class:'bar', x:x, y:base - from*k, width:150, height:0, fill:color, opacity:0});
+    var val = el('text', {x:x+75, y:top-14, 'text-anchor':'middle', 'font-size':30, 'font-weight':700, fill:d.total?'#E8622C':'#1B1F24', opacity:0});
+    val.textContent = (d.v >= 0 ? '+' : '−') + Math.abs(d.v/1e6).toFixed(2);
+    var bottom = base - Math.min(from, to)*k;
+    var name = el('text', {x:x+75, y:Math.max(base, bottom) + 40, 'text-anchor':'middle', 'font-size':26, fill:'#5F6773'});
+    name.textContent = d.n;
+    if (!d.total && i < W.length - 1){
+      var next = to;
+      items.push({bar:bar, val:val, top:top, h:h, link:el('line', {x1:x+150, y1:base-next*k, x2:x+colW, y2:base-next*k, stroke:'#5F6773', 'stroke-dasharray':'6 5', opacity:0})});
+    } else items.push({bar:bar, val:val, top:top, h:h});
+    run = d.total ? run : to;
+  });
+
+  var step = -1, timer = null;
+  function show(n){
+    step = n;
+    items.forEach(function(it, i){
+      var on = i <= n;
+      it.bar.setAttribute('opacity', on ? 1 : 0);
+      it.bar.setAttribute('y', on ? it.top : (it.top + it.h));
+      it.bar.setAttribute('height', on ? it.h : 0);
+      it.val.setAttribute('opacity', on ? 1 : 0);
+      if (it.link) it.link.setAttribute('opacity', i < n ? 1 : 0);
+    });
+    document.getElementById('stepno').textContent = n < 0 ? 'กด "เล่นทั้งหมด" หรือ "ขั้นถัดไป"' : 'ขั้น '+(n+1)+' / '+W.length;
+    document.getElementById('say').textContent = n < 0 ? 'เริ่มจากกำไรขั้นต้นปัจจุบัน แล้วดูทีละ segment ว่าการย้ายงบทำให้เพิ่มหรือลดเท่าไหร่' : W[n].say;
+    document.getElementById('nextStep').disabled = n >= W.length - 1;
+  }
+  function stop(){ clearInterval(timer); timer = null; document.getElementById('play').textContent = '▶ เล่นทั้งหมด'; }
+  document.getElementById('nextStep').onclick = function(){ stop(); if (step < W.length - 1) show(step + 1); };
+  document.getElementById('reset').onclick = function(){ stop(); show(-1); };
+  document.getElementById('play').onclick = function(){
+    if (timer){ stop(); return; }
+    if (step >= W.length - 1) show(-1);
+    this.textContent = '❚❚ หยุด';
+    // ให้เวลาอ่านคำอธิบายขั้นละ 3 วินาที ถ้าลดการเคลื่อนไหว แท่งจะโผล่ทันทีแต่ยังเว้นจังหวะเท่าเดิม
+    show(step + 1);
+    if (step >= W.length - 1){ this.textContent = '▶ เล่นทั้งหมด'; return; }
+    timer = setInterval(function(){ show(step + 1); if (step >= W.length - 1) stop(); }, 3000);
+  };
+  show(-1);
+
+  // ---------- Tabs ----------
+  function tab(name){
+    ['whatif','explain'].forEach(function(t){
+      document.getElementById('v-'+t).hidden = t !== name;
+      document.getElementById('t-'+t).setAttribute('aria-selected', t === name ? 'true' : 'false');
+    });
+    if (name !== 'explain') stop();
+    history.replaceState(null, '', '#'+name);
+  }
+  document.getElementById('t-whatif').onclick = function(){ tab('whatif'); };
+  document.getElementById('t-explain').onclick = function(){ tab('explain'); };
+  document.addEventListener('keydown', function(e){
+    if (document.getElementById('v-explain').hidden) return;
+    if (e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); document.getElementById('nextStep').click(); }
+  });
+  tab(location.hash === '#explain' ? 'explain' : 'whatif');
+})();
+</script>
+</body>
+</html>

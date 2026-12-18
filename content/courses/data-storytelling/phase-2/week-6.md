@@ -109,7 +109,7 @@ Diagram Tool:
 
 **Prompt 1 — ให้ AI แนะนำ Visual สำหรับแต่ละสไลด์**
 
-```
+```prompt claude
 [Context] ฉันมีสไลด์นำเสนอเรื่อง [หัวข้อ]
 [Task] แนะนำ Visual ที่เหมาะสมสำหรับแต่ละสไลด์
 [Spec]
@@ -129,7 +129,7 @@ Diagram Tool:
 
 **Prompt 2 — สร้าง Process Diagram ใน Slides**
 
-```
+```prompt gemini
 [ใช้ใน Gemini ใน Google Slides]
 
 สร้าง Process Diagram แสดงขั้นตอน:
@@ -146,7 +146,7 @@ Diagram Tool:
 
 **Prompt ฉุกเฉิน — สไลด์ดูว่างเกินไป**
 
-```
+```prompt claude
 สไลด์นี้มีแค่ข้อความ ดูว่างและน่าเบื่อ
 เนื้อหา: [อธิบายเนื้อหา]
 [Task] แนะนำวิธีเพิ่ม Visual โดยไม่ทำให้รก

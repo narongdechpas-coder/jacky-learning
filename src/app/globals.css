@@ -167,8 +167,8 @@ img.hub-card__art, .home-hero__art img { -webkit-mask-image: radial-gradient(clo
 .home-stats div { display: flex; flex-direction: column-reverse; }
 .home-stats dd { font-size: 1.5rem; font-weight: 700; line-height: 1.1; color: var(--c-deep-navy); letter-spacing: -0.01em; }
 .home-stats dt { font-size: 12px; color: var(--c-navy-60); }
-@media (min-width: 761px) and (max-height: 760px) {
-  /* โน้ตบุ๊กจอเตี้ย: บีบระยะห่างให้ยังอยู่ในจอเดียว */
+@media (min-width: 761px) and (max-height: 840px) {
+  /* โน้ตบุ๊กจอเตี้ย (รวม 1366×768 ที่เหลือพื้นที่จริงราว 650–700): บีบระยะห่างให้ยังอยู่ในจอเดียว */
   .home-main { gap: 0.875rem; padding: 0.5rem 1.5rem; }
   .home-hero__eyebrow { margin-bottom: 0.5rem; }
   .home-hero .lead { margin-bottom: 0.875rem; }
@@ -181,6 +181,12 @@ img.hub-card__art, .home-hero__art img { -webkit-mask-image: radial-gradient(clo
   .home-main .hub-card__desc { line-height: 1.55; }
   .home-main .hub-card__meta { gap: 4px; }
   .home-main .hub-card__meta .tag { font-size: 11px; padding: 1px 8px; }
+}
+@media (min-width: 761px) and (max-height: 840px) {
+  /* จอเตี้ย: ย้ายภาพการ์ดไปมุมขวาบน ให้ป้ายคอร์สใช้ความกว้างเต็มการ์ด */
+  .home-main .hub-card__art { position: absolute; top: 14px; right: 20px; width: 80px; height: 80px; }
+  .home-main .hub-card__eyebrow, .home-main .hub-card__title, .home-main .hub-card__desc { padding-right: 88px; }
+  .home-main .hub-card__meta { padding-right: 40px; }
   .home-hero__title { font-size: 2.5rem; margin-bottom: 0.5rem; }
   .page-shell:has(.home-main) .site-footer { padding: 0.625rem 1.5rem; }
 }
@@ -416,14 +422,37 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 
 .code-inline { font-family: var(--font-mono); font-size: 0.86em; background: var(--c-soft-blue); padding: 1px 7px; border-radius: 6px; color: var(--c-vivid-indigo); }
 .code-block { font-family: var(--font-mono); font-size: 0.85em; color: inherit; }
+/* กล่องใน Markdown: Prompt (วางใน AI) · โค้ด/Terminal · ข้อความธรรมดา — กติกาอยู่ใน src/components/Markdown.js */
+.box-logo { width: 22px; height: 22px; flex-shrink: 0; object-fit: contain; }
+.box-logo--chip { width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: #fff; }
+.box-logo--code { display: inline-flex; align-items: center; justify-content: center; font: 700 11px/1 var(--font-mono); color: #1f2f52; }
+.box-copy { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; border-radius: var(--radius-pill); font-size: 12px; line-height: 1; padding: 6px 12px; cursor: pointer; transition: background .15s; }
+
+.prompt-box { margin: 1.5rem 0; border: 1px solid #2f6bff33; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px #172b4d14; }
+.prompt-box__bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #eef4ff; border-bottom: 1px solid #2f6bff26; }
+.prompt-box__label { font-size: 13px; color: var(--c-navy-60); }
+.prompt-box__label b { color: var(--c-deep-navy); font-weight: 700; }
+.prompt-box .box-copy { background: var(--c-primary); color: #fff; border: 1px solid var(--c-primary); font-weight: 600; }
+.prompt-box .box-copy:hover { background: #1f57e6; }
+.prompt-box .box-copy.is-done { background: #1f9d6b; border-color: #1f9d6b; }
+.prompt-box--claude { border-color: #d9775740; }
+.prompt-box--claude .prompt-box__bar { background: #fbf1ec; border-bottom-color: #d9775733; }
+.prompt-box--chatgpt { border-color: #1b1f2433; }
+.prompt-box--chatgpt .prompt-box__bar { background: #f2f4f6; border-bottom-color: #1b1f2426; }
+.prompt-box__body { margin: 0; padding: 14px 18px 16px; font-family: inherit; font-size: 0.95rem; line-height: 1.75; color: var(--c-deep-navy); white-space: pre-wrap; word-break: break-word; }
+.prompt-box__body .code-block { font-family: inherit; font-size: inherit; }
+
 .code-win { margin: 1.5rem 0; border-radius: 16px; overflow: hidden; max-width: 100%; box-shadow: 0 14px 34px #172b4d33; }
-.code-win__bar { height: 38px; background: #1f2f52; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
-.code-win__dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-.code-win__copy { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; background: #ffffff14; color: #fff; border: 1px solid #ffffff24; border-radius: var(--radius-pill); font-size: 12px; line-height: 1; padding: 5px 12px; cursor: pointer; transition: background .15s; }
-.code-win__copy:hover { background: #ffffff26; }
-.code-win__copy.is-done { background: #5be0a02e; color: #5be0a0; border-color: #5be0a073; }
+.code-win__bar { min-height: 40px; background: #1f2f52; display: flex; align-items: center; gap: 10px; padding: 6px 14px; }
+.code-win__label { font-size: 13px; font-weight: 600; color: #e6ecff; font-family: var(--font-mono); }
+.code-win .box-copy { background: #ffffff14; color: #fff; border: 1px solid #ffffff24; }
+.code-win .box-copy:hover { background: #ffffff26; }
+.code-win .box-copy.is-done { background: #5be0a02e; color: #5be0a0; border-color: #5be0a073; }
 .code-win__body { background: #142340; overflow-x: auto; }
 .code-win__body pre { padding: 16px 20px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.75; color: #f1f5ff; margin: 0; white-space: pre; min-width: max-content; }
+
+.text-box { margin: 1.25rem 0; padding: 14px 18px; background: #f4f6fa; border: 1px solid var(--c-navy-12); border-left: 4px solid #c3cbd8; border-radius: 12px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.75; color: var(--c-deep-navy); white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+.text-box .code-block { font-size: inherit; }
 
 .md-table { margin: 1.5rem 0; border: 1px solid var(--c-navy-12); border-radius: 16px; overflow: hidden; background: var(--color-surface); box-shadow: var(--shadow-card); }
 .md-table__scroll { overflow-x: auto; }
@@ -438,3 +467,51 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .md-tr:hover { background: #f7faff; }
 /* มือถือ: เว้นที่ให้ปุ่มเมนูไม่ทับชื่อคอร์ส */
 .only-mobile.docs-sidebar .docs-sidebar-head { padding-left: 3.75rem; }
+
+/* ===== ภาพ SVG ประกอบบทเรียน (Figure) ===== */
+.fig-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0 26px;
+}
+.fig-row--1 { grid-template-columns: minmax(0, 640px); }
+.fig-row--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.fig-row--3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.fig-row--4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.fig-row--5 { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.fig {
+  margin: 0;
+  padding: 10px 10px 12px;
+  background: #fff;
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 12px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.fig:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 30, 50, .08); }
+.fig svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.fig figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+.fig figcaption b { display: block; color: #1B1F24; }
+.fig figcaption span { display: block; color: #5F6773; font-size: 13px; }
+@media (max-width: 520px) {
+  .fig-row, .fig-row--2, .fig-row--3, .fig-row--4, .fig-row--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fig-row--1 { grid-template-columns: 1fr; }
+  .fig-row--2 { grid-template-columns: 1fr; }
+}
+
+/* ===== ภาพฉากประกอบบท (Low Poly) ใต้หัวข้อ "Jacky ขออธิบายเพิ่มเติมว่า" ===== */
+.scene-fig { margin: 14px 0 22px; }
+.scene-fig img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line, #e4e7ec);
+  background: #F7FAFF;
+}
+.scene-fig figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; max-width: 760px; }
+.scene-fig figcaption b { display: block; color: #1B1F24; }
+.scene-fig figcaption span { display: block; color: #5F6773; font-size: 13px; }

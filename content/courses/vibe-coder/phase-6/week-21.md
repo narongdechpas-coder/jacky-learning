@@ -61,7 +61,7 @@ Stretch: Markdown Editor, Export, Share Link
 
 **วาง Context + สถานะปัจจุบันก่อน Prompt ทุกครั้ง:**
 
-```
+```prompt claude
 [PROJECT CONTEXT — วาง Template จากสัปดาห์ 19]
 
 CURRENT STATUS:
@@ -131,7 +131,7 @@ CURRENT TASK:
 
 **Prompt เริ่ม Session — ใช้ต้นทุก Session**
 
-```
+```prompt claude
 [วาง Context Template เต็มๆ จากสัปดาห์ 19]
 
 CURRENT STATUS:
@@ -148,7 +148,7 @@ CURRENT TASK:
 
 **Prompt ขอ Code Review กลาง Session**
 
-```
+```prompt claude
 [Context] ฉันเพิ่งเขียน [ชื่อ Feature] เสร็จ
 [Task] Review โค้ดนี้ก่อน Commit
 [Spec]
@@ -168,7 +168,7 @@ CURRENT TASK:
 
 **Prompt เมื่อติดปัญหา**
 
-```
+```prompt claude
 [Context] ติดปัญหาระหว่างสร้าง Final Project
 [Task] ช่วย Debug
 [Spec]
@@ -185,7 +185,7 @@ Error: [Copy Error มา]
 
 **Prompt Pre-deploy Review**
 
-```
+```prompt claude
 [Context] Final Project ใกล้เสร็จ เตรียม Deploy
 [Task] Security + Production Readiness Review
 [Spec]

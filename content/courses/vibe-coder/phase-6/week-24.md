@@ -164,7 +164,7 @@ Phase 6: Final
 
 **Prompt 1 — สร้าง Portfolio Website ครบ**
 
-```
+```prompt claude
 [Context]
 ฉันเป็น Vibe Coder ที่จบคอร์ส 6 เดือน
 มีโปรเจกต์ที่สร้างไว้แล้ว:
@@ -194,7 +194,7 @@ Contact: [Email / GitHub / LinkedIn URL]
 
 **Prompt 2 — เขียน Case Study**
 
-```
+```prompt claude
 [Context] ฉันต้องการเขียน Case Study สำหรับ [ชื่อ Final Project]
 [Task] ช่วยเขียน Case Study แบบ Professional
 [Spec]
@@ -218,7 +218,7 @@ Contact: [Email / GitHub / LinkedIn URL]
 
 **Prompt 3 — Self-assessment หลังจบคอร์ส**
 
-```
+```prompt claude
 [Context] ฉันเพิ่งจบ Vibe Coder Course 6 เดือน
 มีผลงานทั้งหมด: [List Deliverables]
 

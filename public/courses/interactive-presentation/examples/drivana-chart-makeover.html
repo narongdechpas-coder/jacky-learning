@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVANA — ปรับกราฟ 6 ขั้น</title>
+<style>
+  :root{--bg:#F5F6F8;--ink:#1B1F24;--ink2:#5F6773;--data:#C9CED6;--accent:#E8622C;
+    --head:"Prompt","Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif;
+    --body:"Sarabun","Noto Sans Thai","Leelawadee UI","Thonburi",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#2A2F36;font-family:var(--body);padding:16px 16px 48px;color:#E9ECF0}
+  .wrap{max-width:1280px;margin:0 auto}
+  h1{font:600 18px/1.4 var(--head);margin-bottom:6px}
+  .note{font-size:14px;color:#B9C0CA;margin-bottom:12px}
+  .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .ctrl button{font:600 15px/1 var(--body);padding:10px 16px;border-radius:8px;border:0;cursor:pointer;background:#fff;color:var(--ink)}
+  .ctrl button.go{background:var(--accent);color:#fff}
+  .ctrl button:disabled{opacity:.4;cursor:default}
+  .stepname{font:600 16px/1.4 var(--body);flex:1;min-width:200px}
+  .holder{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:var(--bg)}
+  .slide{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0;background:var(--bg);color:var(--ink)}
+  .q{position:absolute;left:120px;top:96px;font:400 28px/1.4 var(--body);color:var(--ink2)}
+  .h{position:absolute;left:120px;top:144px;width:1680px;font:700 62px/1.25 var(--head);white-space:pre-line}
+  .src{position:absolute;left:120px;bottom:96px;font:400 20px/1.4 var(--body);color:var(--ink2)}
+  svg{position:absolute;left:120px;top:340px}
+  .why{margin-top:12px;font-size:15px;line-height:1.6;color:#D5DAE1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DRIVANA — ปรับกราฟหน้า 4 ทีละขั้น</h1>
+  <p class="note">ข้อมูลสมมติของบริษัทสมมติ DRIVANA ใช้เพื่อการเรียนเท่านั้น · กดปุ่มลูกศรซ้ายขวาบนคีย์บอร์ดก็ได้</p>
+  <div class="ctrl">
+    <button id="prev" type="button">◀ ย้อน</button>
+    <button id="next" type="button" class="go">ขั้นต่อไป ▶</button>
+    <span class="stepname" id="name" aria-live="polite"></span>
+  </div>
+  <div class="holder"><div class="slide">
+    <p class="q" id="q"></p>
+    <h2 class="h" id="h"></h2>
+    <svg id="chart" width="1680" height="600" viewBox="0 0 1680 600" role="img"></svg>
+    <p class="src" id="src"></p>
+  </div></div>
+  <p class="why" id="why"></p>
+</div>
+
+<script>
+// ข้อมูลสมมติ: กำไรขั้นต้นปี 2025 (บาท) และงบการตลาดปี 2025 (บาท)
+var D = [
+  {n:'ซื้อรถคันแรก',     gp:12320000, mk:3600000, c:'#4C78A8'},
+  {n:'ครอบครัวเปลี่ยนรถ', gp:30400000, mk:2400000, c:'#F58518'},
+  {n:'ย้ายมาใช้ EV',      gp: 9600000, mk:4800000, c:'#54A24B'},
+  {n:'องค์กร / SME',      gp: 9600000, mk:1200000, c:'#B279A2'}
+];
+var totMk = D.reduce(function(s,d){return s+d.mk},0);
+D.forEach(function(d){ d.share = d.mk/totMk*100; d.ratio = d.gp/d.mk; });
+
+var STEPS = [
+  {name:'ก่อนปรับ', why:'กราฟวงกลมแสดงสัดส่วนงบ ผู้ฟังต้องจับคู่สีกับ legend และยังไม่รู้ว่างบแต่ละก้อนได้กำไรกลับมาเท่าไหร่ หัวสไลด์เป็นแค่หัวข้อ'},
+  {name:'ขั้น 1 เปลี่ยนชนิด', why:'หัวสไลด์อยากพูดเรื่อง "อันดับ" ของความคุ้มค่า จึงเปลี่ยนเป็นแท่งแนวนอน และเปลี่ยนตัวเลขเป็นกำไรขั้นต้นต่องบ 1 บาท'},
+  {name:'ขั้น 2 เรียงลำดับ', why:'เรียงจากมากไปน้อย ตาอ่านจากบนลงล่างแล้วเห็นอันดับทันที'},
+  {name:'ขั้น 3 ตัดสิ่งที่ไม่ช่วย', why:'ตัดเส้น Grid แกนตัวเลข และทศนิยมที่เกิน เหลือแต่ข้อมูล'},
+  {name:'ขั้น 4 ใส่ป้ายที่ตัวข้อมูล', why:'เขียนตัวเลขที่ปลายแท่ง และสัดส่วนงบใต้ชื่อ แทน legend ไม่ต้องจับคู่สีอีกต่อไป'},
+  {name:'ขั้น 5 ใช้สีเน้น', why:'ทุกแท่งเป็นสีเทา ยกเว้น EV ที่หัวสไลด์จะพูดถึง'},
+  {name:'หลังปรับ (ขั้น 6 หัวสไลด์และที่มา)', why:'หัวสไลด์เป็นข้อสรุปที่มีตัวเลข บรรทัดล่างบอกว่าตัวเลขคำนวณจากอะไร และเป็นข้อมูลสมมติ'}
+];
+var step = 0;
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){
+  var e = document.createElementNS(NS, tag);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+var FONT = 'Sarabun, "Noto Sans Thai", sans-serif';
+
+function pie(svg){
+  var cx=420, cy=300, r=260, a=-Math.PI/2;
+  D.forEach(function(d){
+    var b = a + d.share/100*2*Math.PI;
+    var p = 'M'+cx+','+cy+' L'+(cx+r*Math.cos(a))+','+(cy+r*Math.sin(a))+
+            ' A'+r+','+r+' 0 '+((b-a)>Math.PI?1:0)+' 1 '+(cx+r*Math.cos(b))+','+(cy+r*Math.sin(b))+' Z';
+    svg.appendChild(el('path',{d:p,fill:d.c,stroke:'#fff','stroke-width':3}));
+    a = b;
+  });
+  D.forEach(function(d,i){
+    var y = 150 + i*80;
+    svg.appendChild(el('rect',{x:900,y:y-28,width:36,height:36,fill:d.c}));
+    svg.appendChild(el('text',{x:960,y:y,'font-family':FONT,'font-size':30,fill:'#1B1F24'}, d.n+' '+d.share.toFixed(2)+'%'));
+  });
+}
+
+function bars(svg, s){
+  var rows = D.slice();
+  if (s >= 2) rows.sort(function(a,b){return b.ratio-a.ratio});
+  var x0 = 420, w = 1100, max = 14, bh = 80, gap = 50, top = 40;
+  if (s < 4){
+    // แกนและเส้น Grid (ถูกตัดออกตั้งแต่ขั้น 3)
+    if (s < 3){
+      for (var t=0;t<=14;t+=2){
+        var gx = x0 + t/max*w;
+        svg.appendChild(el('line',{x1:gx,y1:top-10,x2:gx,y2:top+4*(bh+gap),stroke:'#D5D9DF','stroke-width':2}));
+        svg.appendChild(el('text',{x:gx,y:top+4*(bh+gap)+36,'font-family':FONT,'font-size':24,fill:'#5F6773','text-anchor':'middle'}, t.toFixed(1)));
+      }
+    }
+  }
+  rows.forEach(function(d,i){
+    var y = top + i*(bh+gap);
+    var fill = s < 5 ? d.c : (d.n === 'ย้ายมาใช้ EV' ? '#E8622C' : '#C9CED6');
+    var isEV = d.n === 'ย้ายมาใช้ EV' && s >= 5;
+    svg.appendChild(el('rect',{x:x0,y:y,width:d.ratio/max*w,height:bh,fill:fill}));
+    svg.appendChild(el('text',{x:x0-24,y:y+(s>=4?38:52),'font-family':FONT,'font-size':30,'font-weight':isEV?700:400,fill:isEV?'#E8622C':'#1B1F24','text-anchor':'end'}, d.n));
+    if (s >= 4){
+      svg.appendChild(el('text',{x:x0-24,y:y+72,'font-family':FONT,'font-size':24,fill:'#5F6773','text-anchor':'end'}, 'ใช้งบ '+Math.round(d.share)+'%'));
+      svg.appendChild(el('text',{x:x0+d.ratio/max*w+16,y:y+52,'font-family':FONT,'font-size':34,'font-weight':700,fill:isEV?'#E8622C':'#1B1F24'}, d.ratio.toFixed(1)+' เท่า'));
+    } else if (s < 3) {
+      svg.appendChild(el('text',{x:x0+d.ratio/max*w+12,y:y+52,'font-family':FONT,'font-size':26,fill:'#1B1F24'}, d.ratio.toFixed(4)));
+    }
+  });
+}
+
+function render(){
+  var s = STEPS[step], svg = document.getElementById('chart');
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  document.getElementById('name').textContent = s.name + '  (' + (step+1) + '/' + STEPS.length + ')';
+  document.getElementById('why').textContent = s.why;
+  var done = step === STEPS.length-1;
+  document.getElementById('q').textContent = done ? 'งบการตลาดคุ้มไหม' : '';
+  document.getElementById('h').textContent = step === 0 ? 'สัดส่วนงบการตลาดปี 2025' :
+    (done ? 'EV ใช้งบ 40% แต่ทำกำไรขั้นต้นแค่ 15.5%\nได้ 2 บาทต่องบ 1 บาท' : 'กำไรขั้นต้นต่องบการตลาด 1 บาท ปี 2025');
+  document.getElementById('src').textContent = done ? 'ที่มา: คำนวณจากระบบขายและงบการตลาด DRIVANA ปี 2025 (ข้อมูลสมมติ)' : '';
+  svg.setAttribute('aria-label', step === 0 ? 'กราฟวงกลมสัดส่วนงบการตลาด' : 'กราฟแท่งกำไรขั้นต้นต่องบ 1 บาท: ครอบครัว 12.7 เท่า องค์กร 8.0 รถคันแรก 3.4 EV 2.0');
+  if (step === 0) pie(svg); else bars(svg, step);
+  document.getElementById('prev').disabled = step === 0;
+  document.getElementById('next').disabled = done;
+}
+document.getElementById('prev').onclick = function(){ if (step>0){step--;render();} };
+document.getElementById('next').onclick = function(){ if (step<STEPS.length-1){step++;render();} };
+document.addEventListener('keydown', function(e){
+  if (e.key === 'ArrowRight') document.getElementById('next').click();
+  if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+});
+function fit(){ var h=document.querySelector('.holder'); h.querySelector('.slide').style.transform='scale('+(h.clientWidth/1920)+')'; }
+window.addEventListener('resize', fit); fit(); render();
+</script>
+</body>
+</html>

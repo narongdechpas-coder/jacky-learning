@@ -91,7 +91,7 @@ hours: 3
 
 **Prompt 1 — เขียน Case Study**
 
-```
+```prompt claude
 [Context] ฉันต้องการเขียน Case Study สำหรับ Portfolio
 Presentation ที่ภูมิใจที่สุด: [ชื่อ]
 [Task] ช่วยเขียน Case Study แบบ Professional
@@ -107,7 +107,7 @@ Presentation ที่ภูมิใจที่สุด: [ชื่อ]
 
 **Prompt 2 — Self-assessment**
 
-```
+```prompt claude
 [Context] ฉันจบคอร์ส Data Storytelling 3 เดือนแล้ว
 ผลงานที่มี: [List Deliverables ทั้งหมด]
 [Task] ช่วยประเมินทักษะและแนะนำ Next Steps

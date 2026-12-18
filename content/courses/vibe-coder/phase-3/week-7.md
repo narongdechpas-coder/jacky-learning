@@ -17,7 +17,7 @@ hours: 3
 
 เปิด Terminal แล้วรัน:
 
-```
+```terminal
 npx create-vite@latest test-react -- --template react
 cd test-react
 npm install
@@ -64,7 +64,7 @@ State เปลี่ยน → React Render UI ใหม่อัตโนม�
 
 **1\. Component — ชิ้นส่วนที่ประกอบเป็น UI**
 
-```
+```code JavaScript
 // Component คือ Function ที่ Return JSX
 // ชื่อต้องขึ้นต้นด้วยตัวพิมพ์ใหญ่เสมอ
 
@@ -91,7 +91,7 @@ function App() {
 
 **2\. Props — ส่งข้อมูลเข้า Component**
 
-```
+```code JavaScript
 // กำหนด Props ที่รับได้
 function ProfileCard({ name, role, image }) {
   return (
@@ -124,7 +124,7 @@ function App() {
 
 **3\. useState — เก็บและอัพเดต State**
 
-```
+```code CSS
 import { useState } from 'react'
 
 function Counter() {
@@ -150,7 +150,7 @@ function Counter() {
 
 **4\. useEffect — ทำงานหลัง Render**
 
-```
+```code CSS
 import { useState, useEffect } from 'react'
 
 function App() {
@@ -172,7 +172,7 @@ function App() {
 
 **5\. State Lifting — แชร์ State ระหว่าง Component**
 
-```
+```code JavaScript
 // ปัญหา: 2 Component ต้องการ State เดียวกัน
 // แก้ไข: ยก State ขึ้นไปไว้ที่ Parent แล้วส่งลงผ่าน Props
 
@@ -256,7 +256,7 @@ Grandchild Component
 
 **Prompt 1 — สร้าง React Project และ Component แรก**
 
-```
+```prompt claude
 [Context] ฉันกำลังเรียน React เป็นครั้งแรก
 [Task] ช่วย Step-by-step สร้าง React Project และ Component แรก
 [Spec]
@@ -273,7 +273,7 @@ Grandchild Component
 
 **Prompt 2 — สร้าง Interactive Component ด้วย useState**
 
-```
+```prompt claude
 [Context] กำลังฝึก useState ใน React
 [Task] สร้าง Todo List แบบ Interactive
 [Spec]
@@ -295,7 +295,7 @@ Features:
 
 **Prompt 3 — ฝึก State Lifting**
 
-```
+```prompt claude
 [Context] กำลังฝึก State Lifting และ Props ใน React
 [Task] สร้าง Product Filter App
 [Spec]
@@ -317,7 +317,7 @@ Data Flow:
 
 **Prompt ฉุกเฉิน — React ไม่ Re-render**
 
-```
+```prompt claude
 [Context] React Component ไม่ Re-render แม้ข้อมูลเปลี่ยน
 [Task] ช่วย Debug ว่าทำไม UI ไม่อัพเดต
 [Spec]
@@ -355,7 +355,7 @@ Data Flow:
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
+```terminal
 # รันใน Terminal ก่อนเริ่ม
 node --version    # ต้องขึ้น Version
 npm --version     # ต้องขึ้น Version
@@ -372,8 +372,9 @@ npm run dev
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat` Chaining 4 รอบ**
 
-```
-=== Iteration 1: Component Structure ===
+**Iteration 1: Component Structure**
+
+```prompt claude
 [Context] สร้าง Todo App ด้วย React + Vite
 [Task] ออกแบบ Component Structure และสร้าง Skeleton
 [Spec]
@@ -386,8 +387,11 @@ Components ที่ต้องมี:
 
 สร้างแค่ Skeleton ก่อน แต่ละ Component Return Placeholder Text
 [Constraint] React Functional Component เท่านั้น
+```
 
-=== Iteration 2: State + Logic ===
+**Iteration 2: State + Logic**
+
+```prompt claude
 [Context] ต่อจาก Component Structure
 [Task] เพิ่ม State และ Logic ทั้งหมดใน App.jsx
 [Spec]
@@ -402,8 +406,11 @@ Functions:
 
 ส่ง State และ Functions ลง Child ผ่าน Props
 [Constraint] ใช้ useState เท่านั้น
+```
 
-=== Iteration 3: UI + Styling ===
+**Iteration 3: UI + Styling**
+
+```prompt claude
 [Context] ต่อจาก Logic ที่มีอยู่
 [Task] เพิ่ม UI ที่สมบูรณ์และ Style ให้สวยงาม
 [Spec]
@@ -414,8 +421,11 @@ Functions:
 - Color Scheme: เลือกโทนสีที่ชอบ
 - ใช้ CSS Module (TodoItem.module.css)
 [Constraint] ทุก Component มีไฟล์ CSS Module ของตัวเอง
+```
 
-=== Iteration 4: Extra Features ===
+**Iteration 4: Extra Features**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] เพิ่ม Features เพิ่มเติม
 [Spec]

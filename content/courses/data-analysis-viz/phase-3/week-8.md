@@ -52,7 +52,7 @@ hours: 2.5
 
 ใช้ใน **Claude Chat** ให้ช่วยออกแบบ layout ของ Dashboard:
 
-```
+```prompt claude
 [Context] ฉันมี Insight 3 อันดับ: (1) ค่าอาหารคิดเป็น 30% ของค่าใช้จ่ายรวม (2) ค่าใช้จ่ายรวมเพิ่มขึ้น 20% จากสัปดาห์ก่อน (3) ค่าเดินทางลดลง 10%
 [Task] ช่วยออกแบบ layout ของ Dashboard ใน Looker Studio ว่าควรมี chart อะไร วางตรงไหน
 [Spec] บอกประเภทกราฟ (Bar/Line/Pie/Scorecard) และตำแหน่ง (บน/กลาง/ล่าง) ของแต่ละ insight

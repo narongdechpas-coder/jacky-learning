@@ -145,7 +145,7 @@ Barbara Minto นักที่ปรึกษา McKinsey คิดค้น�
 
 **Prompt 1 — วิเคราะห์ Audience**
 
-```
+```prompt claude
 [Context] ฉันต้องนำเสนอเรื่อง [หัวข้อ] ต่อ [บอกว่าใคร]
 [Task] ช่วยวิเคราะห์ Audience และแนะนำวิธีนำเสนอ
 [Spec]
@@ -162,7 +162,7 @@ Barbara Minto นักที่ปรึกษา McKinsey คิดค้น�
 
 **Prompt 2 — สร้าง Key Message ที่แข็งแกร่ง**
 
-```
+```prompt claude
 [Context] ฉันมีข้อมูลนี้ที่จะนำเสนอ:
 [วางข้อมูลหรือประเด็นที่มี]
 ผู้ฟัง: [บอกว่าใคร]
@@ -181,7 +181,7 @@ Barbara Minto นักที่ปรึกษา McKinsey คิดค้น�
 
 **Prompt ฉุกเฉิน — Key Message ยังไม่ชัด**
 
-```
+```prompt claude
 นี่คือ Key Message ที่ฉันคิดไว้:
 "[Key Message ของฉัน]"
 
@@ -216,17 +216,20 @@ Barbara Minto นักที่ปรึกษา McKinsey คิดค้น�
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Step 1: Audience Analysis ===
+**Step 1: Audience Analysis**
+
 ใช้ Prompt 1 ด้านบน กำหนด Audience ให้ชัดเจน
 (เช่น "นำเสนอต่อ Manager ที่ไม่รู้รายละเอียด
 แต่สนใจผลกระทบต่องบประมาณ")
 
-=== Step 2: สร้าง Key Message ===
+**Step 2: สร้าง Key Message**
+
 ใช้ Prompt 2 ด้านบน สร้าง 3 ตัวเลือก
 เลือก 1 ตัวที่ดีที่สุด
 
-=== Step 3: ปรับสไลด์ใน Google Slides ===
+**Step 3: ปรับสไลด์ใน Google Slides**
+
+```prompt claude
 [Context] นี่คือ Key Message ของฉัน: [ใส่ Key Message]
 Audience คือ: [ใส่ Audience]
 

@@ -87,6 +87,22 @@ export default async function WeekPage({ params }) {
             </div>
           )}
 
+          {w.examples?.length > 0 && (
+            <div style={{ marginBottom: '2rem' }}>
+              <p className="section-label">ไฟล์ตัวอย่าง (เปิดในเบราว์เซอร์)</p>
+              {w.examples.map((d) => (
+                <a key={d.file} href={withBase(`/courses/${slug}/examples/${d.file}`)} target="_blank" rel="noopener" className="download-card">
+                  <span className="download-card__icon">🖥️</span>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <p className="download-card__name">{d.file}</p>
+                    <p className="download-card__desc">{d.label}</p>
+                  </div>
+                  <span className="btn-primary download-card__btn">เปิดดู ↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+
           <Markdown content={w.content} />
           {Interactive && <Interactive />}
 

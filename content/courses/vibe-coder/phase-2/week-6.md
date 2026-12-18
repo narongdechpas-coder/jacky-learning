@@ -17,7 +17,7 @@ hours: 3
 
 เปิด Terminal แล้วพิมพ์ทีละบรรทัด:
 
-```
+```terminal
 node --version    # ควรขึ้น v20.x.x หรือสูงกว่า
 npm --version     # ควรขึ้น 10.x.x หรือสูงกว่า
 ```
@@ -47,7 +47,7 @@ npm --version     # ควรขึ้น 10.x.x หรือสูงกว่�
 
 npm = Node Package Manager ลองนึกว่าเป็น "App Store สำหรับโค้ด" เวลาต้องการใช้ความสามารถพิเศษในโปรเจกต์ แทนที่จะเขียนเอง ก็แค่ "ติดตั้ง Package" ที่คนอื่นเขียนไว้แล้ว
 
-```
+```terminal
 # เหมือนกดติดตั้งแอปบน App Store
 npm install [ชื่อ package]
 ```
@@ -58,7 +58,7 @@ npm install [ชื่อ package]
 
 **1\. Variable (ตัวแปร) — ที่เก็บข้อมูล**
 
-```
+```code JavaScript
 // const = ค่าไม่เปลี่ยน (ใช้เป็น Default)
 const siteName = "My Portfolio"
 const primaryColor = "#6366F1"
@@ -72,7 +72,7 @@ let isMenuOpen = false
 
 **2\. Function (ฟังก์ชัน) — ชุดคำสั่งที่ใช้ซ้ำได้**
 
-```
+```code JavaScript
 // Function Declaration
 function showAlert(message) {
   alert(message)
@@ -89,7 +89,7 @@ showAlert("สวัสดี!")
 
 **3\. Conditional (เงื่อนไข) — ทำต่างกันตามสถานการณ์**
 
-```
+```code JavaScript
 const hour = new Date().getHours()
 
 if (hour < 12) {
@@ -103,7 +103,7 @@ if (hour < 12) {
 
 **4\. Event Listener (การรับ Event) — รอฟังสิ่งที่เกิดขึ้น**
 
-```
+```code JavaScript
 // เมื่อคลิก Button → ทำอะไรบางอย่าง
 const button = document.querySelector('#myButton')
 
@@ -121,7 +121,7 @@ button.addEventListener('click', () => {
 
 **5\. DOM Manipulation — แก้ไข HTML ด้วย JavaScript**
 
-```
+```code JavaScript
 // เข้าถึง Element
 const title = document.querySelector('h1')
 const cards = document.querySelectorAll('.card')
@@ -147,7 +147,7 @@ title.innerHTML = "<span>ข้อความใหม่</span>"
 
 **Structure ของ package.json:**
 
-```
+```code JSON
 {
   "name": "my-portfolio",
   "version": "1.0.0",
@@ -176,7 +176,7 @@ title.innerHTML = "<span>ข้อความใหม่</span>"
 
 **Commands npm ที่ใช้บ่อย:**
 
-```
+```terminal
 npm init -y              # สร้าง package.json ใหม่
 npm install              # ติดตั้ง Package ทั้งหมดใน package.json
 npm install [package]    # ติดตั้ง Package ใหม่
@@ -244,7 +244,7 @@ npx create-react-app my-app
 
 **Prompt 1 — สร้าง Interactive Feature ด้วย JavaScript**
 
-```
+```prompt claude
 [Context] ต่อจาก Portfolio ที่มีอยู่แล้ว
 [Task] เพิ่ม Interactive Features ด้วย JavaScript
 [Spec]
@@ -268,7 +268,7 @@ npx create-react-app my-app
 
 **Prompt 2 — ให้ Claude อธิบาย JavaScript ที่ไม่เข้าใจ**
 
-```
+```prompt claude
 [Context] ฉันกำลังเรียน JavaScript แต่ไม่เข้าใจ Concept นี้
 [Task] อธิบาย [Concept ที่ไม่เข้าใจ] ให้เข้าใจได้
 [Spec]
@@ -282,7 +282,7 @@ npx create-react-app my-app
 
 **Prompt 3 — ตั้งค่าโปรเจกต์ด้วย npm (ใช้ใน `Claude Chat`)**
 
-```
+```prompt claude
 [Context] ฉันอยากเปลี่ยนโปรเจกต์ HTML ธรรมดาเป็นโปรเจกต์ที่ใช้ npm
 [Task] เขียน Step-by-step วิธีตั้งค่าโปรเจกต์ด้วย Vite
 [Spec]
@@ -296,7 +296,7 @@ npx create-react-app my-app
 
 **Prompt ฉุกเฉิน — JavaScript Error แก้ไม่ได้**
 
-```
+```prompt claude
 [Context] มี JavaScript Error ที่แก้ไม่ได้
 [Task] ช่วย Debug และอธิบายสาเหตุ
 [Spec]
@@ -338,8 +338,9 @@ Error Message: [Copy ข้อความ Error จาก Console มาวา�
 
 **Part A — เพิ่ม JavaScript Features (ใช้ใน `Claude Chat`)**
 
-```
-=== Prompt 1: Dark Mode ===
+**Prompt 1: Dark Mode**
+
+```prompt claude
 [Context] ต่อจาก Portfolio ที่มี Design System แล้ว
 [Task] เพิ่ม Dark Mode Toggle
 [Spec]
@@ -348,8 +349,11 @@ Error Message: [Copy ข้อความ Error จาก Console มาวา�
 - บันทึก Preference ไว้ใน localStorage
 - หน้าเว็บ Load มาให้ดึง Preference เดิมขึ้นมาใช้
 [Constraint] ใช้ CSS Class Toggle + CSS Variable เท่านั้น
+```
 
-=== Prompt 2: Project Filter ===
+**Prompt 2: Project Filter**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] เพิ่มระบบ Filter Project Cards
 [Spec]
@@ -358,8 +362,11 @@ Error Message: [Copy ข้อความ Error จาก Console มาวา�
 - เมื่อ Filter Inactive Cards จะ Fade Out (opacity 0.3)
 - Active Filter ปุ่มจะมีสีต่าง
 [Constraint] ใช้ data-attribute บน Cards ไม่ใช้ Library
+```
 
-=== Prompt 3: Form Validation ===
+**Prompt 3: Form Validation**
+
+```prompt claude
 [Context] ต่อจากโค้ดที่มีอยู่
 [Task] เพิ่ม Client-side Validation ให้ Contact Form
 [Spec]
@@ -377,7 +384,7 @@ Error Message: [Copy ข้อความ Error จาก Console มาวา�
 
 **Part B — ตั้งค่า npm + Vite (รันใน Terminal)**
 
-```
+```terminal
 # ขั้นตอนที่ 1: เข้าไปใน Folder โปรเจกต์
 cd path/to/my-portfolio
 
@@ -405,7 +412,7 @@ npm run dev
 
 **ขั้นตอน Commit หลังทำเสร็จ:**
 
-```
+```terminal
 # เพิ่ม node_modules ใน .gitignore ก่อน!
 echo "node_modules/" >> .gitignore
 

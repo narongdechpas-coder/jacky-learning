@@ -59,13 +59,13 @@ hours: 3
 
 **ติดตั้ง Supabase SDK:**
 
-```
+```terminal
 npm install @supabase/supabase-js
 ```
 
 **ไฟล์ supabase.js:**
 
-```
+```code src/supabase.js
 // src/supabase.js
 import { createClient } from '@supabase/supabase-js'
 
@@ -77,7 +77,7 @@ export const supabase = createClient(supabaseUrl, supabaseKey)
 
 **ไฟล์ .env:**
 
-```
+```code .env
 VITE_SUPABASE_URL=https://xyzabc.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5c...
 ```
@@ -88,7 +88,7 @@ VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5c...
 
 **สร้าง Table ผ่าน Supabase Dashboard (Table Editor):**
 
-```
+```code SQL
 -- หรือรันใน SQL Editor ของ Supabase
 
 -- Table: profiles (ข้อมูลเพิ่มเติมของ User)
@@ -126,7 +126,7 @@ CREATE TABLE comments (
 
 ### 📝 Supabase CRUD Operations
 
-```
+```code CSS
 import { supabase } from './supabase'
 
 // ─── READ ──────────────────────────────────────────
@@ -200,7 +200,7 @@ const channel = supabase
 
 ### 🔒 Row Level Security (RLS)
 
-```
+```code SQL
 -- เปิด RLS สำหรับ Table ก่อนเสมอ
 ALTER TABLE posts ENABLE ROW LEVEL SECURITY;
 
@@ -229,7 +229,7 @@ USING (auth.uid() = user_id);
 
 ### 🔐 Supabase Authentication
 
-```
+```code JavaScript
 // สมัครสมาชิก
 const { data, error } = await supabase.auth.signUp({
   email: 'user@email.com',
@@ -304,7 +304,7 @@ supabase.auth.onAuthStateChange((event, session) => {
 
 **Prompt 1 — สร้าง Table Schema + RLS**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้าง [ชื่อ App] ด้วย Supabase
 [Task] ช่วยสร้าง SQL สำหรับ Table และ RLS Policies
 [Spec]
@@ -322,7 +322,7 @@ App Features:
 
 **Prompt 2 — Supabase CRUD ใน React**
 
-```
+```prompt claude
 [Context] ต่อจาก Table Schema ที่สร้างไว้
 [Task] สร้าง Custom Hooks สำหรับ Supabase CRUD
 [Spec]
@@ -340,7 +340,7 @@ App Features:
 
 **Prompt ฉุกเฉิน — RLS Block Query**
 
-```
+```prompt claude
 [Context] Supabase Query Return ข้อมูลว่างทั้งที่มีข้อมูลใน DB
 [Task] ช่วย Debug RLS Policy
 [Spec]
@@ -372,7 +372,7 @@ Auth State: [Login อยู่หรือเปล่า / uid คือ?]
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
+```terminal
 npm install @supabase/supabase-js
 # สร้าง .env ใส่ VITE_SUPABASE_URL และ VITE_SUPABASE_ANON_KEY
 ```
@@ -381,8 +381,9 @@ npm install @supabase/supabase-js
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Step 1: Database Schema ===
+**Step 1: Database Schema**
+
+```prompt claude
 [Context] สร้าง Habit Tracker ด้วย Supabase PostgreSQL
 [Task] สร้าง SQL Schema ครบ
 [Spec]
@@ -400,16 +401,22 @@ RLS Policies:
 - User บันทึก Log ได้เฉพาะ Habits ของตัวเอง
 
 [Constraint] รัน SQL นี้ใน Supabase SQL Editor
+```
 
-=== Step 2: Supabase Setup + Auth ===
+**Step 2: Supabase Setup + Auth**
+
+```prompt claude
 [Context] Schema สร้างแล้ว ต่อจากนี้ใน React
 [Task] Setup Supabase Client + Authentication
 [Spec]
 - src/supabase.js: createClient จาก .env
 - AuthContext: currentUser, login, register, logout
 - Protected Route: Redirect ถ้ายัง Login
+```
 
-=== Step 3: Habits CRUD + UI ===
+**Step 3: Habits CRUD + UI**
+
+```prompt claude
 [Context] ต่อจาก Auth Setup
 [Task] สร้าง Habit Management ครบ
 [Spec]
@@ -421,8 +428,11 @@ Features:
   ถ้า Check-in แล้วจะแสดง ✅ และปุ่มเป็น Disabled
 - Streak: นับจำนวนวันติดต่อกัน (Current Streak)
 [Constraint] ใช้ Supabase RLS ดึงเฉพาะข้อมูลของ User
+```
 
-=== Step 4: Statistics ===
+**Step 4: Statistics**
+
+```prompt claude
 [Context] ต่อจาก CRUD
 [Task] เพิ่มหน้าสถิติ
 [Spec]
@@ -437,7 +447,7 @@ Features:
 
 **ขั้นตอน Commit:**
 
-```
+```git
 git add .
 git commit -m "feat: habit tracker with supabase postgres and rls"
 git push

@@ -13,7 +13,7 @@ hours: 3
 
 ### ⚡ Quick Win (ทดสอบก่อนเริ่ม 5 นาที)
 
-```
+```terminal
 npm run build
 ```
 
@@ -74,7 +74,7 @@ SEO ≥ 80 ✅
 
 **เทคนิค Optimize ที่ทำได้ทันที:**
 
-```
+```code JavaScript
 // 1. Lazy Load Component ที่ไม่ได้ใช้ทันที
 import { lazy, Suspense } from 'react'
 
@@ -101,7 +101,7 @@ const handleDelete = useCallback((id) => {
 
 **Image Optimization:**
 
-```
+```code HTML
 <!-- ใช้ loading="lazy" สำหรับรูปที่อยู่ด้านล่าง -->
 <img src="photo.jpg" loading="lazy" alt="description" />
 
@@ -188,7 +188,7 @@ const handleDelete = useCallback((id) => {
 
 **Prompt 1 — สร้าง README ที่สมบูรณ์**
 
-```
+```prompt claude
 [Context] Final Project เสร็จและ Deploy แล้ว
 [Task] เขียน README.md ที่สมบูรณ์
 [Spec]
@@ -214,7 +214,7 @@ README ต้องมี:
 
 **Prompt 2 — Optimize Lighthouse Score**
 
-```
+```prompt claude
 [Context] App Deploy แล้ว Lighthouse Score ต่ำกว่าเป้าหมาย
 [Task] วิเคราะห์และแก้ไข Performance Issues
 [Spec]

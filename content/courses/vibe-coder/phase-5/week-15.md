@@ -104,7 +104,7 @@ https://api.coindesk.com/v1/bpi/currentprice.json
 
 **ตัวอย่าง: แสดงสภาพอากาศ + รูปเมืองจาก Unsplash**
 
-```
+```code JavaScript
 const fetchCityData = async (city) => {
   // เรียก 2 API พร้อมกันด้วย Promise.all
   // เร็วกว่าเรียกทีละตัว
@@ -166,7 +166,7 @@ const fetchCityData = async (city) => {
 
 **Prompt 1 — ต่อ App กับ 2 APIs พร้อมกัน**
 
-```
+```prompt claude
 [Context] ฉันกำลังสร้าง Dashboard ที่ดึงข้อมูลจากหลาย API พร้อมกัน
 [Task] สร้าง React Component ดึง 2 API พร้อมกันด้วย Promise.all
 [Spec]
@@ -189,7 +189,7 @@ UI:
 
 **Prompt 2 — สร้าง API Explorer Component**
 
-```
+```prompt claude
 [Context] ฉันอยากสำรวจ API ใหม่ที่ไม่รู้จัก
 [Task] สร้าง Component ทดสอบ API Response แบบ Visual
 [Spec]
@@ -206,7 +206,7 @@ UI:
 
 **Prompt ฉุกเฉิน — ไม่รู้จัก API ที่อยากใช้**
 
-```
+```prompt claude
 [Context] ฉันต้องการข้อมูล [ประเภทข้อมูล] สำหรับ App ของฉัน
 [Task] แนะนำ Public API ที่เหมาะสม
 [Spec]
@@ -247,8 +247,9 @@ UI:
 
 **Prompt สำเร็จรูป — ใช้ใน `Claude Chat`**
 
-```
-=== Iteration 1: Dashboard Layout ===
+**Iteration 1: Dashboard Layout**
+
+```prompt claude
 [Context] สร้าง Personal Dashboard ดึงข้อมูลจาก 3 APIs
 [Task] สร้าง Layout + Widget System
 [Spec]
@@ -265,8 +266,11 @@ Layout:
 
 [Constraint] ยังไม่ต้องเรียก API จริง ใช้ Mock Data ก่อน
 สร้าง Widget Component ที่ Reusable ได้
+```
 
-=== Iteration 2: เชื่อม APIs จริง ===
+**Iteration 2: เชื่อม APIs จริง**
+
+```prompt claude
 [Context] ต่อจาก Layout
 [Task] เชื่อม API จริงทั้ง 3 ตัว
 [Spec]
@@ -276,8 +280,11 @@ Layout:
 - Auto-refresh ทุก [X] นาที ตาม Nature ของข้อมูล
   เช่น Crypto = ทุก 30 วินาที / Weather = ทุก 10 นาที
 [Constraint] API ที่ต้องซ่อน Key ให้ผ่าน Serverless Function
+```
 
-=== Iteration 3: UX ครบ ===
+**Iteration 3: UX ครบ**
+
+```prompt claude
 [Context] ต่อจาก API Integration
 [Task] เพิ่ม UX ที่สมบูรณ์
 [Spec]
