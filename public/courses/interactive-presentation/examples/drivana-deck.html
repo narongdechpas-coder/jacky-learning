@@ -118,7 +118,7 @@
     #stage{position:static;transform:none!important;width:1920px;height:auto;background:none}
     .slide{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;page-break-after:always;background:var(--bg)}
     [data-step]{opacity:1;transform:none}
-    .grow{transform:none}
+    .grow,svg .grow,.slide [data-step]:not(.shown) .grow{transform:none!important}
   }
 </style>
 </head>
