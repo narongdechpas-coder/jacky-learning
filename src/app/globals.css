@@ -467,3 +467,34 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .md-tr:hover { background: #f7faff; }
 /* มือถือ: เว้นที่ให้ปุ่มเมนูไม่ทับชื่อคอร์ส */
 .only-mobile.docs-sidebar .docs-sidebar-head { padding-left: 3.75rem; }
+
+/* ===== ภาพ SVG ประกอบบทเรียน (Figure) ===== */
+.fig-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 18px 0 26px;
+}
+.fig-row--1 { grid-template-columns: minmax(0, 640px); }
+.fig-row--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.fig-row--3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.fig-row--4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.fig-row--5 { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.fig {
+  margin: 0;
+  padding: 10px 10px 12px;
+  background: #fff;
+  border: 1px solid var(--line, #e4e7ec);
+  border-radius: 12px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.fig:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 30, 50, .08); }
+.fig svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.fig figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+.fig figcaption b { display: block; color: #1B1F24; }
+.fig figcaption span { display: block; color: #5F6773; font-size: 13px; }
+@media (max-width: 520px) {
+  .fig-row, .fig-row--2, .fig-row--3, .fig-row--4, .fig-row--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fig-row--1 { grid-template-columns: 1fr; }
+  .fig-row--2 { grid-template-columns: 1fr; }
+}
