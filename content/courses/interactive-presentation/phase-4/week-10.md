@@ -39,7 +39,7 @@ deck ที่เปิดบนเครื่องเราแล้วสว
 
 เปิดไฟล์ `drivana-deck-check.html` ใน Chrome หรือ Edge
 
-1. กด `F12` เพื่อเปิด DevTools แล้วกด `Ctrl + Shift + M` (Mac: `Cmd + Shift + M`) เพื่อเปิดโหมดจำลองจอ
+1. กด `F12` เพื่อเปิด DevTools (หน้าต่างเครื่องมือตรวจหน้าเว็บที่มากับเบราว์เซอร์) แล้วกด `Ctrl + Shift + M` (Mac: `Cmd + Shift + M`) เพื่อเปิดโหมดจำลองจอ
 2. พิมพ์ขนาดจอ 2560 × 1080 ในช่องขนาดด้านบน
 3. ดูว่าบรรทัดที่มาและเลขหน้ายังอยู่ไหม
 
@@ -63,56 +63,51 @@ deck ที่เปิดบนเครื่องเราแล้วสว
 | จอกว้าง 21:9 | 2560 × 1080 | แถบมืดซ้ายขวา หน้ายังครบ |
 | มือถือแนวนอน | 844 × 390 | ปุ่มกดได้ ปัดเปลี่ยนหน้าได้ ตัวเลขหลักอ่านได้ |
 
-ขนาดเหล่านี้เป็นตัวแทนของจอแต่ละแบบ ไม่ต้องตรงกับเครื่องจริงเป๊ะ สิ่งที่ต้องดูคือ **สัดส่วนจอ** ต่างกัน 4 แบบ ถ้าผ่านครบ 4 แบบ จอขนาดอื่นมักผ่านด้วย
+ตัวเลขในตารางไม่ต้องจำ เปิดดูตอนทดสอบได้ ขนาดเหล่านี้เป็นตัวแทนของจอแต่ละแบบ ไม่ต้องตรงกับเครื่องจริงเป๊ะ
 
-จำนวนที่ต้องจำมีข้อเดียว: **ตัวอักษรเล็กสุดบนเวที 1920×1080 ต้องไม่ต่ำกว่า 20 px** เพราะบนโน้ตบุ๊ก 1440 px ตัวอักษร 20 px จะเหลือราว 15 px (20 × 1440 ÷ 1920) ถ้าเริ่มที่ 14 px จะเหลือราว 10 px ซึ่งอ่านยากแม้นั่งหน้าจอ ค่า 20 px เป็นกติกาของคอร์สนี้ ไม่ใช่มาตรฐานสากล
+สิ่งที่ต้องดูคือ **สัดส่วนจอ** (ความกว้างเทียบกับความสูง เช่น 16:9) ถ้าผ่านครบทุกสัดส่วนในตาราง จอขนาดอื่นมักผ่านด้วย
+
+ตัวเลขที่ต้องจำคือ **ตัวอักษรเล็กสุดต้องไม่ต่ำกว่า 20 px** (px คือหน่วยวัดขนาดบนจอ) เพราะบนโน้ตบุ๊ก deck จะถูกย่อลง ตัวอักษร 20 px จะเหลือราว 15 px ซึ่งยังอ่านได้ ค่านี้เป็นกติกาของคอร์สนี้ ไม่ใช่มาตรฐานสากล
 
 #### 2. ขนาดไฟล์
 
 <!-- fig:w10-size -->
-<div class="fig-row fig-row--1"><figure class="fig"><svg viewBox="0 0 480 190" role="img" aria-label="ขนาดไฟล์" xmlns="http://www.w3.org/2000/svg"><title>ขนาดไฟล์</title><rect x="0.5" y="0.5" width="479" height="189" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><text x="140.0" y="54.0" font-size="14" fill="#1B1F24" font-weight="400" text-anchor="end">deck สัปดาห์ที่ 4</text><rect x="150.0" y="34.0" width="3.0" height="28.0" rx="1.5" fill="#C9CED6"/><text x="161.0" y="54.0" font-size="15" fill="#1B1F24" font-weight="700" text-anchor="start">30 KB</text><text x="140.0" y="98.0" font-size="14" fill="#1B1F24" font-weight="400" text-anchor="end">deck ฉบับสมบูรณ์</text><rect x="150.0" y="78.0" width="7.5" height="28.0" rx="1.5" fill="#5F6773"/><text x="165.5" y="98.0" font-size="15" fill="#5F6773" font-weight="700" text-anchor="start">152 KB</text><text x="140.0" y="142.0" font-size="14" fill="#1B1F24" font-weight="400" text-anchor="end">ฝังภาพปกขนาดเต็ม</text><rect x="150.0" y="122.0" width="300.0" height="28.0" rx="1.5" fill="#D64545"/><text x="442.0" y="142.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="end">6 MB</text><line x1="250.0" y1="24" x2="250.0" y2="166" stroke="#1B1F24" stroke-width="2" stroke-dasharray="5 4"/><text x="250.0" y="182.0" font-size="14" fill="#1B1F24" font-weight="700" text-anchor="middle">เกณฑ์ของคอร์ส 2 MB</text></svg><figcaption><b>ขนาดไฟล์เทียบเกณฑ์ 2 MB</b><span>ฟอนต์ 6 ไฟล์ฝังแล้วราว 100 KB · ภาพที่ไม่ได้ลดขนาดเพิ่มเป็น MB</span></figcaption></figure></div>
+<div class="fig-row fig-row--1"><figure class="fig"><svg viewBox="0 0 480 190" role="img" aria-label="ขนาดไฟล์" xmlns="http://www.w3.org/2000/svg"><title>ขนาดไฟล์</title><rect x="0.5" y="0.5" width="479" height="189" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><text x="140.0" y="54.0" font-size="14" fill="#1B1F24" font-weight="400" text-anchor="end">deck สัปดาห์ที่ 4</text><rect x="150.0" y="34.0" width="3.0" height="28.0" rx="1.5" fill="#C9CED6"/><text x="161.0" y="54.0" font-size="15" fill="#1B1F24" font-weight="700" text-anchor="start">30 KB</text><text x="140.0" y="98.0" font-size="14" fill="#1B1F24" font-weight="400" text-anchor="end">deck ฉบับสมบูรณ์</text><rect x="150.0" y="78.0" width="7.5" height="28.0" rx="1.5" fill="#5F6773"/><text x="165.5" y="98.0" font-size="15" fill="#5F6773" font-weight="700" text-anchor="start">152 KB</text><text x="140.0" y="142.0" font-size="14" fill="#1B1F24" font-weight="400" text-anchor="end">ฝังภาพปกขนาดเต็ม</text><rect x="150.0" y="122.0" width="300.0" height="28.0" rx="1.5" fill="#D64545"/><text x="442.0" y="142.0" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="end">6 MB</text><line x1="250.0" y1="24" x2="250.0" y2="166" stroke="#1B1F24" stroke-width="2" stroke-dasharray="5 4"/><text x="250.0" y="182.0" font-size="14" fill="#1B1F24" font-weight="700" text-anchor="middle">เกณฑ์ของคอร์ส 2 MB</text></svg><figcaption><b>ขนาดไฟล์เทียบเกณฑ์ 2 MB</b><span>deck ที่ฝังฟอนต์แล้วยังเล็กกว่าเกณฑ์มาก · ภาพที่ไม่ได้ลดขนาดทำให้เกินเกณฑ์</span></figcaption></figure></div>
 <!-- /fig -->
 
 เกณฑ์ของคอร์สนี้คือ **ไม่เกิน 2 MB** เพราะส่งทางอีเมลได้ และเปิดบนมือถือได้เร็ว ดูขนาดไฟล์ได้จากคลิกขวาที่ไฟล์ → Properties (Mac: Get Info)
 
-| สิ่งที่ทำให้ไฟล์ใหญ่ | ขนาดโดยประมาณ | แก้ยังไง |
-| --- | --- | --- |
-| ภาพถ่ายฝังขนาดเต็ม | หลาย MB ต่อภาพ | ตัดภาพเหลือขนาดที่ใช้จริง และบันทึกเป็น JPG หรือ WebP ก่อนฝัง (สัปดาห์ที่ 6) |
-| ฟอนต์ฝังในไฟล์ | ราว 100 KB สำหรับ 2 ฟอนต์ 3 น้ำหนัก ภาษาไทยและอังกฤษ | ฝังเฉพาะน้ำหนักที่ใช้ (สัปดาห์ที่ 11) |
-| ข้อมูลดิบทุกแถว | ขึ้นกับจำนวนแถว | รวมเป็นข้อมูลที่ใช้จริงก่อนฝัง (สัปดาห์ที่ 9) |
-| วิดีโอ | หลาย MB ถึงหลายสิบ MB | อย่าฝัง ส่งวิดีโอแยก หรือใช้ภาพนิ่งแทน |
+สิ่งที่ทำให้ไฟล์ใหญ่ เรียงจากใหญ่ไปเล็ก
 
-ขนาดฟอนต์ในตารางวัดจากไฟล์ `drivana-deck-final.html` ของสัปดาห์ที่ 11 ที่ฝัง Prompt 1 น้ำหนัก และ Sarabun 2 น้ำหนัก ฟอนต์อื่นจะต่างออกไป
+1. **วิดีโอ** อย่าฝัง ส่งวิดีโอแยก หรือใช้ภาพนิ่งแทน
+2. **ภาพถ่ายขนาดเต็ม** ตัดภาพเหลือขนาดที่ใช้จริง และบันทึกเป็น JPG ก่อนฝัง (สัปดาห์ที่ 6)
+3. **ข้อมูลดิบทุกแถว** รวมเป็นข้อมูลที่ใช้จริงก่อนฝัง (สัปดาห์ที่ 9)
+4. **ฟอนต์** ฝังเฉพาะน้ำหนักที่ใช้ (สัปดาห์ที่ 11)
 
 #### 3. การเข้าถึง 6 ข้อ
 
 <!-- fig:w10-a11y -->
-<div class="fig-row fig-row--4"><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="lo" xmlns="http://www.w3.org/2000/svg"><title>lo</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="20" width="280" height="140" fill="#F5F6F8" stroke="#D5D9DF"/><rect x="36.0" y="40.0" width="180.0" height="12.0" rx="1.5" fill="#1B1F24"/><rect x="36.0" y="60.0" width="120.0" height="12.0" rx="1.5" fill="#1B1F24"/><text x="36.0" y="122.0" font-size="22" fill="#B3B9C2" font-weight="400" text-anchor="start">ที่มา: ระบบขาย 2025</text><text x="290.0" y="152.0" font-size="24" fill="#D64545" font-weight="700" text-anchor="end">1.8 : 1</text></svg><figcaption><b>ตัวอักษรจางเกิน</b><span>สีเทาอ่อนบนพื้นเทา ความต่างของสี 1.8 : 1</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="hi" xmlns="http://www.w3.org/2000/svg"><title>hi</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="20" width="280" height="140" fill="#F5F6F8" stroke="#D5D9DF"/><rect x="36.0" y="40.0" width="180.0" height="12.0" rx="1.5" fill="#1B1F24"/><rect x="36.0" y="60.0" width="120.0" height="12.0" rx="1.5" fill="#1B1F24"/><text x="36.0" y="122.0" font-size="22" fill="#5F6773" font-weight="400" text-anchor="start">ที่มา: ระบบขาย 2025</text><text x="290.0" y="152.0" font-size="24" fill="#1F9D6B" font-weight="700" text-anchor="end">5.3 : 1</text></svg><figcaption><b>ตัวอักษรอ่านชัด</b><span>สีตัวอักษรรองของ DRIVANA 5.3 : 1 ผ่านเกณฑ์ 4.5 : 1</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="noring" xmlns="http://www.w3.org/2000/svg"><title>noring</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="60" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="88.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">←</text><rect x="134" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="162.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">→</text><rect x="208" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="236.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">?</text></svg><figcaption><b>กรอบ Focus หายไป</b><span>คนที่ใช้คีย์บอร์ดไม่รู้ว่าอยู่ที่ปุ่มไหน</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="ring" xmlns="http://www.w3.org/2000/svg"><title>ring</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="60" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="88.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">←</text><rect x="134" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="162.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">→</text><rect x="208" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="236.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">?</text><rect x="130" y="56" width="72" height="68" rx="14" fill="none" stroke="#E8622C" stroke-width="5"/></svg><figcaption><b>กรอบ Focus ชัด</b><span>กรอบสีเน้นรอบปุ่มที่เลือกอยู่</span></figcaption></figure></div>
+<div class="fig-row fig-row--4"><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="lo" xmlns="http://www.w3.org/2000/svg"><title>lo</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="20" width="280" height="140" fill="#F5F6F8" stroke="#D5D9DF"/><rect x="36.0" y="40.0" width="180.0" height="12.0" rx="1.5" fill="#1B1F24"/><rect x="36.0" y="60.0" width="120.0" height="12.0" rx="1.5" fill="#1B1F24"/><text x="36.0" y="122.0" font-size="22" fill="#B3B9C2" font-weight="400" text-anchor="start">ที่มา: ระบบขาย 2025</text><text x="290.0" y="152.0" font-size="24" fill="#D64545" font-weight="700" text-anchor="end">1.8 : 1</text></svg><figcaption><b>ตัวอักษรจางเกิน</b><span>สีเทาอ่อนบนพื้นเทา อ่านยากโดยเฉพาะบนโปรเจกเตอร์</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="hi" xmlns="http://www.w3.org/2000/svg"><title>hi</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="20" y="20" width="280" height="140" fill="#F5F6F8" stroke="#D5D9DF"/><rect x="36.0" y="40.0" width="180.0" height="12.0" rx="1.5" fill="#1B1F24"/><rect x="36.0" y="60.0" width="120.0" height="12.0" rx="1.5" fill="#1B1F24"/><text x="36.0" y="122.0" font-size="22" fill="#5F6773" font-weight="400" text-anchor="start">ที่มา: ระบบขาย 2025</text><text x="290.0" y="152.0" font-size="24" fill="#1F9D6B" font-weight="700" text-anchor="end">5.3 : 1</text></svg><figcaption><b>ตัวอักษรอ่านชัด</b><span>สีเทาเข้มของ DRIVANA ใช้กับตัวอักษรเล็กได้</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="noring" xmlns="http://www.w3.org/2000/svg"><title>noring</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="60" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="88.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">←</text><rect x="134" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="162.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">→</text><rect x="208" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="236.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">?</text></svg><figcaption><b>กรอบ Focus หายไป</b><span>คนที่ใช้คีย์บอร์ดไม่รู้ว่าอยู่ที่ปุ่มไหน</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="ring" xmlns="http://www.w3.org/2000/svg"><title>ring</title><rect x="0.5" y="0.5" width="319" height="179" rx="6" fill="#FFFFFF" stroke="#D5D9DF"/><rect x="60" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="88.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">←</text><rect x="134" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="162.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">→</text><rect x="208" y="64" width="56" height="52" rx="10" fill="#2A2F36"/><text x="236.0" y="98.0" font-size="22" fill="#FFFFFF" font-weight="700" text-anchor="middle">?</text><rect x="130" y="56" width="72" height="68" rx="14" fill="none" stroke="#E8622C" stroke-width="5"/></svg><figcaption><b>กรอบ Focus ชัด</b><span>กรอบสีเน้นรอบปุ่มที่เลือกอยู่</span></figcaption></figure></div>
 <!-- /fig -->
 
 | ข้อ | ตรวจอะไร | เกณฑ์ |
 | --- | --- | --- |
-| 1 ความต่างของสี | ตัวอักษรกับพื้นหลังต่างกันพอไหม | ตัวอักษรปกติ 4.5 : 1 ขึ้นไป ตัวอักษรใหญ่ 3 : 1 ขึ้นไป |
+| 1 ความต่างของสี | ตัวอักษรเข้มพอบนพื้นหลังไหม | Lighthouse ไม่ฟ้องเรื่องสี (ดูข้อ 4) |
 | 2 ขนาดตัวอักษร | ตัวเล็กสุดบนเวทีกี่ px | ไม่ต่ำกว่า 20 px (กติกาของคอร์ส) |
 | 3 คีย์บอร์ด | ใช้ `Tab` `Enter` และลูกศร ได้ครบไหม | ทุกปุ่มกดได้ และเห็นกรอบ Focus ชัด |
-| 4 ชื่อของปุ่มและกราฟ | ปุ่มที่มีแต่ลูกศร และกราฟ มีคำอธิบายให้โปรแกรมอ่านหน้าจอไหม | ปุ่มมีชื่อ เช่น "หน้าก่อน" · กราฟมีคำอธิบายสั้นๆ ว่าแสดงอะไร |
+| 4 ชื่อของปุ่มและกราฟ | ปุ่มที่มีแต่ลูกศร และกราฟ มีคำอธิบายให้โปรแกรมอ่านหน้าจอ (โปรแกรมอ่านออกเสียงสำหรับคนสายตาไม่ดี) ไหม | ปุ่มมีชื่อ เช่น "หน้าก่อน" · กราฟมีคำอธิบายสั้นๆ ว่าแสดงอะไร |
 | 5 ลดการเคลื่อนไหว | เครื่องที่ตั้ง Reduce motion ยังมีอะไรขยับไหม | ไม่มีอะไรขยับ แต่ยังโผล่ตามลำดับ (สัปดาห์ที่ 5) |
 | 6 ไม่ใช้สีอย่างเดียว | ข้อมูลที่บอกด้วยสี มีคำหรือตัวเลขกำกับไหม | ผ่านหรือไม่ผ่าน มีคำกำกับ ไม่ใช่แค่เขียวแดง |
 
-เกณฑ์ข้อ 1 มาจาก WCAG 2.2 ข้อ 1.4.3 ตัวอักษรใหญ่คือ 24 px ขึ้นไป หรือ 18.66 px ขึ้นไปถ้าเป็นตัวหนา ตัวอย่างจากชุดสี DRIVANA
+กติกาสีของ DRIVANA ที่ใช้ได้เลย
 
-| สี | บนพื้น #F5F6F8 | ใช้กับ |
-| --- | --- | --- |
-| ตัวอักษรหลัก #1B1F24 | ผ่านสบาย | ทุกขนาด |
-| ตัวอักษรรอง #5F6773 | 5.3 : 1 ผ่าน | ทุกขนาด รวมบรรทัดที่มา |
-| สีเน้น #E8622C | 3.1 : 1 ผ่านเฉพาะตัวใหญ่ | หัวสไลด์ ตัวเลขใหญ่ และตัวหนา 28 px ขึ้นไป ห้ามใช้กับตัวอักษรเล็ก |
-| สีเทาอ่อน #B3B9C2 | 1.8 : 1 ไม่ผ่าน | ใช้กับแท่งกราฟได้ ห้ามใช้กับตัวอักษร |
-
-ตัวเลขความต่างของสีในตารางคำนวณด้วยสูตรของ WCAG ตรวจซ้ำได้ด้วยเครื่องมือตรวจสีใน DevTools (คลิกสีใน Styles แล้วดูค่า Contrast ratio)
+- **ตัวอักษรเล็ก** รวมบรรทัดที่มา ใช้สีเข้มหรือสีเทาเข้มเท่านั้น
+- **สีส้มเน้น** ใช้กับหัวสไลด์และตัวเลขใหญ่ ห้ามใช้กับตัวอักษรเล็ก
+- **สีเทาอ่อน** ใช้กับแท่งกราฟได้ ห้ามใช้กับตัวอักษร
 
 #### 4. ให้ Lighthouse ช่วยหา แต่อย่าเชื่ออย่างเดียว
 
-DevTools มีแท็บ **Lighthouse** ที่ตรวจการเข้าถึงให้อัตโนมัติ เลือก Accessibility แล้วกด Analyze จะได้คะแนนและรายการที่ควรแก้ ใช้หาข้อ 1 และ 4 ได้ดี
+DevTools มีแท็บ **Lighthouse** เป็นเครื่องมือตรวจหน้าเว็บอัตโนมัติ เลือก Accessibility แล้วกด Analyze จะได้คะแนนและรายการที่ควรแก้ ใช้หาข้อ 1 และ 4 ได้ดี
 
 แต่ Lighthouse ตรวจได้แค่สิ่งที่อยู่บนหน้าตอนนั้น deck มีชิ้นที่โผล่ตามลำดับและหลายหน้า ข้อ 3 และ 5 จึงต้องลองเองทุกครั้ง
 
@@ -210,18 +205,20 @@ TEST REPORT — [ชื่อไฟล์] · [วันที่]
 | --- | --- | --- | --- |
 | 1 | ย่อเวทีตามความกว้างอย่างเดียว จอ 21:9 ส่วนล่างหาย | ลองจอ 21:9 | ใช้ค่าที่น้อยกว่าระหว่างกว้าง ÷ 1920 และสูง ÷ 1080 และจัดกลาง |
 | 2 | บรรทัดที่มาเหลือ 14 px | ดูโค้ด หรือ Template 1 | กลับไปใช้ 20 px |
-| 3 | บรรทัดที่มาสี #B3B9C2 ความต่างของสี 1.8 : 1 | Lighthouse · เครื่องมือตรวจสี | ใช้สีตัวอักษรรอง #5F6773 (5.3 : 1) |
-| 4 | ปุ่ม ← → ไม่มีชื่อ | Lighthouse | ใส่ `aria-label="หน้าก่อน"` และ `"ถัดไป"` |
-| 5 | ปิดกรอบ Focus ของปุ่มทั้งหมด | กด `Tab` | ลบ `outline: none` หรือใส่กรอบสีเน้นแทน |
-| 6 | ไม่สนใจการตั้งค่าลดการเคลื่อนไหว | ตั้งเครื่องแล้วเปิดไฟล์ | ตรวจ `prefers-reduced-motion` ตอนเปิดไฟล์ |
-| 7 | กราฟหน้า 2 ไม่มีคำอธิบาย | Template 1 · ดูโค้ด | ใส่ `role="img"` และ `aria-label` บอกตัวเลขทั้ง 4 segment |
+| 3 | บรรทัดที่มาเป็นสีเทาอ่อน จางจนอ่านยาก | Lighthouse | ใช้สีตัวอักษรรอง (เทาเข้ม) |
+| 4 | ปุ่ม ← → ไม่มีชื่อ | Lighthouse | ตั้งชื่อปุ่มว่า "หน้าก่อน" และ "ถัดไป" |
+| 5 | ปิดกรอบ Focus (กรอบที่บอกว่าตอนนี้อยู่ที่ปุ่มไหน) | กด `Tab` | เปิดกรอบกลับมา หรือใช้กรอบสีเน้นแทน |
+| 6 | ไม่สนใจการตั้งค่าลดการเคลื่อนไหว | ตั้งเครื่องแล้วเปิดไฟล์ | ให้ไฟล์อ่านการตั้งค่านี้ตอนเปิด |
+| 7 | กราฟหน้า 2 ไม่มีคำอธิบาย | Template 1 | ใส่คำอธิบายกราฟที่บอกตัวเลขทั้ง 4 Segment |
 | 8 | โหลด script จาก `cdn.example.com` ที่ไม่ได้ใช้ | แท็บ Network | ลบออก ไฟล์ที่ส่งผู้บริหารไม่ควรโหลด script จากที่อื่น |
 
 **สิ่งที่ควรสังเกต:**
 
 - ข้อ 2 และ 3 อยู่ในบรรทัดเดียวกัน บรรทัดที่มามักถูกทำให้เล็กและจางเพราะ "ไม่สำคัญ" แต่เป็นบรรทัดที่ผู้บริหารใช้ตัดสินว่าเชื่อตัวเลขได้ไหม
 - ข้อ 8 เป็นเรื่องความปลอดภัย ไม่ใช่แค่ความเร็ว script จากภายนอกอ่านทุกอย่างในไฟล์ได้ และอาจถูกเปลี่ยนเนื้อหาโดยที่เราไม่รู้ รายละเอียดอยู่ในสัปดาห์ที่ 11
-- Lighthouse มีกฎตรวจข้อ 3 และ 4 โดยตรง (color-contrast และ button-name) ส่วนข้อ 1 5 6 และ 8 ต้องลองเอง ข้อ 2 และ 7 ต้องอ่านโค้ดหรือให้ Claude ช่วยอ่าน ถ้าใช้เครื่องมือเดียว จะหาไม่ครบ
+- Lighthouse หาเจอแค่ข้อ 3 และ 4 ข้อ 1 5 6 8 ต้องลองเอง ข้อ 2 และ 7 ให้ Claude ช่วยอ่านโค้ด ถ้าใช้เครื่องมือเดียว จะหาไม่ครบ
+
+**ต้องจำ 2 ตัว:** ตัวอักษรไม่ต่ำกว่า **20 px** และไฟล์ไม่เกิน **2 MB**
 
 ---
 
@@ -269,3 +266,19 @@ TEST REPORT — [ชื่อไฟล์] · [วันที่]
 
 - [WCAG 2.2 — Understanding Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) — ที่มาของเกณฑ์ 4.5 : 1 และ 3 : 1
 - [MDN — prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) — ทบทวนจากสัปดาห์ที่ 5
+
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+**เกณฑ์ความต่างของสี** มาจาก WCAG 2.2 ข้อ 1.4.3 ตัวอักษรปกติต้องต่างจากพื้นหลังอย่างน้อย 4.5 : 1 ตัวอักษรใหญ่ (24 px ขึ้นไป หรือตัวหนา 18.66 px ขึ้นไป) อย่างน้อย 3 : 1
+
+ชุดสี DRIVANA บนพื้น #F5F6F8
+
+| สี | ความต่าง | ผล |
+| --- | --- | --- |
+| ตัวอักษรรอง #5F6773 | 5.3 : 1 | ผ่านทุกขนาด |
+| สีเน้น #E8622C | 3.1 : 1 | ผ่านเฉพาะตัวใหญ่ |
+| สีเทาอ่อน #B3B9C2 | 1.8 : 1 | ไม่ผ่าน ใช้กับตัวอักษรไม่ได้ |
+
+ตรวจซ้ำได้ใน DevTools คลิกช่องสีในแท็บ Styles แล้วดูค่า Contrast ratio
+
+**ชื่อในโค้ด** ชื่อปุ่มกับคำอธิบายกราฟคือ `aria-label` กราฟต้องมี `role="img"` ด้วย ส่วนการตั้งค่าลดการเคลื่อนไหวคือ `prefers-reduced-motion` ใช้คำเหล่านี้สั่ง Claude ได้ตรงกว่า
