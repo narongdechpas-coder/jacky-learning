@@ -25,6 +25,8 @@ https://sheetdb.io/demo
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-16.webp" alt="Spreadsheet เป็นฐานข้อมูลง่ายๆ"><figcaption><b>Spreadsheet เป็นฐานข้อมูลง่ายๆ</b><span>คนที่ไม่ใช่ Dev ก็แก้ข้อมูลได้เอง</span></figcaption></figure>
+
 **ทำไมต้องใช้ Google Sheets เป็น Database?**
 
 บางโปรเจกต์ไม่จำเป็นต้องมี Firebase หรือ Supabase ก็ได้ เช่น:

@@ -25,6 +25,8 @@ https://jsonplaceholder.typicode.com/users
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-8.webp" alt="API เหมือนพนักงานเสิร์ฟ"><figcaption><b>API เหมือนพนักงานเสิร์ฟ</b><span>กุญแจลับเก็บไว้ในตู้ ไม่วางบนโต๊ะ</span></figcaption></figure>
+
 **API คืออะไร?**
 
 API เหมือน "พนักงานเสิร์ฟ" ในร้านอาหาร เราเป็นลูกค้า ครัวคือ Server เราไม่ได้เข้าไปในครัวเอง แต่สั่งผ่านพนักงานเสิร์ฟ (API) ซึ่งจะไปเอาอาหาร (Data) มาให้เรา

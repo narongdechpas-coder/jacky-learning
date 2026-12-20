@@ -25,6 +25,8 @@ https://api.coindesk.com/v1/bpi/currentprice.json
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-15.webp" alt="ห้องสมุดข้อมูลที่เปิดให้ยืม"><figcaption><b>ห้องสมุดข้อมูลที่เปิดให้ยืม</b><span>บางแห่งฟรี บางแห่งจำกัดจำนวนครั้ง</span></figcaption></figure>
+
 **Public API คืออะไร?**
 
 ลองนึกถึงห้องสมุดขนาดใหญ่มากๆ ที่เปิดให้ทุกคนเข้าไปยืมหนังสือได้ฟรี — Public API ก็คือ "ห้องสมุดข้อมูล" ที่บริษัทหรือองค์กรต่างๆ เปิดให้ Developer ดึงข้อมูลไปใช้ได้ บางแห่งเปิดให้ฟรีทั้งหมด บางแห่งให้ใช้ฟรีแต่จำกัดจำนวน

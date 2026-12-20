@@ -24,6 +24,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-5.webp" alt="เว็บปรับรูปร่างตามจอ"><figcaption><b>เว็บปรับรูปร่างตามจอ</b><span>เหมือนน้ำที่เข้ากับแก้วทุกใบ</span></figcaption></figure>
+
 **Responsive Design คืออะไร?**
 
 ลองนึกถึงน้ำในแก้ว น้ำจะปรับรูปร่างตามแก้วเสมอ ไม่ว่าแก้วจะเล็กหรือใหญ่ Responsive Design คือการทำให้เว็บ "ปรับรูปร่างตามหน้าจอ" เหมือนกัน

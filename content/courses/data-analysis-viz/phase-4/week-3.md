@@ -14,6 +14,8 @@ downloads:
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-analysis-viz/images/dv-12.webp" alt="ช่องทางการตลาด 4 ช่องทาง"><figcaption><b>ช่องทางการตลาด 4 ช่องทาง</b><span>ลงโฆษณาช่องทางไหนคุ้มที่สุด</span></figcaption></figure>
+
 ธุรกิจหนึ่งทำการตลาดผ่าน 4 ช่องทาง (Facebook Ads, Google Ads, LINE OA, และลูกค้า Walk-in ที่ไม่ได้มาจากโฆษณา) มีข้อมูลรายสัปดาห์ 12 สัปดาห์ — งานของคุณคือหาว่า "ลงโฆษณาช่องทางไหนคุ้มค่าที่สุด"
 
 ### 📂 Data Dictionary

@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-8.webp" alt="แชร์ลิงก์แทนการส่งไฟล์"><figcaption><b>แชร์ลิงก์แทนการส่งไฟล์</b><span>ทุกคนเห็นฉบับล่าสุดเสมอ</span></figcaption></figure>
+
 **ทำไมการ Share อย่างถูกต้องถึงสำคัญ?**
 
 ลองนึกถึงการส่งไฟล์ .pptx ทาง Email มีปัญหาอะไร?

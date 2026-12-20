@@ -26,6 +26,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-2.webp" alt="รู้จักคนฟังก่อน"><figcaption><b>รู้จักคนฟังก่อน</b><span>สารเดียวกัน เล่าต่างกันตามคนฟัง</span></figcaption></figure>
+
 **ทำไมต้องรู้จัก Audience ก่อน?**
 
 ลองนึกถึงการอธิบายว่า "Internet คืออะไร" ให้คนสามกลุ่มฟัง:

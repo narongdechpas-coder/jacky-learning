@@ -26,6 +26,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-4.webp" alt="หน้าเว็บเหมือนบ้าน"><figcaption><b>หน้าเว็บเหมือนบ้าน</b><span>โครงสร้าง การตกแต่ง และระบบไฟฟ้า</span></figcaption></figure>
+
 **HTML, CSS, JavaScript — สามส่วนของเว็บทุกหน้า**
 
 ลองนึกว่าเราสร้างบ้าน:

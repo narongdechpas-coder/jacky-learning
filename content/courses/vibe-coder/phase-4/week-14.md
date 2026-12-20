@@ -29,6 +29,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-14.webp" alt="Full Stack ครบทั้งหน้าร้านและหลังร้าน"><figcaption><b>Full Stack ครบทั้งหน้าร้านและหลังร้าน</b><span>ส่วนที่ผู้ใช้เห็น และส่วนที่ทำงานเบื้องหลัง</span></figcaption></figure>
+
 **Full Stack App คืออะไร?**
 
 "Full Stack" หมายถึงทำงานทั้ง 2 ชั้น ครบวงจร:

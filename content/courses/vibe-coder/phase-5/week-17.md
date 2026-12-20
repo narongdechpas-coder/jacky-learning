@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-17.webp" alt="รีโมตควบคุม Google Workspace"><figcaption><b>รีโมตควบคุม Google Workspace</b><span>สั่งงานซ้ำๆ ให้ทำเองอัตโนมัติ</span></figcaption></figure>
+
 **Apps Script คืออะไร?**
 
 Apps Script คือ JavaScript ที่รันได้ใน Google Workspace ทั้งหมด เหมือนมี "รีโมคคอนโทรล" สำหรับควบคุม Sheets, Docs, Gmail, Calendar, Drive ได้ทุกอย่างด้วยโค้ด

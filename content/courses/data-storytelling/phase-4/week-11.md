@@ -25,6 +25,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-10.webp" alt="แก้ตาม Feedback จริง"><figcaption><b>แก้ตาม Feedback จริง</b><span>พัฒนาเร็วกว่าฝึกคนเดียว</span></figcaption></figure>
+
 **ทำไมต้องแก้ตาม Feedback ไม่ใช่แค่รับรู้?**
 
 การเรียนว่ายน้ำโดยไม่ลงสระ vs ลงสระจริงแล้วครูสอน — ความต่างคือ Feedback ที่ได้จากน้ำจริงๆ บอกได้ชัดเจนกว่าว่าต้องปรับอะไร Data Storytelling ก็เหมือนกัน การแก้ไขตาม Feedback จริงจะพัฒนาทักษะเร็วกว่าการทำคนเดียว 10 เท่า

@@ -29,6 +29,8 @@ Color Palette: Primary #6366F1, Secondary #10B981
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-19.webp" alt="ให้ข้อมูลครบก่อนเริ่มงาน"><figcaption><b>ให้ข้อมูลครบก่อนเริ่มงาน</b><span>Claude ทำงานได้เลยโดยไม่ต้องถามซ้ำ</span></figcaption></figure>
+
 **Context Setting คืออะไร?**
 
 ลองนึกถึงการจ้างผู้รับเหมาสร้างบ้าน ถ้าเราบอกแค่ว่า "สร้างบ้านให้หน่อย" เขาจะถามกลับมา 100 คำถาม แต่ถ้าเราให้ Blueprint, งบประมาณ, สไตล์ที่ต้องการ, และกฎข้อบังคับก่อน — เขาจะทำงานได้เลยโดยไม่ต้องถามซ้ำ

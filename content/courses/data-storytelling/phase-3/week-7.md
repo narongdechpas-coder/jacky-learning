@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-7.webp" alt="Slide Master เหมือนกระดาษหัวจดหมาย"><figcaption><b>Slide Master เหมือนกระดาษหัวจดหมาย</b><span>ตั้งครั้งเดียว ทุกหน้าเป็นชุดเดียวกัน</span></figcaption></figure>
+
 **Slide Master คืออะไร?**
 
 ลองนึกถึงการพิมพ์เอกสารบนกระดาษหัวจดหมายบริษัท กระดาษมีโลโก้และสีบริษัทพิมพ์ไว้แล้ว เราแค่พิมพ์เนื้อหาลงไป ไม่ต้องวาดโลโก้ใหม่ทุกหน้า
