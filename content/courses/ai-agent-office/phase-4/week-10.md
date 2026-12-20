@@ -70,7 +70,7 @@ hours: 3
 
 แม้จะปิดการใช้แชตพัฒนาโมเดลแล้ว บัญชีส่วนตัวก็ยังเป็นบัญชีที่บริษัทไม่ได้ควบคุม ข้อมูลงานจึงควรอยู่ในบัญชีที่บริษัทอนุมัติเท่านั้น
 
-> ⚠️ ข้อมูลระยะเวลาเก็บข้อมูล อ้างจากหน้า Data policies ของ Anthropic (ใช้กับบัญชีส่วนตัวตั้งแต่ 28 ส.ค. 2025) ส่วนชื่อเมนูตรวจเมื่อธันวาคม 2026 นโยบายอาจเปลี่ยน ให้อ่านลิงก์ใน Further Reading ก่อนตัดสินใจ
+> ⚠️ ข้อมูลระยะเวลาเก็บข้อมูล อ้างจากประกาศ Updates to Consumer Terms ของ Anthropic (ประกาศ 28 ส.ค. 2025 ใช้กับแชตใหม่หลังผู้ใช้เลือก) ส่วนชื่อเมนูตรวจเมื่อธันวาคม 2026 นโยบายอาจเปลี่ยน ให้อ่านลิงก์ใน Further Reading ก่อนตัดสินใจ
 
 #### 3. Incognito chat ใช้ตอนไหน
 
@@ -107,7 +107,7 @@ Prompt injection คือ **คำสั่งที่ไม่หวังด
 | --- | --- |
 | แยก Agent ที่อ่านของคนนอก | Agent ที่อ่านอีเมลหรือเว็บ ให้ทำได้แค่อ่านและสรุป ไม่มีสิทธิ์ส่งหรือแก้ |
 | ตั้ง Always ask กับงานที่ย้อนกลับไม่ได้ | ทบทวนตามสัปดาห์ที่ 2 |
-| ใช้ Manual ในงานเสี่ยง | ใน Cowork ให้เลือกโหมดขออนุญาตทุกครั้ง เมื่อแตะไฟล์ บัญชี หรือเว็บที่สำคัญ |
+| ใช้ Manually approve ในงานเสี่ยง | ใน Cowork ให้เลือกโหมดที่ขออนุญาตทุกครั้ง เมื่อแตะไฟล์ บัญชี หรือเว็บที่สำคัญ ห้ามใช้ Skip all approvals |
 | ติดตั้งเฉพาะ Skill และ Plugin ที่เชื่อถือได้ | ทบทวนตามสัปดาห์ที่ 3 |
 | หยุดทันทีเมื่อเห็นสิ่งผิดปกติ | เช่น Agent เปิดไฟล์หรือเว็บที่ไม่เกี่ยวกับงาน |
 
@@ -221,9 +221,9 @@ Anthropic เขียนไว้ชัดว่า **ผู้ใช้ยั�
 
 ### 📖 Further Reading
 
-- [Data policies (Anthropic)](https://docs.anthropic.com/en/docs/claude-code/data-usage) — การใช้ข้อมูลพัฒนาโมเดล และระยะเวลาเก็บข้อมูลของบัญชีส่วนตัว
+- [Updates to Consumer Terms and Privacy Policy (Anthropic)](https://www.anthropic.com/news/updates-to-our-consumer-terms) — การใช้แชตพัฒนาโมเดล ระยะเวลาเก็บข้อมูล 5 ปี / 30 วัน และเงื่อนไขที่ไม่ใช้กับบัญชี Team และ Enterprise
 - [Use incognito chats](https://support.claude.com/en/articles/12260368-use-incognito-chats) — Incognito chat เก็บอะไร ไม่เก็บอะไร
-- [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) — Prompt injection การเลือกโหมดขออนุญาต และความรับผิดชอบของผู้ใช้
+- [Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) — Prompt injection โหมดขออนุญาต (Manually approve · Automatically approve · Skip all approvals) และความรับผิดชอบของผู้ใช้
 
 ---
 

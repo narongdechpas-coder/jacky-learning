@@ -98,7 +98,7 @@ Agent ที่เพิ่งทำงานเสร็จมักมอง�
 3.  **เกี่ยวกับเงิน** เช่น อนุมัติจ่าย ใบเสนอราคา
 4.  **ตัดสินเรื่องคน** เช่น ประเมินผลงาน คัดคนเข้าทำงาน
 
-> 💡 **รู้หรือไม่:** ใน Cowork (แพ็กเกจที่เสียเงิน) เลือกโหมดการขออนุญาตได้ โหมด **Manual** จะถามก่อนทุกการกระทำ โหมด **Auto** จะทำไปเลยโดยมีระบบตรวจอัตโนมัติคอยดู ช่วงแรกที่ยังไม่มั่นใจในงาน แนะนำให้ใช้ Manual ก่อน (ข้อมูลจาก Help Center ของ Anthropic เดือนธันวาคม 2026)
+> 💡 **รู้หรือไม่:** ใน Cowork (แพ็กเกจที่เสียเงิน) เลือกโหมดการขออนุญาตได้ โหมด **Manually approve** จะถามก่อนทุกการกระทำ โหมด **Automatically approve** จะทำไปเลยโดยมีระบบตรวจอัตโนมัติคอยดู ส่วน **Skip all approvals** ไม่ถามอะไรเลย ไม่ควรใช้ ช่วงแรกที่ยังไม่มั่นใจในงาน แนะนำให้ใช้ Manually approve ก่อน (ข้อมูลจาก Help Center ของ Anthropic เดือนธันวาคม 2026)
 
 ---
 
@@ -223,5 +223,5 @@ Agent ที่เพิ่งทำงานเสร็จมักมอง�
 
 ### 📖 Further Reading
 
-- [Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) — โหมดการขออนุญาต Manual และ Auto และการตั้งสิทธิ์ราย Connector
+- [Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) — โหมดการขออนุญาต (Manually approve · Automatically approve) และการตั้งสิทธิ์ราย Connector
 - [Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp) — ทบทวนการตั้งสิทธิ์ Always ask / Always allow / Blocked
