@@ -515,3 +515,35 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .scene-fig figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; max-width: 760px; }
 .scene-fig figcaption b { display: block; color: #1B1F24; }
 .scene-fig figcaption span { display: block; color: #5F6773; font-size: 13px; }
+
+/* ===== ภาพหน้าจอจริงใน .fig และ Popup คลิกขยาย (ใช้ทุกคอร์ส) ===== */
+.fig img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line, #e4e7ec); background: #F5F6F8; }
+.fig, .scene-fig { cursor: zoom-in; }
+.fig:focus-visible, .scene-fig:focus-visible { outline: 3px solid #E8622C; outline-offset: 3px; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 56px 16px 16px;
+  background: rgba(15, 20, 28, .86);
+  cursor: zoom-out;
+  overflow: auto;
+}
+.lightbox-fig { margin: 0; max-width: min(1600px, 100%); cursor: default; }
+.lightbox-media img, .lightbox-media svg {
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: calc(100vh - 150px);
+  margin: 0 auto; border-radius: 8px; background: #fff;
+}
+.lightbox-media svg { width: min(1200px, 100%); }
+.lightbox-fig figcaption { margin-top: 10px; color: #E9ECF0; font-size: 15px; line-height: 1.5; text-align: center; }
+.lightbox-fig figcaption b { display: block; color: #fff; }
+.lightbox-fig figcaption span { display: block; color: #B9C0CA; font-size: 14px; }
+.lightbox-close {
+  position: fixed; top: 10px; right: 12px;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: rgba(255, 255, 255, .14); color: #fff;
+  font-size: 28px; line-height: 44px; cursor: pointer;
+}
+.lightbox-close:hover, .lightbox-close:focus-visible { background: #E8622C; outline: none; }
+.lightbox-hint { display: none; margin-top: 8px; color: #8C95A1; font-size: 13px; text-align: center; }
+@media (max-width: 700px) and (orientation: portrait) { .lightbox-hint { display: block; } }

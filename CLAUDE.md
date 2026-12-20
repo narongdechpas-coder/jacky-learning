@@ -29,6 +29,8 @@
 - ตัวอักษรในภาพต้องอ่านได้บนมือถือ ถ้าเล็กเกินให้ตัดตัวอักษรออก แล้วไปเขียนในคำบรรยายแทน
 - เขียนเป็น HTML ในไฟล์ .md: `<div class="fig-row fig-row--N"><figure class="fig"><svg …/><figcaption><b>ชื่อ</b><span>คำอธิบาย</span></figcaption></figure>…</div>` (N = 1–5 ภาพต่อแถว ห้ามมีบรรทัดว่างภายใน) CSS อยู่ท้าย `src/app/globals.css`
 - คอร์ส Interactive Presentation สร้างภาพด้วย `scripts/figs_interactive_presentation.py` ในไฟล์ .md ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ
+  - ภาพที่เป็นหน้าสไลด์ ใช้ภาพหน้าจอจริงจากไฟล์ตัวอย่าง DRIVANA ไม่วาดสไลด์จำลองด้วยแท่งสีเทา ถ่ายด้วย `scripts/shots_interactive_presentation.js` (ไฟล์อยู่ที่ `public/courses/interactive-presentation/shots/`) แล้วอ้างจากสคริปต์ Python ด้วย `shot()` แถวละไม่เกิน 3 ภาพ
+- ภาพใน `.fig` และ `.scene-fig` คลิกขยายเป็น Popup ได้ทุกคอร์ส (โค้ดอยู่ใน `src/components/Markdown.js`) ไม่ต้องใส่อะไรเพิ่มในไฟล์ .md
 
 ## ภาพฉากประกอบบท (Low Poly)
 
@@ -39,6 +41,15 @@
 - **ห้ามมีตัวหนังสือหรือตัวเลขในภาพ** ป้ายและคำอธิบายเขียนในคำบรรยายใต้ภาพ
 - ไฟล์ webp 1280×720 ไม่เกินราว 120 KB เก็บที่ `public/courses/<slug>/images/`
 - เขียนในไฟล์ .md เป็นบรรทัดเดียว: `<figure class="scene-fig"><img src="/courses/<slug>/images/<ชื่อ>.webp" alt="ชื่อ"><figcaption><b>ชื่อ</b><span>คำอธิบาย</span></figcaption></figure>` CSS อยู่ท้าย `src/app/globals.css`
+
+## ฟอนต์ในไฟล์ HTML ตัวอย่างและ Prompt ที่สร้างไฟล์ HTML (ใช้ทุกคอร์ส)
+
+ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง เพราะเครื่องผู้เรียนส่วนใหญ่ไม่มี หน้าตาจะเพี้ยนจากที่ออกแบบ
+
+- ไฟล์ตัวอย่างใน `public/courses/<slug>/examples/` ต้องโหลดฟอนต์เองใน `<head>` จาก Google Fonts เฉพาะน้ำหนักที่ใช้ เช่น Prompt 600/700 และ Sarabun 400/600/700
+- ไฟล์ที่ต้องเปิดได้แม้ไม่มีเน็ต (เช่น `drivana-deck-final.html`) ฝังฟอนต์ในไฟล์แทน
+- Prompt ที่สั่ง Claude สร้างไฟล์ HTML ต้องมีข้อ "โหลดฟอนต์จาก Google Fonts" หรือ "ฝังฟอนต์" เสมอ
+- ภาพหน้าจอที่ถ่ายจากไฟล์ตัวอย่าง ต้องรอให้ฟอนต์โหลดครบก่อนถ่าย
 
 ## ระดับภาษาและจำนวนตัวเลข (ใช้ทุกคอร์ส ทุกบท)
 

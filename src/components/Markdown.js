@@ -155,12 +155,74 @@ const components = {
   },
 };
 
-export default function Markdown({ content }) {
+// ภาพประกอบที่คลิกขยายได้ (ใช้ทุกคอร์ส): ภาพ SVG / ภาพหน้าจอใน .fig และภาพฉากใน .scene-fig
+const ZOOM = '.fig, .scene-fig';
+
+function Lightbox({ fig, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    const back = document.activeElement;
+    const key = (e) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', key);
+    const ov = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener('keydown', key);
+      document.body.style.overflow = ov;
+      back?.focus?.();
+    };
+  }, [onClose]);
   return (
-    <div className="prose">
+    <div className="lightbox" role="dialog" aria-modal="true" aria-label={fig.title} onClick={onClose}>
+      <button ref={closeRef} type="button" className="lightbox-close" aria-label="ปิดภาพ" onClick={onClose}>×</button>
+      <figure className="lightbox-fig" onClick={(e) => e.stopPropagation()}>
+        <div className="lightbox-media" dangerouslySetInnerHTML={{ __html: fig.media }} />
+        {fig.caption && <figcaption dangerouslySetInnerHTML={{ __html: fig.caption }} />}
+        <p className="lightbox-hint">หมุนจอเป็นแนวนอน หรือใช้สองนิ้วถ่างเพื่อขยาย</p>
+      </figure>
+    </div>
+  );
+}
+
+export default function Markdown({ content }) {
+  const ref = useRef(null);
+  const [fig, setFig] = useState(null);
+
+  // ให้ภาพกดด้วยคีย์บอร์ดได้ด้วย (Tab ไปที่ภาพ แล้วกด Enter)
+  useEffect(() => {
+    ref.current?.querySelectorAll(ZOOM).forEach((f) => {
+      if (!f.querySelector('img, svg')) return;
+      f.tabIndex = 0;
+      f.setAttribute('role', 'button');
+      f.setAttribute('aria-label', 'ขยายภาพ: ' + (f.querySelector('figcaption b')?.textContent || 'ภาพประกอบ'));
+    });
+  }, [content]);
+
+  const open = (f) => {
+    const m = f.querySelector('img, svg');
+    if (!m) return;
+    const media = m.cloneNode(true);
+    media.removeAttribute('loading');
+    setFig({
+      media: media.outerHTML,
+      caption: f.querySelector('figcaption')?.innerHTML || '',
+      title: f.querySelector('figcaption b')?.textContent || 'ภาพประกอบ',
+    });
+  };
+  const onClick = (e) => { const f = e.target.closest?.(ZOOM); if (f) open(f); };
+  const onKey = (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const f = e.target.matches?.(ZOOM) ? e.target : null;
+    if (f) { e.preventDefault(); open(f); }
+  };
+
+  return (
+    <div className="prose" ref={ref} onClick={onClick} onKeyDown={onKey}>
       <ReactMarkdown remarkPlugins={[remarkGfm, remarkCodeMeta]} rehypePlugins={[rehypeRaw]} components={components}>
         {content}
       </ReactMarkdown>
+      {fig && <Lightbox fig={fig} onClose={() => setFig(null)} />}
     </div>
   );
 }
