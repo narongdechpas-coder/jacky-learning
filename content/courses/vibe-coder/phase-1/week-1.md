@@ -187,6 +187,7 @@ my-project/              ← Root Folder (โฟลเดอร์หลัก�
 - อาชีพ: [ใส่อาชีพ]
 - ทักษะ 3 อย่าง: [ทักษะ 1], [ทักษะ 2], [ทักษะ 3]
 - Background (พื้นหลัง): สีน้ำเงินเข้ม, Text (ตัวอักษร): สีขาว
+- ฟอนต์: โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
 [Constraint] HTML + CSS ล้วน ไม่มี JavaScript
 แสดงผลเป็น Artifact
 ```
@@ -267,6 +268,7 @@ Style:
 - มี Box Shadow (เงา) และ Border Radius (ขอบโค้งมน)
 - Card Center Aligned (อยู่กลางหน้าจอ)
 - มี Emoji ประกอบ
+- โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
 
 [Constraint] HTML + CSS ล้วน ไม่มี JavaScript หรือ Framework
 แสดงผลเป็น Artifact
