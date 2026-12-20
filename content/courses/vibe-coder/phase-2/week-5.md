@@ -301,7 +301,8 @@ Desktop (> 1024px):
 [Task] แทนที่ CSS Variable เดิมด้วย Design Token ครบชุด
 [Spec]
 - Color Palette: Primary 3 Shade, Neutral 5 Shade
-- Typography: 2 Font Family (Display + Body) จาก Google Fonts
+- Typography: 2 Font Family (Display + Body) จาก Google Fonts ที่รองรับภาษาไทย
+- โหลดฟอนต์ด้วย @import บรรทัดแรกของ style.css เฉพาะน้ำหนักที่ใช้ (ลบ @import ฟอนต์เดิมที่ไม่ใช้แล้ว)
 - Spacing Scale: ทวีคูณของ 4px ตั้งแต่ 4px ถึง 64px
 - Border Radius: 4 ขนาด
 - Shadow: 4 ระดับ

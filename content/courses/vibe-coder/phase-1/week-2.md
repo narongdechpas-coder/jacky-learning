@@ -241,6 +241,7 @@ _พิมพ์ต่อใน Conversation เดิม_
 - Hero: Full-width, Text สีขาว
 - Feature Cards: Box Shadow, Border Radius
 - Buttons: Rounded, สีชัดเจน
+- ฟอนต์: โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
 [Constraint] ยังไม่มี JavaScript
 ```
 

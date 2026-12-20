@@ -265,6 +265,7 @@ Layout:
 - Widget แต่ละอันมี: Header, Content Area, Last Updated Time
 - Refresh ปุ่มในแต่ละ Widget
 - Color Theme: เลือกเอง
+- ฟอนต์: โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> ของ index.html เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
 
 [Constraint] ยังไม่ต้องเรียก API จริง ใช้ Mock Data ก่อน
 สร้าง Widget Component ที่ Reusable ได้

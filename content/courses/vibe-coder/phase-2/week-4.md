@@ -125,7 +125,7 @@ background-color: #F0F4FF;     /* สีพื้นหลัง */
 /* ขนาดตัวอักษร (Typography) */
 font-size: 16px;               /* ขนาด */
 font-weight: bold;             /* ความหนา */
-font-family: 'Inter', sans-serif; /* Font */
+font-family: 'Sarabun', sans-serif; /* Font (ต้องโหลดจาก Google Fonts ก่อน ไม่งั้นได้ฟอนต์สำรองของเครื่อง) */
 text-align: center;            /* จัดชิด */
 
 /* กล่อง (Box Model) */
@@ -265,6 +265,7 @@ gap: 24px;
 - --primary: #6366F1 (Indigo)
 - --text: #1E293B
 - --bg: #F8FAFC
+- ฟอนต์: โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
 [Constraint] HTML + CSS ล้วน แสดงผลเป็น Artifact
 ```
 
@@ -341,7 +342,8 @@ gap: 24px;
 [Task] สร้าง CSS Design System ไว้ใน style.css
 [Spec] กำหนด CSS Variable ครบดังนี้:
 - สี (Color): Primary, Secondary, Text Dark/Light, Background, White
-- Typography: Font Family (Google Font ที่ดูดี), Scale h1–h4, body
+- Typography: Font Family จาก Google Fonts ที่รองรับภาษาไทย, Scale h1–h4, body
+- โหลดฟอนต์ด้วย @import บรรทัดแรกของ style.css เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
 - Spacing: --space-xs(4px), sm(8px), md(16px), lg(24px), xl(48px)
 - Border Radius: --radius-sm(4px), md(8px), lg(16px), full(9999px)
 - Shadow: --shadow-sm, md, lg
