@@ -241,8 +241,8 @@ const FIN = 'drivana-deck-final.html';
 one('w10-a-lo', 2, { scale: 2, crop: [0, 630, 480, 270], js: "slide.querySelectorAll('.src,.pg,.q').forEach(function(e){e.style.color='#C9CED6'});" });
 one('w10-a-hi', 2, { scale: 2, crop: [0, 630, 480, 270] });
 const focusNext = async (p) => { await p.keyboard.press('Tab'); await p.focus('#next'); };
-one('w10-a-noring', 2, { file: FIN, scale: 2, crop: [1180, 760, 420, 140], keepUi: true, act: focusNext, css: '#ui button:focus-visible{outline:none!important}' });
-one('w10-a-ring', 2, { file: FIN, scale: 2, crop: [1180, 760, 420, 140], keepUi: true, act: focusNext });
+one('w10-a-noring', 2, { file: FIN, scale: 2, crop: [1110, 740, 480, 160], keepUi: true, act: focusNext, css: '#ui button:focus-visible{outline:none!important}' });
+one('w10-a-ring', 2, { file: FIN, scale: 2, crop: [1110, 740, 480, 160], keepUi: true, act: focusNext });
 
 // สัปดาห์ 11: ส่งงาน
 one('w11-offline', 0, { file: FIN, offline: true });
