@@ -42,14 +42,6 @@ def chart_bars(x, y, w, h, vals, acc=None, c=DATA):
         out += bar(x + i * g + g * 0.18, y + h - bh, g * 0.64, bh, ACC if i == acc else c)
     return out
 
-def anatomy(hl):
-    c = lambda k: ACC if k == hl else None
-    body = page(q(c('q') or INK2) + head(c('h') or INK) +
-                chart_bars(MX, 56, 180, 90, [.35, .5, 1, .3], c=c('e') or DATA) +
-                ''.join(bar(220, 70 + i * 14, 80, 5, c('e') or DATA) for i in range(3)) +
-                src(c('s') or INK2))
-    return body
-
 def figure(svgcode, cap, sub=''):
     s = f'<span>{sub}</span>' if sub else ''
     return f'<figure class="fig">{svgcode}<figcaption><b>{cap}</b>{s}</figcaption></figure>'
@@ -57,16 +49,63 @@ def figure(svgcode, cap, sub=''):
 def row(figs, cls=''):
     return f'<div class="fig-row {cls}">' + ''.join(figs) + '</div>'
 
+# ---------- ภาพหน้าจอจริง ----------
+# ไฟล์ภาพสร้างด้วย scripts/shots_interactive_presentation.js (ถ่ายจากไฟล์ตัวอย่าง DRIVANA)
+SHOT_DIR = '/courses/interactive-presentation/shots'
+def shot(name, alt, w=1600, h=900):
+    return f'<img src="{SHOT_DIR}/{name}.webp" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
+
 FIGS = {}
 
 # ===== สัปดาห์ 1 =====
 FIGS['w1-anatomy'] = row([
-    figure(svg(anatomy('q'), 'คำถาม'), '1 คำถาม', 'ตัวเล็กบนสุด สิ่งที่ผู้ฟังสงสัย'),
-    figure(svg(anatomy('h'), 'หัวสไลด์'), '2 หัวสไลด์', 'ตัวใหญ่ คำตอบที่มีตัวเลข'),
-    figure(svg(anatomy('e'), 'เนื้อหา'), '3 เนื้อหา', 'หลักฐานที่พิสูจน์หัวสไลด์'),
-    figure(svg(anatomy('s'), 'ที่มา'), '4 ที่มา', 'ตัวเล็กล่างสุด ข้อมูลมาจากไหน ปีไหน'),
-], 'fig-row--4')
+    figure(shot('w1-q', 'คำถาม'), '1 คำถาม', 'ตัวเล็กบนสุด สิ่งที่ผู้ฟังสงสัย'),
+    figure(shot('w1-h', 'หัวสไลด์'), '2 หัวสไลด์', 'ตัวใหญ่ คำตอบที่มีตัวเลข'),
+    figure(shot('w1-e', 'เนื้อหา'), '3 เนื้อหา', 'หลักฐานที่พิสูจน์หัวสไลด์'),
+    figure(shot('w1-s', 'ที่มา'), '4 ที่มา', 'ตัวเล็กล่างสุด ข้อมูลมาจากไหน ปีไหน'),
+], 'fig-row--2')
 
+FIGS['w1-ghost'] = row([
+    figure(shot('w1-ghost-h', 'อ่านแนวนอน', 2680, 792), 'อ่านแนวนอน', 'หัวสไลด์ 8 หน้าเรียงกัน อ่านต่อกันแล้วได้เรื่องครบ'),
+], 'fig-row--1') + row([
+    figure(shot('w1-ghost-v', 'อ่านแนวตั้ง'), 'อ่านแนวตั้ง', 'หัวสไลด์ลงไปถึงหลักฐานในหน้าเดียวกัน กราฟพิสูจน์หัวสไลด์ได้'),
+], 'fig-row--1')
+
+# ===== สัปดาห์ 2 =====
+FIGS['w2-grid'] = row([
+    figure(shot('w2-safe', 'ขอบปลอดภัย'), 'ขอบปลอดภัย', 'ส่วนสีส้มอ่อนห้ามวางอะไร · ซ้ายขวา 120 บนล่าง 96'),
+    figure(shot('w2-cols', 'Grid 12 คอลัมน์'), 'Grid 12 คอลัมน์', 'แถบสีฟ้าคือคอลัมน์ แบ่งได้ 2, 3, 4, 6 ส่วน'),
+    figure(shot('w2-area', 'พื้นที่เนื้อหา'), 'พื้นที่เนื้อหา 1680 × 888', 'ทุกอย่างต้องอยู่ในกรอบเส้นประ'),
+], 'fig-row--3')
+
+FIGS['w2-layouts'] = row([
+    figure(shot('w2-l-ask', 'สิ่งที่ขอ'), 'สิ่งที่ขอ', 'กล่อง 3 ข้อ'),
+    figure(shot('w2-l-big', 'ตัวเลขใหญ่'), 'ตัวเลขใหญ่', 'ตัวเลขฝั่งซ้าย + ตารางเล็กฝั่งขวา'),
+    figure(shot('w2-l-chart', 'กราฟ + ข้อสรุป'), 'กราฟ + ข้อสรุป', 'กราฟ 8 คอลัมน์ + ข้อสรุป 4 คอลัมน์'),
+    figure(shot('w2-l-two', 'เทียบสองฝั่ง'), 'เทียบสองฝั่ง', '6 + 6 คอลัมน์ เรียงลำดับเดียวกัน'),
+    figure(shot('w2-l-steps', 'ขั้นตอน'), 'ขั้นตอน', 'กล่องเรียงซ้ายไปขวา'),
+], 'fig-row--3')
+
+FIGS['w2-type'] = row([
+    figure(shot('w2-t-q', 'คำถาม'), 'คำถาม 28 px', 'ปกติ สีรอง'),
+    figure(shot('w2-t-h', 'หัวสไลด์'), 'หัวสไลด์ 60–64 px', 'หนา ไม่เกิน 2 บรรทัด'),
+    figure(shot('w2-t-n', 'ตัวเลขใหญ่'), 'ตัวเลขใหญ่ 160–200 px', 'หนา'),
+    figure(shot('w2-t-b', 'เนื้อหา'), 'เนื้อหา 28–32 px', 'ข้อความ ตาราง ป้ายกราฟ'),
+    figure(shot('w2-t-s', 'ที่มา'), 'ที่มา 20 px', 'เล็กที่สุดในหน้า'),
+], 'fig-row--3')
+
+FIGS['w2-colors'] = row([
+    figure(shot('w2-c-bg', 'พื้นหลัง'), 'พื้นหลัง #F5F6F8', 'ทุกหน้า'),
+    figure(shot('w2-c-ink', 'ตัวอักษรหลัก'), 'ตัวอักษรหลัก #1B1F24', 'หัวสไลด์ เนื้อหา'),
+    figure(shot('w2-c-ink2', 'ตัวอักษรรอง'), 'ตัวอักษรรอง #5F6773', 'คำถาม ที่มา ป้ายกราฟ'),
+    figure(shot('w2-c-data', 'ข้อมูลทั่วไป'), 'ข้อมูลทั่วไป #C9CED6', 'แท่งที่ไม่ได้เน้น'),
+    figure(shot('w2-c-acc', 'สีเน้น'), 'สีเน้น #E8622C', 'หน้าละ 1–2 จุด'),
+    figure(shot('w2-c-gb', 'ดี / ไม่ดี'), 'ดี / ไม่ดี', '#1F9D6B / #D64545 ใช้เมื่อจำเป็น เช่นถึงเกณฑ์ / ไม่ถึงเกณฑ์'),
+], 'fig-row--3')
+
+FIGS['w2-wire-p3'] = row([figure(shot('w2-wire-p3', 'หน้า 3 บน Grid 12 คอลัมน์'), 'หน้า 3 จริงเมื่อทำตาม Wireframe', 'แถบสีฟ้าคือ Grid · ฝั่งซ้ายคอลัมน์ 1–6 ฝั่งขวา 7–12 · แท่งลูกค้าครอบครัวเป็นสีเน้นทั้งสองฝั่ง')], 'fig-row--1')
+
+# ===== สัปดาห์ 1 =====
 def mini(kind):
     """หน้าย่อของแต่ละ Layout"""
     b = q() + head()
@@ -93,76 +132,6 @@ def mini(kind):
                      + bar(col_x(1 + i * 3) + 6, 72, 20, 4, ACC if i == 0 else INK2) + bar(col_x(1 + i * 3) + 6, 84, 44, 6, INK) + bar(col_x(1 + i * 3) + 6, 96, 50, 4, DATA) for i in range(4))
     return svg(page(b + src()), kind)
 
-def grid_fig(part):
-    b = page()
-    if part in ('safe', 'area'):
-        b += f'<rect x="{MX}" y="{MY}" width="{CW}" height="{H-2*MY}" fill="{"#E8622C22" if part=="area" else "none"}" stroke="{ACC}" stroke-dasharray="4 3"/>'
-    if part == 'safe':
-        b += text(MX / 2, H / 2 + 4, '120', 10, INK2, 700, 'middle') + text(W - MX / 2, H / 2 + 4, '120', 10, INK2, 700, 'middle')
-        b += text(W / 2, MY - 4, '96', 10, INK2, 700, 'middle') + text(W / 2, H - 3, '96', 10, INK2, 700, 'middle')
-    if part == 'cols':
-        b += ''.join(f'<rect x="{col_x(c):.1f}" y="{MY}" width="{COL:.1f}" height="{H-2*MY}" fill="#2563EB1F" stroke="#2563EB66" stroke-width=".6"/>' + text(col_x(c) + COL / 2, MY + 14, str(c), 9, '#2563EB', 700, 'middle') for c in range(1, 13))
-        b += text(W / 2, H - 3, 'ช่องว่าง 32 px', 10, INK2, 600, 'middle')
-    if part == 'area':
-        b += text(W / 2, H / 2 + 7, '1680 × 888', 22, ACC, 700, 'middle')
-    return svg(b, part)
-
-FIGS['w2-grid'] = row([
-    figure(grid_fig('safe'), 'ขอบปลอดภัย', 'ซ้ายขวา 120 · บนล่าง 96'),
-    figure(grid_fig('cols'), 'Grid 12 คอลัมน์', 'แบ่งได้ 2, 3, 4, 6 ส่วน'),
-    figure(grid_fig('area'), 'พื้นที่เนื้อหา', 'ทุกอย่างต้องอยู่ในกรอบนี้'),
-], 'fig-row--3')
-
-FIGS['w2-layouts'] = row([
-    figure(mini('ask'), 'สิ่งที่ขอ', 'กล่อง 3 ข้อ'),
-    figure(mini('big'), 'ตัวเลขใหญ่', 'ตัวเลข 6 คอลัมน์ + ตารางเล็ก'),
-    figure(mini('chart'), 'กราฟ + ข้อสรุป', 'กราฟ 8 + ข้อสรุป 4 คอลัมน์'),
-    figure(mini('two'), 'เทียบสองฝั่ง', '6 + 6 คอลัมน์ ลำดับเดียวกัน'),
-    figure(mini('steps'), 'ขั้นตอน', 'กล่องเรียงซ้ายไปขวา'),
-], 'fig-row--5')
-
-def type_fig(level):
-    hl = lambda k, d: ACC if k == level else d
-    b = bar(MX, MY, 70, 5, hl('q', INK2))
-    b += bar(MX, MY + 11, 230, 9, hl('h', INK)) + bar(MX, MY + 24, 150, 9, hl('h', INK))
-    b += text(MX, 104, '+1.98', 40, hl('n', DATA), 700)
-    x, w = span(8, 12)
-    b += ''.join(bar(x, 66 + i * 11, w * (0.9 if i % 2 else 1), 5, hl('b', DATA)) for i in range(5))
-    b += bar(MX, H - MY - 4, 110, 4, hl('s', INK2))
-    return svg(page(b), level)
-
-FIGS['w2-type'] = row([
-    figure(type_fig('q'), 'คำถาม 28 px', 'ปกติ สีรอง'),
-    figure(type_fig('h'), 'หัวสไลด์ 60–64 px', 'หนา ไม่เกิน 2 บรรทัด'),
-    figure(type_fig('n'), 'ตัวเลขใหญ่ 160–200 px', 'หนา'),
-    figure(type_fig('b'), 'เนื้อหา 28–32 px', 'ข้อความ ป้ายกราฟ'),
-    figure(type_fig('s'), 'ที่มา 20 px', 'เล็กที่สุดในหน้า'),
-], 'fig-row--5')
-
-def color_fig(role):
-    swatch = {'bg': BG, 'ink': INK, 'ink2': INK2, 'data': DATA, 'acc': ACC, 'gb': GOOD}[role]
-    dim = lambda k, d: d if role == k else '#E4E7EC'
-    b = f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="6" fill="{BG if role=="bg" else "#FFFFFF"}" stroke="{ACC if role=="bg" else LINE}" stroke-width="{2 if role=="bg" else 1}"/>'
-    b += bar(MX, MY, 70, 5, dim('ink2', INK2)) + bar(MX, MY + 11, 230, 8, dim('ink', INK)) + bar(MX, MY + 23, 150, 8, dim('ink', INK))
-    vals = [.35, .5, 1, .3]
-    for i, v in enumerate(vals):
-        c = (ACC if role == 'acc' and i == 2 else dim('data', DATA)) if role != 'gb' else (GOOD if i == 2 else BAD if i == 0 else '#E4E7EC')
-        b += bar(MX + 10 + i * 45, 150 - 90 * v, 30, 90 * v, c)
-    b += bar(MX, H - MY - 4, 110, 4, dim('ink2', INK2))
-    b += f'<rect x="{W-MX-36}" y="{MY+44}" width="36" height="36" rx="6" fill="{swatch}" stroke="{LINE}"/>'
-    if role == 'gb':
-        b += f'<rect x="{W-MX-36}" y="{MY+84}" width="36" height="36" rx="6" fill="{BAD}"/>'
-    return svg(b, role)
-
-FIGS['w2-colors'] = row([
-    figure(color_fig('bg'), 'พื้นหลัง #F5F6F8', 'ทุกหน้า'),
-    figure(color_fig('ink'), 'ตัวอักษรหลัก #1B1F24', 'หัวสไลด์ เนื้อหา'),
-    figure(color_fig('ink2'), 'ตัวอักษรรอง #5F6773', 'คำถาม ที่มา ป้ายกราฟ'),
-    figure(color_fig('data'), 'ข้อมูลทั่วไป #C9CED6', 'แท่งที่ไม่ได้เน้น'),
-    figure(color_fig('acc'), 'สีเน้น #E8622C', 'หน้าละ 1–2 จุด'),
-    figure(color_fig('gb'), 'ดี / ไม่ดี', '#1F9D6B / #D64545 ใช้เมื่อจำเป็น'),
-], 'fig-row--3')
-
 def wire(cols_hint=True, body=''):
     b = page()
     if cols_hint:
@@ -171,20 +140,6 @@ def wire(cols_hint=True, body=''):
 
 def label(x, y, s):
     return text(x, y, s, 6.5, '#2563EB', 600)
-
-def w2_wire_p3():
-    b = q() + label(MX + 74, MY + 5, 'คำถาม 28 px')
-    b += bar(MX, MY + 11, span(1, 10)[1], 8, INK) + bar(MX, MY + 23, 150, 8, INK) + label(MX + 155, MY + 30, 'หัวสไลด์ คอลัมน์ 1–10')
-    for side, (c1, c2) in enumerate([(1, 6), (7, 12)]):
-        x, w = span(c1, c2)
-        b += bar(x, 60, 50, 5, INK)
-        vals = [.48, .69, .55, .28] if side == 0 else [.4, .98, .31, .31]
-        b += ''.join(bar(x + 28, 72 + i * 16, (w - 34) * v, 9, ACC if i == 1 else DATA) + bar(x, 74 + i * 16, 22, 4, INK2) for i, v in enumerate(vals))
-        b += label(x, 146, 'สัดส่วนยอดคัน · คอลัมน์ 1–6' if side == 0 else 'สัดส่วนกำไร · คอลัมน์ 7–12')
-    b += src()
-    return svg(wire(body=b), 'Wireframe หน้า 3')
-
-FIGS['w2-wire-p3'] = row([figure(w2_wire_p3(), 'Wireframe หน้า 3', 'แท่งลูกค้าครอบครัวเป็นสีเน้นทั้งสองฝั่ง เรียงลำดับเดียวกัน')], 'fig-row--1')
 
 # ===== สัปดาห์ 3: ชนิด Visual =====
 def icon(kind):
@@ -328,40 +283,6 @@ def gp_fig():
 FIGS['wa-payback'] = row([figure(payback_fig(), 'หน้า 4: ระยะคืนทุนเทียบเกณฑ์', 'แท่งแนวนอน 2 แท่ง + เส้นประที่ 4 ปี')], 'fig-row--1')
 FIGS['wa-gp'] = row([figure(gp_fig(), 'หน้า 5: ทำไมยอดคันมากกว่า แต่ไม่คุ้มกว่า', 'ลูกค้าครอบครัวที่หายไปหักกำไรจาก EV ไปเกือบหมด')], 'fig-row--1')
 
-
-def thumb(x, y, w, h, hl=None, label_txt='', ev=True, n=''):
-    b = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{BG}" stroke="{ACC if hl else LINE}" stroke-width="{1.6 if hl else 1}"/>'
-    b += bar(x + 5, y + 5, w * .35, 2.5, INK2) + bar(x + 5, y + 10, w * .8, 4, ACC if hl == 'h' else INK)
-    if ev:
-        b += bar(x + 5, y + 20, w - 10, h - 30, ACC + '33' if hl == 'v' else '#E4E7EC')
-    if n:
-        b += text(x + w / 2, y + h + 15, n, 12, INK2, 700, 'middle')
-    return b
-
-def ghost(kind):
-    w, h = 480, 170
-    b = f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="#FFFFFF" stroke="{LINE}"/>'
-    tw, th = 50, 34
-    for i in range(8):
-        x = 16 + i * 57
-        if kind == 'h':
-            b += thumb(x, 40, tw, th, 'h', ev=False, n=str(i + 1))
-        else:
-            b += thumb(x, 40, tw, th, 'v' if i == 3 else None, n=str(i + 1))
-    if kind == 'h':
-        b += f'<path d="M20 108 H460" stroke="{ACC}" stroke-width="2" marker-end="url(#ah)"/>'
-        b += text(240, 145, 'อ่านเฉพาะหัวสไลด์ต่อกัน ได้เรื่องครบไหม', 17, INK, 600, 'middle')
-    else:
-        x = 16 + 3 * 57 + tw / 2
-        b += f'<path d="M{x} 20 V100" stroke="{ACC}" stroke-width="2" marker-end="url(#ah)"/>'
-        b += text(240, 145, 'แต่ละหน้า เนื้อหาพิสูจน์หัวสไลด์ได้ไหม', 17, INK, 600, 'middle')
-    defs = f'<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{ACC}"/></marker></defs>'
-    return svg(defs + b, 'อ่านแนวนอน' if kind == 'h' else 'อ่านแนวตั้ง', w, h)
-
-FIGS['w1-ghost'] = row([
-    figure(ghost('h'), 'อ่านแนวนอน', 'หัวสไลด์ 8 หน้าเรียงกัน = ข้อความหลัก'),
-    figure(ghost('v'), 'อ่านแนวตั้ง', 'หัวสไลด์ลงไปถึงหลักฐานในหน้าเดียวกัน'),
-], 'fig-row--2')
 
 def order_fig():
     w, h = 640, 150
