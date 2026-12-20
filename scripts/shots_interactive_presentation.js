@@ -145,6 +145,36 @@ S['w5-b-all'] = { montage: [0, 1, 2].map((n) => ({ k: `_all-${n}` })), cols: 3 }
 ['0.00', '0.87', '1.98'].forEach((v, n) => one(`_count-${n}`, 5, { step: 0, js: `slide.querySelector('.big').firstChild.textContent='+${v}';` }));
 S['w5-b-count'] = { montage: [0, 1, 2].map((n) => ({ k: `_count-${n}` })), cols: 3 };
 
+
+// สัปดาห์ 6: ภาพจากเครื่องมือสร้างภาพ (ไฟล์ภาพอยู่ที่ scripts/assets/interactive-presentation/)
+// วางภาพลงใน deck จริง ตัวหนังสือทุกตัวเป็น HTML ไม่อยู่ในภาพ (ยกเว้นภาพตัวอย่างที่ไม่ดี)
+const IMG = (n) => 'file://' + path.join(ROOT, 'scripts/assets/interactive-presentation', `w6-${n}.webp`);
+const coverWith = (n, { shade = true, hideText = false } = {}) => `
+  var a=slide.querySelector('.cover-art'), i=document.createElement('img');
+  i.src='${IMG(n)}'; i.className='cover-art'; i.alt='';
+  i.style.cssText='left:0;width:1920px;height:1080px;object-fit:cover'; a.replaceWith(i);
+  slide.querySelector('.art-note').textContent='ภาพประกอบสร้างด้วย AI';
+  ${shade ? '' : "slide.querySelector('.cover-shade').style.display='none';"}
+  ${hideText ? "slide.querySelectorAll('.cover-k,.cover-h,.cover-s,.art-note').forEach(function(e){e.style.display='none'});" : ''}`;
+one('w6-u-cover', 0, { js: coverWith('cover') });
+one('w6-u-section', 1, { js: `slide.innerHTML='<img alt="" src="${IMG('section')}" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">'
+  + '<div style="position:absolute;inset:0;background:rgba(27,31,36,.62)"></div>'
+  + '<p style="position:absolute;left:120px;top:400px;font:600 30px/1.4 var(--body);color:#F3C9B4">ส่วนที่ 2</p>'
+  + '<h2 style="position:absolute;left:120px;top:450px;width:1500px;font:700 76px/1.25 var(--head);color:#fff">ทำไมไม่เพิ่มงบ EV<br>ตามที่ฝ่ายขายเสนอ</h2>'
+  + '<p class="src" style="color:#D5DAE1">ภาพประกอบสร้างด้วย AI</p>';` });
+one('w6-u-concept', 3, { js: `var c=slide.querySelector('.content'); c.className='content';
+  c.innerHTML='<div style="position:absolute;left:0;top:20px;width:760px"><p class="t">โซน EV 2 คัน พร้อมจุดชาร์จ 2 จุด อยู่มุมขวาของโชว์รูม</p><p class="t" style="margin-top:24px">รถเดิม 3 คันและห้องรับรองอยู่ที่เดิม</p></div>'
+  + '<img alt="" src="${IMG('concept')}" style="position:absolute;left:880px;top:0;width:800px;height:600px;object-fit:contain">';
+  slide.querySelector('.q').textContent='โชว์รูม 3 หลังปรับจะหน้าตาแบบไหน';
+  slide.querySelector('.h').innerHTML='ปรับแค่มุมเดียวเป็นโซน EV<br>พื้นที่ส่วนอื่นใช้เหมือนเดิม';
+  slide.querySelector('.src').textContent='ภาพแนวคิดสร้างด้วย AI ไม่ใช่แบบก่อสร้างจริง';` });
+one('w6-u-data', 2, { js: `slide.querySelector('.content').innerHTML='<img alt="" src="${IMG('bad-data')}" style="position:absolute;left:0;top:0;width:1066px;height:600px;object-fit:cover">';` });
+one('w6-c-space', 0, { js: coverWith('cover', { shade: false, hideText: true }) + `
+  var d=document.createElement('div'); d.style.cssText='position:absolute;left:40px;top:40px;width:800px;height:1000px;box-sizing:border-box;border:6px dashed #E8622C;border-radius:12px;z-index:5'; slide.appendChild(d);` });
+one('w6-c-shade', 0, { js: coverWith('section') });
+one('w6-c-text', 0, { js: coverWith('bad-text', { shade: false }) });
+one('w6-c-busy', 0, { js: coverWith('bad-busy') });
+
 // ---------- ฟอนต์ ----------
 // ไฟล์ตัวอย่างโหลด Prompt (หัวสไลด์) และ Sarabun (เนื้อหา) จาก Google Fonts เอง (กติกาใน CLAUDE.md)
 // สคริปต์โหลดซ้ำอีกรอบแล้วรอจนครบ ถ้าฟอนต์ไม่มา จะหยุดแทนที่จะถ่ายภาพเป็นฟอนต์สำรอง
@@ -180,6 +210,7 @@ const deps = (k) => (S[k].montage || []).map((c) => c.k);
     if (s.opt.clicks) for (let i = 0; i < s.opt.clicks[1]; i++) await p.click(s.opt.clicks[0]);
     await p.waitForTimeout(150);
     await p.evaluate(prepare, s.opt);
+    await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
     await p.waitForTimeout(100);
     raw[name] = s.opt.clip ? await p.locator(s.opt.clip).screenshot() : await p.screenshot();
     // ภาพแนวตั้ง (มือถือ) วางกลางกรอบ 16:9 ให้สูงเท่าภาพอื่นในแถวเดียวกัน

@@ -299,61 +299,6 @@ def timing_fig():
 
 FIGS['w5-timing'] = row([figure(timing_fig(), 'ระยะเวลาที่คอร์สนี้ใช้', 'ไม่ถึงครึ่งวินาที (0.2–0.4) เร็วตอนเริ่ม แล้วค่อยๆ ช้าลงตอนจบ')], 'fig-row--1')
 
-def use_fig(kind):
-    b = card()
-    b += f'<rect x="20" y="16" width="280" height="148" fill="{BG}" stroke="{LINE}"/>'
-    if kind == 'cover':
-        b += f'<rect x="160" y="16" width="140" height="148" fill="#E4E7EC"/><circle cx="250" cy="60" r="22" fill="#F3C9B4"/><rect x="190" y="110" width="80" height="24" rx="12" fill="{INK}"/>'
-        b += bar(34, 70, 100, 10, INK) + bar(34, 86, 80, 10, INK) + bar(34, 104, 70, 5, INK2)
-    elif kind == 'section':
-        b += f'<rect x="20" y="16" width="280" height="148" fill="#E4E7EC"/><rect x="20" y="16" width="280" height="148" fill="{INK}" opacity=".55"/>'
-        b += text(40, 96, 'ส่วนที่ 2', 22, '#FFFFFF', 700) + bar(40, 106, 90, 5, '#FFFFFF')
-    elif kind == 'concept':
-        b += bar(34, 28, 120, 7, INK) + bar(34, 40, 90, 7, INK)
-        b += f'<rect x="34" y="60" width="160" height="90" fill="#E4E7EC"/><rect x="44" y="96" width="60" height="44" fill="{ACC}" opacity=".85"/><rect x="114" y="96" width="70" height="44" fill="{DATA}"/>'
-        b += bar(210, 70, 76, 5, INK2) + bar(210, 82, 60, 5, DATA) + bar(210, 94, 70, 5, DATA)
-    else:  # ข้อมูล ไม่ใช้ภาพ
-        b += bar(34, 28, 120, 7, INK) + bar(34, 40, 90, 7, INK)
-        b += f'<rect x="34" y="60" width="160" height="90" fill="#E4E7EC"/>' + ''.join(f'<circle cx="{60+i*34}" cy="104" r="{8+i*3}" fill="{DATA}"/>' for i in range(4))
-        b += f'<line x1="40" y1="64" x2="190" y2="146" stroke="{BAD}" stroke-width="4"/><line x1="190" y1="64" x2="40" y2="146" stroke="{BAD}" stroke-width="4"/>'
-        b += chart_bars(210, 64, 76, 80, [.4, .7, 1, .3], acc=2)
-    return svg(b, kind)
-
-FIGS['w6-use'] = row([
-    figure(use_fig('cover'), 'ปก', 'ภาพอยู่ฝั่งขวา หัวเรื่องอยู่ฝั่งซ้าย'),
-    figure(use_fig('section'), 'หน้าคั่นส่วน', 'ภาพเต็มหน้า มีชั้นสีเข้มทับให้อ่านชื่อส่วน'),
-    figure(use_fig('concept'), 'ภาพแนวคิด', 'ช่วยให้เห็นสิ่งที่ยังไม่มีจริง เช่น ผังโซน EV'),
-    figure(use_fig('data'), 'อย่าใช้แทนข้อมูล', 'ตัวเลขต้องเป็นกราฟ ไม่ใช่ภาพวาดตัวเลข'),
-], 'fig-row--4')
-
-def compose_fig(kind):
-    b = card()
-    b += f'<rect x="20" y="16" width="280" height="148" fill="#E4E7EC"/>'
-    if kind in ('space', 'shade'):
-        b += f'<circle cx="250" cy="56" r="26" fill="#F3C9B4"/><rect x="190" y="112" width="96" height="28" rx="14" fill="{INK}"/><rect x="150" y="122" width="44" height="18" rx="9" fill="{INK2}"/>'
-    if kind == 'space':
-        x, w = 20, span(1, 5)[1] * 1.0
-        b += f'<rect x="20" y="16" width="{140}" height="148" fill="none" stroke="{ACC}" stroke-width="2" stroke-dasharray="5 4"/>'
-    if kind == 'shade':
-        b += f'<defs><linearGradient id="sh" x1="0" x2="1"><stop offset=".35" stop-color="{BG}"/><stop offset=".7" stop-color="{BG}" stop-opacity="0"/></linearGradient></defs><rect x="20" y="16" width="280" height="148" fill="url(#sh)"/>'
-        b += bar(34, 70, 100, 10, INK) + bar(34, 86, 80, 10, INK)
-    if kind == 'text':
-        b += f'<circle cx="160" cy="70" r="30" fill="#F3C9B4"/>' + text(160, 130, 'DRlVANA ยอดขาย', 18, INK, 700, 'middle') + text(160, 150, 'ปร26 เพิมม', 12, INK2, 600, 'middle')
-    if kind == 'busy':
-        import random
-        random.seed(7)
-        for _ in range(26):
-            b += f'<rect x="{random.uniform(20,270):.0f}" y="{random.uniform(16,140):.0f}" width="{random.uniform(14,40):.0f}" height="{random.uniform(10,30):.0f}" rx="4" fill="{random.choice([ACC, GOOD, "#4C78A8", INK2, "#F58518"])}" opacity=".8"/>'
-        b += bar(34, 70, 100, 10, INK) + bar(34, 86, 80, 10, INK)
-    return svg(b, kind)
-
-FIGS['w6-compose'] = row([
-    figure(compose_fig('space'), 'สั่งให้เว้นที่ว่าง', 'บอกในคำสั่งว่าซีกซ้ายต้องโล่ง'),
-    figure(compose_fig('shade'), 'ไล่สีพื้นทับ', 'ตัวหนังสืออ่านชัด แม้ภาพมีรายละเอียด'),
-    figure(compose_fig('text'), 'ห้ามมีตัวหนังสือในภาพ', 'ภาษาไทยในภาพมักสะกดผิด ใส่ข้อความด้วย HTML แทน'),
-    figure(compose_fig('busy'), 'ภาพรกแย่งสายตา', 'สีเยอะชนกับสีเน้นของ deck'),
-], 'fig-row--4')
-
 # ===================== Phase 3 =====================
 def hbars(x, y, w, vals, hl=None, bh=20, gap=10, names=None, size=15):
     """แท่งแนวนอนตามค่า 0–1 คืน svg ของแท่ง"""
@@ -695,6 +640,21 @@ FIGS['w5-bad'] = row([figure(shot('w5-b-bounce', 'เด้ง หมุน บ�
 DECKMAP = [('ปก · ภาพประกอบ', 'ไม่มี Motion'), ('หน้า 1', 'ไม่มี Motion'), ('หน้า 2', 'Motion: ทีละชิ้น'), ('หน้า 3', 'Motion: ทีละชิ้น'),
            ('หน้า 4', 'Motion: เปลี่ยนสี'), ('หน้า 5', 'Motion: ทีละชิ้น'), ('หน้า 6', 'Motion: ทีละชิ้น'), ('หน้า 7', 'Motion: ทีละชิ้น'), ('หน้า 8', 'Motion: ทีละชิ้น')]
 FIGS['wb-map'] = row([figure(shot(f'deck-{i}', cap), cap, sub) for i, (cap, sub) in enumerate(DECKMAP)], 'fig-row--3')
+
+# ===== สัปดาห์ 6: ภาพจากเครื่องมือสร้างภาพ วางลงใน deck DRIVANA จริง =====
+FIGS['w6-use'] = row([
+    figure(shot('w6-u-cover', 'ปก'), 'ปก', 'ภาพอยู่ฝั่งขวา หัวเรื่องอยู่ฝั่งซ้าย'),
+    figure(shot('w6-u-section', 'หน้าคั่นส่วน'), 'หน้าคั่นส่วน', 'ภาพเต็มหน้า มีชั้นสีเข้มทับให้อ่านชื่อส่วน'),
+    figure(shot('w6-u-concept', 'ภาพแนวคิด'), 'ภาพแนวคิด', 'ช่วยให้เห็นสิ่งที่ยังไม่มีจริง เช่น ผังโซน EV'),
+    figure(shot('w6-u-data', 'อย่าใช้แทนข้อมูล'), '❌ อย่าใช้แทนข้อมูล', 'ตัวเลขในภาพวาดไม่ตรงกับข้อมูลจริง ตัวเลขต้องเป็นกราฟ'),
+], 'fig-row--2')
+
+FIGS['w6-compose'] = row([
+    figure(shot('w6-c-space', 'เว้นที่ว่าง'), 'สั่งให้เว้นที่ว่าง', 'บอกในคำสั่งว่าซีกซ้ายต้องโล่ง กรอบเส้นประคือที่วางหัวเรื่อง'),
+    figure(shot('w6-c-shade', 'ไล่สีพื้นทับ'), 'ไล่สีพื้นทับ', 'ตัวหนังสืออ่านชัด แม้ภาพมีรายละเอียด'),
+    figure(shot('w6-c-text', 'มีตัวหนังสือในภาพ'), '❌ มีตัวหนังสือในภาพ', 'ป้ายในภาพชนหัวเรื่อง และแก้ข้อความไม่ได้ ใส่ข้อความด้วย HTML แทน'),
+    figure(shot('w6-c-busy', 'ภาพรก'), '❌ ภาพรกแย่งสายตา', 'สีเยอะ มีส้มหลายจุด ชนกับสีเน้นของ deck'),
+], 'fig-row--2')
 
 # ---------- แทรกลงไฟล์ ----------
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'content/courses/interactive-presentation'
