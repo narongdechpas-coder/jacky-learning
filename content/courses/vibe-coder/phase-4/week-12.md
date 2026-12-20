@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-12.webp" alt="ฐานข้อมูลแบบตาราง"><figcaption><b>ฐานข้อมูลแบบตาราง</b><span>แต่ละคนเปิดได้เฉพาะแถวข้อมูลของตัวเอง</span></figcaption></figure>
+
 **Supabase คืออะไร?**
 
 ถ้า Firebase เป็น "ชุดเครื่องมือ Google" Supabase ก็เป็น "ชุดเครื่องมือ Open Source" ที่ทำสิ่งเดียวกัน แต่ใช้ PostgreSQL ซึ่งเป็น Database มาตรฐานที่บริษัทใหญ่ๆ ใช้กัน

@@ -13,6 +13,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-2.webp" alt="สั่งงานเป็นขั้นต่อกัน"><figcaption><b>สั่งงานเป็นขั้นต่อกัน</b><span>เหมือนผู้กำกับที่บอกบทชัดทีละฉาก</span></figcaption></figure>
+
 **Prompt Engineering คืออะไร?**
 
 ลองนึกว่าเราเป็นผู้กำกับหนัง Claude คือนักแสดง ถ้าผู้กำกับบอก Script (บท) ไม่ชัด หนังก็จะออกมาไม่ดี Prompt Engineering คือการเป็นผู้กำกับที่ดี — บอก Context ชัด บอก Task ชัด บอก Constraint ชัด

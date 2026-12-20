@@ -23,6 +23,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-6.webp" alt="Visual ช่วยให้เข้าใจเร็วขึ้น"><figcaption><b>Visual ช่วยให้เข้าใจเร็วขึ้น</b><span>ให้ AI ช่วยสร้าง แล้วเลือกให้เข้ากับเรื่อง</span></figcaption></figure>
+
 **Visual ใน Slides คืออะไรและมีกี่ประเภท?**
 
 Visual ทุกอย่างที่ไม่ใช่ข้อความล้วนๆ ช่วยให้สมองเข้าใจได้เร็วขึ้น 60,000 เท่า (จริงๆ) มีหลายประเภท:

@@ -28,6 +28,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-5.webp" alt="เลือก Chart ให้ตรงคำถาม"><figcaption><b>เลือก Chart ให้ตรงคำถาม</b><span>แนวโน้มใช้เส้น สัดส่วนใช้วงกลม</span></figcaption></figure>
+
 **Chart ผิดประเภท = ข้อมูลดีก็พังได้**
 
 ลองนึกถึงเราต้องการบอกว่า "อุณหภูมิกรุงเทพเพิ่มขึ้นทุกปี" ถ้าใช้ Pie Chart คนดูจะงงทันที เพราะ Pie Chart บอกสัดส่วน ไม่ใช่แนวโน้ม Line Chart ถึงจะถูกต้องในกรณีนี้

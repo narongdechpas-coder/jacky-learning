@@ -49,6 +49,8 @@ git version 2.x.x
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-3.webp" alt="Git คือเครื่องบันทึกทุกเวอร์ชัน"><figcaption><b>Git คือเครื่องบันทึกทุกเวอร์ชัน</b><span>พลาดเมื่อไหร่ย้อนกลับได้</span></figcaption></figure>
+
 **Git (Version Control System) คืออะไร?**
 
 ลองนึกว่าเรากำลังแต่งเพลง แล้วบันทึกเสียงไว้หลาย Version:

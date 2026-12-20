@@ -28,6 +28,8 @@ npm --version     # ควรขึ้น 10.x.x หรือสูงกว่�
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-6.webp" alt="JavaScript ทำให้หน้าเว็บขยับได้"><figcaption><b>JavaScript ทำให้หน้าเว็บขยับได้</b><span>npm คือบริการส่งชิ้นส่วนสำเร็จรูป</span></figcaption></figure>
+
 **JavaScript คืออะไร?**
 
 ถ้า HTML คือโครงสร้างบ้าน CSS คือการตกแต่ง JavaScript คือ "ระบบไฟฟ้าและเครื่องใช้ภายในบ้าน"

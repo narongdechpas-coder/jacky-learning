@@ -25,6 +25,8 @@ console.log("DevTools ทำงานได้แล้ว ✅")
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-10.webp" alt="หา Bug อย่างเป็นระบบ"><figcaption><b>หา Bug อย่างเป็นระบบ</b><span>ตามรอยทีละขั้นจนเจอต้นเหตุ</span></figcaption></figure>
+
 **Debugging คืออะไร?**
 
 "Bug" มาจากเรื่องจริงในปี 1947 ที่มีแมลงไปติดอยู่ในคอมพิวเตอร์แล้วทำให้มันพัง Debugging จึงหมายถึง "การกำจัดแมลงออกจากโค้ด" หรือ "การค้นหาและแก้ไขข้อผิดพลาด"

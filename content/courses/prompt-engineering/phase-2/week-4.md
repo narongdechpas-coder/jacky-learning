@@ -13,6 +13,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/prompt-engineering/images/pe-4.webp" alt="ปรับ Prompt เหมือนปรับสูตรอาหาร"><figcaption><b>ปรับ Prompt เหมือนปรับสูตรอาหาร</b><span>เก็บสูตรที่ดีไว้ในคลังใช้ซ้ำ</span></figcaption></figure>
+
 Prompt เหมือนสูตรอาหาร ครั้งแรกที่ทำอาจไม่อร่อย แต่ถ้าเรารู้ว่า "ขาดเกลือ" หรือ "เผ็ดเกิน" เราก็ปรับสูตรได้ ครั้งต่อไปก็ดีขึ้น
 
 สัปดาห์นี้เรียนรู้ 2 สิ่ง:

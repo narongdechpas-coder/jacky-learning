@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-13.webp" alt="ฟังก์ชันที่ทำงานเมื่อถูกเรียก"><figcaption><b>ฟังก์ชันที่ทำงานเมื่อถูกเรียก</b><span>แล้วปล่อยเว็บขึ้นออนไลน์อย่างปลอดภัย</span></figcaption></figure>
+
 **Serverless Function คืออะไร?**
 
 ปกติถ้าจะมี Backend ต้องมี Server ที่เปิดทำงานตลอด 24 ชั่วโมง ซึ่งแพงและซับซ้อน Serverless Function คือ "ฟังก์ชันที่รันเมื่อถูกเรียก" เหมือนแท็กซี่ที่มาเมื่อโทรเรียก ไม่ต้องจ้างคนขับให้จอดรอตลอดวัน

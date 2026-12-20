@@ -26,6 +26,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/data-storytelling/images/ds-3.webp" alt="ผู้ช่วย AI ข้างตัวตอนทำสไลด์"><figcaption><b>ผู้ช่วย AI ข้างตัวตอนทำสไลด์</b><span>สั่งเป็นภาษาไทยให้ช่วยร่างและสรุป</span></figcaption></figure>
+
 **Gemini ใน Google Slides ทำอะไรได้บ้าง?**
 
 ลองนึกว่า Gemini คือ "ผู้ช่วยฉลาดๆ" ที่นั่งอยู่ข้างๆ ตอนเราสร้างสไลด์ เราพูดกับมันได้เป็นภาษาไทย แล้วมันจะช่วย:

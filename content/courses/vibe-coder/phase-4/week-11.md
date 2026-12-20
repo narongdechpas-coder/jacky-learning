@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-11.webp" alt="ชุดเครื่องมือสำเร็จรูป"><figcaption><b>ชุดเครื่องมือสำเร็จรูป</b><span>ฐานข้อมูลและระบบล็อกอินพร้อมใช้</span></figcaption></figure>
+
 **Firebase คืออะไร?**
 
 Firebase เหมือน "ชุดเครื่องมือบ้านสำเร็จรูป" ที่ Google สร้างไว้ให้ แทนที่จะต้องสร้าง Database เอง, สร้างระบบ Login เอง, จัดการ File เอง — Firebase จัดการทุกอย่างให้ เราแค่เชื่อมต่อแล้วใช้งาน

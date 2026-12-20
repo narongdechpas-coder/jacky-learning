@@ -25,6 +25,8 @@ git log --oneline --graph --all
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-20.webp" alt="แยกโต๊ะทดลองแต่ละ Feature"><figcaption><b>แยกโต๊ะทดลองแต่ละ Feature</b><span>พร้อมแล้วค่อยรวมเข้า main</span></figcaption></figure>
+
 **Feature Branch คืออะไร?**
 
 ลองนึกถึงห้องแล็บในโรงเรียน นักเรียนแต่ละคนทดลองในโต๊ะของตัวเอง ไม่ทำให้โต๊ะกลางที่ทุกคนแชร์กันยุ่ง Feature Branch ก็เหมือนกัน — แต่ละ Feature พัฒนาใน Branch แยก แล้ว Merge เข้า Main เมื่อพร้อม

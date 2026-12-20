@@ -21,6 +21,8 @@ hours: 3
 
 ### 😊 Jacky ขออธิบายเพิ่มเติมว่า
 
+<figure class="scene-fig"><img src="/courses/vibe-coder/images/vc-18.webp" alt="สายพานเชื่อมแอปต่างๆ"><figcaption><b>สายพานเชื่อมแอปต่างๆ</b><span>ต่อกันได้โดยไม่ต้องเขียนโค้ด</span></figcaption></figure>
+
 **Make.com คืออะไร?**
 
 ลองนึกถึงโรงงานที่มี "สายพาน" เชื่อมเครื่องจักรต่างๆ เข้าด้วยกัน Make.com คือ "ระบบสายพาน" ที่เชื่อม App ต่างๆ เช่น Gmail, Google Sheets, Slack, Notion, Facebook เข้าด้วยกัน โดยไม่ต้องเขียนโค้ดเลย แค่ลากและวาง
