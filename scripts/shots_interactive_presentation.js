@@ -19,9 +19,9 @@ const ACC = '#E8622C';
 // ---------- สิ่งที่ใส่ลงไปในหน้าก่อนถ่าย ----------
 // show: โชว์ทุกชิ้นที่ปกติต้องกดก่อนถึงโผล่ · spot: ทำให้ส่วนอื่นจาง แล้วตีกรอบส่วนที่พูดถึง
 // overlay: วาดเส้นช่วยดูบนเวที (safe = ขอบปลอดภัย, cols = Grid 12 คอลัมน์, area = พื้นที่เนื้อหา)
-function prepare({ spot = [], overlay = null, frame = false, css = '', step = null, js = '' }) {
+function prepare({ spot = [], overlay = null, frame = false, css = '', step = null, js = '', keepUi = false, cursor = null }) {
   const st = document.createElement('style');
-  st.textContent = `*{transition:none!important;animation:none!important}#ui,#help{display:none!important}
+  st.textContent = `*{transition:none!important;animation:none!important}${keepUi ? '' : '#ui,'}#help{display:none!important}
     .spot-on{z-index:50!important;outline:6px solid ${'#E8622C'};outline-offset:10px;border-radius:4px}
     .spot-rel{position:relative}
     #spot-dim{position:absolute;inset:0;background:rgba(245,246,248,.8);z-index:40}
@@ -29,7 +29,9 @@ function prepare({ spot = [], overlay = null, frame = false, css = '', step = nu
   document.head.appendChild(st);
   document.querySelectorAll('[data-step]').forEach((el) => el.classList.toggle('shown', step === null || +el.dataset.step <= step));
   document.querySelectorAll('.slide').forEach((s) => s.classList.add('hl-on'));
-  const slide = document.querySelector('.slide.on') || document.querySelector('.slide');
+  // ไฟล์ที่ไม่ได้แบ่งเป็นสไลด์ ใช้หน้าที่เปิดอยู่ (.view) หรือทั้งหน้า
+  const slide = document.querySelector('.slide.on') || document.querySelector('.slide')
+    || document.querySelector('.view:not([hidden])') || document.getElementById('stage') || document.body;
   if (spot.length) {
     const dim = document.createElement('div'); dim.id = 'spot-dim'; slide.appendChild(dim);
     spot.forEach((sel) => slide.querySelectorAll(sel).forEach((el) => {
@@ -38,7 +40,7 @@ function prepare({ spot = [], overlay = null, frame = false, css = '', step = nu
     }));
   }
   const stage = document.getElementById('stage');
-  const add = (style) => { const d = document.createElement('div'); d.className = 'ov'; d.style.cssText = style; stage.appendChild(d); };
+  const add = (style) => { if (!stage) return; const d = document.createElement('div'); d.className = 'ov'; d.style.cssText = style; stage.appendChild(d); };
   const dash = `border:4px dashed ${'#E8622C'}`;
   if (overlay === 'safe') {
     add('left:0;top:0;width:1920px;height:96px;background:rgba(232,98,44,.14)');
@@ -53,6 +55,15 @@ function prepare({ spot = [], overlay = null, frame = false, css = '', step = nu
   }
   if (overlay === 'area') add(`left:120px;top:96px;width:1680px;height:888px;background:rgba(232,98,44,.10);${dash}`);
   if (js) new Function('slide', 'stage', js)(slide, stage);
+  // ลูกศรเมาส์จำลอง (ภาพหน้าจอปกติไม่ติดลูกศรมาด้วย) · touch = วงกลมแทนนิ้วแตะ
+  if (cursor) {
+    const c = document.createElement('div');
+    c.style.cssText = `position:fixed;left:${cursor.x}px;top:${cursor.y}px;z-index:99;pointer-events:none`;
+    c.innerHTML = cursor.touch
+      ? '<div style="width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(232,98,44,.35);border:4px solid #E8622C"></div>'
+      : '<svg width="34" height="48" viewBox="0 0 17 24"><path d="M1 1 L1 19 L5.5 15 L8.5 22 L11.5 20.6 L8.6 14 L14.5 14 Z" fill="#1B1F24" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(c);
+  }
   if (frame) add(`left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;border:12px solid ${'#E8622C'}`);
 }
 
@@ -175,6 +186,71 @@ one('w6-c-shade', 0, { js: coverWith('section') });
 one('w6-c-text', 0, { js: coverWith('bad-text', { shade: false }) });
 one('w6-c-busy', 0, { js: coverWith('bad-busy') });
 
+// ---------- Phase 3–4 (ไฟล์ตัวอย่างแบบโต้ตอบ) ----------
+const NOFOCUS = ':focus{outline:none!important}';
+// ชี้เมาส์ไว้ที่กลางชิ้นแล้วคืนตำแหน่งให้วาดลูกศร
+const hoverAt = (sel, dx = 0.5) => async (p) => {
+  const b = await p.locator(sel).first().boundingBox();
+  const x = b.x + b.width * dx, y = b.y + b.height / 2;
+  await p.mouse.move(x - 40, y - 40); await p.mouse.move(x, y, { steps: 4 });
+  return { x, y };
+};
+// สัปดาห์ 7: Tooltip · Drill-down · ทางกลับ
+const EXP = 'drivana-explore.html';
+one('w7-p-tip', '', { file: EXP, viewport: [1280, 720], scale: 1.25, act: hoverAt('.row.ev', 0.3), css: NOFOCUS });
+one('w7-p-drill', 'ev', { file: EXP, css: NOFOCUS });
+one('w7-p-back', 'ev', { file: EXP, css: NOFOCUS, spot: ['#back'] });
+// สัปดาห์ 7: เมาส์กับมือถือ
+// เมาส์: ขยายเฉพาะมุมที่ชี้ ให้เห็นลูกศรกับ Tooltip ชัด
+one('w7-i-mouse', '', { file: EXP, viewport: [1280, 720], scale: 2, css: NOFOCUS,
+  act: async (p) => { const c = await hoverAt('.row.ev', 0.3)(p); return { ...c, crop: [Math.round(c.x - 400), Math.round(c.y - 220), 560, 315] }; } });
+one('w7-i-touch', '', { file: EXP, viewport: [844, 390], scale: 2, touch: true, css: NOFOCUS,
+  act: async (p) => { const b = await p.locator('.row.ev').boundingBox(); const x = b.x + b.width * 0.3, y = b.y + b.height / 2; await p.tap('.row.ev', { position: { x: b.width * 0.3, y: b.height / 2 } }); return { x, y, touch: true }; } });
+
+// สัปดาห์ 8: ช่องเลื่อน What-if
+const WI = 'drivana-whatif.html';
+const slide = (v) => async (p) => { await p.$eval('#move', (e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, v); };
+one('w8-s-value', '', { file: WI, spot: ['#move-v'] });
+one('w8-s-mark', '', { file: WI, act: slide(3.6), spot: ['#move', '#move-t'] });
+one('w8-s-warn', '', { file: WI, act: slide(3.2), spot: ['#move-v', '#warn'] });
+// สัปดาห์ 8: อธิบายทีละขั้น (กด "ขั้นถัดไป")
+[1, 3, 5].forEach((n) => one(`w8-e-${n}`, 'explain', { file: WI, clicks: ['#nextStep', n], css: NOFOCUS }));
+
+// สัปดาห์ 9: Dashboard (หน้ายาว ถ่ายทั้งหน้า)
+const DB = 'drivana-dashboard.html', DBV = [1600, 1169];
+one('w9-filter', '', { file: DB, viewport: DBV, spot: ['.filters'] });
+one('w9-kpi', '', { file: DB, viewport: DBV, spot: ['.kpis'] });
+one('w9-insight', '', { file: DB, viewport: DBV, spot: ['#insight'] });
+one('w9-cross', '', { file: DB, viewport: DBV, spot: ['section.card:has(#c-month)', 'section.card:has(#c-show)'], css: NOFOCUS + '#tip{display:none!important}',
+  act: async (p) => { await p.click('#c-show .sbar >> nth=2'); const b = await p.locator('#c-show .sbar >> nth=2').boundingBox(); await p.mouse.move(0, 0); return { x: b.x + b.width * 0.4, y: b.y + b.height / 2 }; } });
+
+// Workshop C: โชว์รูม 3
+const SR = 'drivana-showroom3.html';
+one('wc-preset', 'zone', { file: SR, spot: ['.presets'] });
+['zone', 'half', 'full'].forEach((h) => one(`_pb-${h}`, h, { file: SR, spot: ['#pb', '#big'] }));
+S['wc-payback'] = { montage: ['zone', 'half', 'full'].map((h) => ({ k: `_pb-${h}` })), cols: 3 };
+one('wc-need', 'half', { file: SR, spot: ['#need'] });
+
+// สัปดาห์ 10: จอหลายขนาด
+one('w10-s-proj', 2, { viewport: [1024, 768] });
+one('w10-s-wide', 2, { viewport: [2100, 900] });
+one('w10-s-cut', 2, { viewport: [2100, 900], js: "stage.style.transform='scale(' + (2100 / 1920) + ')';" });
+one('w10-s-phone', 2, { viewport: [844, 390], scale: 2 });
+// สัปดาห์ 10: สีตัวอักษร และกรอบ Focus (ตัดเฉพาะมุมที่พูดถึง ขยาย 2 เท่า)
+const FIN = 'drivana-deck-final.html';
+one('w10-a-lo', 2, { scale: 2, crop: [0, 630, 480, 270], js: "slide.querySelectorAll('.src,.pg,.q').forEach(function(e){e.style.color='#C9CED6'});" });
+one('w10-a-hi', 2, { scale: 2, crop: [0, 630, 480, 270] });
+const focusNext = async (p) => { await p.keyboard.press('Tab'); await p.focus('#next'); };
+one('w10-a-noring', 2, { file: FIN, scale: 2, crop: [1180, 760, 420, 140], keepUi: true, act: focusNext, css: '#ui button:focus-visible{outline:none!important}' });
+one('w10-a-ring', 2, { file: FIN, scale: 2, crop: [1180, 760, 420, 140], keepUi: true, act: focusNext });
+
+// สัปดาห์ 11: ส่งงาน
+one('w11-offline', 0, { file: FIN, offline: true });
+S['_pdf'] = { pdf: FIN };
+S['w11-pdf'] = { montage: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => ({ k: `_pdf-${i}` })), cols: 4 };
+one('w11-present', 'presenter', { file: FIN, viewport: [1600, 900], keepUi: true });
+S['w11-source'] = { code: { from: /<!-- 5 ตัวเลขใหญ่/, lines: 4 }, file: FIN, wrap: true, hl: /class="notes"/ };
+
 // ---------- ฟอนต์ ----------
 // ไฟล์ตัวอย่างโหลด Prompt (หัวสไลด์) และ Sarabun (เนื้อหา) จาก Google Fonts เอง (กติกาใน CLAUDE.md)
 // สคริปต์โหลดซ้ำอีกรอบแล้วรอจนครบ ถ้าฟอนต์ไม่มา จะหยุดแทนที่จะถ่ายภาพเป็นฟอนต์สำรอง
@@ -190,9 +266,16 @@ async function loadFonts(href) {
   if (miss.length) throw new Error('ฟอนต์ไม่ครบ: ' + miss.join(', '));
 }
 
+async function embeddedFonts() {
+  await Promise.all(['700 62px Prompt', '400 30px Sarabun'].map((f) => document.fonts.load(f, 'ขอย้ายงบ 2.4')));
+  await document.fonts.ready;
+  const miss = ['700 62px Prompt', '400 30px Sarabun'].filter((f) => !document.fonts.check(f, 'ก'));
+  if (miss.length) throw new Error('ฟอนต์ที่ฝังไว้ไม่ครบ: ' + miss.join(', '));
+}
+
 // ---------- ถ่าย ----------
 const isRaw = (n) => n.startsWith('_') || n.startsWith('deck-');
-const deps = (k) => (S[k].montage || []).map((c) => c.k);
+const deps = (k) => (S[k].montage || []).map((c) => (c.k.startsWith('_pdf-') ? '_pdf' : c.k));
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const want = process.argv.slice(2);
@@ -203,16 +286,25 @@ const deps = (k) => (S[k].montage || []).map((c) => c.k);
   for (const [name, s] of Object.entries(S)) {
     if (s.montage || !need.has(name)) continue;
     if (s.code) { raw[name] = await codeShot(b, s); await save(name, raw[name]); continue; }
+    if (s.pdf) { await pdfPages(b, s, raw); continue; }
     const [w, h] = s.opt.viewport || [VW, VH];
-    const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: s.opt.scale || 1 });
+    const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: s.opt.scale || 1, hasTouch: !!s.opt.touch });
+    // offline: ตัดเน็ตทุกอย่างที่ไม่ใช่ไฟล์ในเครื่อง ถ้าไฟล์พึ่งอะไรจากเน็ต ภาพจะเพี้ยนให้เห็น
+    if (s.opt.offline) await p.route(/^https?:/, (r) => r.abort());
     await p.goto('file://' + path.join(EX, s.file) + (s.page !== '' ? '#' + s.page : ''));
-    await p.evaluate(loadFonts, FONTS);
+    // deck-final ฝังฟอนต์ในไฟล์ (และกันโหลดจากเน็ต) จึงรอฟอนต์ที่ฝังไว้ แล้วตรวจว่าครบ
+    if (s.opt.offline || s.file === 'drivana-deck-final.html') await p.evaluate(embeddedFonts);
+    else await p.evaluate(loadFonts, FONTS);
     if (s.opt.clicks) for (let i = 0; i < s.opt.clicks[1]; i++) await p.click(s.opt.clicks[0]);
-    await p.waitForTimeout(150);
-    await p.evaluate(prepare, s.opt);
+    // act: ทำอะไรกับหน้าก่อนถ่าย (ชี้ แตะ กด) คืนค่าตำแหน่งลูกศรจำลองได้
+    const cursor = s.opt.act ? await s.opt.act(p) : null;
+    const crop = (cursor && cursor.crop) || s.opt.crop;
+    await p.waitForTimeout(250);
+    await p.evaluate(prepare, { ...s.opt, act: undefined, cursor: cursor || null });
     await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
     await p.waitForTimeout(100);
-    raw[name] = s.opt.clip ? await p.locator(s.opt.clip).screenshot() : await p.screenshot();
+    raw[name] = s.opt.clip ? await p.locator(s.opt.clip).screenshot()
+      : await p.screenshot(crop ? { clip: { x: crop[0], y: crop[1], width: crop[2], height: crop[3] } } : {});
     // ภาพแนวตั้ง (มือถือ) วางกลางกรอบ 16:9 ให้สูงเท่าภาพอื่นในแถวเดียวกัน
     if (s.opt.pad) {
       const phone = await sharp(raw[name]).resize({ height: VH - 80 }).toBuffer();
@@ -249,7 +341,7 @@ async function montage(s, raw) {
 
 // โค้ดจริงจาก drivana-deck.html จัดหน้าแบบหน้าต่างโค้ดสีมืด
 async function codeShot(b, s) {
-  const src = fs.readFileSync(path.join(EX, DECK), 'utf8').split('\n');
+  const src = fs.readFileSync(path.join(EX, s.file || DECK), 'utf8').split('\n');
   const cut = (c) => { const i = src.findIndex((l) => c.from.test(l)); if (i < 0) throw new Error('หาโค้ดไม่เจอ: ' + c.from); return src.slice(i, i + c.lines); };
   let lines = cut(s.code);
   if (s.code2) lines = lines.concat(['', '  …', ''], cut(s.code2));
@@ -257,13 +349,15 @@ async function codeShot(b, s) {
   const body = lines.map((l) => {
     let t = esc(l);
     t = t.replace(/(\/\*.*?\*\/|\/\/.*$|&lt;!--.*?--&gt;)/g, '<i>$1</i>');
-    return `<div>${t || '&nbsp;'}</div>`;
+    return `<div${s.hl && s.hl.test(l) ? ' class="hl"' : ''}>${t || '&nbsp;'}</div>`;
   }).join('');
   const p = await b.newPage({ viewport: { width: VW, height: VH } });
   await p.setContent(`<html><head><link rel="stylesheet" href="${MONO}"><style>
     body{margin:0;width:${VW}px;height:${VH}px;background:#1E232A;display:flex;align-items:center;justify-content:center}
     pre{margin:0;font:400 34px/1.5 "IBM Plex Mono","Sarabun",monospace;color:#E9ECF0;white-space:pre}
     i{font-style:normal;color:#9AA3AE}
+    .hl{background:rgba(232,98,44,.28);box-shadow:-16px 0 0 rgba(232,98,44,.28),16px 0 0 rgba(232,98,44,.28);border-left:0}
+    ${s.wrap ? `pre{white-space:pre-wrap;width:${VW - 200}px}` : ''}
   </style></head><body><pre>${body}</pre></body></html>`);
   await p.evaluate(loadFonts, FONTS);
   await p.evaluate(() => document.fonts.load('400 34px "IBM Plex Mono"', 'abc'));
@@ -276,6 +370,21 @@ async function codeShot(b, s) {
   const buf = await p.screenshot();
   await p.close();
   return buf;
+}
+
+// ส่งออก PDF: ใช้ CSS ตอนพิมพ์ของไฟล์จริง หน้าละ 1920×1080 แล้วตัดเป็นหน้าวางเรียงกัน
+async function pdfPages(b, s, raw) {
+  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  await p.goto('file://' + path.join(EX, s.pdf));
+  await p.evaluate(embeddedFonts);
+  await p.emulateMedia({ media: 'print' });
+  await p.waitForTimeout(300);
+  const full = await p.screenshot({ fullPage: true });
+  const { height } = await sharp(full).metadata();
+  const n = Math.round(height / 1080);
+  for (let i = 0; i < n; i++) raw[`_pdf-${i}`] = await sharp(full).extract({ left: 0, top: i * 1080, width: 1920, height: 1080 }).png().toBuffer();
+  console.log('pdf pages', n, height);
+  await p.close();
 }
 
 async function save(name, buf) {

@@ -33,12 +33,7 @@ def text(x, y, s, size=9, c=INK, w=400, anchor='start'):
 # ---------- ส่วนประกอบมาตรฐานของหน้า ----------
 def q(c=INK2):        return bar(MX, MY, 70, 5, c)                      # คำถาม (บรรทัดเล็ก)
 def src(c=INK2):      return bar(MX, H - MY - 4, 110, 4, c) + bar(W - MX - 6, H - MY - 4, 6, 4, c)
-def chart_bars(x, y, w, h, vals, acc=None, c=DATA):
-    n = len(vals); g = w / n; out = ''
-    for i, v in enumerate(vals):
-        bh = h * v
-        out += bar(x + i * g + g * 0.18, y + h - bh, g * 0.64, bh, ACC if i == acc else c)
-    return out
+
 
 def figure(svgcode, cap, sub=''):
     s = f'<span>{sub}</span>' if sub else ''
@@ -274,18 +269,6 @@ FIGS['wa-wire-p4'] = row([figure(wa_wire_p4(), 'Wireframe หน้า 4', 'ส�
 def card(w=W, h=H, fill='#FFFFFF'):
     return f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="6" fill="{fill}" stroke="{LINE}"/>'
 
-def stage_in(x, y, w, h):
-    """เวที 16:9 ที่ย่อให้พอดีกรอบ x,y,w,h แล้วจัดกลาง คืน (sx, sy, sw, sh)"""
-    s = min(w / 16, h / 9)
-    sw, sh = 16 * s, 9 * s
-    return x + (w - sw) / 2, y + (h - sh) / 2, sw, sh
-
-def mini_slide(x, y, w, h):
-    k = w / 160
-    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{BG}" stroke="{ACC}" stroke-width="1.5"/>'
-            + bar(x + 12 * k, y + 10 * k, 50 * k, 5 * k, INK) + bar(x + 12 * k, y + 19 * k, 80 * k, 5 * k, INK)
-            + chart_bars(x + 12 * k, y + 32 * k, 90 * k, 46 * k, [.4, .55, 1, .3], acc=2))
-
 def timing_fig():
     w, h = 480, 140
     b = card(w, h)
@@ -300,237 +283,59 @@ def timing_fig():
 FIGS['w5-timing'] = row([figure(timing_fig(), 'ระยะเวลาที่คอร์สนี้ใช้', 'ไม่ถึงครึ่งวินาที (0.2–0.4) เร็วตอนเริ่ม แล้วค่อยๆ ช้าลงตอนจบ')], 'fig-row--1')
 
 # ===================== Phase 3 =====================
-def hbars(x, y, w, vals, hl=None, bh=20, gap=10, names=None, size=15):
-    """แท่งแนวนอนตามค่า 0–1 คืน svg ของแท่ง"""
-    out = ''
-    for i, v in enumerate(vals):
-        yy = y + i * (bh + gap)
-        out += bar(x, yy, w * v, bh, ACC if i == hl else DATA)
-        if names:
-            out += text(x - 8, yy + bh * 0.75, names[i], size, ACC if i == hl else INK, 700 if i == hl else 400, 'end')
-    return out
-
-def cursor(x, y, c=INK):
-    return f'<path d="M{x} {y} l0 22 l6 -6 l5 11 l4 -2 l-5 -11 l8 0 z" fill="#FFFFFF" stroke="{c}" stroke-width="1.6" stroke-linejoin="round"/>'
-
-def finger(x, y, n=None):
-    s = f'<circle cx="{x}" cy="{y}" r="14" fill="{ACC}" opacity=".25"/><circle cx="{x}" cy="{y}" r="7" fill="{ACC}"/>'
-    if n: s += f'<circle cx="{x+16}" cy="{y-16}" r="10" fill="{INK}"/>' + text(x + 16, y - 11, n, 13, '#FFFFFF', 700, 'middle')
-    return s
-
-RATIO = [12.7, 8.0, 3.4, 2.0]        # กำไรขั้นต้นต่องบ 1 บาท ตามหน้า 4 (ครอบครัว องค์กร คันแรก EV)
-def explore_fig(kind):
-    b = card()
-    if kind == 'tip':
-        b += hbars(30, 34, 260, [r / 12.7 for r in RATIO], hl=3)
-        b += f'<rect x="166" y="52" width="140" height="66" rx="8" fill="{INK}"/>'
-        b += text(180, 80, 'EV', 18, '#FFFFFF', 700) + text(180, 106, '2.0 เท่า', 22, '#FFFFFF', 700)
-        b += cursor(58, 126)
-    elif kind == 'drill':
-        b += hbars(20, 40, 90, [r / 12.7 for r in RATIO], hl=3, bh=16, gap=10)
-        b += f'<path d="M126 80 h34" stroke="{INK2}" stroke-width="3"/><path d="M156 72 l10 8 l-10 8 z" fill="{INK2}"/>'
-        f = [6500, 2600, 760, 640]
-        for i, v in enumerate(f):
-            h = max(4, v / 6500 * 110)
-            b += bar(182 + i * 30, 146 - h, 22, h, ACC if i == 2 else DATA)
-        b += text(243, 30, '29%', 20, ACC, 700, 'middle')
-    else:  # back
-        b += f'<rect x="20" y="20" width="132" height="34" rx="17" fill="{ACC}"/>' + text(86, 43, '← ภาพรวม', 16, '#FFFFFF', 700, 'middle')
-        b += text(168, 43, 'Esc', 16, INK, 700) + text(214, 43, 'Back', 16, INK, 700)
-        f = [6500, 2600, 760, 640]
-        for i, v in enumerate(f):
-            h = max(4, v / 6500 * 90)
-            b += bar(40 + i * 64, 156 - h, 44, h, DATA)
-    return svg(b, kind)
-
+# ===== ภาพหน้าจอจริง Phase 3–4 =====
+M3 = (2016, 408)
 FIGS['w7-patterns'] = row([
-    figure(explore_fig('tip'), 'Tooltip', 'ชี้แท่ง EV (แท่งล่างสุด) แล้วเห็นตัวเลขละเอียด หน้าหลักไม่รก'),
-    figure(explore_fig('drill'), 'Drill-down', 'กดแท่ง EV แล้วไปหน้า Funnel ของ EV'),
-    figure(explore_fig('back'), 'ทางกลับ 3 ทาง', 'ปุ่ม · Esc · ปุ่ม Back ของเบราว์เซอร์'),
+    figure(shot('w7-p-tip', 'Tooltip'), 'Tooltip', 'ชี้แท่ง EV (แท่งล่างสุด) แล้วเห็นตัวเลขละเอียด หน้าหลักไม่รก'),
+    figure(shot('w7-p-drill', 'Drill-down'), 'Drill-down', 'กดแท่ง EV แล้วไปหน้า Funnel ของ EV'),
+    figure(shot('w7-p-back', 'ทางกลับ 3 ทาง'), 'ทางกลับ 3 ทาง', 'ปุ่ม ← ภาพรวม · Esc · ปุ่ม Back ของเบราว์เซอร์'),
 ], 'fig-row--3')
-
-def input_fig(kind):
-    b = card()
-    if kind == 'mouse':
-        b += bar(30, 56, 160, 22, ACC) + cursor(150, 62)
-        b += f'<rect x="196" y="30" width="104" height="54" rx="8" fill="{INK}"/>' + text(248, 64, '2.0 เท่า', 18, '#FFFFFF', 700, 'middle')
-        b += text(30, 130, 'ชี้ = ดู', 20, INK, 700) + text(30, 158, 'คลิก = เจาะดู', 20, INK, 700)
-    else:
-        b += bar(30, 56, 160, 22, ACC) + finger(120, 67, '1')
-        b += f'<rect x="196" y="30" width="104" height="54" rx="8" fill="{INK}"/>' + text(248, 64, '2.0 เท่า', 18, '#FFFFFF', 700, 'middle')
-        b += text(30, 130, 'แตะครั้งที่ 1 = ดู', 20, INK, 700) + text(30, 158, 'แตะครั้งที่ 2 = เจาะดู', 20, INK, 700)
-    return svg(b, kind)
 
 FIGS['w7-input'] = row([
-    figure(input_fig('mouse'), 'เมาส์', 'ชี้ค้างไว้ Tooltip ขึ้น คลิกเพื่อเจาะดู'),
-    figure(input_fig('touch'), 'มือถือ', 'ไม่มีการชี้ จึงแบ่งเป็นแตะ 2 ครั้ง'),
+    figure(shot('w7-i-mouse', 'เมาส์', 1120, 630), 'เมาส์', 'ชี้ค้างไว้ Tooltip ขึ้น คลิกเพื่อเจาะดู'),
+    figure(shot('w7-i-touch', 'มือถือ', 1688, 780), 'มือถือ', 'ไม่มีการชี้ จึงแบ่งเป็นแตะ 2 ครั้ง (วงกลมคือจุดที่แตะครั้งแรก)'),
 ], 'fig-row--2')
 
-def slider_fig(kind):
-    b = card()
-    x0, x1, y = 30, 290, 112
-    pos = lambda v: x0 + (x1 - x0) * v / 4
-    if kind == 'warn':
-        b += f'<rect x="{pos(2):.1f}" y="{y-14}" width="{x1-pos(2):.1f}" height="28" fill="#FFF4E5"/>'
-    b += f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{DATA}" stroke-width="6" stroke-linecap="round"/>'
-    v = 3.2 if kind == 'warn' else 2.4
-    b += f'<line x1="{x0}" y1="{y}" x2="{pos(v):.1f}" y2="{y}" stroke="{ACC if kind != "mark" else INK2}" stroke-width="6" stroke-linecap="round"/>'
-    b += f'<circle cx="{pos(v):.1f}" cy="{y}" r="11" fill="#FFFFFF" stroke="{ACC if kind != "mark" else INK2}" stroke-width="4"/>'
-    if kind == 'value':
-        b += text(x0, 70, '2.4 ล้าน', 40, ACC, 700)
-    if kind == 'mark':
-        b += text(x0, 70, '2.4 ล้าน', 40, DATA, 700)
-        b += text(pos(2.4), 152, '▲ ข้อเสนอ', 18, ACC, 700, 'middle')
-    if kind == 'warn':
-        b += text(x0, 70, '3.2 ล้าน', 40, INK, 700)
-        b += f'<line x1="{pos(2):.1f}" y1="{y-22}" x2="{pos(2):.1f}" y2="{y+22}" stroke="{INK}" stroke-width="2" stroke-dasharray="4 3"/>'
-        b += text(pos(2), 156, 'ทดลองไว้ถึง 2', 16, INK, 700, 'middle')
-        b += text(pos(3.2), 70, '⚠', 34, ACC, 700, 'middle')
-    return svg(b, kind)
-
 FIGS['w8-slider'] = row([
-    figure(slider_fig('value'), 'ค่าปัจจุบันตัวใหญ่', 'รู้ทันทีว่ากำลังลองค่าไหน'),
-    figure(slider_fig('mark'), 'เครื่องหมายข้อเสนอ', 'ลากไปไกลแค่ไหนก็ยังเห็นค่าที่เสนอ'),
-    figure(slider_fig('warn'), 'เตือนเมื่อเกินช่วงที่ทดลอง', 'เกิน 2 ล้านต่อ segment ตัวเลขเชื่อได้น้อยลง'),
+    figure(shot('w8-s-value', 'ค่าปัจจุบันตัวใหญ่'), 'ค่าปัจจุบันตัวใหญ่', 'รู้ทันทีว่ากำลังลองค่าไหน'),
+    figure(shot('w8-s-mark', 'เครื่องหมายข้อเสนอ'), 'เครื่องหมายข้อเสนอ', 'ลากไปถึง 3.6 ล้านแล้ว ก็ยังเห็นค่าที่เสนอ 2.4 ล้าน'),
+    figure(shot('w8-s-warn', 'เตือนเมื่อเกินช่วงที่ทดลอง'), 'เตือนเมื่อเกินช่วงที่ทดลอง', 'เกิน 2 ล้านต่อ segment ตัวเลขเชื่อได้น้อยลง'),
 ], 'fig-row--3')
-
-WF = [(-1.85, 'คันแรก'), (-0.90, 'EV'), (3.65, 'ครอบครัว'), (1.08, 'องค์กร'), (1.98, 'รวม')]
-def wf_fig(upto):
-    b = card()
-    base, k, x0, cw = 86, 22, 22, 60
-    b += f'<line x1="14" y1="{base}" x2="306" y2="{base}" stroke="{INK}" stroke-width="1.5"/>'
-    run = 0
-    for i, (v, n) in enumerate(WF):
-        total = i == 4
-        frm, to = (0, v) if total else (run, run + v)
-        if not total: run += v
-        if i > upto: continue
-        top = base - max(frm, to) * k; h = abs(to - frm) * k
-        c = ACC if total else (DATA if v < 0 else INK2)
-        if i == upto and not total: c = ACC if upto < 4 else c
-        b += bar(x0 + i * cw, top, 40, h, c)
-        lab = ('+' if v > 0 else '−') + f'{abs(v):.2f}'
-        b += text(x0 + i * cw + 20, top - 8, lab, 19, ACC if i == upto else INK, 700, 'middle')
-    return svg(b, f'ขั้น {upto+1}')
 
 FIGS['w8-explain'] = row([
-    figure(wf_fig(0), 'ขั้น 1', 'รถคันแรก −1.85 ล้าน มีแท่งเดียวบนจอ'),
-    figure(wf_fig(2), 'ขั้น 3', 'ต่อด้วย EV −0.90 แล้วครอบครัว +3.65 ก้อนใหญ่ที่สุด'),
-    figure(wf_fig(4), 'ขั้น 5', 'องค์กร +1.08 แล้วจบที่รวม +1.98 สีเน้น'),
+    figure(shot('w8-e-1', 'ขั้น 1'), 'ขั้น 1', 'รถคันแรก −1.85 ล้าน มีแท่งเดียวบนจอ'),
+    figure(shot('w8-e-3', 'ขั้น 3'), 'ขั้น 3', 'ต่อด้วย EV −0.90 แล้วครอบครัว +3.65 ก้อนใหญ่ที่สุด'),
+    figure(shot('w8-e-5', 'ขั้น 5'), 'ขั้น 5', 'องค์กร +1.08 แล้วจบที่รวม +1.98 สีเน้น'),
 ], 'fig-row--3')
 
-def dash_fig(part):
-    b = card()
-    c = lambda k, base: ACC if k == part else base
-    # ตัวกรอง
-    for i in range(5):
-        b += f'<rect x="{20 + i*34}" y="16" width="28" height="16" rx="8" fill="{c("filter", INK) if i == 0 else "#FFFFFF"}" stroke="{c("filter", LINE)}"/>'
-    # KPI
-    for i in range(4):
-        x = 20 + i * 71
-        b += f'<rect x="{x}" y="40" width="64" height="36" rx="4" fill="#FFFFFF" stroke="{c("kpi", LINE)}" stroke-width="{2 if part=="kpi" else 1}"/>'
-        b += bar(x + 6, 46, 30, 4, INK2) + bar(x + 6, 56, 44, 10, c('kpi', INK))
-    # ข้อความสรุป
-    b += f'<rect x="20" y="82" width="277" height="16" rx="3" fill="{"#FFF4E5" if part=="insight" else "#FFFFFF"}" stroke="{c("insight", LINE)}" stroke-width="{2 if part=="insight" else 1}"/>'
-    b += f'<rect x="20" y="82" width="4" height="16" fill="{c("insight", DATA)}"/>' + bar(30, 87, 180, 6, c('insight', INK2))
-    # กราฟ 2 ชิ้น
-    b += f'<rect x="20" y="104" width="170" height="62" rx="4" fill="#FFFFFF" stroke="{c("cross", LINE)}" stroke-width="{2 if part=="cross" else 1}"/>'
-    for i in range(12):
-        h = 18 + (i % 4) * 6 + (i // 9) * 10
-        b += bar(28 + i * 13.5, 160 - h, 9, h, DATA) + bar(28 + i * 13.5, 160 - h * .3, 9, h * .3, c('cross', INK2) if part == 'cross' else ACC)
-    b += f'<rect x="196" y="104" width="101" height="62" rx="4" fill="#FFFFFF" stroke="{c("cross", LINE)}" stroke-width="{2 if part=="cross" else 1}"/>'
-    for i in range(4):
-        b += bar(204, 112 + i * 13, [80, 76, 68, 60][i], 9, ACC if (part == 'cross' and i == 2) else DATA)
-    if part == 'cross':
-        b += cursor(262, 136, ACC)
-    return svg(b, part)
-
+DB = (1600, 1169)
 FIGS['w9-parts'] = row([
-    figure(dash_fig('filter'), 'ตัวกรอง', 'เลือกโชว์รูมและช่วงเวลา ทุกส่วนเปลี่ยนตาม'),
-    figure(dash_fig('kpi'), 'KPI 4 ตัว', 'ตัวเลขที่ผู้บริหารถามบ่อยที่สุด อยู่บนสุด'),
-    figure(dash_fig('insight'), 'ข้อความสรุป', 'ประโยคเดียว เปลี่ยนตามตัวกรอง'),
-    figure(dash_fig('cross'), 'กดกราฟเพื่อกรอง', 'กดแท่งโชว์รูม 3 กราฟรายเดือนเหลือแค่โชว์รูม 3'),
-], 'fig-row--4')
-
-PB = [('โซน EV', 1.7, GOOD), ('ครึ่งเดียว', 3.3, GOOD), ('ทั้งโชว์รูม', 4.6, BAD)]
-def sr_fig(part):
-    b = card()
-    if part == 'preset':
-        for i, (n, _, _) in enumerate(PB):
-            y = 28 + i * 44
-            on = i == 0
-            b += f'<rect x="60" y="{y}" width="200" height="34" rx="17" fill="{INK if on else "#FFFFFF"}" stroke="{INK}" stroke-width="2"/>'
-            b += text(160, y + 23, n, 17, '#FFFFFF' if on else INK, 700, 'middle')
-    elif part == 'payback':
-        k, x0 = 38, 96
-        for i, (n, v, c) in enumerate(PB):
-            y = 30 + i * 38
-            b += text(x0 - 8, y + 19, n, 16, INK, 400, 'end') + bar(x0, y, v * k, 26, c) + text(x0 + v * k + 6, y + 19, f'{v}', 17, c, 700)
-        b += f'<line x1="{x0 + 4*k}" y1="22" x2="{x0 + 4*k}" y2="148" stroke="{INK}" stroke-width="2" stroke-dasharray="5 4"/>'
-        b += text(x0 + 4 * k, 168, 'เกณฑ์ 4 ปี', 16, INK, 700, 'middle')
-    else:  # need
-        b += f'<rect x="20" y="40" width="280" height="100" rx="6" fill="#FFF4E5"/><rect x="20" y="40" width="8" height="100" fill="{ACC}"/>'
-        b += text(44, 78, 'จุดคุ้มทุน 4 ปี', 18, INK2, 600) + text(44, 116, 'EV +15 คัน', 30, ACC, 700)
-    return svg(b, part)
+    figure(shot('w9-filter', 'ตัวกรอง', *DB), 'ตัวกรอง', 'เลือกโชว์รูมและช่วงเวลา ทุกส่วนเปลี่ยนตาม'),
+    figure(shot('w9-kpi', 'KPI 4 ตัว', *DB), 'KPI 4 ตัว', 'ตัวเลขที่ผู้บริหารถามบ่อยที่สุด อยู่บนสุด'),
+    figure(shot('w9-insight', 'ข้อความสรุป', *DB), 'ข้อความสรุป', 'ประโยคเดียว เปลี่ยนตามตัวกรอง'),
+    figure(shot('w9-cross', 'กดกราฟเพื่อกรอง', *DB), 'กดกราฟเพื่อกรอง', 'กดแท่งโชว์รูม 3 กราฟรายเดือนเหลือแค่โชว์รูม 3'),
+], 'fig-row--2')
 
 FIGS['wc-parts'] = row([
-    figure(sr_fig('preset'), 'ปุ่มทางเลือก', 'กดแล้วช่องเลื่อนทุกช่องไปที่ค่าของทางนั้น'),
-    figure(sr_fig('payback'), 'ระยะคืนทุนเทียบเกณฑ์', 'โซน EV 1.7 ปี · ครึ่งเดียว 3.3 ปี · ทั้งโชว์รูม 4.6 ปี'),
-    figure(sr_fig('need'), 'จุดคุ้มทุน', 'กรณีครึ่งเดียว ขาย EV เพิ่มแค่ 15 คันก็คืนทุนใน 4 ปี'),
-], 'fig-row--3')
-
-
-# ===================== Phase 4 =====================
-def screen4(kind):
-    b = card()
-    if kind == 'proj':          # 4:3
-        x, y, w, h = 90, 18, 140, 105
-        b += f'<rect x="{x-6}" y="{y-6}" width="{w+12}" height="{h+12}" rx="4" fill="{INK}"/><rect x="150" y="{y+h+6}" width="20" height="30" fill="{INK2}"/>'
-    elif kind in ('wide', 'cut'):
-        x, y, w, h = 26, 40, 268, 115
-        b += f'<rect x="{x-6}" y="{y-6}" width="{w+12}" height="{h+12}" rx="6" fill="{INK}"/>'
-    else:                       # มือถือแนวนอน
-        x, y, w, h = 40, 50, 240, 108
-        b += f'<rect x="{x-10}" y="{y-6}" width="{w+20}" height="{h+12}" rx="14" fill="{INK}"/>'
-    b += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#111418"/>'
-    if kind == 'cut':
-        sw = w; sh = sw * 9 / 16
-        b += f'<svg x="{x}" y="{y}" width="{w}" height="{h}" overflow="hidden">' + mini_slide(0, 0, sw, sh).replace(f'stroke="{ACC}"', f'stroke="{BAD}"') + '</svg>'
-        b += f'<rect x="{x}" y="{y+h-4}" width="{w}" height="4" fill="{BAD}"/>' + text(160, 30, 'ล่างหาย', 18, BAD, 700, 'middle')
-    else:
-        sx, sy, sw, sh = stage_in(x, y, w, h)
-        b += mini_slide(sx, sy, sw, sh)
-    return svg(b, kind)
+    figure(shot('wc-preset', 'ปุ่มทางเลือก'), 'ปุ่มทางเลือก', 'กดแล้วช่องเลื่อนทุกช่องไปที่ค่าของทางนั้น'),
+    figure(shot('wc-need', 'จุดคุ้มทุน'), 'จุดคุ้มทุน', 'กรณีครึ่งเดียว ขาย EV เพิ่มแค่ 15 คันก็คืนทุนใน 4 ปี'),
+], 'fig-row--2') + \
+    row([figure(shot('wc-payback', 'ระยะคืนทุนเทียบเกณฑ์', *M3), 'ระยะคืนทุนเทียบเกณฑ์', 'โซน EV 1.7 ปี · ครึ่งเดียว 3.3 ปี · ทั้งโชว์รูม 4.6 ปี เกินเกณฑ์ 4 ปี')], 'fig-row--1')
 
 FIGS['w10-screens'] = row([
-    figure(screen4('proj'), 'โปรเจกเตอร์ 4:3', 'แถบมืดบนล่าง หน้ายังครบ'),
-    figure(screen4('wide'), 'จอกว้าง 21:9 ที่ถูก', 'แถบมืดซ้ายขวา หน้ายังครบ'),
-    figure(screen4('cut'), 'จอกว้าง 21:9 ที่ผิด', 'ย่อตามความกว้างอย่างเดียว ส่วนล่างของหน้าหาย'),
-    figure(screen4('phone'), 'มือถือแนวนอน', 'หน้าเล็กสุดที่ยังต้องอ่านได้'),
-], 'fig-row--4')
+    figure(shot('w10-s-proj', 'โปรเจกเตอร์ 4:3', 1024, 768), 'โปรเจกเตอร์ 4:3', 'แถบมืดบนล่าง หน้ายังครบ'),
+    figure(shot('w10-s-wide', 'จอกว้าง 21:9 ที่ถูก', 2100, 900), 'จอกว้าง 21:9 ที่ถูก', 'แถบมืดซ้ายขวา หน้ายังครบ'),
+    figure(shot('w10-s-cut', 'จอกว้าง 21:9 ที่ผิด', 2100, 900), 'จอกว้าง 21:9 ที่ผิด', 'ย่อตามความกว้างอย่างเดียว บรรทัดที่มาและเลขหน้าหายไป'),
+    figure(shot('w10-s-phone', 'มือถือแนวนอน', 1688, 780), 'มือถือแนวนอน', 'หน้าเล็กสุดที่ยังต้องอ่านได้'),
+], 'fig-row--2')
 
-def a11y_fig(kind):
-    b = card()
-    if kind in ('lo', 'hi'):
-        b += f'<rect x="20" y="20" width="280" height="140" fill="{BG}" stroke="{LINE}"/>'
-        b += bar(36, 40, 180, 12, INK) + bar(36, 60, 120, 12, INK)
-        c = '#B3B9C2' if kind == 'lo' else INK2
-        b += text(36, 122, 'ที่มา: ระบบขาย 2025', 22, c, 400)
-        b += text(290, 152, '1.8 : 1' if kind == 'lo' else '5.3 : 1', 24, BAD if kind == 'lo' else GOOD, 700, 'end')
-    else:
-        for i, lab in enumerate(['←', '→', '?']):
-            x = 60 + i * 74
-            b += f'<rect x="{x}" y="64" width="56" height="52" rx="10" fill="#2A2F36"/>' + text(x + 28, 98, lab, 22, '#FFFFFF', 700, 'middle')
-        if kind == 'ring':
-            b += f'<rect x="130" y="56" width="72" height="68" rx="14" fill="none" stroke="{ACC}" stroke-width="5"/>'
-    return svg(b, kind)
-
+A = (960, 540)
 FIGS['w10-a11y'] = row([
-    figure(a11y_fig('lo'), 'ตัวอักษรจางเกิน', 'สีเทาอ่อนบนพื้นเทา อ่านยากโดยเฉพาะบนโปรเจกเตอร์'),
-    figure(a11y_fig('hi'), 'ตัวอักษรอ่านชัด', 'สีเทาเข้มของ DRIVANA ใช้กับตัวอักษรเล็กได้'),
-    figure(a11y_fig('noring'), 'กรอบ Focus หายไป', 'คนที่ใช้คีย์บอร์ดไม่รู้ว่าอยู่ที่ปุ่มไหน'),
-    figure(a11y_fig('ring'), 'กรอบ Focus ชัด', 'กรอบสีเน้นรอบปุ่มที่เลือกอยู่'),
-], 'fig-row--4')
+    figure(shot('w10-a-lo', 'ตัวอักษรจางเกิน', *A), 'ตัวอักษรจางเกิน', 'บรรทัดที่มาสีเทาอ่อนบนพื้นเทา อ่านยากโดยเฉพาะบนโปรเจกเตอร์'),
+    figure(shot('w10-a-hi', 'ตัวอักษรอ่านชัด', *A), 'ตัวอักษรอ่านชัด', 'สีเทาเข้มของ DRIVANA ใช้กับตัวอักษรเล็กได้'),
+    figure(shot('w10-a-noring', 'กรอบ Focus หายไป', 840, 280), 'กรอบ Focus หายไป', 'กด Tab มาที่ปุ่ม → แล้ว แต่ไม่มีอะไรบอกว่าอยู่ที่ปุ่มไหน'),
+    figure(shot('w10-a-ring', 'กรอบ Focus ชัด', 840, 280), 'กรอบ Focus ชัด', 'กรอบสีเน้นรอบปุ่ม → ที่เลือกอยู่'),
+], 'fig-row--2')
 
 def size_fig():
     w, h = 480, 190
@@ -547,40 +352,12 @@ def size_fig():
 
 FIGS['w10-size'] = row([figure(size_fig(), 'ขนาดไฟล์เทียบเกณฑ์ 2 MB', 'deck ที่ฝังฟอนต์แล้วยังเล็กกว่าเกณฑ์มาก · ภาพที่ไม่ได้ลดขนาดทำให้เกินเกณฑ์')], 'fig-row--1')
 
-def deliver_fig(kind):
-    b = card()
-    if kind == 'offline':
-        sx, sy, sw, sh = stage_in(30, 40, 170, 110); b += mini_slide(sx, sy, sw, sh)
-        b += '<g transform="translate(250 70)" fill="none" stroke-linecap="round">'
-        for r in (34, 22, 10):
-            b += f'<path d="M{-r} 0 A{r} {r} 0 0 1 {r} 0" stroke="{INK2}" stroke-width="5" transform="translate(0 {20 - r*0.2:.0f})"/>'
-        b += f'<line x1="-38" y1="-26" x2="38" y2="40" stroke="{BAD}" stroke-width="6"/></g>'
-    elif kind == 'pdf':
-        for i in range(4):
-            x, y = 30 + i * 16, 22 + i * 14
-            b += f'<rect x="{x}" y="{y}" width="150" height="84" fill="#FFFFFF" stroke="{LINE if i < 3 else ACC}" stroke-width="{1 if i < 3 else 2}"/>'
-        b += bar(86, 72, 60, 6, INK) + bar(86, 84, 90, 6, INK) + chart_bars(86, 96, 80, 34, [.4, .6, 1, .3], acc=2)
-        b += text(272, 104, '10', 44, ACC, 700, 'middle') + text(272, 134, 'หน้า', 20, INK2, 700, 'middle')
-    elif kind == 'present':
-        b += f'<rect x="16" y="20" width="180" height="104" rx="4" fill="{INK}"/>'
-        sx, sy, sw, sh = stage_in(22, 26, 168, 92); b += mini_slide(sx, sy, sw, sh)
-        b += f'<rect x="206" y="50" width="100" height="66" rx="4" fill="{INK}"/>'
-        b += text(214, 70, '3:30', 16, '#FFFFFF', 700) + bar(214, 80, 82, 5, '#9AA3AE') + bar(214, 90, 70, 5, '#9AA3AE') + bar(214, 100, 76, 5, '#9AA3AE')
-    else:  # source
-        b += f'<rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/>'
-        for i, w in enumerate([150, 200, 120]):
-            b += bar(34, 30 + i * 14, w, 6, '#3A414B')
-        b += f'<rect x="28" y="76" width="264" height="26" rx="3" fill="{ACC}" opacity=".25"/>' + text(36, 96, 'บริษัท ก. ลด 12%', 20, '#FFFFFF', 700)
-        for i, w in enumerate([180, 140]):
-            b += bar(34, 116 + i * 14, w, 6, '#3A414B')
-    return svg(b, kind)
-
 FIGS['w11-deliver'] = row([
-    figure(deliver_fig('offline'), 'เปิดได้แม้ไม่มีเน็ต', 'ปิดเน็ตแล้วยังเปิดได้ เพราะฟอนต์และข้อมูลอยู่ในไฟล์'),
-    figure(deliver_fig('pdf'), 'ส่งออก PDF', 'หน้าละแผ่น ทุกชิ้นโผล่ครบ deck DRIVANA ได้ 10 หน้า'),
-    figure(deliver_fig('present'), 'โหมดผู้นำเสนอ', 'จอใหญ่ซ้ายคือจอผู้ชม เห็นแต่สไลด์ · จอเล็กขวาคือจอเรา เห็นเวลาและโน้ต'),
-    figure(deliver_fig('source'), 'ใครก็เปิดดูโค้ดได้', 'ข้อมูลที่ซ่อนจากหน้าจอ ยังอ่านได้ในไฟล์'),
-], 'fig-row--4')
+    figure(shot('w11-offline', 'เปิดได้แม้ไม่มีเน็ต'), 'เปิดได้แม้ไม่มีเน็ต', 'ถ่ายตอนตัดเน็ตทั้งหมด ฟอนต์และภาพยังครบ เพราะอยู่ในไฟล์'),
+    figure(shot('w11-present', 'โหมดผู้นำเสนอ'), 'โหมดผู้นำเสนอ', 'จอของเรา เห็นเวลา โน้ต และหน้าถัดไป · ผู้ชมเห็นแต่สไลด์อีกจอหนึ่ง'),
+    figure(shot('w11-source', 'ใครก็เปิดดูโค้ดได้'), 'ใครก็เปิดดูโค้ดได้', 'โน้ตผู้พูดที่ซ่อนจากหน้าจอ ยังอ่านได้ในไฟล์'),
+], 'fig-row--3') + \
+    row([figure(shot('w11-pdf', 'ส่งออก PDF', 2680, 1176), 'ส่งออก PDF', 'หน้าละแผ่น ทุกชิ้นโผล่ครบ deck DRIVANA ได้ 10 หน้า')], 'fig-row--1')
 
 PLAN = [('ปก', 20), ('1', 60), ('2', 60), ('3', 70), ('4', 70), ('5', 90), ('6', 70), ('7', 80), ('8', 50)]
 def plan_fig():
