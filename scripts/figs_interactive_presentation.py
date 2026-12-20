@@ -32,8 +32,6 @@ def text(x, y, s, size=9, c=INK, w=400, anchor='start'):
 
 # ---------- ส่วนประกอบมาตรฐานของหน้า ----------
 def q(c=INK2):        return bar(MX, MY, 70, 5, c)                      # คำถาม (บรรทัดเล็ก)
-def head(c=INK, lines=2):
-    return ''.join(bar(MX, MY + 11 + i * 12, 230 if i == 0 else 150, 8, c) for i in range(lines))
 def src(c=INK2):      return bar(MX, H - MY - 4, 110, 4, c) + bar(W - MX - 6, H - MY - 4, 6, 4, c)
 def chart_bars(x, y, w, h, vals, acc=None, c=DATA):
     n = len(vals); g = w / n; out = ''
@@ -106,32 +104,6 @@ FIGS['w2-colors'] = row([
 FIGS['w2-wire-p3'] = row([figure(shot('w2-wire-p3', 'หน้า 3 บน Grid 12 คอลัมน์'), 'หน้า 3 จริงเมื่อทำตาม Wireframe', 'แถบสีฟ้าคือ Grid · ฝั่งซ้ายคอลัมน์ 1–6 ฝั่งขวา 7–12 · แท่งลูกค้าครอบครัวเป็นสีเน้นทั้งสองฝั่ง')], 'fig-row--1')
 
 # ===== สัปดาห์ 1 =====
-def mini(kind):
-    """หน้าย่อของแต่ละ Layout"""
-    b = q() + head()
-    if kind == 'ask':
-        b += ''.join(bar(col_x(1 + i * 4), 62, span(1, 4)[1], 70, '#FFFFFF') + bar(col_x(1 + i * 4), 62, span(1, 4)[1], 3, ACC if i == 0 else DATA)
-                     + bar(col_x(1 + i * 4) + 8, 76, 50, 6, INK) + bar(col_x(1 + i * 4) + 8, 90, 60, 4, DATA) + bar(col_x(1 + i * 4) + 8, 98, 45, 4, DATA) for i in range(3))
-    elif kind == 'big':
-        b += text(MX, 112, '+1.98', 44, ACC, 700) + bar(MX, 124, 110, 5, DATA)
-        x, w = span(7, 12)
-        b += ''.join(bar(x, 66 + i * 14, w, 1, LINE) + bar(x, 60 + i * 14, w * 0.45, 4, DATA) + bar(x + w - 30, 60 + i * 14, 30, 4, DATA) for i in range(5))
-    elif kind == 'chart':
-        x, w = span(1, 8)
-        b += chart_bars(x, 56, w, 92, [.3, .45, 1, .25], acc=2)
-        x2, w2 = span(9, 12)
-        b += bar(x2, 66, w2, 6, INK) + bar(x2, 80, w2 * .8, 4, DATA) + bar(x2, 88, w2 * .7, 4, DATA)
-    elif kind == 'two':
-        for side, (c1, c2) in enumerate([(1, 6), (7, 12)]):
-            x, w = span(c1, c2)
-            b += bar(x, 60, 60, 5, INK)
-            vals = [.5, .7, .55, .28] if side == 0 else [.4, .98, .31, .31]
-            b += ''.join(bar(x + 30, 72 + i * 16, (w - 50) * v, 9, ACC if i == 1 else DATA) + bar(x, 74 + i * 16, 24, 4, INK2) for i, v in enumerate(vals))
-    elif kind == 'steps':
-        b += ''.join(bar(col_x(1 + i * 3), 62, span(1, 3)[1], 76, '#FFFFFF') + (f'<rect x="{col_x(1+i*3):.1f}" y="62" width="{span(1,3)[1]:.1f}" height="76" rx="2" fill="none" stroke="{ACC}" stroke-width="1.5"/>' if i == 0 else '')
-                     + bar(col_x(1 + i * 3) + 6, 72, 20, 4, ACC if i == 0 else INK2) + bar(col_x(1 + i * 3) + 6, 84, 44, 6, INK) + bar(col_x(1 + i * 3) + 6, 96, 50, 4, DATA) for i in range(4))
-    return svg(page(b + src()), kind)
-
 def wire(cols_hint=True, body=''):
     b = page()
     if cols_hint:
@@ -195,44 +167,6 @@ FIGS['w3-visuals'] = row([
 
 SEG = [('ครอบครัว', 12.7, 20), ('องค์กร', 8.0, 10), ('รถคันแรก', 3.4, 30), ('EV', 2.0, 40)]
 PIE = [('รถคันแรก', 30, '#4C78A8'), ('ครอบครัว', 20, '#F58518'), ('EV', 40, '#54A24B'), ('องค์กร', 10, '#B279A2')]
-
-def makeover(step):
-    import math
-    b = f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="6" fill="#FFFFFF" stroke="{LINE}"/>'
-    if step == 0:
-        a = -math.pi / 2
-        for n, v, c in PIE:
-            e = a + v / 100 * 2 * math.pi
-            x1, y1, x2, y2 = 90 + 60 * math.cos(a), 92 + 60 * math.sin(a), 90 + 60 * math.cos(e), 92 + 60 * math.sin(e)
-            b += f'<path d="M90 92 L{x1:.1f} {y1:.1f} A60 60 0 {1 if v>50 else 0} 1 {x2:.1f} {y2:.1f}Z" fill="{c}" stroke="#fff"/>'
-            a = e
-        b += ''.join(bar(180, 50 + i * 22, 10, 10, c) + bar(196, 52 + i * 22, 70, 6, DATA) for i, (n, v, c) in enumerate(PIE))
-        return svg(b, 'ก่อนปรับ')
-    rows = [(n, r, s) for n, r, s in [('รถคันแรก', 3.4, 30), ('ครอบครัว', 12.7, 20), ('EV', 2.0, 40), ('องค์กร', 8.0, 10)]]
-    if step >= 2:
-        rows = sorted(rows, key=lambda t: -t[1])
-    colors = {'รถคันแรก': '#4C78A8', 'ครอบครัว': '#F58518', 'EV': '#54A24B', 'องค์กร': '#B279A2'}
-    if step < 3:
-        b += ''.join(f'<line x1="{80 + t * 15}" y1="24" x2="{80 + t * 15}" y2="150" stroke="#E4E7EC"/>' for t in range(0, 15, 2))
-    for i, (n, r, s) in enumerate(rows):
-        y = 30 + i * 30
-        c = colors[n] if step < 5 else (ACC if n == 'EV' else DATA)
-        b += bar(80, y, r * 13, 22, c)
-        b += text(74, y + 15, n, 14, ACC if (step >= 5 and n == 'EV') else INK, 400, 'end')
-        if step >= 4:
-            b += text(84 + r * 13, y + 15, f'{r:.1f} เท่า', 14, ACC if (step >= 5 and n == 'EV') else INK, 700)
-    if step == 6:
-        b += text(20, 168, 'ที่มา: ระบบขาย ปี 2025 (ข้อมูลสมมติ)', 11, INK2)
-    return svg(b, f'ขั้น {step}')
-
-FIGS['w3-makeover'] = row([
-    figure(makeover(0), 'ก่อนปรับ', 'วงกลมสีรุ้ง + legend'),
-    figure(makeover(1), 'ขั้น 1 เปลี่ยนชนิด', 'แท่งแนวนอน'),
-    figure(makeover(2), 'ขั้น 2 เรียงลำดับ', 'มากไปน้อย'),
-    figure(makeover(3), 'ขั้น 3 ตัดสิ่งที่ไม่ช่วย', 'ไม่มีเส้น Grid'),
-    figure(makeover(4), 'ขั้น 4 ป้ายที่ตัวข้อมูล', 'ไม่ต้องมี legend'),
-    figure(makeover(6), 'ขั้น 5–6 สีเน้น + ที่มา', 'เน้น EV แท่งเดียว'),
-], 'fig-row--3')
 
 def funnel_fig():
     data = [('องค์กร', 86), ('ครอบครัว', 53), ('รถคันแรก', 43), ('EV', 29)]
@@ -352,128 +286,6 @@ def mini_slide(x, y, w, h):
             + bar(x + 12 * k, y + 10 * k, 50 * k, 5 * k, INK) + bar(x + 12 * k, y + 19 * k, 80 * k, 5 * k, INK)
             + chart_bars(x + 12 * k, y + 32 * k, 90 * k, 46 * k, [.4, .55, 1, .3], acc=2))
 
-def screen_fig(kind):
-    b = card()
-    if kind == 'laptop':        # 16:10
-        x, y, w, h = 70, 22, 180, 112
-        b += f'<rect x="{x-6}" y="{y-6}" width="{w+12}" height="{h+12}" rx="6" fill="{INK}"/><rect x="40" y="{y+h+6}" width="240" height="10" rx="4" fill="{INK2}"/>'
-    elif kind == 'wide':        # 21:9
-        x, y, w, h = 26, 40, 268, 115
-        b += f'<rect x="{x-6}" y="{y-6}" width="{w+12}" height="{h+12}" rx="6" fill="{INK}"/><rect x="150" y="{y+h+6}" width="20" height="12" fill="{INK2}"/>'
-    else:                       # มือถือแนวตั้ง
-        x, y, w, h = 128, 14, 64, 140
-        b += f'<rect x="{x-5}" y="{y-6}" width="{w+10}" height="{h+12}" rx="10" fill="{INK}"/>'
-    b += f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#111418"/>'
-    sx, sy, sw, sh = stage_in(x, y, w, h)
-    b += mini_slide(sx, sy, sw, sh)
-    return svg(b, kind)
-
-FIGS['w4-scale'] = row([
-    figure(screen_fig('laptop'), 'โน้ตบุ๊ก 16:10', 'เหลือแถบมืดบนล่างเล็กน้อย'),
-    figure(screen_fig('wide'), 'จอกว้าง 21:9', 'เหลือแถบมืดซ้ายขวา'),
-    figure(screen_fig('phone'), 'มือถือแนวตั้ง', 'หน้าเล็กมาก ให้หมุนจอเป็นแนวนอน'),
-], 'fig-row--3')
-
-def part_fig(kind):
-    b = card()
-    def code_line(x, y, w, c=DATA): return bar(x, y, w, 6, c)
-    # กรอบไฟล์ HTML
-    b += f'<rect x="20" y="16" width="280" height="148" rx="6" fill="#1E232A"/>'
-    rows = [('style', 26, 3), ('stage', 62, 1), ('slides', 80, 3), ('script', 126, 3)]
-    for name, y, n in rows:
-        on = name == kind
-        c = ACC if on else '#3A414B'
-        for i in range(n):
-            b += code_line(34 + (12 if i else 0), y + i * 11, (150 if on else 120) - i * 20, c)
-    if kind == 'style':
-        b += ''.join(f'<rect x="{220 + i*18}" y="26" width="14" height="14" rx="3" fill="{c}"/>' for i, c in enumerate([BG, INK, DATA, ACC]))
-    if kind == 'stage':
-        b += f'<rect x="216" y="52" width="72" height="40.5" fill="{BG}" stroke="{ACC}" stroke-width="1.5"/>' + text(252, 76, '1920×1080', 9, ACC, 700, 'middle')
-    if kind == 'slides':
-        b += ''.join(f'<rect x="{214 + i*9}" y="{78 + i*6}" width="56" height="31.5" fill="{BG}" stroke="{ACC if i==2 else DATA}"/>' for i in range(3))
-    if kind == 'script':
-        b += text(256, 140, '← →', 16, ACC, 700, 'middle')
-    return svg(b, kind)
-
-FIGS['w4-parts'] = row([
-    figure(part_fig('style'), '1 Design Spec', 'สีและตัวอักษรเป็นตัวแปร CSS ชุดเดียว'),
-    figure(part_fig('stage'), '2 เวที 1920×1080', 'กรอบเดียวที่ย่อขยายตามจอ'),
-    figure(part_fig('slides'), '3 หน้า', 'หนึ่งหน้าคือหนึ่ง section'),
-    figure(part_fig('script'), '4 Script', 'ย่อขยาย เปลี่ยนหน้า เลขหน้า'),
-], 'fig-row--4')
-
-def round_fig(n):
-    b = card()
-    for i in range(9):
-        x, y = 22 + (i % 5) * 58, 34 + (i // 5) * 58
-        done = (n == 1 and i < 3) or (n == 2) or (n == 3)
-        stroke = ACC if (n == 1 and i < 3) or (n == 2 and i >= 3) else LINE
-        fill = BG if done else '#FFFFFF'
-        b += f'<rect x="{x}" y="{y}" width="50" height="28" rx="2" fill="{fill}" stroke="{stroke}" stroke-width="{1.5 if stroke==ACC else 1}"/>'
-        if done:
-            b += bar(x + 4, y + 4, 30, 3, INK) + bar(x + 4, y + 12, 40, 12, DATA if stroke != ACC else '#F3C9B4')
-    if n == 3:
-        b += f'<circle cx="262" cy="106" r="22" fill="{GOOD}"/><path d="M251 106 l8 8 l14 -16" stroke="#fff" stroke-width="4" fill="none"/>'
-    return svg(b, f'รอบ {n}')
-
-FIGS['w4-rounds'] = row([
-    figure(round_fig(1), 'รอบ 1 โครง + 3 หน้า', 'ปก หน้า 1 และหน้า 2 ตั้งค่ากลางให้ถูกก่อน'),
-    figure(round_fig(2), 'รอบ 2 หน้าที่เหลือ', 'ใช้โครงเดิม ไม่สร้างใหม่ทั้งไฟล์'),
-    figure(round_fig(3), 'รอบ 3 ตรวจ', 'ตรวจกับ Checklist แล้วแก้ทีละจุด'),
-], 'fig-row--3')
-
-def frames(kind, good=True):
-    """ภาพ 3 เฟรมเรียงซ้ายไปขวา แสดงการเคลื่อนไหว"""
-    w, h = 480, 150
-    b = card(w, h)
-    fx = [16, 172, 328]
-    defs = f'<defs><marker id="m{kind}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="{INK2}"/></marker></defs>'
-    for i, x in enumerate(fx):
-        b += f'<rect x="{x}" y="22" width="136" height="76.5" fill="{BG}" stroke="{LINE}"/>'
-        b += bar(x + 8, 30, 70, 5, INK)
-        if i < 2:
-            b += f'<path d="M{x+140} 60 h12" stroke="{INK2}" stroke-width="2" marker-end="url(#m{kind})"/>'
-        b += text(x + 68, 128, str(i + 1), 18, INK2, 700, 'middle')
-        if kind == 'build':
-            vis = [[0], [0, 1], [0, 1, 2]][i]
-            for j in range(3):
-                if j in vis:
-                    b += bar(x + 10 + j * 42, 44, 36, 44, '#FFFFFF') + bar(x + 14 + j * 42, 50, 22, 4, ACC if j == vis[-1] else INK2) + bar(x + 14 + j * 42, 60, 26, 4, DATA)
-        elif kind == 'grow':
-            hgt = [0, 22, 40][i]
-            for j, v in enumerate([18, 26, 14]):
-                b += bar(x + 14 + j * 30, 92 - v, 20, v, DATA)
-            b += bar(x + 104, 92 - hgt, 20, hgt, ACC)
-            b += f'<line x1="{x+8}" y1="92" x2="{x+130}" y2="92" stroke="{INK}"/>'
-        elif kind == 'keep':
-            # ตัวเลขใหญ่ อยู่ตำแหน่งเดิมทั้ง 3 หน้า เนื้อหาอื่นเปลี่ยน
-            b += text(x + 10, 66, '+1.98', 22, ACC, 700)
-            other = [[.4, .7], [.8, .3, .5], [.5, .5, .5, .5]][i]
-            b += ''.join(bar(x + 80, 46 + k * 10, 46 * v, 5, DATA) for k, v in enumerate(other))
-        elif kind == 'bounce':
-            ys = [30, 60, 40][i]
-            ang = [0, 25, -15][i]
-            b += f'<g transform="rotate({ang} {x+68} {ys+20})">' + bar(x + 40, ys + 10, 56, 22, BAD) + '</g>'
-        elif kind == 'all':
-            off = [16, 8, 0][i]
-            op = [.25, .6, 1][i]
-            b += f'<g opacity="{op}">' + ''.join(bar(x + 10 + j * 30, 44 + off + (j % 2) * 6, 24, 40, DATA) for j in range(4)) + '</g>'
-        elif kind == 'count':
-            b += text(x + 68, 74, ['0.00', '0.87', '1.98'][i], 26, BAD if i < 2 else INK, 700, 'middle')
-    return svg(defs + b, kind, w, h)
-
-FIGS['w5-good'] = row([
-    figure(frames('build'), 'ปรากฏตามลำดับ', 'ชิ้นที่กำลังพูดถึงโผล่ทีละชิ้น ตามจังหวะที่พูด'),
-    figure(frames('grow'), 'โชว์การเปลี่ยน', 'แท่งยืดจาก 0 ไปค่าจริง เมื่อหัวสไลด์พูดถึงการเพิ่ม'),
-    figure(frames('keep'), 'คงตำแหน่งข้ามหน้า', 'ตัวเลขหลักอยู่ที่เดิม ผู้ฟังไม่ต้องหาใหม่'),
-], 'fig-row--3')
-
-FIGS['w5-bad'] = row([
-    figure(frames('bounce'), 'เด้ง หมุน บินเข้า', 'ดึงสายตาไปที่การเคลื่อนไหว ไม่ใช่ข้อมูล'),
-    figure(frames('all'), 'ทุกอย่างขยับพร้อมกัน', 'ไม่รู้ว่าต้องดูอะไรก่อน'),
-    figure(frames('count'), 'ตัวเลขวิ่ง', 'ผู้ฟังต้องรอ และเห็นตัวเลขผิดระหว่างทาง'),
-], 'fig-row--3')
-
 def timing_fig():
     w, h = 480, 140
     b = card(w, h)
@@ -541,21 +353,6 @@ FIGS['w6-compose'] = row([
     figure(compose_fig('text'), 'ห้ามมีตัวหนังสือในภาพ', 'ภาษาไทยในภาพมักสะกดผิด ใส่ข้อความด้วย HTML แทน'),
     figure(compose_fig('busy'), 'ภาพรกแย่งสายตา', 'สีเยอะชนกับสีเน้นของ deck'),
 ], 'fig-row--4')
-
-def deckmap():
-    items = [('ปก', 'cover', ''), ('1', 'ask', ''), ('2', 'chart', 'ทีละชิ้น'), ('3', 'two', 'ทีละชิ้น'), ('4', 'chart', 'เปลี่ยนสี'),
-             ('5', 'big', 'ทีละชิ้น'), ('6', 'chart', 'ทีละชิ้น'), ('7', 'ask', 'ทีละชิ้น'), ('8', 'steps', 'ทีละชิ้น')]
-    figs = []
-    for n, kind, mo in items:
-        if kind == 'cover':
-            s = svg(page(f'<rect x="170" y="0.5" width="149" height="179" fill="#E4E7EC"/><circle cx="270" cy="60" r="24" fill="#F3C9B4"/><rect x="200" y="120" width="96" height="28" rx="14" fill="{INK}"/>' + bar(MX, 70, 120, 10, INK) + bar(MX, 86, 100, 10, INK) + bar(MX, 110, 90, 5, INK2)), 'ปก')
-        else:
-            s = mini(kind)
-        figs.append(figure(s, f'หน้า {n}' if n != 'ปก' else 'ปก · ภาพประกอบ', f'Motion: {mo}' if mo else 'ไม่มี Motion'))
-    return row(figs, 'fig-row--3')
-
-FIGS['wb-map'] = deckmap()
-
 
 # ===================== Phase 3 =====================
 def hbars(x, y, w, vals, hl=None, bh=20, gap=10, names=None, size=15):
@@ -856,6 +653,48 @@ def plan_fig():
     return svg(b, 'แผนเวลา', w, h)
 
 FIGS['wd-plan'] = row([figure(plan_fig(), 'แผนเวลา 9 นาทีครึ่ง', 'แกนล่างเป็นนาที · ช่องแรกสุดคือปก 20 วินาที · หน้า 5 ใช้นานที่สุด 90 วินาที · ช่องเส้นประท้ายสุดคือเวลาเผื่อ 30 วินาที')], 'fig-row--1')
+
+# ===== ภาพหน้าจอจริง สัปดาห์ 3–5 และ Workshop B =====
+M3, M2, M9 = (2016, 408), (1352, 408), (2016, 1176)     # ขนาดภาพที่รวมหลายจังหวะ (3 ภาพ / 2 ภาพ / 3×3)
+FIGS['w3-makeover'] = row([
+    figure(shot('w3-mk-0', 'ก่อนปรับ', 1280, 720), 'ก่อนปรับ', 'วงกลมสีรุ้ง + legend'),
+    figure(shot('w3-mk-1', 'ขั้น 1', 1280, 720), 'ขั้น 1 เปลี่ยนชนิด', 'แท่งแนวนอน'),
+    figure(shot('w3-mk-2', 'ขั้น 2', 1280, 720), 'ขั้น 2 เรียงลำดับ', 'มากไปน้อย'),
+    figure(shot('w3-mk-3', 'ขั้น 3', 1280, 720), 'ขั้น 3 ตัดสิ่งที่ไม่ช่วย', 'ไม่มีเส้น Grid และแกนตัวเลข'),
+    figure(shot('w3-mk-4', 'ขั้น 4', 1280, 720), 'ขั้น 4 ป้ายที่ตัวข้อมูล', 'ไม่ต้องมี legend'),
+    figure(shot('w3-mk-6', 'ขั้น 5–6', 1280, 720), 'ขั้น 5–6 สีเน้น + หัวสไลด์ + ที่มา', 'เน้น EV แท่งเดียว'),
+], 'fig-row--3')
+
+FIGS['w4-scale'] = row([
+    figure(shot('w4-s-laptop', 'โน้ตบุ๊ก 16:10', 1440, 900), 'โน้ตบุ๊ก 16:10', 'เหลือแถบมืดบนล่างเล็กน้อย'),
+    figure(shot('w4-s-wide', 'จอกว้าง 21:9', 2100, 900), 'จอกว้าง 21:9', 'เหลือแถบมืดซ้ายขวา'),
+    figure(shot('w4-s-phone', 'มือถือแนวตั้ง'), 'มือถือแนวตั้ง', 'หน้าเล็กมาก ให้หมุนจอเป็นแนวนอน'),
+], 'fig-row--3')
+
+FIGS['w4-parts'] = row([
+    figure(shot('w4-p-style', 'Design Spec ในโค้ด'), '1 Design Spec', 'สีและตัวอักษรเป็นตัวแปร CSS ชุดเดียว บนสุดของไฟล์'),
+    figure(shot('w4-p-stage', 'เวที 1920×1080'), '2 เวที 1920×1080', 'กรอบเดียว แล้วคำนวณย่อขยายตามจอ'),
+    figure(shot('w4-p-slides', 'หน้า'), '3 หน้า', 'หนึ่งหน้าคือหนึ่ง section มีคำถาม หัวสไลด์ เนื้อหา ที่มา'),
+    figure(shot('w4-p-script', 'Script'), '4 Script', 'ปุ่มคีย์บอร์ดเปลี่ยนหน้า เต็มจอ เปิดตัวช่วย'),
+], 'fig-row--2')
+
+FIGS['w4-rounds'] = row([
+    figure(shot('w4-r-1', 'รอบ 1', *M9), 'รอบ 1 โครง + 3 หน้า', 'ทำแค่ปก หน้า 1 และหน้า 2 ช่องเส้นประคือหน้าที่ยังไม่ทำ'),
+    figure(shot('w4-r-2', 'รอบ 2', *M9), 'รอบ 2 หน้าที่เหลือ', 'ใช้โครงเดิม 3 หน้าแรกไม่แตะ (สีจาง)'),
+    figure(shot('w4-r-3', 'รอบ 3', *M9), 'รอบ 3 ตรวจ', 'ตรวจทุกหน้ากับ Checklist แล้วแก้ทีละจุด'),
+], 'fig-row--3')
+
+FIGS['w5-good'] = row([figure(shot('w5-g-build', 'ปรากฏตามลำดับ', *M3), 'ปรากฏตามลำดับ', 'กดทีละครั้ง กล่องโผล่ทีละกล่องตามจังหวะที่พูด (ซ้ายไปขวา = ลำดับเวลา)')], 'fig-row--1') + \
+    row([figure(shot('w5-g-grow', 'โชว์การเปลี่ยน', *M3), 'โชว์การเปลี่ยน', 'แท่ง EV ยืดจาก 0 ไปค่าจริง ตอนหัวสไลด์พูดถึงยอดที่เพิ่ม')], 'fig-row--1') + \
+    row([figure(shot('w5-g-keep', 'คงตำแหน่ง', *M2), 'คงตำแหน่ง', 'ตารางโผล่ข้างๆ ตัวเลขใหญ่อยู่ที่เดิม ผู้ฟังไม่ต้องหาใหม่')], 'fig-row--1')
+
+FIGS['w5-bad'] = row([figure(shot('w5-b-bounce', 'เด้ง หมุน บินเข้า', *M3), 'เด้ง หมุน บินเข้า', 'แท่ง EV หมุนบินเข้ามา ดึงสายตาไปที่การเคลื่อนไหว ไม่ใช่ข้อมูล')], 'fig-row--1') + \
+    row([figure(shot('w5-b-all', 'ทุกอย่างขยับพร้อมกัน', *M3), 'ทุกอย่างขยับพร้อมกัน', 'ทั้งหน้าลอยเข้ามาพร้อมกัน ไม่รู้ว่าต้องดูอะไรก่อน')], 'fig-row--1') + \
+    row([figure(shot('w5-b-count', 'ตัวเลขวิ่ง', *M3), 'ตัวเลขวิ่ง', 'ผู้ฟังต้องรอ และเห็นตัวเลขผิดระหว่างทาง')], 'fig-row--1')
+
+DECKMAP = [('ปก · ภาพประกอบ', 'ไม่มี Motion'), ('หน้า 1', 'ไม่มี Motion'), ('หน้า 2', 'Motion: ทีละชิ้น'), ('หน้า 3', 'Motion: ทีละชิ้น'),
+           ('หน้า 4', 'Motion: เปลี่ยนสี'), ('หน้า 5', 'Motion: ทีละชิ้น'), ('หน้า 6', 'Motion: ทีละชิ้น'), ('หน้า 7', 'Motion: ทีละชิ้น'), ('หน้า 8', 'Motion: ทีละชิ้น')]
+FIGS['wb-map'] = row([figure(shot(f'deck-{i}', cap), cap, sub) for i, (cap, sub) in enumerate(DECKMAP)], 'fig-row--3')
 
 # ---------- แทรกลงไฟล์ ----------
 ROOT = pathlib.Path(__file__).resolve().parent.parent / 'content/courses/interactive-presentation'
