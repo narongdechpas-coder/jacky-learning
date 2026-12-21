@@ -476,6 +476,11 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .md-table td + td, .md-table th + th { border-left: 1px solid var(--c-navy-12); }
 .md-table td.is-pass { color: #047857; font-weight: 500; }
 .md-table td.is-fail { color: #c81e1e; font-weight: 500; }
+/* มือถือ: ให้หัวคอลัมน์ขึ้นบรรทัดใหม่ได้ และลดขอบในช่อง ตารางส่วนใหญ่จะพอดีจอโดยไม่ต้องเลื่อนข้าง */
+@media (max-width: 640px) {
+  .md-table th { white-space: normal; }
+  .md-table th, .md-table td { padding: 0.6rem 0.625rem; }
+}
 .md-tr { transition: background .1s; }
 .md-tr:hover { background: #f7faff; }
 /* มือถือ: เว้นที่ให้ปุ่มเมนูไม่ทับชื่อคอร์ส */
