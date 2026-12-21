@@ -39,42 +39,26 @@ hours: 3
 
 Webhook เหมือน "กริ่งประตูบ้าน" — เมื่อมีคนกดกริ่ง (ส่ง HTTP Request) บ้านจะรู้ทันที และทำงานบางอย่างตามที่กำหนด ต่างจาก API ที่เราต้องไป "เดินไปเปิดประตูดูเอง" (Polling) ทุกครั้ง
 
-```
-Polling (เก่า): เราถาม Server ทุก 1 นาทีว่า "มีอะไรใหม่ไหม?"
-Webhook (ใหม่): Server แจ้งเราทันทีเมื่อมีเหตุการณ์ใหม่
-```
+| วิธี | ทำงานอย่างไร |
+| --- | --- |
+| Polling (เก่า) | เราถาม Server ทุก 1 นาทีว่า "มีอะไรใหม่ไหม?" |
+| Webhook (ใหม่) | Server แจ้งเราทันทีเมื่อมีเหตุการณ์ใหม่ |
 
 ---
 
 ### 🔀 Make.com vs Zapier vs n8n — เลือกอะไร?
 
-```
-Make.com:
-✅ Visual Interface สวยมาก
-✅ Free Tier: 1,000 Operations/เดือน
-✅ รองรับ 1,000+ Apps
-✅ Conditional Logic ซับซ้อนได้
-❌ Paid Plan แพง ($9–$29/เดือน)
-→ เหมาะกับ: Workflow ซับซ้อน หลาย Service
+| เครื่องมือ | Free Tier | เหมาะกับ |
+| --- | --- | --- |
+| **Make.com** | 1,000 Operations/เดือน | Workflow ซับซ้อน หลาย Service |
+| **Zapier** | 100 Tasks/เดือน | Workflow ง่าย 2 Step |
+| **n8n** | Cloud 250 Executions/เดือน (Self-host ฟรีไม่จำกัด) | Developer ที่อยาก Control เต็มที่ |
 
-Zapier:
-✅ ง่ายที่สุด มี Template เยอะ
-✅ Free Tier: 100 Tasks/เดือน
-❌ Free Tier น้อยมาก
-→ เหมาะกับ: Workflow ง่าย 2 Step
+- **Make.com** ✅ Visual Interface สวยมาก รองรับ 1,000+ Apps ทำ Conditional Logic ซับซ้อนได้ ❌ Paid Plan แพง ($9–$29/เดือน)
+- **Zapier** ✅ ง่ายที่สุด มี Template เยอะ ❌ Free Tier น้อยมาก
+- **n8n** ✅ Open Source มี Code Node เขียน JavaScript ได้ ❌ Self-host ต้องมี Server
 
-n8n:
-✅ Open Source — Self-host ฟรีไม่จำกัด
-✅ Code Node เขียน JavaScript ได้
-✅ Cloud: Free Tier 250 Executions/เดือน
-❌ Self-host ต้องมี Server
-→ เหมาะกับ: Developer ที่อยาก Control เต็มที่
-
-สรุป:
-→ มือใหม่ / Workflow ง่าย: Zapier
-→ Workflow ซับซ้อน / หลาย App: Make.com
-→ ต้องการ Free ไม่จำกัด / มีพื้นฐาน Dev: n8n
-```
+**สรุป:** มือใหม่หรือ Workflow ง่ายใช้ Zapier · Workflow ซับซ้อนหลาย App ใช้ Make.com · ต้องการฟรีไม่จำกัดและมีพื้นฐาน Dev ใช้ n8n
 
 ---
 
@@ -300,37 +284,30 @@ Make.com Webhook URL ที่ใช้: [ไม่ต้องใส่ URL จ
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ Portfolio App จากสัปดาห์ก่อนมี Contact Form
-✅ สมัคร Make.com แล้ว
-✅ สร้าง Google Sheet ใหม่สำหรับ Contact Submissions
-   Columns: timestamp | name | email | message | source
-```
+- ✅ Portfolio App จากสัปดาห์ก่อนมี Contact Form
+- ✅ สมัคร Make.com แล้ว
+- ✅ สร้าง Google Sheet ใหม่สำหรับ Contact Submissions
+   - Columns: timestamp | name | email | message | source
 
 ---
 
 **Part A — ตั้งค่า Make.com Scenario (ทำผ่าน Dashboard)**
 
-```
-Scenario ที่ต้องสร้าง:
+1. **Trigger:** Webhooks → Custom Webhook
+   - Copy Webhook URL ที่ได้ → ใส่ใน .env `VITE_WEBHOOK_URL`
+2. **Action 1:** Google Sheets → Add a Row
+   - เลือก Sheet ที่สร้างไว้
+   - Map Fields: timestamp, name, email, message, source
+3. **Action 2:** Gmail → Send an Email
+   - To: [admin email ของคุณ]
+   - Subject: `Contact Form: {{name}}`
+   - Body: `จาก: {{name}} ({{email}})\n\n{{message}}`
+4. ทดสอบโดยคลิก Run ครั้งแรกใน Make.com แล้วส่ง Test Webhook จาก Terminal
 
-1. Trigger: Webhooks → Custom Webhook
-   → Copy Webhook URL ที่ได้ → ใส่ใน .env VITE_WEBHOOK_URL
-
-2. Action 1: Google Sheets → Add a Row
-   → เลือก Sheet ที่สร้างไว้
-   → Map Fields: timestamp, name, email, message, source
-
-3. Action 2: Gmail → Send an Email
-   → To: [admin email ของคุณ]
-   → Subject: "Contact Form: {{name}}"
-   → Body: "จาก: {{name}} ({{email}})\n\n{{message}}"
-
-4. ทดสอบโดยคลิก Run ครั้งแรกใน Make.com
-   แล้วส่ง Test Webhook จาก Terminal:
-   curl -X POST [WEBHOOK_URL] \
-   -H "Content-Type: application/json" \
-   -d '{"name":"ทดสอบ","email":"test@test.com","message":"Hello"}'
+```terminal
+curl -X POST [WEBHOOK_URL] \
+-H "Content-Type: application/json" \
+-d '{"name":"ทดสอบ","email":"test@test.com","message":"Hello"}'
 ```
 
 ---
@@ -390,19 +367,17 @@ UI:
 
 ## 🏁 Phase 5 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ รู้จัก Public APIs 20+ รายการ แยกตามประเภทและ Free Tier
-✅ ค้นหา API ใหม่ได้เองจาก RapidAPI, public-apis.io
-✅ ดึง 2+ APIs พร้อมกันด้วย Promise.all / Promise.allSettled
-✅ ใช้ Google Sheets เป็น Database ง่ายๆ ผ่าน SheetDB
-✅ แปลง Type จาก Sheets String → ประเภทที่ถูกต้องได้
-✅ เขียน Apps Script สำหรับ Automate Google Workspace ได้
-✅ ตั้ง Time-driven Trigger และ onFormSubmit Trigger ได้
-✅ ส่ง Email อัตโนมัติจาก Apps Script ได้
-✅ สร้าง Make.com Scenario เชื่อมหลาย Service ได้
-✅ ส่งและรับ Webhook ใน App ได้อย่างถูกต้อง
-✅ รู้ความต่างระหว่าง Make.com, Zapier, n8n เลือกได้ถูกโจทย์
-```
+- ✅ รู้จัก Public APIs 20+ รายการ แยกตามประเภทและ Free Tier
+- ✅ ค้นหา API ใหม่ได้เองจาก RapidAPI, public-apis.io
+- ✅ ดึง 2+ APIs พร้อมกันด้วย Promise.all / Promise.allSettled
+- ✅ ใช้ Google Sheets เป็น Database ง่ายๆ ผ่าน SheetDB
+- ✅ แปลง Type จาก Sheets String → ประเภทที่ถูกต้องได้
+- ✅ เขียน Apps Script สำหรับ Automate Google Workspace ได้
+- ✅ ตั้ง Time-driven Trigger และ onFormSubmit Trigger ได้
+- ✅ ส่ง Email อัตโนมัติจาก Apps Script ได้
+- ✅ สร้าง Make.com Scenario เชื่อมหลาย Service ได้
+- ✅ ส่งและรับ Webhook ใน App ได้อย่างถูกต้อง
+- ✅ รู้ความต่างระหว่าง Make.com, Zapier, n8n เลือกได้ถูกโจทย์
 
 **Deliverables (ชิ้นงาน) จาก Phase 5:**
 

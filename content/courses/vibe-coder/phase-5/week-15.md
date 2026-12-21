@@ -31,14 +31,13 @@ https://api.coindesk.com/v1/bpi/currentprice.json
 
 ลองนึกถึงห้องสมุดขนาดใหญ่มากๆ ที่เปิดให้ทุกคนเข้าไปยืมหนังสือได้ฟรี — Public API ก็คือ "ห้องสมุดข้อมูล" ที่บริษัทหรือองค์กรต่างๆ เปิดให้ Developer ดึงข้อมูลไปใช้ได้ บางแห่งเปิดให้ฟรีทั้งหมด บางแห่งให้ใช้ฟรีแต่จำกัดจำนวน
 
-```
-ข้อดีของการใช้ Public API:
+**ข้อดีของการใช้ Public API**
+
 → ไม่ต้องเก็บข้อมูลเอง
 → ข้อมูลอัพเดตเสมอโดยผู้เชี่ยวชาญ
 → ประหยัดเวลามหาศาล
 → บาง API มีข้อมูลที่เราไม่มีทางสร้างเองได้เลย
-   (เช่น อัตราแลกเปลี่ยน, สภาพอากาศ, ข้อมูลยา)
-```
+   - (เช่น อัตราแลกเปลี่ยน, สภาพอากาศ, ข้อมูลยา)
 
 ---
 
@@ -85,20 +84,20 @@ https://api.coindesk.com/v1/bpi/currentprice.json
 
 ### 🔍 วิธีค้นหา API ใหม่ๆ
 
-```
-แหล่งค้นหา:
-→ rapidapi.com/hub        — Marketplace API ใหญ่ที่สุด
-→ public-apis.io          — List API ฟรีแบบ Open Source
-→ apis.guru               — OpenAPI Directory
-→ programmableweb.com     — API Directory
-→ any-api.com             — ค้นหา API แบบ Category
+| แหล่งค้นหา | คืออะไร |
+| --- | --- |
+| rapidapi.com/hub | Marketplace API ใหญ่ที่สุด |
+| public-apis.io | List API ฟรีแบบ Open Source |
+| apis.guru | OpenAPI Directory |
+| programmableweb.com | API Directory |
+| any-api.com | ค้นหา API แบบ Category |
 
-วิธีค้นหาใน RapidAPI:
+**วิธีค้นหาใน RapidAPI**
+
 1. ไปที่ rapidapi.com/hub
 2. พิมพ์สิ่งที่ต้องการ เช่น "football", "recipe", "weather"
 3. กรอง: Free / Freemium
 4. ดู Documentation ก่อนใช้งาน
-```
 
 ---
 
@@ -239,11 +238,9 @@ UI:
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ เลือก 3 APIs ที่อยากแสดงบน Dashboard
-✅ เปิดดู API Response ในเบราว์เซอร์ก่อนว่า Structure เป็นยังไง
-✅ วางแผนว่าแต่ละ API จะแสดงใน Widget ไหน
-```
+- ✅ เลือก 3 APIs ที่อยากแสดงบน Dashboard
+- ✅ เปิดดู API Response ในเบราว์เซอร์ก่อนว่า Structure เป็นยังไง
+- ✅ วางแผนว่าแต่ละ API จะแสดงใน Widget ไหน
 
 ---
 

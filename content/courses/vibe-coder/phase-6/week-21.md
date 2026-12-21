@@ -31,29 +31,28 @@ cat .env.example        # ต้องมีทุก Variable
 
 **เลือกโปรเจกต์ที่ "อยากมีจริงๆ" ไม่ใช่แค่อยากสร้าง**
 
-```
-ตัวเลือก A — Personal Finance Tracker 💰
-เป้าหมาย: App ติดตามรายรับรายจ่ายส่วนตัว
-Stack: React + Supabase + Vercel
-MVP: บันทึก Transaction, ดู Balance, Filter ตาม Category
-Stretch: Chart, Export CSV, Budget Goal
+**A — Personal Finance Tracker 💰**
 
-ตัวเลือก B — Task Manager with Teams 📋
-เป้าหมาย: Kanban Board ง่ายๆ สำหรับทีมเล็ก
-Stack: React + Firebase Realtime + Vercel
-MVP: สร้าง Board, เพิ่ม Card, Drag-and-drop สถานะ
-Stretch: Team Invite, Due Date, Notification
+- เป้าหมาย: App ติดตามรายรับรายจ่ายส่วนตัว
+- Stack: React + Supabase + Vercel
+- MVP: บันทึก Transaction, ดู Balance, Filter ตาม Category
+- Stretch: Chart, Export CSV, Budget Goal
 
-ตัวเลือก C — Knowledge Base ส่วนตัว 🧠
-เป้าหมาย: บันทึกและค้นหาสิ่งที่เรียนรู้
-Stack: React + Supabase Full-text Search + Vercel
-MVP: เพิ่ม/แก้/ลบ Note, Tag, Full-text Search
-Stretch: Markdown Editor, Export, Share Link
+**B — Task Manager with Teams 📋**
 
-ตัวเลือก D — โปรเจกต์ของตัวเอง 🚀 (แนะนำ)
-→ App ที่อยากมีจริงๆ ในชีวิตประจำวัน
-→ ถ้าไม่แน่ใจ ถาม Claude ช่วยออกแบบ
-```
+- เป้าหมาย: Kanban Board ง่ายๆ สำหรับทีมเล็ก
+- Stack: React + Firebase Realtime + Vercel
+- MVP: สร้าง Board, เพิ่ม Card, Drag-and-drop สถานะ
+- Stretch: Team Invite, Due Date, Notification
+
+**C — Knowledge Base ส่วนตัว 🧠**
+
+- เป้าหมาย: บันทึกและค้นหาสิ่งที่เรียนรู้
+- Stack: React + Supabase Full-text Search + Vercel
+- MVP: เพิ่ม/แก้/ลบ Note, Tag, Full-text Search
+- Stretch: Markdown Editor, Export, Share Link
+
+**ตัวเลือก D — โปรเจกต์ของตัวเอง 🚀 (แนะนำ)** App ที่อยากมีจริงในชีวิตประจำวัน ถ้าไม่แน่ใจให้ถาม Claude ช่วยออกแบบ
 
 ---
 
@@ -80,46 +79,19 @@ CURRENT TASK:
 
 **Session 1 — สัปดาห์ 21 (3 ชม.)**
 
-```
-ชม. 1: Setup + Database + Auth
-→ สร้าง Schema / Collections
-→ Setup Auth (Login/Register)
-→ Protected Route
-→ Commit: "feat: auth and database setup"
-
-ชม. 2: Core Feature #1
-→ Feature หลักที่สุดของ App
-→ CRUD Operations ครบ
-→ Commit: "feat: [ชื่อ feature หลัก]"
-
-ชม. 3: Core Feature #2
-→ Feature สำคัญลำดับ 2
-→ ทดสอบ Edge Cases
-→ Commit: "feat: [ชื่อ feature 2]"
-```
+| ชั่วโมง | ทำอะไร |
+| --- | --- |
+| **1** Setup + Database + Auth | สร้าง Schema / Collections · Setup Auth (Login/Register) · Protected Route · Commit `feat: auth and database setup` |
+| **2** Core Feature #1 | Feature หลักที่สุดของ App · CRUD Operations ครบ · Commit `feat: [ชื่อ feature หลัก]` |
+| **3** Core Feature #2 | Feature สำคัญลำดับ 2 · ทดสอบ Edge Cases · Commit `feat: [ชื่อ feature 2]` |
 
 **Session 2 — สัปดาห์ 22 (3 ชม.)**
 
-```
-ชม. 4: UI + Responsive
-→ Polish ทุก Component
-→ Mobile Responsive ครบ
-→ Loading/Error/Empty State ครบ
-→ Commit: "style: responsive ui and polish"
-
-ชม. 5: Integration + Testing
-→ เชื่อม External API (ถ้ามี)
-→ Manual Testing ทุก Feature
-→ Fix Bug ที่พบ
-→ Commit: "fix: bug fixes from testing"
-
-ชม. 6: Pre-deploy + README
-→ Security Review
-→ ลบ console.log ทั้งหมด
-→ เขียน README
-→ Merge feature branches → dev → main
-→ Commit: "docs: readme and final cleanup"
-```
+| ชั่วโมง | ทำอะไร |
+| --- | --- |
+| **4** UI + Responsive | Polish ทุก Component · Mobile Responsive ครบ · Loading/Error/Empty State ครบ · Commit `style: responsive ui and polish` |
+| **5** Integration + Testing | เชื่อม External API (ถ้ามี) · Manual Testing ทุก Feature · Fix Bug ที่พบ · Commit `fix: bug fixes from testing` |
+| **6** Pre-deploy + README | Security Review · ลบ console.log ทั้งหมด · เขียน README · Merge feature branches → dev → main · Commit `docs: readme and final cleanup` |
 
 ---
 

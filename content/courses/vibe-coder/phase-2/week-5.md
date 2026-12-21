@@ -15,10 +15,8 @@ hours: 3
 
 เปิด Portfolio จากสัปดาห์ 4 ใน Chrome แล้วกด **F12 → Ctrl+Shift+M** (หรือคลิกไอคอนมือถือใน DevTools)
 
-```
 ถ้าหน้าเว็บแตกหรือ Layout พัง = ยังไม่ Responsive ต้องแก้ในสัปดาห์นี้
 ถ้าหน้าเว็บดูดีบนมือถือด้วย = เยี่ยมมาก! ✅
-```
 
 ---
 
@@ -30,16 +28,11 @@ hours: 3
 
 ลองนึกถึงน้ำในแก้ว น้ำจะปรับรูปร่างตามแก้วเสมอ ไม่ว่าแก้วจะเล็กหรือใหญ่ Responsive Design คือการทำให้เว็บ "ปรับรูปร่างตามหน้าจอ" เหมือนกัน
 
-```
-หน้าจอกว้าง (Desktop 1440px)
-→ แสดง 3 คอลัมน์ Navbar แนวนอน
-
-หน้าจอกลาง (Tablet 768px)
-→ แสดง 2 คอลัมน์ Navbar ยังอยู่
-
-หน้าจอแคบ (Mobile 375px)
-→ แสดง 1 คอลัมน์ Hamburger Menu แทน Navbar
-```
+| หน้าจอ | คอลัมน์ | เมนู |
+| --- | --- | --- |
+| กว้าง (Desktop 1440px) | 3 | Navbar แนวนอน |
+| กลาง (Tablet 768px) | 2 | Navbar ยังอยู่ |
+| แคบ (Mobile 375px) | 1 | Hamburger Menu แทน Navbar |
 
 **Mobile-first คืออะไร?**
 
@@ -78,13 +71,13 @@ hours: 3
 
 **Breakpoints ที่ Tailwind CSS ใช้ (มาตรฐาน):**
 
-```
-sm  → 640px   (Mobile Landscape / Small Tablet)
-md  → 768px   (Tablet Portrait)
-lg  → 1024px  (Laptop / Tablet Landscape)
-xl  → 1280px  (Desktop)
-2xl → 1536px  (Large Desktop)
-```
+| ชื่อ | เริ่มที่ | อุปกรณ์ |
+| --- | --- | --- |
+| `sm` | 640px | Mobile Landscape / Small Tablet |
+| `md` | 768px | Tablet Portrait |
+| `lg` | 1024px | Laptop / Tablet Landscape |
+| `xl` | 1280px | Desktop |
+| `2xl` | 1536px | Large Desktop |
 
 ---
 
@@ -92,15 +85,13 @@ xl  → 1280px  (Desktop)
 
 **ทำไมต้องมี Design System?**
 
-```
-ปัญหาที่เกิดขึ้นบ่อย:
+ปัญหาที่เกิดบ่อย
+
 - Button นี้ขอบโค้ง 4px แต่อีก Button 8px
-- สีน้ำเงินใน Navbar ≠ สีน้ำเงินใน Button
+- สีน้ำเงินใน Navbar ไม่เท่ากับสีน้ำเงินใน Button
 - Font ขนาดต่างกันทุก Section
 
-Design System แก้ปัญหานี้โดยกำหนด "กฎ" ตายตัว
-แล้วทุกอย่างในเว็บใช้กฎเดียวกันหมด = ดู Professional
-```
+Design System แก้ปัญหานี้ด้วยการกำหนด "กฎ" ตายตัว แล้วทุกอย่างในเว็บใช้กฎเดียวกัน เว็บจึงดู Professional
 
 **Design Token ครบชุด — Copy ไปใช้ได้เลย:**
 
@@ -164,22 +155,20 @@ Design System แก้ปัญหานี้โดยกำหนด "กฎ"
 
 **วิธีใช้ Responsive Mode ใน Chrome:**
 
-```
 1. เปิดหน้าเว็บใน Chrome
 2. กด F12 เปิด DevTools
 3. คลิกไอคอนมือถือ (Toggle Device Toolbar) หรือกด Ctrl+Shift+M
 4. เลือกอุปกรณ์จาก Dropdown เช่น iPhone 14, iPad
 5. ลาก Handle ขอบเปลี่ยนขนาดได้เองด้วย
 6. กด Ctrl+Shift+M อีกครั้งเพื่อออก
-```
 
 **Device ที่ควรทดสอบเสมอ:**
 
-```
-Mobile  → iPhone SE (375px) — เล็กสุดที่ยังใช้กัน
-Tablet  → iPad (768px)
-Desktop → 1280px ขึ้นไป
-```
+| ประเภท | ทดสอบที่ |
+| --- | --- |
+| Mobile | iPhone SE (375px) เล็กสุดที่ยังใช้กัน |
+| Tablet | iPad (768px) |
+| Desktop | 1280px ขึ้นไป |
 
 ---
 
@@ -284,11 +273,9 @@ Desktop (> 1024px):
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ เปิด Portfolio จากสัปดาห์ 4 ใน VS Code
-✅ เปิดใน Chrome กด F12 → Ctrl+Shift+M ทดสอบ Mobile ดูก่อน
-✅ จดไว้ว่า Layout พังตรงไหนบ้าง
-```
+- ✅ เปิด Portfolio จากสัปดาห์ 4 ใน VS Code
+- ✅ เปิดใน Chrome กด F12 → Ctrl+Shift+M ทดสอบ Mobile ดูก่อน
+- ✅ จดไว้ว่า Layout พังตรงไหนบ้าง
 
 ---
 
@@ -352,7 +339,6 @@ Desktop (> 1024px):
 
 **ขั้นตอนทดสอบหลังทำเสร็จ:**
 
-```
 1. เปิด Chrome DevTools (F12)
 2. ทดสอบ 3 ขนาด:
    - iPhone SE (375px) — Mobile
@@ -361,7 +347,6 @@ Desktop (> 1024px):
 3. ทดสอบ Hamburger Menu บน Mobile
 4. ทดสอบ Smooth Scroll
 5. git commit -m "feat: responsive design and design system upgrade"
-```
 
 ---
 

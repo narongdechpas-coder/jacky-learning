@@ -29,20 +29,13 @@ Firebase เหมือน "ชุดเครื่องมือบ้าน
 
 **Firestore vs Realtime Database:**
 
-```
-Firebase มี Database 2 แบบ:
+| | Firestore ✅ | Realtime Database |
+| --- | --- | --- |
+| เก็บข้อมูลเป็น | Collection → Document | JSON Tree |
+| Query | ยืดหยุ่น | ยากกว่า |
+| จุดเด่น | Offline Support ดี | Real-time ดีกว่า |
 
-Firestore (แนะนำ):
-→ เก็บข้อมูลเป็น Collection → Document
-→ Query ได้ยืดหยุ่น
-→ Offline Support ดี
-→ ใช้สำหรับโปรเจกต์ใหม่เสมอ ✅
-
-Realtime Database (เก่ากว่า):
-→ เก็บข้อมูลเป็น JSON Tree
-→ Real-time ดีกว่า แต่ Query ยากกว่า
-→ ยังใช้งานได้แต่ Firestore ดีกว่าในส่วนใหญ่
-```
+ใช้ Firestore กับโปรเจกต์ใหม่เสมอ Realtime Database เป็นแบบเก่ากว่า ยังใช้ได้ แต่ส่วนใหญ่ Firestore ดีกว่า
 
 **โครงสร้างข้อมูล Firestore:**
 
@@ -73,7 +66,6 @@ Firestore
 
 **ขั้นตอนสร้าง Firebase Project:**
 
-```
 1. ไปที่ console.firebase.google.com
 2. คลิก "Create a project"
 3. ตั้งชื่อ Project
@@ -82,7 +74,6 @@ Firestore
 6. เลือก "</>" (Web App) เพื่อเพิ่ม App
 7. ตั้งชื่อ App แล้วกด "Register app"
 8. Copy firebaseConfig ที่ได้ไปใส่ในโปรเจกต์
-```
 
 **ติดตั้ง Firebase SDK:**
 

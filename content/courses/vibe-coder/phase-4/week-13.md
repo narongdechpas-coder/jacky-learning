@@ -117,38 +117,27 @@ const data = await res.json()
 
 **ขั้นตอน Deploy ครั้งแรก:**
 
-```
-1. Push โค้ดขึ้น GitHub ให้เรียบร้อย
-   (ตรวจว่า .env ไม่ติดไปด้วย!)
-
+1. Push โค้ดขึ้น GitHub ให้เรียบร้อย (ตรวจว่า .env ไม่ติดไปด้วย!)
 2. ไปที่ vercel.com → New Project
-
 3. Import Git Repository → เลือก Repo จาก GitHub
-
-4. Configure Project:
+4. Configure Project
    - Framework Preset: Vite (เลือกอัตโนมัติ)
-   - Build Command: npm run build
-   - Output Directory: dist
-
-5. Environment Variables:
-   → เพิ่มทุกตัวจาก .env ของเรา
-   → ไม่ต้องมี VITE_ Prefix ก็ได้ใน Vercel
-   → แต่ถ้าใช้ใน Frontend ต้องมี VITE_ เหมือนเดิม
-
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+5. Environment Variables
+   - เพิ่มทุกตัวจาก .env ของเรา
+   - ไม่ต้องมี `VITE_` Prefix ก็ได้ใน Vercel
+   - แต่ถ้าใช้ใน Frontend ต้องมี `VITE_` เหมือนเดิม
 6. คลิก Deploy → รอ ~1 นาที
-
-7. ได้ URL เช่น: https://my-app.vercel.app ✅
-```
+7. ได้ URL เช่น https://my-app.vercel.app ✅
 
 **Auto Deploy เมื่อ Push:**
 
-```
 ทุกครั้งที่ git push → Vercel Deploy อัตโนมัติ
 ไม่ต้องทำอะไรเพิ่ม ✅
 
 Production Branch: main
 Preview Branch: ทุก Branch อื่น → ได้ Preview URL แยก
-```
 
 ---
 
@@ -317,11 +306,9 @@ Error จาก Vercel Build Log:
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ Weather App จากสัปดาห์ 8 อยู่บน GitHub
-✅ Vercel Account เชื่อมกับ GitHub แล้ว
-✅ ได้ API Key จาก openweathermap.org (ฟรี สมัครได้เลย)
-```
+- ✅ Weather App จากสัปดาห์ 8 อยู่บน GitHub
+- ✅ Vercel Account เชื่อมกับ GitHub แล้ว
+- ✅ ได้ API Key จาก openweathermap.org (ฟรี สมัครได้เลย)
 
 ---
 

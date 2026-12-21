@@ -39,29 +39,23 @@ Portfolio คือหลักฐานที่พิสูจน์ว่า:
 
 **สิ่งที่ Portfolio ที่ดีต้องมี:**
 
-```
 1. Hero Section
-   → ชื่อ + บทบาท (เช่น "Vibe Coder & Builder")
-   → ประโยคอธิบายตัวเอง 1-2 บรรทัด
-   → CTA: "ดูผลงาน" + "ติดต่อฉัน"
-
+   - ชื่อ + บทบาท (เช่น "Vibe Coder & Builder")
+   - ประโยคอธิบายตัวเอง 1-2 บรรทัด
+   - CTA: "ดูผลงาน" + "ติดต่อฉัน"
 2. About Section
-   → เรื่องราวสั้นๆ ว่าเริ่มต้นจากไหน
-   → Skills และ Tools ที่ใช้ได้
-
+   - เรื่องราวสั้นๆ ว่าเริ่มต้นจากไหน
+   - Skills และ Tools ที่ใช้ได้
 3. Projects Section (สำคัญที่สุด!)
-   → Project Card แต่ละอัน: ชื่อ, Screenshot, Description,
-     Tech Stack, Live URL, GitHub URL
-   → เรียง Best First
-
+   - Project Card แต่ละอัน: ชื่อ, Screenshot, Description,
+   - Tech Stack, Live URL, GitHub URL
+   - เรียง Best First
 4. Case Study (Optional แต่ดีมาก)
-   → เลือก 1 โปรเจกต์ที่ภูมิใจที่สุด
-   → อธิบายละเอียด: Problem → Solution → Result
-
+   - เลือก 1 โปรเจกต์ที่ภูมิใจที่สุด
+   - อธิบายละเอียด: Problem → Solution → Result
 5. Contact Section
-   → Email, GitHub, LinkedIn
-   → Contact Form (เชื่อม Make.com หรือ Formspree)
-```
+   - Email, GitHub, LinkedIn
+   - Contact Form (เชื่อม Make.com หรือ Formspree)
 
 ---
 
@@ -95,39 +89,14 @@ Portfolio คือหลักฐานที่พิสูจน์ว่า:
 
 ### 🎯 Deliverables ทั้งหมดหลังจบคอร์ส
 
-```
-Phase 1: Foundation
-✅ Profile Card HTML
-✅ Landing Page พร้อม Git History บน GitHub
-
-Phase 2: Web Basics
-✅ Portfolio Homepage ด้วย Design System
-✅ Portfolio Responsive ทุก Device
-✅ Portfolio Interactive พร้อม npm
-
-Phase 3: Interactive Apps
-✅ Todo App ด้วย React State
-✅ Weather App ด้วย API Fetch
-✅ Budget Tracker พร้อม Data Model
-✅ Budget Tracker สมบูรณ์ผ่าน Manual Testing
-
-Phase 4: Backend + Security
-✅ Note App Firebase + Real-time
-✅ Habit Tracker Supabase + RLS
-✅ Weather App Secure + Serverless
-✅ Full Stack Mini App + Live URL
-
-Phase 5: Connectors
-✅ Multi-API Dashboard
-✅ Product Catalog จาก Google Sheet
-✅ Contact Automation ด้วย Apps Script
-✅ Webhook Integration ผ่าน Make.com
-
-Phase 6: Final
-✅ Final Project — App จริงที่อยากมี
-✅ Portfolio Website ที่ Live บน Internet
-✅ README + Case Study
-```
+| Phase | Deliverables |
+| --- | --- |
+| **1 Foundation** | Profile Card HTML · Landing Page พร้อม Git History บน GitHub |
+| **2 Web Basics** | Portfolio Homepage ด้วย Design System · Portfolio Responsive ทุก Device · Portfolio Interactive พร้อม npm |
+| **3 Interactive Apps** | Todo App ด้วย React State · Weather App ด้วย API Fetch · Budget Tracker พร้อม Data Model · Budget Tracker สมบูรณ์ผ่าน Manual Testing |
+| **4 Backend + Security** | Note App Firebase + Real-time · Habit Tracker Supabase + RLS · Weather App Secure + Serverless · Full Stack Mini App + Live URL |
+| **5 Connectors** | Multi-API Dashboard · Product Catalog จาก Google Sheet · Contact Automation ด้วย Apps Script · Webhook Integration ผ่าน Make.com |
+| **6 Final** | Final Project (App จริงที่อยากมี) · Portfolio Website ที่ Live บน Internet · README + Case Study |
 
 ---
 
@@ -250,29 +219,31 @@ Contact: [Email / GitHub / LinkedIn URL]
 
 **Checklist Launch Day:**
 
-```
-=== ก่อน Launch ===
-✅ Final Project Live บน Vercel มี URL
-✅ README ครบทุกโปรเจกต์
-✅ GitHub Profile มี Avatar + Bio + Location
-✅ ทุก Repo มี Description + Topics + Live URL
+**ก่อน Launch**
 
-=== สร้าง Portfolio ===
-✅ Portfolio Website สร้างเสร็จ
-✅ ทุกโปรเจกต์มี Live Link + GitHub Link
-✅ Contact Form ทำงานได้
-✅ Mobile Responsive ดีทุก Device
-✅ Lighthouse Score ≥ 80
+- ✅ Final Project Live บน Vercel มี URL
+- ✅ README ครบทุกโปรเจกต์
+- ✅ GitHub Profile มี Avatar + Bio + Location
+- ✅ ทุก Repo มี Description + Topics + Live URL
 
-=== Deploy ===
-✅ Portfolio Deploy บน Vercel
-✅ URL พร้อมแชร์
-✅ (Optional) Custom Domain ตั้งเรียบร้อย
+**สร้าง Portfolio**
 
-=== Share ===
-✅ แชร์ Link ให้คนที่รู้จักลองใช้
-✅ เก็บ Feedback แล้วแก้ไข
-```
+- ✅ Portfolio Website สร้างเสร็จ
+- ✅ ทุกโปรเจกต์มี Live Link + GitHub Link
+- ✅ Contact Form ทำงานได้
+- ✅ Mobile Responsive ดีทุก Device
+- ✅ Lighthouse Score ≥ 80
+
+**Deploy**
+
+- ✅ Portfolio Deploy บน Vercel
+- ✅ URL พร้อมแชร์
+- ✅ (Optional) Custom Domain ตั้งเรียบร้อย
+
+**Share**
+
+- ✅ แชร์ Link ให้คนที่รู้จักลองใช้
+- ✅ เก็บ Feedback แล้วแก้ไข
 
 ---
 
@@ -290,17 +261,15 @@ Contact: [Email / GitHub / LinkedIn URL]
 
 ## 🏁 Phase 6 Summary + จบคอร์ส!
 
-```
-✅ สร้าง Context Template สำหรับ Claude Session แบบ Professional
-✅ ใช้ System Prompt Pattern ทั้ง 4 แบบได้
-✅ จัดการ Git Branch Strategy สำหรับ Solo Developer
-✅ วางแผน Project ด้วย MVP Scope + Task Breakdown
-✅ สร้าง Final Project ที่ตัวเองภูมิใจ
-✅ Deploy App จริงที่ใช้ได้บน Internet
-✅ Optimize Performance ด้วย Lighthouse
-✅ สร้าง Portfolio Website ที่แชร์ได้
-✅ เขียน Case Study แบบ Professional
-```
+- ✅ สร้าง Context Template สำหรับ Claude Session แบบ Professional
+- ✅ ใช้ System Prompt Pattern ทั้ง 4 แบบได้
+- ✅ จัดการ Git Branch Strategy สำหรับ Solo Developer
+- ✅ วางแผน Project ด้วย MVP Scope + Task Breakdown
+- ✅ สร้าง Final Project ที่ตัวเองภูมิใจ
+- ✅ Deploy App จริงที่ใช้ได้บน Internet
+- ✅ Optimize Performance ด้วย Lighthouse
+- ✅ สร้าง Portfolio Website ที่แชร์ได้
+- ✅ เขียน Case Study แบบ Professional
 
 **Deliverables (ชิ้นงาน) จาก Phase 6:**
 
@@ -314,25 +283,17 @@ Contact: [Email / GitHub / LinkedIn URL]
 
 ## 🎓 จบคอร์ส Vibe Coder แล้ว! ขั้นตอนถัดไป
 
-```
-ระยะสั้น (1–3 เดือนถัดไป):
-→ สร้างโปรเจกต์ใหม่ทุกเดือน 1 ชิ้น
-→ เรียน TypeScript อย่างจริงจัง
-→ เรียน Next.js (React Framework สำหรับ Production)
-→ เข้าร่วม Community เช่น Dev.to, Hashnode
+| ช่วง | ทำอะไรต่อ |
+| --- | --- |
+| **ระยะสั้น** (1–3 เดือนถัดไป) | สร้างโปรเจกต์ใหม่เดือนละ 1 ชิ้น · เรียน TypeScript จริงจัง · เรียน Next.js (React Framework สำหรับ Production) · เข้าร่วม Community เช่น Dev.to, Hashnode |
+| **ระยะกลาง** (3–6 เดือนถัดไป) | ลอง Contribute Open Source · เรียน Testing (Vitest, React Testing Library) · เรียน CI/CD Pipeline · สร้าง SaaS เล็กๆ แล้วลอง Monetize |
 
-ระยะกลาง (3–6 เดือนถัดไป):
-→ ลอง Contribute Open Source
-→ เรียน Testing (Vitest, React Testing Library)
-→ เรียน CI/CD Pipeline
-→ สร้าง SaaS เล็กๆ แล้วลอง Monetize
-
-แหล่ง Community:
-→ Discord: Reactiflux, Firebase Community
-→ Reddit: r/reactjs, r/webdev
-→ Twitter/X: ติดตาม @fireship_dev, @kentcdodds
-→ YouTube: ดู Project Tutorials เพื่อเรียนรู้ต่อเนื่อง
-```
+| Community | ที่ไหน |
+| --- | --- |
+| Discord | Reactiflux, Firebase Community |
+| Reddit | r/reactjs, r/webdev |
+| Twitter/X | ติดตาม @fireship_dev, @kentcdodds |
+| YouTube | ดู Project Tutorials เพื่อเรียนรู้ต่อเนื่อง |
 
 ---
 
