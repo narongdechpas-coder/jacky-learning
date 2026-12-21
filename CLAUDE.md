@@ -32,7 +32,7 @@
 - ใช้สีเน้นชี้ Element ที่กำลังพูดถึงในภาพนั้น ที่เหลือเป็นสีเทา
 - ตัวเลขในภาพต้องตรงกับตัวเลขในเนื้อหาหรือเฉลย
 - ตัวอักษรในภาพต้องอ่านได้บนมือถือ ถ้าเล็กเกินให้ตัดตัวอักษรออก แล้วไปเขียนในคำบรรยายแทน
-- เขียนเป็น HTML ในไฟล์ .md: `<div class="fig-row fig-row--N"><figure class="fig"><svg …/><figcaption><b>ชื่อ</b><span>คำอธิบาย</span></figcaption></figure>…</div>` (N = 1–5 ภาพต่อแถว ห้ามมีบรรทัดว่างภายใน) CSS อยู่ท้าย `src/app/globals.css`
+- เขียนเป็น HTML ในไฟล์ .md: `<div class="fig-row fig-row--N"><figure class="fig"><svg …/><figcaption><b>ชื่อ</b><span>คำอธิบาย</span></figcaption></figure>…</div>` (N = 1–5 ภาพต่อแถว ห้ามมีบรรทัดว่างภายใน บนมือถือแถว 3–5 ภาพจะเหลือ 2 ภาพต่อแถว ถ้าในภาพมีตัวอักษรให้เพิ่มคลาส `fig-row--m1` ให้เรียงทีละภาพ) CSS อยู่ท้าย `src/app/globals.css`
 - คอร์ส Interactive Presentation สร้างภาพด้วย `scripts/figs_interactive_presentation.py` ในไฟล์ .md ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ
   - ภาพที่เป็นหน้าสไลด์ ใช้ภาพหน้าจอจริงจากไฟล์ตัวอย่าง DRIVANA ไม่วาดสไลด์จำลองด้วยแท่งสีเทา ถ่ายด้วย `scripts/shots_interactive_presentation.js` (ไฟล์อยู่ที่ `public/courses/interactive-presentation/shots/`) แล้วอ้างจากสคริปต์ Python ด้วย `shot()` แถวละไม่เกิน 3 ภาพ
 - คอร์ส Obsidian สร้างภาพด้วย `scripts/figs_obsidian.py` วิธีเดียวกัน (ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ) ภาพเป็นหน้าจอจำลองแบบย่อ ชื่อเมนูในภาพต้องตรงกับเนื้อหาในบทและคู่มือ Obsidian
