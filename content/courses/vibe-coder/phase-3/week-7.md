@@ -122,6 +122,8 @@ function App() {
 }
 ```
 
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/react.html#props" title="ตัวอย่าง Props" loading="lazy"></iframe><figcaption><b>Props</b><span>พิมพ์ชื่อหรือตำแหน่ง แล้วดูว่าการ์ดและโค้ดที่ส่ง Props เปลี่ยนตาม <a href="/courses/vibe-coder/demos/react.html#props" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+
 **3\. useState — เก็บและอัพเดต State**
 
 ```code CSS
@@ -147,6 +149,8 @@ function Counter() {
   )
 }
 ```
+
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/react.html#state" title="ตัวอย่าง useState" loading="lazy"></iframe><figcaption><b>useState</b><span>กดเพิ่ม ลด หรือซ่อน แล้วดูค่า State กับหน้าจอเปลี่ยนพร้อมกัน <a href="/courses/vibe-coder/demos/react.html#state" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 **4\. useEffect — ทำงานหลัง Render**
 
@@ -208,6 +212,8 @@ Grandchild Component
 ❌ ข้อมูลส่งขึ้นโดยตรงไม่ได้
 ✅ ส่งขึ้นได้ผ่าน Callback Function (State Lifting)
 ```
+
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/react.html#lifting" title="ตัวอย่าง State Lifting" loading="lazy"></iframe><figcaption><b>State Lifting</b><span>กดเลือกสินค้า แล้วดูข้อมูลวิ่งขึ้นไปที่ Parent แล้วลงมาที่อีก Component <a href="/courses/vibe-coder/demos/react.html#lifting" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 ---
 

@@ -44,6 +44,7 @@
 
 - ไฟล์ HTML เก็บที่ `public/courses/<slug>/demos/` ไฟล์เดียวรวมหลายชิ้นได้ เลือกชิ้นด้วย `#ชื่อ` ท้ายลิงก์ เปิดไม่ใส่ `#` ต้องเห็นทุกชิ้นในหน้าเดียว
 - **หนึ่งกรอบหนึ่ง Element** สีเน้น `#2F6BFF` ใช้กับชิ้นที่ชื่อนั้นหมายถึง หน้าจอรอบๆ เป็นสีเทา ใช้ข้อมูลสมมติ ห้ามมียี่ห้อจริง
+- ทุกชิ้นมีกรอบแยกชัด เส้น `#8A94A6` หนา 2px มุมมน 12px ล้อมทั้งตัวอย่างและคำบรรยาย ทั้งในบทเรียนและหน้ารวมที่เปิดไม่ใส่ `#`
 - ชิ้นเล็กออกแบบบนพื้นที่ 260×195 แล้วย่อขยายให้พอดีกรอบ (`demo-frame--tile`) ชิ้นที่มีแผงปรับค่าใช้ `demo-frame--auto` และส่งความสูงด้วย `postMessage({type:'demo-height', h})`
 - มีคำแนะนำสั้นในกรอบว่าต้องกดอะไร กดแล้วคำแนะนำหายไป ไฟล์โหลดฟอนต์จาก Google Fonts และรองรับ `prefers-reduced-motion`
 - เขียนในไฟล์ .md: `<div class="demo-row"><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/<slug>/demos/<ไฟล์>.html#<ชื่อ>" title="ตัวอย่าง <ชื่อ>" loading="lazy"></iframe><figcaption><b>ชื่อ</b><span>กดอะไรแล้วเห็นอะไร</span></figcaption></figure>…</div>` (ห้ามมีบรรทัดว่างภายใน ชิ้นใหญ่ใช้ `demo-row demo-row--1`) CSS อยู่ท้าย `src/app/globals.css`

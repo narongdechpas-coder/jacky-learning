@@ -233,6 +233,8 @@ export default function Markdown({ content }) {
       });
     };
     window.addEventListener('message', onMsg);
+    // กรอบที่โหลดเสร็จก่อนหน้านี้ส่งความสูงมาก่อนมีตัวรับ ขอให้ส่งใหม่อีกรอบ
+    ref.current?.querySelectorAll('iframe.demo-frame--auto').forEach((f) => f.contentWindow?.postMessage({ type: 'demo-ping' }, '*'));
     return () => window.removeEventListener('message', onMsg);
   }, []);
 

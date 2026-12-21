@@ -102,6 +102,8 @@ git log --oneline
 git checkout abc1234
 ```
 
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/git.html#git" title="ตัวอย่าง Git ทั้ง 6 คำสั่ง" loading="lazy"></iframe><figcaption><b>Git ทั้ง 6 คำสั่ง</b><span>กดคำสั่งตามลำดับ git init → add → commit → push แล้วดูไฟล์ย้ายจากโฟลเดอร์งานไปถึง GitHub <a href="/courses/vibe-coder/demos/git.html#git" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+
 ---
 
 ### 📝 Commit Message Convention — เขียนแบบไหนดี?

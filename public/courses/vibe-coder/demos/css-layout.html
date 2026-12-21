@@ -15,7 +15,9 @@
   body { font-family: 'Sarabun', sans-serif; color: var(--ink); background: #fff; font-size: 15px; }
   button, input { font: inherit; color: inherit; }
   .demo { padding: 14px; border-radius: 12px; background: #fff; }
-  .demo + .demo { margin-top: 28px; }
+  .demo + .demo { margin-top: 20px; }
+  body:not(.one) { padding: 16px; background: #F3F4F6; }
+  body:not(.one) .demo { border: 2px solid #8A94A6; max-width: 980px; margin-left: auto; margin-right: auto; }
   body.one .demo:not(.show) { display: none; }
   body.one .demo + .demo { margin-top: 0; }
   h2 { font-size: 18px; margin: 0 0 10px; }
@@ -157,6 +159,8 @@
   }
   addEventListener('hashchange', mode);
   addEventListener('resize', send);
+  addEventListener('message', function (e) { if (e.data && e.data.type === 'demo-ping') send(); });
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
   if (document.fonts) document.fonts.ready.then(send);
   bm(); fl(); gr(); mode();
 })();

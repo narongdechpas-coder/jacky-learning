@@ -67,6 +67,8 @@ let isMenuOpen = false
 // ❌ อย่าใช้ var — เป็น Old Style
 ```
 
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/js-basics.html#variable" title="ตัวอย่าง Variable: let กับ const" loading="lazy"></iframe><figcaption><b>Variable: let กับ const</b><span>กดเพิ่มค่า let แล้วลองเปลี่ยน const ดูว่าเกิด Error อะไร <a href="/courses/vibe-coder/demos/js-basics.html#variable" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+
 **2\. Function (ฟังก์ชัน) — ชุดคำสั่งที่ใช้ซ้ำได้**
 
 ```code JavaScript
@@ -98,6 +100,8 @@ if (hour < 12) {
 }
 ```
 
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/js-basics.html#conditional" title="ตัวอย่าง Conditional" loading="lazy"></iframe><figcaption><b>Conditional</b><span>เลื่อนเวลา แล้วดูว่าโค้ดวิ่งเข้าเงื่อนไขบรรทัดไหน <a href="/courses/vibe-coder/demos/js-basics.html#conditional" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+
 **4\. Event Listener (การรับ Event) — รอฟังสิ่งที่เกิดขึ้น**
 
 ```code JavaScript
@@ -115,6 +119,8 @@ button.addEventListener('click', () => {
 // 'submit'      → Submit Form
 // 'keydown'     → กดคีย์บอร์ด
 ```
+
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/js-basics.html#event" title="ตัวอย่าง Event Listener" loading="lazy"></iframe><figcaption><b>Event Listener</b><span>คลิก ชี้เมาส์ กดคีย์ หรือเลื่อนกล่อง แล้วดู Event ที่ถูกจับได้ <a href="/courses/vibe-coder/demos/js-basics.html#event" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 **5\. DOM Manipulation — แก้ไข HTML ด้วย JavaScript**
 
@@ -137,6 +143,8 @@ title.classList.toggle('dark')  // สลับเปิด/ปิด
 // เปลี่ยน HTML ข้างใน
 title.innerHTML = "<span>ข้อความใหม่</span>"
 ```
+
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/js-basics.html#dom" title="ตัวอย่าง DOM Manipulation" loading="lazy"></iframe><figcaption><b>DOM Manipulation</b><span>กดปุ่มแต่ละคำสั่ง แล้วดูหัวข้อในหน้าเว็บเปลี่ยนตามโค้ด <a href="/courses/vibe-coder/demos/js-basics.html#dom" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 ---
 

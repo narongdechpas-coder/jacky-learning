@@ -156,15 +156,17 @@
   body.one .gallery-head, body.one .label { display: none; }
   body.one .grid { display: block; margin: 0; padding: 0; max-width: none; }
   body.one .cell { display: none; }
-  body.one .cell.show { display: block; }
+  body.one .cell.show { display: block; border: 0; border-radius: 0; }
   body.one .tile { transform-origin: 0 0; }
 
   /* โหมดหน้ารวม (เปิดเต็มจอ) */
   .gallery-head { max-width: 900px; margin: 24px auto 8px; padding: 0 16px; }
   .gallery-head h1 { font-size: 22px; margin: 0 0 4px; }
   .gallery-head p { margin: 0; color: var(--ink2); }
-  .grid { max-width: 900px; margin: 16px auto 40px; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fill, 260px); gap: 20px 16px; justify-content: center; }
-  .label { margin-top: 6px; font-weight: 700; font-size: 14px; }
+  .grid { max-width: 900px; margin: 16px auto 40px; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fill, 263px); gap: 20px 16px; justify-content: center; }
+  .cell { border: 2px solid #8A94A6; border-radius: 12px; overflow: hidden; background: #fff; }
+  .cell .tile { border-radius: 0; }
+  .label { margin: 0; padding: 6px 10px; background: #EEF3FF; border-top: 1px solid #DDE1E7; font-weight: 700; font-size: 14px; }
 </style>
 </head>
 <body>

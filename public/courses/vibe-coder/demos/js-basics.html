@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript 4 Concept — ลองกดเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vbox { background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; }
+  .vbox.hot { border-color: var(--hi); }
+  .vbox.err { border-color: var(--bad); background: var(--bad-soft); }
+  .vbox small { display: block; font-family: var(--mono); color: var(--ink2); font-size: 12px; }
+  .vbox b { display: block; font-size: 22px; margin-top: 4px; word-break: break-all; }
+  .vbox .tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-top: 4px; }
+  .tag.let { background: var(--hi-soft); color: var(--hi); }
+  .tag.const { background: var(--page); color: var(--ink2); border: 1px solid var(--line); }
+  .clock { background: #fff; border-radius: 10px; padding: 14px; text-align: center; }
+  .clock .t { font-size: 40px; font-weight: 700; font-family: var(--mono); }
+  .clock .g { font-size: 20px; font-weight: 700; color: var(--hi); min-height: 30px; }
+  .ev { background: #fff; border-radius: 10px; padding: 12px; display: grid; gap: 10px; }
+  .ev .target { border: 2px dashed var(--line); border-radius: 8px; padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ev .hover { background: var(--page); border-radius: 8px; padding: 8px 12px; }
+  .ev input { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-width: 0; flex: 1; }
+  .ev .scroll { height: 60px; overflow-y: scroll; background: var(--page); border-radius: 8px; padding: 6px 10px; font-size: 13px; color: var(--ink2); flex-basis: 100%; }
+  .pg { background: #fff; border-radius: 10px; padding: 16px; min-height: 130px; transition: background .2s, color .2s; }
+  .pg.dark { background: #1B1F24; color: #fff; }
+  .pg h1 { margin: 0 0 6px; font-size: 26px; transition: color .2s; }
+  .pg p { margin: 0; color: var(--ink2); }
+  .pg.dark p { color: #C9CED6; }
+  .steps { display: grid; gap: 6px; }
+  .steps button { text-align: left; font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; }
+  .steps button:hover, .steps button.on { border-color: var(--hi); color: var(--hi); }
+</style>
+</head>
+<body>
+
+<!-- 1 Variable -->
+<section class="demo" id="variable">
+  <h2>Variable</h2>
+  <div class="wrap">
+    <div class="stage">
+      <div class="boxes">
+        <div class="vbox" data-box="count"><small>count</small><b data-v="count">0</b><span class="tag let">let เปลี่ยนได้</span></div>
+        <div class="vbox" data-box="site"><small>siteName</small><b data-v="site" style="font-size:17px">"My Portfolio"</b><span class="tag const">const ห้ามเปลี่ยน</span></div>
+      </div>
+      <div class="term" style="min-height:54px;margin-top:10px" data-term aria-live="polite"><span class="m">// ผลลัพธ์จะขึ้นที่นี่</span></div>
+    </div>
+    <div class="ctrl">
+      <div class="steps">
+        <button data-act="inc">count = count + 1</button>
+        <button data-act="site">siteName = "ชื่อใหม่"</button>
+        <button data-act="reset">เริ่มใหม่</button>
+      </div>
+      <pre class="code" data-code></pre>
+    </div>
+  </div>
+  <p class="hint">กดทั้ง 2 คำสั่ง แล้วดูว่า let กับ const ต่างกันยังไง</p>
+</section>
+
+<!-- 2 Conditional -->
+<section class="demo" id="conditional">
+  <h2>Conditional</h2>
+  <div class="wrap">
+    <div class="stage"><div class="clock"><div class="t" data-t>09:00</div><div class="g" data-g></div></div></div>
+    <div class="ctrl">
+      <label><span>hour <em data-hv>9</em></span><input type="range" min="0" max="23" value="9" data-hour aria-label="ชั่วโมง"></label>
+      <pre class="code" data-code></pre>
+    </div>
+  </div>
+  <p class="hint">เลื่อนชั่วโมง แล้วดูว่าโค้ดเลือกทำบรรทัดไหน</p>
+</section>
+
+<!-- 3 Event Listener -->
+<section class="demo" id="event">
+  <h2>Event Listener</h2>
+  <div class="wrap">
+    <div class="stage"><div class="ev">
+      <div class="target">
+        <button class="btn" data-ev="click">คลิกฉัน</button>
+        <span class="hover" data-ev="mouseover">ชี้เมาส์ที่นี่</span>
+        <input placeholder="พิมพ์อะไรก็ได้" aria-label="ช่องพิมพ์" data-ev="keydown">
+        <div class="scroll" data-ev="scroll">เลื่อนกล่องนี้ขึ้นลง<br>↓<br>↓<br>↓<br>สุดกล่องแล้ว</div>
+      </div>
+      <div class="term" data-term aria-live="polite" style="min-height:80px"><span class="m">// Event ที่เกิดขึ้นจะขึ้นที่นี่</span></div>
+    </div></div>
+    <div class="ctrl"><pre class="code" data-code></pre></div>
+  </div>
+  <p class="hint">ลองคลิก ชี้เมาส์ พิมพ์ และเลื่อนกล่อง แล้วดูว่า Listener ตัวไหนทำงาน</p>
+</section>
+
+<!-- 4 DOM Manipulation -->
+<section class="demo" id="dom">
+  <h2>DOM Manipulation</h2>
+  <div class="wrap">
+    <div class="stage"><div class="pg" data-pg><h1 data-h1>My Portfolio</h1><p>หน้าเว็บจำลอง กดคำสั่งด้านข้างเพื่อแก้หน้านี้ด้วย JavaScript</p></div></div>
+    <div class="ctrl">
+      <div class="steps">
+        <button data-act="text">title.textContent = "ชื่อใหม่"</button>
+        <button data-act="color">title.style.color = "red"</button>
+        <button data-act="toggle">page.classList.toggle('dark')</button>
+        <button data-act="html">title.innerHTML = "&lt;span&gt;…&lt;/span&gt;"</button>
+        <button data-act="reset" style="font-family:'Sarabun',sans-serif">เริ่มใหม่</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint">กดคำสั่งทีละบรรทัด แล้วดูหน้าเว็บด้านซ้ายเปลี่ยนตาม</p>
+</section>
+
+<script src="demo.js"></script>
+<script>
+(function () {
+  function q(sec, s) { return document.querySelector('#' + sec + ' ' + s); }
+  function log(sec, html, cls) {
+    var t = q(sec, '[data-term]');
+    if (t.querySelector('.m') && t.children.length === 1 && !t.dataset.started) t.innerHTML = '';
+    t.dataset.started = '1';
+    var d = document.createElement('div'); d.className = cls || ''; d.innerHTML = html; t.appendChild(d);
+    while (t.children.length > 6) t.removeChild(t.firstChild);
+    t.scrollTop = t.scrollHeight;
+  }
+  function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+
+  // 1 Variable
+  var vc = q('variable', '[data-code]'), count = 0;
+  paintCode(vc, ['let count = 0', 'const siteName = "My Portfolio"', '', 'count = count + 1     // ได้', 'siteName = "ชื่อใหม่"   // ไม่ได้']);
+  document.querySelector('#variable').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var cb = q('variable', '[data-box="count"]'), sb = q('variable', '[data-box="site"]');
+    cb.classList.remove('hot', 'err'); sb.classList.remove('hot', 'err');
+    if (b.dataset.act === 'inc') { count++; q('variable', '[data-v="count"]').textContent = count; cb.classList.add('hot'); flash(cb); lightLines(vc, [3]); log('variable', 'count เป็น ' + count, 'p'); }
+    if (b.dataset.act === 'site') { sb.classList.add('err'); flash(sb); lightLines(vc, [4]); log('variable', 'TypeError: Assignment to constant variable.<br>(ค่า const เปลี่ยนไม่ได้ ถ้าจะเปลี่ยนต้องใช้ let)', 'e'); }
+    if (b.dataset.act === 'reset') { count = 0; q('variable', '[data-v="count"]').textContent = 0; lightLines(vc, [0, 1]); q('variable', '[data-term]').innerHTML = '<span class="m">// เริ่มใหม่แล้ว</span>'; }
+  });
+  lightLines(vc, [0, 1]);
+
+  // 2 Conditional
+  var cc = q('conditional', '[data-code]');
+  paintCode(cc, ['const hour = ' + 9, '', 'if (hour < 12) {', '  console.log("สวัสดีตอนเช้า")', '} else if (hour < 18) {', '  console.log("สวัสดีตอนบ่าย")', '} else {', '  console.log("สวัสดีตอนเย็น")', '}']);
+  function cond() {
+    var h = +q('conditional', '[data-hour]').value;
+    q('conditional', '[data-hv]').textContent = h;
+    q('conditional', '[data-t]').textContent = (h < 10 ? '0' : '') + h + ':00';
+    cc.querySelector('[data-l="0"]').innerHTML = '<span class="k">const</span> hour = ' + h;
+    var g = h < 12 ? ['สวัสดีตอนเช้า', [2, 3]] : h < 18 ? ['สวัสดีตอนบ่าย', [4, 5]] : ['สวัสดีตอนเย็น', [6, 7]];
+    q('conditional', '[data-g]').textContent = g[0]; lightLines(cc, g[1]);
+  }
+  q('conditional', '[data-hour]').addEventListener('input', cond); cond();
+
+  // 3 Event
+  var ec = q('event', '[data-code]');
+  var evLines = { click: 1, scroll: 2, mouseover: 3, keydown: 4 };
+  paintCode(ec, ["// แต่ละ Element รอฟัง Event ของตัวเอง", "button.addEventListener('click', ...)", "box.addEventListener('scroll', ...)", "area.addEventListener('mouseover', ...)", "input.addEventListener('keydown', ...)"]);
+  var lastEv = 0;
+  function fire(name, detail) {
+    var now = Date.now(); if (name !== 'click' && now - lastEv < 250) return; lastEv = now;
+    lightLines(ec, [evLines[name]]); log('event', "<span class='p'>'" + name + "'</span> " + detail);
+    document.querySelector('#event').classList.add('used');
+  }
+  q('event', '[data-ev="click"]').addEventListener('click', function () { fire('click', 'ถูกคลิกแล้ว!'); });
+  q('event', '[data-ev="mouseover"]').addEventListener('mouseover', function () { fire('mouseover', 'เมาส์ชี้อยู่'); });
+  q('event', '[data-ev="keydown"]').addEventListener('keydown', function (e) { lastEv = 0; fire('keydown', 'กดปุ่ม "' + (e.key.length === 1 ? e.key : e.key) + '"'); });
+  q('event', '[data-ev="scroll"]').addEventListener('scroll', function () { fire('scroll', 'กำลังเลื่อน'); });
+
+  // 4 DOM
+  var pg = q('dom', '[data-pg]'), h1 = q('dom', '[data-h1]');
+  document.querySelector('#dom').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#dom .steps button'), function (x) { x.classList.toggle('on', x === b && b.dataset.act !== 'reset'); });
+    var a = b.dataset.act;
+    if (a === 'text') h1.textContent = 'ชื่อใหม่';
+    if (a === 'color') h1.style.color = '#C81E1E';
+    if (a === 'toggle') pg.classList.toggle('dark');
+    if (a === 'html') h1.innerHTML = 'My <span style="background:#2F6BFF;color:#fff;border-radius:6px;padding:0 8px">Portfolio</span>';
+    if (a === 'reset') { h1.textContent = 'My Portfolio'; h1.style.color = ''; pg.classList.remove('dark'); }
+    flash(a === 'toggle' || a === 'reset' ? pg : h1);
+  });
+})();
+</script>
+</body>
+</html>

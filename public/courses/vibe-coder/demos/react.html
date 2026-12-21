@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React: Props · useState · State Lifting — ลองกดเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .comp { position: relative; border: 2px dashed var(--block); border-radius: 10px; padding: 18px 10px 10px; background: #fff; }
+  .comp > .nm { position: absolute; top: -10px; left: 10px; background: #fff; padding: 0 6px; font-family: var(--mono); font-size: 12px; color: var(--ink2); }
+  .comp.hi { border-color: var(--hi); border-style: solid; }
+  .comp.hi > .nm { color: var(--hi); font-weight: 700; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pc { text-align: center; }
+  .pc i { display: block; width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 6px; background: linear-gradient(135deg, #C6E7FF, #7C8DFF); }
+  .pc b { display: block; font-size: 15px; word-break: break-word; }
+  .pc span { color: var(--ink2); font-size: 13px; word-break: break-word; }
+  .ctrl input[type=text] { border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; font-weight: 400; }
+  .ctr { text-align: center; }
+  .ctr .n { font-size: 44px; font-weight: 700; color: var(--hi); line-height: 1.1; }
+  .ctr .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .ctr .msg { margin-top: 10px; background: var(--hi-soft); color: var(--hi); border-radius: 8px; padding: 6px; font-weight: 600; }
+  .stbox { font-family: var(--mono); font-size: 13px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .stbox b { color: var(--hi); }
+  .kids { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .items button { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 9px; margin-top: 5px; font-size: 14px; }
+  .items button[aria-pressed="true"] { border-color: var(--hi); background: var(--hi-soft); color: var(--hi); font-weight: 600; }
+  .detail { min-height: 70px; font-size: 14px; }
+  .detail .empty { color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<!-- 1 Props -->
+<section class="demo" id="props">
+  <h2>Props</h2>
+  <div class="wrap">
+    <div class="stage">
+      <div class="comp"><span class="nm">&lt;App&gt;</span>
+        <div class="cards">
+          <div class="comp hi pc"><span class="nm">&lt;ProfileCard&gt;</span><i></i><b data-n1>สมชาย ใจดี</b><span data-r1>Frontend Developer</span></div>
+          <div class="comp pc"><span class="nm">&lt;ProfileCard&gt;</span><i></i><b>สมหญิง รักดี</b><span>UI Designer</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>name (การ์ดใบแรก)<input type="text" value="สมชาย ใจดี" data-in="n" maxlength="24"></label>
+      <label>role (การ์ดใบแรก)<input type="text" value="Frontend Developer" data-in="r" maxlength="24"></label>
+      <pre class="code" data-code></pre>
+    </div>
+  </div>
+  <p class="hint">แก้ชื่อหรือตำแหน่ง แล้วดูว่า Component ตัวเดิมแสดงข้อมูลใหม่ตาม Props</p>
+</section>
+
+<!-- 2 useState -->
+<section class="demo" id="state">
+  <h2>useState</h2>
+  <div class="wrap">
+    <div class="stage"><div class="comp hi"><span class="nm">&lt;Counter&gt;</span>
+      <div class="ctr" data-ctr><div>นับ</div><div class="n" data-n>0</div>
+        <div class="row"><button class="btn" data-act="inc">เพิ่ม</button><button class="btn ghost" data-act="dec">ลด</button><button class="btn ghost" data-act="reset">Reset</button><button class="btn ghost" data-act="vis">ซ่อน</button></div>
+        <div class="msg" data-msg>ข้อความนี้ซ่อน/แสดงได้</div></div></div></div>
+    <div class="ctrl">
+      <div class="stbox" aria-live="polite">count = <b data-s1>0</b><br>isVisible = <b data-s2>true</b></div>
+      <pre class="code" data-code></pre>
+    </div>
+  </div>
+  <p class="hint">กดปุ่ม แล้วดูว่าค่า State เปลี่ยน และหน้าจอวาดใหม่ทันที</p>
+</section>
+
+<!-- 3 State Lifting -->
+<section class="demo" id="lifting">
+  <h2>State Lifting</h2>
+  <div class="wrap">
+    <div class="stage">
+      <div class="comp hi" data-parent><span class="nm">&lt;Parent&gt;</span>
+        <div class="stbox" style="margin-bottom:12px">selectedItem = <b data-sel>null</b></div>
+        <div class="kids">
+          <div class="comp items" data-list><span class="nm">&lt;ItemList&gt;</span>
+            <button data-item="เสื้อยืด">เสื้อยืด</button><button data-item="กางเกงยีนส์">กางเกงยีนส์</button><button data-item="รองเท้าผ้าใบ">รองเท้าผ้าใบ</button></div>
+          <div class="comp detail" data-detail><span class="nm">&lt;ItemDetail&gt;</span><div data-out><span class="empty">ยังไม่ได้เลือก</span></div></div>
+        </div>
+      </div>
+      <div class="term" data-term aria-live="polite" style="min-height:64px;margin-top:10px"><span class="m">// ลำดับที่ข้อมูลเดินทางจะขึ้นที่นี่</span></div>
+    </div>
+    <div class="ctrl"><pre class="code" data-code></pre></div>
+  </div>
+  <p class="hint">กดสินค้าใน ItemList แล้วดูว่าข้อมูลขึ้นไปที่ Parent ก่อน แล้วค่อยลงมาที่ ItemDetail</p>
+</section>
+
+<script src="demo.js"></script>
+<script>
+(function () {
+  function q(sec, s) { return document.querySelector('#' + sec + ' ' + s); }
+  function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+
+  // 1 Props
+  var pc = q('props', '[data-code]');
+  function props() {
+    var n = q('props', '[data-in="n"]').value || ' ', r = q('props', '[data-in="r"]').value || ' ';
+    q('props', '[data-n1]').textContent = n; q('props', '[data-r1]').textContent = r;
+    paintCode(pc, ['<ProfileCard', '  name="' + n + '"', '  role="' + r + '"', '/>', '<ProfileCard', '  name="สมหญิง รักดี"', '  role="UI Designer"', '/>']);
+    lightLines(pc, [0, 1, 2, 3]);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#props [data-in]'), function (el) { el.addEventListener('input', function () { props(); flash(q('props', '.pc.hi')); }); });
+  props();
+
+  // 2 useState
+  var sc = q('state', '[data-code]'), count = 0, vis = true;
+  paintCode(sc, ['const [count, setCount] = useState(0)', 'const [isVisible, setIsVisible] = useState(true)', '', '<button onClick={() => setCount(count + 1)}>เพิ่ม', '<button onClick={() => setCount(count - 1)}>ลด', '<button onClick={() => setCount(0)}>Reset', '<button onClick={() => setIsVisible(!isVisible)}>', '{isVisible && <p>ข้อความนี้…</p>}']);
+  document.querySelector('#state').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'); if (!b) return; var a = b.dataset.act;
+    if (a === 'inc') { count++; lightLines(sc, [0, 3]); }
+    if (a === 'dec') { count--; lightLines(sc, [0, 4]); }
+    if (a === 'reset') { count = 0; lightLines(sc, [0, 5]); }
+    if (a === 'vis') { vis = !vis; lightLines(sc, [1, 6, 7]); }
+    var n = q('state', '[data-n]'); n.textContent = count; n.style.color = count < 0 ? 'var(--bad)' : '';
+    q('state', '[data-s1]').textContent = count; q('state', '[data-s2]').textContent = vis;
+    q('state', '[data-msg]').hidden = !vis; q('state', '[data-act="vis"]').textContent = vis ? 'ซ่อน' : 'แสดง';
+    flash(q('state', '[data-ctr]'));
+  });
+  lightLines(sc, [0, 1]);
+
+  // 3 State Lifting
+  var lc = q('lifting', '[data-code]'), timer = [];
+  paintCode(lc, ['function Parent() {', '  const [selectedItem, setSelectedItem] = useState(null)', '  return (', '    <ItemList onSelect={setSelectedItem} />', '    <ItemDetail item={selectedItem} />', '  )', '}']);
+  lightLines(lc, [1]);
+  function term(html, cls, clear) {
+    var t = q('lifting', '[data-term]'); if (clear) t.innerHTML = '';
+    var d = document.createElement('div'); d.className = cls || ''; d.innerHTML = html; t.appendChild(d);
+  }
+  function hi(which) {
+    ['[data-list]', '[data-parent]', '[data-detail]'].forEach(function (s) { q('lifting', s).classList.toggle('hi', s === which); });
+  }
+  document.querySelector('#lifting').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-item]'); if (!b) return;
+    timer.forEach(clearTimeout); timer = [];
+    var v = b.dataset.item, slow = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Array.prototype.forEach.call(document.querySelectorAll('#lifting [data-item]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+    var steps = [
+      function () { hi('[data-list]'); lightLines(lc, [3]); term('1. ItemList เรียก <span class="p">onSelect("' + esc(v) + '")</span> ส่งขึ้นไปหา Parent', '', true); },
+      function () { hi('[data-parent]'); lightLines(lc, [1]); q('lifting', '[data-sel]').textContent = '"' + v + '"'; flash(q('lifting', '[data-parent] .stbox')); term('2. Parent เก็บค่าไว้ใน <span class="p">selectedItem</span>'); },
+      function () { hi('[data-detail]'); lightLines(lc, [4]); q('lifting', '[data-out]').innerHTML = '<b>' + esc(v) + '</b><br><span style="color:var(--ink2)">ได้รับผ่าน Props ชื่อ item</span>'; flash(q('lifting', '[data-detail]')); term('3. Parent ส่ง <span class="p">item</span> ลงไปให้ ItemDetail'); window.demoSend(); }
+    ];
+    steps.forEach(function (fn, i) { timer.push(setTimeout(fn, slow ? i * 700 : 0)); });
+  });
+})();
+</script>
+</body>
+</html>
