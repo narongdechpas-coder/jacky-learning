@@ -49,20 +49,13 @@ hours: 3
 
 **ความต่างระหว่าง Claude Chat กับ Gemini ใน Slides:**
 
-```
-Claude Chat:
-→ ใช้เพื่อ "คิด" และ "วางแผน"
-→ ช่วยโครงสร้าง SCR, Key Message, Outline
-→ ทำงานนอก Google Slides
+| | Claude Chat | Gemini ใน Slides |
+| --- | --- | --- |
+| ใช้เพื่อ | **คิดและวางแผน** | **ลงมือสร้าง** |
+| ช่วยทำอะไร | วางโครง SCR, Key Message, Outline | สร้างสไลด์ เขียนเนื้อหา สรุปข้อความ |
+| ทำงานที่ไหน | นอก Google Slides | ใน Google Slides |
 
-Gemini ใน Slides:
-→ ใช้เพื่อ "สร้าง" โดยตรงใน Slides
-→ สร้างสไลด์, เขียนเนื้อหา, สรุปข้อความ
-→ ทำงานอยู่ใน Google Slides เลย
-
-วิธีที่ดีที่สุด:
-Claude Chat วางแผน → Gemini ใน Slides ลงมือสร้าง
-```
+วิธีที่ดีที่สุด: วางแผนใน Claude Chat ก่อน แล้วให้ Gemini ใน Slides ลงมือสร้าง
 
 ---
 
