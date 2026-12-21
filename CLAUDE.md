@@ -37,6 +37,8 @@
 - คอร์ส Interactive Presentation สร้างภาพด้วย `scripts/figs_interactive_presentation.py` ในไฟล์ .md ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ
   - ภาพที่เป็นหน้าสไลด์ ใช้ภาพหน้าจอจริงจากไฟล์ตัวอย่าง DRIVANA ไม่วาดสไลด์จำลองด้วยแท่งสีเทา ถ่ายด้วย `scripts/shots_interactive_presentation.js` (ไฟล์อยู่ที่ `public/courses/interactive-presentation/shots/`) แล้วอ้างจากสคริปต์ Python ด้วย `shot()` แถวละไม่เกิน 3 ภาพ
 - คอร์ส Obsidian สร้างภาพด้วย `scripts/figs_obsidian.py` วิธีเดียวกัน (ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ) ภาพเป็นหน้าจอจำลองแบบย่อ ชื่อเมนูในภาพต้องตรงกับเนื้อหาในบทและคู่มือ Obsidian
+- คอร์ส Vibe Coder สร้างภาพด้วย `scripts/figs_vibe_coder.py` คอร์ส Data Analysis และ Data Storytelling ใช้ `scripts/figs_data.py` วิธีเดียวกัน (ใส่ `<!-- fig:ชื่อ -->` `<!-- /fig -->` แล้วรันสคริปต์ ห้ามแก้ SVG ในไฟล์ .md ด้วยมือ)
+- ภาพเดี่ยว (แถวละ 1 ภาพ) ที่วาดกว้าง 360 หน่วย เพิ่มคลาส `fig-row--narrow` ให้กว้างไม่เกิน 440px ไม่งั้นภาพขยายจนตัวหนังสือใหญ่เกิน
 - ภาพใน `.fig` และ `.scene-fig` คลิกขยายเป็น Popup ได้ทุกคอร์ส (โค้ดอยู่ใน `src/components/Markdown.js`) ไม่ต้องใส่อะไรเพิ่มในไฟล์ .md
 
 ## Mockup ที่กดเล่นได้ (ใช้ทุกคอร์ส)
