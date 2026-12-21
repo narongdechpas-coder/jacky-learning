@@ -26,7 +26,7 @@ def svg(body, title, w=240, h=200):
     _N[0] += 1
     k = f'vc{_N[0]}'
     mk = '<defs>' + ''.join(
-        f'<marker id="{k}{n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+        f'<marker id="{k}{n}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">'
         f'<path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for n, c in (('on', ACC), ('off', GREY))) + '</defs>'
     body = body.replace('url(#Aon)', f'url(#{k}on)').replace('url(#Aoff)', f'url(#{k}off)')
     return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{esc(title)}" xmlns="http://www.w3.org/2000/svg">'
@@ -78,31 +78,47 @@ def row(figs, n):
 
 FIGS = {}
 
+# ---------- เส้นหักมุม ----------
+def path(pts, on=False, arrow=False, dash=None, rad=6):
+    """เส้นวิ่งแนวตั้งและแนวนอนเท่านั้น หักมุมโค้งมนเล็กน้อย pts = [(x, y), ...]"""
+    d = f'M{pts[0][0]:.1f} {pts[0][1]:.1f}'
+    for i in range(1, len(pts) - 1):
+        (x0, y0), (x1, y1), (x2, y2) = pts[i - 1], pts[i], pts[i + 1]
+        l1, l2 = abs(x1 - x0) + abs(y1 - y0), abs(x2 - x1) + abs(y2 - y1)
+        k = min(rad, l1 / 2, l2 / 2)
+        ux1, uy1 = (x1 - x0) / (l1 or 1), (y1 - y0) / (l1 or 1)
+        ux2, uy2 = (x2 - x1) / (l2 or 1), (y2 - y1) / (l2 or 1)
+        d += f' L{x1 - ux1 * k:.1f} {y1 - uy1 * k:.1f} Q{x1:.1f} {y1:.1f} {x1 + ux2 * k:.1f} {y1 + uy2 * k:.1f}'
+    d += f' L{pts[-1][0]:.1f} {pts[-1][1]:.1f}'
+    c = ACC if on else GREY
+    m = f' marker-end="url(#A{"on" if on else "off"})"' if arrow else ''
+    ds = f' stroke-dasharray="{dash}"' if dash else ''
+    return f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{2.2 if on else 1.4}" stroke-linejoin="round"{ds}{m}/>'
+
+
+def dot(x, y, on=False):
+    return f'<circle cx="{x}" cy="{y}" r="6" fill="{ACC if on else WHITE}" stroke="{ACC if on else GREY}" stroke-width="1.6"/>'
+
+
 # ---------- บท 8 API ----------
 def w8(focus):
-    b = r(0, 0, 240, 200, BG, rx=10)
-    b += node(12, 20, 70, 44, 'เรา', sub='Browser')
-    b += node(158, 20, 70, 44, 'Server', sub='เก็บข้อมูล')
-    b += node(85, 82, 70, 36, 'API', on=True)
     req = focus == 'req'
-    b += arrow(82, 48, 92, 82, on=req)
-    b += arrow(148, 82, 160, 64, on=req)
+    b = r(0, 0, 240, 176, BG, rx=10)
+    b += node(6, 24, 58, 44, 'เรา', sub='Browser')
+    b += node(91, 28, 58, 36, 'API', on=True)
+    b += node(176, 24, 58, 44, 'Server', sub='เก็บข้อมูล')
     if req:
-        b += r(36, 134, 168, 46, WHITE, ACC, sw=1.6)
-        b += t(120, 153, 'Request', 11, INK2)
-        b += t(120, 170, 'GET /users/1', 12.5, ACC, 700, mono=True)
+        b += arrow(64, 46, 91, 46, on=True) + arrow(149, 46, 176, 46, on=True)
+        b += r(36, 96, 168, 46, WHITE, ACC, sw=1.6)
+        b += t(120, 115, 'Request', 11, INK2)
+        b += t(120, 132, 'GET /users/1', 12.5, ACC, 700, mono=True)
     else:
-        b = r(0, 0, 240, 200, BG, rx=10)
-        b += node(12, 20, 70, 44, 'เรา', sub='Browser')
-        b += node(158, 20, 70, 44, 'Server', sub='เก็บข้อมูล')
-        b += node(85, 82, 70, 36, 'API', on=True)
-        b += arrow(170, 64, 150, 86, on=True)
-        b += arrow(90, 86, 70, 64, on=True)
-        b += r(36, 128, 168, 60, WHITE, ACC, sw=1.6)
-        b += t(120, 145, 'Response (JSON)', 11, INK2)
-        b += t(120, 162, '{ "id": 1,', 12, ACC, 700, mono=True)
-        b += t(120, 178, '"name": "สมชาย" }', 12, ACC, 700, mono=True)
-    return svg(b, 'API ' + focus)
+        b += arrow(176, 46, 149, 46, on=True) + arrow(91, 46, 64, 46, on=True)
+        b += r(36, 96, 168, 60, WHITE, ACC, sw=1.6)
+        b += t(120, 113, 'Response (JSON)', 11, INK2)
+        b += t(120, 130, '{ "id": 1,', 12, ACC, 700, mono=True)
+        b += t(120, 146, '"name": "สมชาย" }', 12, ACC, 700, mono=True)
+    return svg(b, 'API ' + focus, h=176)
 
 FIGS['w8-api'] = row([
     figure(w8('req'), 'Request: เราสั่งผ่าน API', 'บอกว่าขออะไร เช่น ขอ User ID 1 แล้ว API ไปบอก Server'),
@@ -116,27 +132,24 @@ def ent(x, y, label, on=False, w=64, h=30):
 def w9(kind):
     b = r(0, 0, 240, 200, BG, rx=10)
     if kind == 'one':
-        b += ent(24, 85, 'User')
-        b += ent(152, 85, 'Profile')
-        b += ln(88, 100, 152, 100, on=True)
+        b += ent(24, 85, 'User') + ent(152, 85, 'Profile')
+        b += path([(88, 100), (152, 100)], on=True)
         b += t(98, 92, '1', 12, ACC, 700) + t(142, 92, '1', 12, ACC, 700)
         b += t(120, 150, '1 คน มี 1 โปรไฟล์', 12, INK2)
     elif kind == 'many':
         b += ent(18, 85, 'User')
-        for i, y in enumerate((30, 85, 140)):
-            b += ent(158, y, 'Post', w=64)
-            b += ln(82, 100, 158, y + 15, on=True)
+        for y in (30, 85, 140):
+            b += ent(158, y, 'Post')
+        b += path([(82, 100), (158, 100)], on=True)
+        b += path([(158, 45), (120, 45), (120, 155), (158, 155)], on=True)
         b += t(92, 92, '1', 12, ACC, 700)
-        b += t(146, 190, 'หลาย', 11, ACC, 700)
+        b += t(190, 190, 'หลาย', 11, ACC, 700)
     else:
-        for i, (y, n) in enumerate(((40, 'Student'), (130, 'Student'))):
-            b += ent(8, y, n, w=62)
-        for i, (y, n) in enumerate(((40, 'Course'), (130, 'Course'))):
-            b += ent(170, y, n, w=62)
-        b += node(84, 78, 72, 44, 'Student', on=True, sub='Course', size=11)
-        for y in (55, 145):
-            b += ln(70, y, 84, 100, on=False)
-            b += ln(156, 100, 170, y, on=False)
+        for y in (40, 130):
+            b += ent(8, y, 'Student', w=56) + ent(176, y, 'Course', w=56)
+        b += node(88, 78, 64, 44, 'Student', on=True, sub='Course', size=11)
+        b += path([(64, 55), (76, 55), (76, 145), (64, 145)]) + path([(76, 100), (88, 100)])
+        b += path([(176, 55), (164, 55), (164, 145), (176, 145)]) + path([(152, 100), (164, 100)])
         b += t(120, 145, 'ตารางเชื่อมกลาง', 11, ACC, 700)
     return svg(b, 'ความสัมพันธ์ ' + kind)
 
@@ -148,22 +161,25 @@ FIGS['w9-rel'] = row([
 
 # ---------- บท 14 Full Stack ----------
 def w14(focus):
-    b = r(0, 0, 240, 220, BG, rx=10)
-    hi = {'auth': {'b', 'auth'}, 'db': {'db'}, 'api': {'sl', 'ex'}}[focus]
-    b += node(10, 14, 92, 38, 'ผู้ใช้', on=False, sub='Browser', size=11.5)
-    b += node(10, 92, 92, 38, 'React App', size=11.5)
-    b += node(140, 14, 90, 38, 'Auth', on='auth' in hi, sub='Login', size=11.5)
-    b += node(140, 80, 90, 38, 'Database', on='db' in hi, sub='เก็บข้อมูล', size=11.5)
-    b += node(140, 146, 90, 30, 'Serverless', on='sl' in hi, size=11.5)
-    b += node(10, 176, 92, 34, 'External API', on='ex' in hi, size=11.5)
-    b += arrow(56, 52, 56, 92)
-    b += arrow(102, 104, 140, 38, on=focus == 'auth')
-    b += arrow(102, 111, 140, 99, on=focus == 'db')
-    b += arrow(102, 120, 140, 158, on=focus == 'api')
-    b += arrow(160, 176, 102, 193, on=focus == 'api')
+    b = r(0, 0, 240, 224, BG, rx=10)
+    b += node(80, 8, 80, 36, 'ผู้ใช้', sub='Browser', size=11.5)
+    b += node(80, 62, 80, 32, 'React App', size=11.5)
+    b += node(6, 122, 72, 38, 'Auth', on=focus == 'auth', sub='Login', size=11.5)
+    b += node(84, 122, 72, 38, 'Database', on=focus == 'db', sub='เก็บข้อมูล', size=11.5)
+    b += node(162, 122, 72, 38, 'Serverless', on=focus == 'api', size=11.5)
+    b += node(158, 182, 80, 32, 'External API', on=focus == 'api', size=11)
+    b += arrow(120, 44, 120, 62)
+    legs = {'auth': [(120, 94), (120, 108), (42, 108), (42, 122)],
+            'db': [(120, 94), (120, 122)],
+            'api': [(120, 94), (120, 108), (198, 108), (198, 122)]}
+    for k, pts in legs.items():
+        if k != focus:
+            b += path(pts, arrow=True)
+    b += path([(198, 160), (198, 182)], on=focus == 'api', arrow=True)
+    b += path(legs[focus], on=True, arrow=True)
     if focus == 'api':
-        b += t(200, 198, 'ซ่อน API Key', 11, ACC, 700)
-    return svg(b, 'Full Stack ' + focus, h=220)
+        b += t(192, 176, 'ซ่อน API Key', 11, ACC, 700, 'end')
+    return svg(b, 'Full Stack ' + focus, h=224)
 
 FIGS['w14-arch'] = row([
     figure(w14('auth'), 'Login ผ่าน Auth', 'React ส่งอีเมลและรหัสผ่านไป Auth แล้วได้ JWT Token กลับมา'),
@@ -196,9 +212,9 @@ def w18_flow():
     b = r(0, 0, W, H, BG, rx=10)
     b += node(12, 65, 76, 40, 'แอปเรา', sub='มีออเดอร์', size=12)
     b += node(128, 60, 92, 50, 'Webhook URL', on=True, sub='Scenario', size=12)
-    for i, (y, s) in enumerate(((16, 'บันทึกลงชีต'), (65, 'แจ้งเตือนแชท'), (114, 'ส่งอีเมล'))):
+    for y, s in ((16, 'บันทึกลงชีต'), (65, 'แจ้งเตือนแชท'), (114, 'ส่งอีเมล')):
         b += node(258, y, 90, 40, s, size=11.5)
-        b += arrow(220, 85, 258, y + 20)
+        b += path([(220, 85), (239, 85), (239, y + 20), (258, y + 20)], arrow=True)
     b += arrow(88, 85, 128, 85, on=True)
     b += t(108, 78, 'POST', 11, ACC, 700, mono=True)
     return svg(b, 'Webhook flow', w=W, h=H)
@@ -215,30 +231,24 @@ FIGS['w18-flow'] = row([
 LANES = (('main', 40), ('dev', 100), ('feature', 160))
 
 def w20(step):
+    on1, on2, on3 = step == 1, step == 2, step == 3
     b = r(0, 0, 240, 200, BG, rx=10)
     for name, y in LANES:
         b += t(10, y + 4, name, 11, INK2, 600, 'start', mono=True)
-    # main และ dev วิ่งตลอด
-    b += ln(70, 40, 230, 40) + ln(70, 100, 230, 100)
-    b += ln(82, 40, 94, 100)  # dev แตกจาก main ตอนต้น
-    dots = [(80, 40), (100, 100)]
-    on1, on2, on3 = step == 1, step == 2, step == 3
-    # feature branch: แตกจาก dev ที่ x=110 มี 3 commit แล้ว merge กลับที่ x=196
-    b += ln(110, 100, 124, 160, on=on1) + ln(124, 160, 178, 160, on=on1)
-    b += arrow(180, 160, 194, 104, on=on2)
-    b += arrow(200, 100, 212, 44, on=on3)
+    b += path([(70, 40), (230, 40)])
+    b += path([(80, 40), (80, 100), (230, 100)])          # dev แตกจาก main
+    b += path([(110, 100), (110, 160), (172, 160)], on=on1)  # feature แตกจาก dev
+    b += path([(172, 160), (196, 160), (196, 107)], on=on2, arrow=True)  # merge เข้า dev
+    b += path([(202, 100), (214, 100), (214, 47)], on=on3, arrow=True)   # merge เข้า main
+    b += dot(80, 40) + dot(100, 100) + dot(196, 100, on2) + dot(214, 40, on3)
     for x in (128, 150, 172):
-        b += f'<circle cx="{x}" cy="160" r="6" fill="{ACC if on1 else WHITE}" stroke="{ACC if on1 else GREY}" stroke-width="1.6"/>'
-    for x, y in dots + [(196, 100)]:
-        c = ACC if (on2 and x == 196) else WHITE
-        b += f'<circle cx="{x}" cy="{y}" r="6" fill="{c}" stroke="{ACC if (on2 and x == 196) else GREY}" stroke-width="1.6"/>'
-    b += f'<circle cx="214" cy="40" r="6" fill="{ACC if on3 else WHITE}" stroke="{ACC if on3 else GREY}" stroke-width="1.6"/>'
+        b += dot(x, 160, on1)
     if on1:
         b += t(150, 186, '3 Commit', 11, ACC, 700)
     if on2:
-        b += t(150, 132, 'merge', 11, ACC, 700, mono=True)
+        b += t(188, 138, 'merge', 11, ACC, 700, 'end', mono=True)
     if on3:
-        b += t(170, 70, 'merge', 11, ACC, 700, mono=True) + t(214, 24, 'Deploy', 11, ACC, 700)
+        b += t(206, 74, 'merge', 11, ACC, 700, 'end', mono=True) + t(214, 24, 'Deploy', 11, ACC, 700)
     return svg(b, 'Git branch ' + str(step))
 
 FIGS['w20-branch'] = row([
