@@ -29,46 +29,38 @@ hours: 3
 
 Slide Master คือ "กระดาษหัวจดหมาย" ของ Presentation — กำหนด Font สี Logo Layout ครั้งเดียว แล้วทุกสไลด์ใหม่จะใช้ Style เดิมอัตโนมัติ
 
-```
-ไม่ใช้ Slide Master:
-→ แก้ Font ทีละสไลด์ (50 สไลด์ = 50 ครั้ง) 😩
-
-ใช้ Slide Master:
-→ แก้ครั้งเดียว ทุกสไลด์อัพเดตอัตโนมัติ ✅
-```
+| | ไม่ใช้ Slide Master | ใช้ Slide Master |
+| --- | --- | --- |
+| แก้ Font | ทีละสไลด์ (50 สไลด์ = 50 ครั้ง) 😩 | ครั้งเดียว ทุกสไลด์อัพเดตเอง ✅ |
 
 ---
 
 ### 🔧 วิธีตั้งค่า Slide Master ใน Google Slides
 
-```
-ขั้นตอน:
 1. View → Theme builder (หรือ Slide Master)
 2. คลิกสไลด์หลักที่สุด (อยู่บนสุดของ Panel ซ้าย)
-3. ตั้งค่า:
-   → Background Color
-   → Font Heading (Format → Paragraph styles → Heading)
-   → Font Body (Format → Paragraph styles → Normal text)
-   → Logo: Insert → Image → วางมุมที่ต้องการ
-   → Color Palette: Slide → Change theme colors
+3. ตั้งค่า
+   - Background Color
+   - Font Heading: Format → Paragraph styles → Heading
+   - Font Body: Format → Paragraph styles → Normal text
+   - Logo: Insert → Image → วางมุมที่ต้องการ
+   - Color Palette: Slide → Change theme colors
 4. กด Close (X) เพื่อออกจาก Theme builder
 5. ทุกสไลด์ใหม่จะใช้ Style ที่ตั้งไว้แล้ว ✅
-```
 
 ---
 
 ### 📐 Layout ที่ควรมีในทุก Template
 
-```
-Layout ที่ใช้บ่อยที่สุด (ควรสร้างไว้):
-1. Title Slide      → หน้าแรก ชื่อเรื่อง + ผู้นำเสนอ
-2. Section Header   → คั่นหัวข้อใหม่
-3. Content + Text   → หน้าข้อมูลทั่วไป
-4. Two Column       → เปรียบเทียบ 2 ด้าน
-5. Big Number       → เน้นตัวเลขสำคัญ
-6. Chart Full Page  → Chart ใหญ่เต็มหน้า
-7. Closing Slide    → สรุป + Next Steps
-```
+| Layout | ใช้กับ |
+| --- | --- |
+| 1. Title Slide | หน้าแรก ชื่อเรื่อง + ผู้นำเสนอ |
+| 2. Section Header | คั่นหัวข้อใหม่ |
+| 3. Content + Text | หน้าข้อมูลทั่วไป |
+| 4. Two Column | เปรียบเทียบ 2 ด้าน |
+| 5. Big Number | เน้นตัวเลขสำคัญ |
+| 6. Chart Full Page | Chart ใหญ่เต็มหน้า |
+| 7. Closing Slide | สรุป + Next Steps |
 
 ---
 

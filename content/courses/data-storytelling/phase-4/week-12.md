@@ -25,30 +25,22 @@ hours: 3
 
 **สิ่งที่ Portfolio ที่ดีต้องแสดง:**
 
-```
-1. ความสามารถด้าน Data
-   → แสดง Chart ที่ถูกประเภทและอ่านได้ง่าย
-
-2. ความสามารถด้าน Design
-   → แสดง Slide ที่สวยงามและ Consistent
-
-3. ความสามารถด้าน Story
-   → แสดง Before/After ที่เห็นพัฒนาการ
-
-4. ความสามารถด้าน AI
-   → แสดงว่าใช้ Gemini ช่วยสร้างงานได้ยังไง
-```
+| ความสามารถ | แสดงด้วย |
+| --- | --- |
+| **1. Data** | Chart ที่ถูกประเภทและอ่านง่าย |
+| **2. Design** | Slide ที่สวยงามและ Consistent |
+| **3. Story** | Before/After ที่เห็นพัฒนาการ |
+| **4. AI** | วิธีที่ใช้ Gemini ช่วยสร้างงาน |
 
 **วิธีสร้าง Portfolio Deck ง่ายๆ:**
 
-```
-สไลด์ 1: Cover — ชื่อ + "Data Storytelling Portfolio"
-สไลด์ 2: About — ใครคุณ เรียนมาจากไหน
-สไลด์ 3–8: Showcase — เลือกสไลด์ที่ดีที่สุด 3 ชิ้น
-            แต่ละชิ้นมี: Before/After + เล่าว่าทำไมถึงดีขึ้น
-สไลด์ 9: Key Learning — 3 สิ่งสำคัญที่ได้เรียนรู้
-สไลด์ 10: Contact — วิธีติดต่อ
-```
+| สไลด์ | เนื้อหา |
+| --- | --- |
+| 1 Cover | ชื่อ + "Data Storytelling Portfolio" |
+| 2 About | คุณเป็นใคร เรียนมาจากไหน |
+| 3–8 Showcase | สไลด์ที่ดีที่สุด 3 ชิ้น แต่ละชิ้นมี Before/After + เล่าว่าทำไมถึงดีขึ้น |
+| 9 Key Learning | 3 สิ่งสำคัญที่ได้เรียนรู้ |
+| 10 Contact | วิธีติดต่อ |
 
 ---
 
@@ -143,59 +135,38 @@ Presentation ที่ภูมิใจที่สุด: [ชื่อ]
 
 ## 🏁 Phase 4 Summary + จบคอร์ส!
 
-```
-✅ นำเสนอต่อผู้ฟังจริงและเก็บ Feedback อย่างมีระบบ
-✅ แก้ไขสไลด์ตาม Feedback Priority 🔴🟡🟢
-✅ วัดผลการพัฒนาด้วยการเปรียบเทียบ Feedback รอบ 1 vs 2
-✅ สร้าง Portfolio ที่แสดงทักษะ Data Storytelling ครบ
-✅ เขียน Case Study อธิบายกระบวนการคิดได้
-```
+- ✅ นำเสนอต่อผู้ฟังจริงและเก็บ Feedback อย่างมีระบบ
+- ✅ แก้ไขสไลด์ตาม Feedback Priority 🔴🟡🟢
+- ✅ วัดผลการพัฒนาด้วยการเปรียบเทียบ Feedback รอบ 1 vs 2
+- ✅ สร้าง Portfolio ที่แสดงทักษะ Data Storytelling ครบ
+- ✅ เขียน Case Study อธิบายกระบวนการคิดได้
 
 **Deliverables ทั้งหมดตลอด 12 สัปดาห์:**
 
-```
-Phase 1 — Foundation:
-✅ สไลด์ SCR 3 หน้า
-✅ สไลด์ปรับตาม Audience + Key Message
-✅ สไลด์ครบชุด 5–7 หน้า สร้างด้วย AI
-
-Phase 2 — Design + Data:
-✅ สไลด์ Redesign ด้วยหลัก CARP
-✅ Data Dashboard 1 หน้า
-✅ Visual Storytelling Deck พร้อม Visual ทุกหน้า
-
-Phase 3 — System:
-✅ Template ส่วนตัว 6 Layouts
-✅ Monthly Report Deck + Gemini Iteration
-✅ Presentation Ready — Share + Export
-
-Phase 4 — Real World:
-✅ นำเสนอจริง + Feedback รอบ 1
-✅ Final Deck หลังแก้ไข Feedback
-✅ Portfolio Deck + Case Study
-```
+| Phase | Deliverables |
+| --- | --- |
+| **1 — Foundation** | สไลด์ SCR 3 หน้า · สไลด์ปรับตาม Audience + Key Message · สไลด์ครบชุด 5–7 หน้า สร้างด้วย AI |
+| **2 — Design + Data** | สไลด์ Redesign ด้วยหลัก CARP · Data Dashboard 1 หน้า · Visual Storytelling Deck พร้อม Visual ทุกหน้า |
+| **3 — System** | Template ส่วนตัว 6 Layouts · Monthly Report Deck + Gemini Iteration · Presentation Ready (Share + Export) |
+| **4 — Real World** | นำเสนอจริง + Feedback รอบ 1 · Final Deck หลังแก้ตาม Feedback · Portfolio Deck + Case Study |
 
 ---
 
 ## 🎓 Next Steps หลังจบคอร์ส
 
-```
-ระยะสั้น (1 เดือนถัดไป):
-→ นำทักษะไปใช้กับงานนำเสนอจริงใน Office
-→ ขอ Feedback จากหัวหน้าหรือทีมทุกครั้ง
-→ เก็บ "Swipe File" — สไลด์ที่ดีที่เจอในอินเทอร์เน็ต
+| ช่วง | ทำอะไรต่อ |
+| --- | --- |
+| **ระยะสั้น** (1 เดือนถัดไป) | ใช้ทักษะกับงานนำเสนอจริงในออฟฟิศ · ขอ Feedback จากหัวหน้าหรือทีมทุกครั้ง · เก็บ "Swipe File" สไลด์ดีๆ ที่เจอในอินเทอร์เน็ต |
+| **ระยะกลาง** (3 เดือนถัดไป) | เรียน Data Visualization เพิ่ม (Tableau, Power BI) · เรียน Google Looker Studio สำหรับ Interactive Dashboard · อ่านหนังสือ "Storytelling with Data" (Cole Nussbaumer Knaflic) |
 
-ระยะกลาง (3 เดือนถัดไป):
-→ เรียน Data Visualization เพิ่มเติม (Tableau, Power BI)
-→ เรียน Google Looker Studio สำหรับ Interactive Dashboard
-→ อ่านหนังสือ "Storytelling with Data" (Cole Nussbaumer Knaflic)
+แหล่ง Inspiration
 
-แหล่ง Inspiration:
-→ storytellingwithdata.com — Blog ที่ดีที่สุด
-→ informationisbeautiful.net — รางวัล Data Viz ระดับโลก
-→ r/dataisbeautiful — Community Reddit
-→ Twitter/X: @storywithdata @visualizingdata
-```
+| แหล่ง | คืออะไร |
+| --- | --- |
+| storytellingwithdata.com | Blog ที่ดีที่สุด |
+| informationisbeautiful.net | รางวัล Data Viz ระดับโลก |
+| r/dataisbeautiful | Community Reddit |
+| Twitter/X | @storywithdata @visualizingdata |
 
 ---
 
