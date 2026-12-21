@@ -18,6 +18,7 @@
 | Data Storytelling with AI | https://narongdechpas-coder.github.io/jacky-learning/courses/data-storytelling/ |
 | Vibe Coder Training | https://narongdechpas-coder.github.io/jacky-learning/courses/vibe-coder/ |
 | AI Agent สำหรับงานออฟฟิศ | https://narongdechpas-coder.github.io/jacky-learning/courses/ai-agent-office/ |
+| Obsidian สมองที่สองที่ AI อ่านได้ | https://narongdechpas-coder.github.io/jacky-learning/courses/obsidian/ |
 | E-Book | https://narongdechpas-coder.github.io/jacky-learning/ebooks/ |
 
 **Netlify** (เว็บจริง, deploy เองเมื่อ merge เข้า `main`): https://jack-learning.netlify.app/ — path เหมือนตารางด้านบน แต่ไม่มี `/jacky-learning`
@@ -36,7 +37,7 @@
 | `/courses/<slug>/phase/<n>/week/<w>/` | บทเรียนรายสัปดาห์ |
 | `/ebooks/` | รวม E-Book (Banner แนวนอน) |
 
-slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`, `ai-business-planning`
+slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`, `ai-business-planning`, `obsidian`
 
 ## โครงโฟลเดอร์
 
