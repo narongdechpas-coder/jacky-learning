@@ -31,14 +31,10 @@ console.log("DevTools ทำงานได้แล้ว ✅")
 
 "Bug" มาจากเรื่องจริงในปี 1947 ที่มีแมลงไปติดอยู่ในคอมพิวเตอร์แล้วทำให้มันพัง Debugging จึงหมายถึง "การกำจัดแมลงออกจากโค้ด" หรือ "การค้นหาและแก้ไขข้อผิดพลาด"
 
-```
-มือใหม่เจอ Bug:
-😱 "โค้ดพัง ไม่รู้ทำไม" → เพิ่งทิ้งทุกอย่าง
-
-Vibe Coder ที่ Debug เป็น:
-🔍 อ่าน Error Message → เข้าใจปัญหา →
-   หาสาเหตุอย่างเป็นระบบ → แก้ไข ✅
-```
+| | เจอ Bug แล้วทำอะไร |
+| --- | --- |
+| มือใหม่ 😱 | "โค้ดพัง ไม่รู้ทำไม" แล้วทิ้งทุกอย่าง |
+| Vibe Coder ที่ Debug เป็น 🔍 | อ่าน Error Message → เข้าใจปัญหา → หาสาเหตุอย่างเป็นระบบ → แก้ไข ✅ |
 
 ---
 
@@ -46,49 +42,27 @@ Vibe Coder ที่ Debug เป็น:
 
 **แท็บที่ต้องรู้จัก:**
 
-```
-F12 เปิด DevTools แล้วจะเห็น:
+กด F12 เปิด DevTools แล้วจะเห็นแท็บเหล่านี้
 
-Console Tab:
-→ ดู Error Message และ console.log()
-→ รัน JavaScript ชั่วคราวได้
-
-Elements Tab:
-→ ดู HTML Structure จริงๆ ที่ Browser เห็น
-→ แก้ CSS ชั่วคราวเพื่อทดสอบ
-
-Network Tab:
-→ ดู API Request/Response ทั้งหมด
-→ ตรวจว่า API ส่งข้อมูลอะไรมา
-
-Sources Tab:
-→ ตั้ง Breakpoint หยุดโค้ดเพื่อตรวจ State
-→ Step through โค้ดทีละบรรทัด
-```
+| แท็บ | ใช้ทำอะไร |
+| --- | --- |
+| **Console** | ดู Error Message และ `console.log()` · รัน JavaScript ชั่วคราว |
+| **Elements** | ดู HTML Structure ที่ Browser เห็นจริง · แก้ CSS ชั่วคราวเพื่อทดสอบ |
+| **Network** | ดู API Request/Response ทั้งหมด · ตรวจว่า API ส่งข้อมูลอะไรมา |
+| **Sources** | ตั้ง Breakpoint หยุดโค้ดเพื่อตรวจ State · Step through ทีละบรรทัด |
 
 ---
 
 ### 🔍 Debugging Workflow — ทำตามขั้นตอนนี้เสมอ
 
-```
-Step 1: อ่าน Error Message ให้ครบ
-        อย่าข้ามไปหา Solution ทันที
-
-Step 2: ระบุว่า Error อยู่ที่ไหน
-        Error บอก File และ Line Number เสมอ
-
-Step 3: Reproduce ปัญหาให้ได้
-        "ทำอะไรแล้วถึงพัง?" ต้องทำซ้ำได้
-
-Step 4: เพิ่ม console.log() เพื่อตรวจ
-        ดูว่าตัวแปรมีค่าอะไรตรงจุดที่สงสัย
-
-Step 5: สร้าง Hypothesis แล้วทดสอบ
-        "คิดว่าน่าจะเพราะ..." แล้วแก้ดูทีละจุด
-
-Step 6: ถ้ายังแก้ไม่ได้ ถาม Claude
-        Copy Error + Code + อาการมาครบ
-```
+| ขั้น | ทำอะไร | ทำอย่างไร |
+| --- | --- | --- |
+| **1** | อ่าน Error Message ให้ครบ | อย่าข้ามไปหา Solution ทันที |
+| **2** | ระบุว่า Error อยู่ที่ไหน | Error บอก File และ Line Number เสมอ |
+| **3** | Reproduce ปัญหาให้ได้ | "ทำอะไรแล้วถึงพัง?" ต้องทำซ้ำได้ |
+| **4** | เพิ่ม `console.log()` เพื่อตรวจ | ดูว่าตัวแปรมีค่าอะไรตรงจุดที่สงสัย |
+| **5** | ตั้ง Hypothesis แล้วทดสอบ | "คิดว่าน่าจะเพราะ..." แล้วแก้ทีละจุด |
+| **6** | ยังแก้ไม่ได้ ถาม Claude | Copy Error + Code + อาการมาให้ครบ |
 
 ---
 
@@ -147,23 +121,12 @@ users?.map(u => u.name)  // Optional Chaining — ถ้า null จะ Return u
 
 ### 🧪 Testing ประเภทต่างๆ ที่ควรรู้
 
-```
-Manual Testing (ทดสอบมือ):
-→ คลิกทดสอบ Feature ทุกอย่างด้วยตัวเอง
-→ ทดสอบ Edge Cases: ข้อมูลว่าง, ตัวอักษรพิเศษ, ตัวเลขลบ
-
-Browser Testing:
-→ Chrome, Firefox, Safari, Edge
-→ ผลลัพธ์อาจต่างกันในแต่ละ Browser
-
-Responsive Testing:
-→ ใช้ DevTools หรือ BrowserStack
-→ ทดสอบ iPhone SE (375px) เสมอ — เล็กสุดในชีวิตจริง
-
-Console Testing:
-→ รัน Function โดยตรงใน Console
-→ ตรวจผลลัพธ์โดยไม่ต้องผ่าน UI
-```
+| Testing | ทำอย่างไร |
+| --- | --- |
+| **Manual Testing** (ทดสอบมือ) | คลิกทดสอบทุก Feature เอง · ทดสอบ Edge Cases: ข้อมูลว่าง ตัวอักษรพิเศษ ตัวเลขลบ |
+| **Browser Testing** | Chrome, Firefox, Safari, Edge ผลอาจต่างกันในแต่ละ Browser |
+| **Responsive Testing** | ใช้ DevTools หรือ BrowserStack · ทดสอบ iPhone SE (375px) เสมอ |
+| **Console Testing** | รัน Function ตรงใน Console · ตรวจผลโดยไม่ต้องผ่าน UI |
 
 ---
 
@@ -299,12 +262,10 @@ Feature ที่สร้าง: [อธิบาย]
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ เปิด Budget Tracker ใน Chrome
-✅ เปิด DevTools (F12) ค้างไว้
-✅ เปิด Network Tab ค้างไว้
-✅ เตรียม Test Cases ที่จะทดสอบ
-```
+- ✅ เปิด Budget Tracker ใน Chrome
+- ✅ เปิด DevTools (F12) ค้างไว้
+- ✅ เปิด Network Tab ค้างไว้
+- ✅ เตรียม Test Cases ที่จะทดสอบ
 
 ---
 
@@ -403,21 +364,19 @@ git push
 
 ## 🏁 Phase 3 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ สร้าง React Component แบบ Functional ได้
-✅ ใช้ useState จัดการ State และ Re-render ได้
-✅ ส่ง Props ระหว่าง Component และทำ State Lifting ได้
-✅ ใช้ useEffect ดึงข้อมูลจาก API ตอน Mount ได้
-✅ จัดการ 3 State: data, isLoading, error ครบ
-✅ ใช้ async/await กับ try/catch อย่างถูกต้อง
-✅ ซ่อน API Key ด้วย .env + VITE_ Prefix ได้
-✅ ออกแบบ Data Model ก่อนเขียนโค้ดเสมอ
-✅ เข้าใจ Relationship: One-to-Many, Many-to-Many
-✅ ใช้ Chrome DevTools Console, Network, Sources Tab ได้
-✅ Debug ได้อย่างเป็นระบบ 6 ขั้นตอน
-✅ ทดสอบ Edge Cases และ Error Cases ก่อน Deploy
-✅ ลบ console.log ก่อน Commit เสมอ
-```
+- ✅ สร้าง React Component แบบ Functional ได้
+- ✅ ใช้ useState จัดการ State และ Re-render ได้
+- ✅ ส่ง Props ระหว่าง Component และทำ State Lifting ได้
+- ✅ ใช้ useEffect ดึงข้อมูลจาก API ตอน Mount ได้
+- ✅ จัดการ 3 State: data, isLoading, error ครบ
+- ✅ ใช้ async/await กับ try/catch อย่างถูกต้อง
+- ✅ ซ่อน API Key ด้วย .env + VITE_ Prefix ได้
+- ✅ ออกแบบ Data Model ก่อนเขียนโค้ดเสมอ
+- ✅ เข้าใจ Relationship: One-to-Many, Many-to-Many
+- ✅ ใช้ Chrome DevTools Console, Network, Sources Tab ได้
+- ✅ Debug ได้อย่างเป็นระบบ 6 ขั้นตอน
+- ✅ ทดสอบ Edge Cases และ Error Cases ก่อน Deploy
+- ✅ ลบ console.log ก่อน Commit เสมอ
 
 **Deliverables (ชิ้นงาน) จาก Phase 3:**
 

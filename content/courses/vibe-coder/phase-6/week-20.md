@@ -88,24 +88,12 @@ git branch -d feature/add-cart
 
 **วิธีที่ Vibe Coder ใช้ — 4 ขั้นตอน:**
 
-```
-ขั้นที่ 1: กำหนด MVP
-→ ถามตัวเองว่า "ถ้าทำได้แค่ 3 Feature App นี้ยังใช้งานได้ไหม?"
-→ Feature ที่ตอบว่า "ใช่" คือ MVP
-→ Feature ที่เหลือคือ Nice-to-have
-
-ขั้นที่ 2: แตก Task
-→ แต่ละ Feature แตกเป็น Task ย่อยที่ทำได้ใน 30–60 นาที
-→ Task ที่ใหญ่เกินไปต้องแตกต่อไปอีก
-
-ขั้นที่ 3: กำหนด Order
-→ เรียง Task ตาม Dependency
-→ Task ที่ Task อื่น Depend On ต้องทำก่อนเสมอ
-
-ขั้นที่ 4: Estimate
-→ ประมาณเวลาแต่ละ Task
-→ บวกเผื่อไว้ 1.5x เสมอ (มักนานกว่าคิด)
-```
+| ขั้น | ทำอะไร | วิธีคิด |
+| --- | --- | --- |
+| **1 กำหนด MVP** | ถามว่า "ถ้าทำได้แค่ 3 Feature App นี้ยังใช้งานได้ไหม?" | Feature ที่ตอบว่า "ใช่" คือ MVP ที่เหลือคือ Nice-to-have |
+| **2 แตก Task** | แตกแต่ละ Feature เป็น Task ย่อยที่ทำได้ใน 30–60 นาที | Task ที่ใหญ่เกินไปต้องแตกต่อ |
+| **3 กำหนด Order** | เรียง Task ตาม Dependency | Task ที่ Task อื่นต้องพึ่งทำก่อนเสมอ |
+| **4 Estimate** | ประมาณเวลาแต่ละ Task | บวกเผื่อ 1.5 เท่าเสมอ (มักนานกว่าคิด) |
 
 **ตัวอย่าง Task Breakdown — Budget App:**
 
@@ -215,11 +203,9 @@ Stack: [Stack ที่เลือก]
 
 **Checklist ก่อนเริ่ม Workshop:**
 
-```
-✅ Final Project ชัดเจนแล้วจากสัปดาห์ 19
-✅ Context Template พร้อมแล้ว
-✅ รู้ว่าจะใช้ Firebase หรือ Supabase
-```
+- ✅ Final Project ชัดเจนแล้วจากสัปดาห์ 19
+- ✅ Context Template พร้อมแล้ว
+- ✅ รู้ว่าจะใช้ Firebase หรือ Supabase
 
 ---
 

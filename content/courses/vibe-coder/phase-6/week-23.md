@@ -25,33 +25,26 @@ npm run build
 
 **ขั้นตอน Deploy Final Project:**
 
-```
 1. ตรวจ Pre-deploy Checklist ให้ผ่านทั้งหมด
-
 2. Merge ทุก Branch เข้า main
-   git checkout dev
-   git merge feature/[ทุก branch]
-   git checkout main
-   git merge dev
-   git push origin main
 
-3. ไปที่ vercel.com → New Project
-   → Import จาก GitHub → เลือก Repo
-
-4. Configure:
-   Framework Preset: Vite
-   Build Command: npm run build
-   Output Directory: dist
-   Root Directory: . (ถ้าไม่มี Monorepo)
-
-5. Environment Variables:
-   → เพิ่มทุก Variable จาก .env.example
-   → ใส่ค่าจริงใน Value
-
-6. Deploy → รอ Build ~1 นาที
-
-7. ได้ URL เช่น https://my-app.vercel.app
+```git
+git checkout dev
+git merge feature/[ทุก branch]
+git checkout main
+git merge dev
+git push origin main
 ```
+
+3. ไปที่ vercel.com → New Project → Import จาก GitHub → เลือก Repo
+4. Configure
+   - Framework Preset: Vite
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+   - Root Directory: `.` (ถ้าไม่มี Monorepo)
+5. Environment Variables: เพิ่มทุก Variable จาก .env.example แล้วใส่ค่าจริงใน Value
+6. Deploy → รอ Build ~1 นาที
+7. ได้ URL เช่น https://my-app.vercel.app
 
 ---
 
@@ -59,18 +52,17 @@ npm run build
 
 **วัด Performance ก่อน Optimize:**
 
-```
 1. เปิด App บน Chrome
 2. F12 → Lighthouse Tab
 3. คลิก "Analyze page load"
 4. ดูคะแนน Performance, Accessibility, SEO
 
-เป้าหมาย:
-Performance  ≥ 80 ✅
-Accessibility ≥ 90 ✅
-Best Practices ≥ 90 ✅
-SEO ≥ 80 ✅
-```
+| คะแนน | เป้าหมาย |
+| --- | --- |
+| Performance | ≥ 80 ✅ |
+| Accessibility | ≥ 90 ✅ |
+| Best Practices | ≥ 90 ✅ |
+| SEO | ≥ 80 ✅ |
 
 **เทคนิค Optimize ที่ทำได้ทันที:**
 
@@ -113,44 +105,36 @@ const handleDelete = useCallback((id) => {
 
 ### 🌐 Custom Domain (Optional)
 
-```
-ถ้าต้องการ Domain เช่น myapp.com:
+ถ้าต้องการ Domain เช่น myapp.com
 
-1. ซื้อ Domain จาก:
+1. ซื้อ Domain จาก
    - Namecheap (~$10/ปี)
    - Google Domains (~$12/ปี)
-   - Cloudflare Registrar (~$8/ปี) — ราคาต้นทุน แนะนำ
-
-2. ไปที่ Vercel → Project → Settings → Domains
-   → Add Domain → myapp.com
-
-3. Vercel จะบอก DNS Records ที่ต้องตั้ง
-   → ไปที่ Domain Provider → DNS Settings
-   → เพิ่ม Records ตามที่ Vercel บอก
-
+   - Cloudflare Registrar (~$8/ปี) ราคาต้นทุน แนะนำ
+2. ไปที่ Vercel → Project → Settings → Domains → Add Domain → myapp.com
+3. Vercel จะบอก DNS Records ที่ต้องตั้ง ให้ไปที่ Domain Provider → DNS Settings แล้วเพิ่ม Records ตามนั้น
 4. รอ DNS Propagate ~1-24 ชั่วโมง
-```
 
 ---
 
 ### 📱 ทดสอบ Cross-device ก่อน Share
 
-```
-ทดสอบบน:
-✅ Chrome Desktop (1280px+)
-✅ Chrome Mobile (F12 → iPhone SE 375px)
-✅ มือถือจริง (เปิด URL แล้วทดสอบ)
-✅ Safari บน iPhone (ถ้าเป็นไปได้)
-✅ Firefox (ตรวจ CSS Compatibility)
+**ทดสอบบน**
 
-สิ่งที่ต้องทดสอบ:
-✅ Login/Register ทำงาน
-✅ CRUD ทุก Feature
-✅ Loading State ทุก Async Call
-✅ Error State เมื่อ Network หาย
-✅ Empty State เมื่อไม่มีข้อมูล
-✅ ปุ่มทุกปุ่มกดได้บน Mobile
-```
+- ✅ Chrome Desktop (1280px+)
+- ✅ Chrome Mobile (F12 → iPhone SE 375px)
+- ✅ มือถือจริง (เปิด URL แล้วทดสอบ)
+- ✅ Safari บน iPhone (ถ้าเป็นไปได้)
+- ✅ Firefox (ตรวจ CSS Compatibility)
+
+**สิ่งที่ต้องทดสอบ**
+
+- ✅ Login/Register ทำงาน
+- ✅ CRUD ทุก Feature
+- ✅ Loading State ทุก Async Call
+- ✅ Error State เมื่อ Network หาย
+- ✅ Empty State เมื่อไม่มีข้อมูล
+- ✅ ปุ่มทุกปุ่มกดได้บน Mobile
 
 ---
 

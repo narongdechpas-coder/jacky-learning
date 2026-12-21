@@ -17,11 +17,9 @@ hours: 3
 
 เปิด App จากสัปดาห์ 13 ที่ Deploy บน Vercel แล้ว ทดสอบ:
 
-```
-✅ เปิดได้จากมือถือ (ไม่ใช่แค่ Localhost)
-✅ ค้นหาเมืองแล้วข้อมูลแสดงผล
-✅ เปิด DevTools ไม่เห็น API Key ใน Network Tab
-```
+- ✅ เปิดได้จากมือถือ (ไม่ใช่แค่ Localhost)
+- ✅ ค้นหาเมืองแล้วข้อมูลแสดงผล
+- ✅ เปิด DevTools ไม่เห็น API Key ใน Network Tab
 
 **ถ้าผ่านทั้ง 3 ข้อ = พร้อม Phase 4 Final Project แล้ว ✅**
 
@@ -35,17 +33,10 @@ hours: 3
 
 "Full Stack" หมายถึงทำงานทั้ง 2 ชั้น ครบวงจร:
 
-```
-Frontend (ส่วนที่ผู้ใช้เห็น):
-→ React UI, CSS, Responsive Design
-→ ทำงานใน Browser ของผู้ใช้
-
-Backend (ส่วนที่ทำงานเบื้องหลัง):
-→ Database (Firebase/Supabase)
-→ Authentication (ระบบ Login)
-→ Serverless Functions (ซ่อน API Key)
-→ ทำงานบน Server / Cloud
-```
+| ชั้น | มีอะไร | ทำงานที่ |
+| --- | --- | --- |
+| **Frontend** (ส่วนที่ผู้ใช้เห็น) | React UI, CSS, Responsive Design | Browser ของผู้ใช้ |
+| **Backend** (ส่วนที่ทำงานเบื้องหลัง) | Database (Firebase/Supabase) · Authentication (ระบบ Login) · Serverless Functions (ซ่อน API Key) | Server / Cloud |
 
 ก่อนหน้านี้เราเรียนทีละชั้น สัปดาห์นี้คือการนำทุกชั้นมาประกอบเข้าด้วยกันเป็น App จริง
 
@@ -74,33 +65,35 @@ React App แสดงผล ✅
 
 ### 📐 Full Stack Checklist — ต้องครบก่อน Deploy
 
-```
-FRONTEND:
-✅ Responsive ทุก Breakpoint (375px / 768px / 1280px)
-✅ Loading State ทุก Async Operation
-✅ Error State ทุก API Call
-✅ Empty State ทุก List
-✅ Form Validation ทุก Input
-✅ ไม่มี console.log เหลือ
-✅ ไม่มี Hardcoded API Key ใน Code
+**FRONTEND**
 
-BACKEND & SECURITY:
-✅ Firebase Security Rules หรือ Supabase RLS เปิดอยู่
-✅ User เห็นเฉพาะข้อมูลของตัวเอง
-✅ .env ไม่อยู่ใน Git
-✅ .env.example อยู่ใน Git (ไม่มีค่าจริง)
-✅ Serverless Function Validate Input
+- ✅ Responsive ทุก Breakpoint (375px / 768px / 1280px)
+- ✅ Loading State ทุก Async Operation
+- ✅ Error State ทุก API Call
+- ✅ Empty State ทุก List
+- ✅ Form Validation ทุก Input
+- ✅ ไม่มี console.log เหลือ
+- ✅ ไม่มี Hardcoded API Key ใน Code
 
-DEPLOY:
-✅ npm run build ผ่านโดยไม่ Error
-✅ Environment Variables ตั้งใน Vercel Dashboard ครบ
-✅ Auto-deploy จาก GitHub Main Branch ทำงาน
-✅ HTTPS URL ใช้ได้จาก Mobile
+**BACKEND & SECURITY**
 
-DOCUMENTATION:
-✅ README.md อธิบาย App + วิธี Setup
-✅ Commit History มีความหมาย ≥ 5 Commits
-```
+- ✅ Firebase Security Rules หรือ Supabase RLS เปิดอยู่
+- ✅ User เห็นเฉพาะข้อมูลของตัวเอง
+- ✅ .env ไม่อยู่ใน Git
+- ✅ .env.example อยู่ใน Git (ไม่มีค่าจริง)
+- ✅ Serverless Function Validate Input
+
+**DEPLOY**
+
+- ✅ npm run build ผ่านโดยไม่ Error
+- ✅ Environment Variables ตั้งใน Vercel Dashboard ครบ
+- ✅ Auto-deploy จาก GitHub Main Branch ทำงาน
+- ✅ HTTPS URL ใช้ได้จาก Mobile
+
+**DOCUMENTATION**
+
+- ✅ README.md อธิบาย App + วิธี Setup
+- ✅ Commit History มีความหมาย ≥ 5 Commits
 
 ---
 
@@ -108,28 +101,13 @@ DOCUMENTATION:
 
 **แบ่งงานเป็น 5 ระลอก ไม่ทำรวมกันครั้งเดียว:**
 
-```
-ระลอกที่ 1: Database Schema + Auth Setup
-→ สร้าง Table / Collection + ตั้ง Auth
-→ ทดสอบ Login/Register ได้ก่อนทำต่อ
-
-ระลอกที่ 2: Core CRUD Operations
-→ Add, Read, Update, Delete ข้อมูลหลัก
-→ ทดสอบว่าข้อมูลบันทึกใน DB จริง
-
-ระลอกที่ 3: External API Integration
-→ เชื่อม API ภายนอก ผ่าน Serverless ถ้าต้องซ่อน Key
-→ ทดสอบ API Response Format ก่อน Build UI
-
-ระลอกที่ 4: UI + Styling ครบ
-→ สร้าง Component ทั้งหมด + Responsive
-→ Loading / Error / Empty State ครบ
-
-ระลอกที่ 5: Polish + Pre-deploy Review
-→ Fix Bug จาก Manual Testing
-→ Security Review + README
-→ Deploy
-```
+| ระลอก | ทำอะไร | ทดสอบก่อนไปต่อ |
+| --- | --- | --- |
+| **1** Database Schema + Auth | สร้าง Table / Collection + ตั้ง Auth | Login/Register ได้ |
+| **2** Core CRUD | Add, Read, Update, Delete ข้อมูลหลัก | ข้อมูลบันทึกใน DB จริง |
+| **3** External API | เชื่อม API ภายนอก ผ่าน Serverless ถ้าต้องซ่อน Key | API Response Format ถูกก่อน Build UI |
+| **4** UI + Styling | Component ทั้งหมด + Responsive | Loading / Error / Empty State ครบ |
+| **5** Polish + Pre-deploy | Fix Bug จาก Manual Testing · Security Review + README | Deploy |
 
 ---
 
@@ -177,31 +155,21 @@ DOCUMENTATION:
 
 **เลือก 1 โปรเจกต์จากตัวเลือกด้านล่าง:**
 
-```
-ตัวเลือก A — "Recipe Saver" (ง่าย)
-→ บันทึกสูตรอาหาร + ดึงแรงบันดาลใจจาก TheMealDB API
-→ Stack: React + Supabase + Vercel
-
-ตัวเลือก B — "Reading List" (ปานกลาง)
-→ บันทึกหนังสือที่อยากอ่าน + ค้นหาจาก Open Library API
-→ Stack: React + Firebase + Vercel Serverless
-
-ตัวเลือก C — "Link Saver" (ท้าทาย)
-→ บันทึก URL + ดึง Metadata (Title, Image) โดยอัตโนมัติ
-→ Stack: React + Supabase + Vercel Serverless ดึง Metadata
-```
+| ตัวเลือก | ทำอะไร | Stack |
+| --- | --- | --- |
+| **A — "Recipe Saver"** (ง่าย) | บันทึกสูตรอาหาร + ดึงแรงบันดาลใจจาก TheMealDB API | React + Supabase + Vercel |
+| **B — "Reading List"** (ปานกลาง) | บันทึกหนังสือที่อยากอ่าน + ค้นหาจาก Open Library API | React + Firebase + Vercel Serverless |
+| **C — "Link Saver"** (ท้าทาย) | บันทึก URL + ดึง Metadata (Title, Image) อัตโนมัติ | React + Supabase + Vercel Serverless ดึง Metadata |
 
 **ทุกตัวเลือกต้องมี:**
 
-```
-✅ Authentication (Login/Register)
-✅ Database จริง (Firebase หรือ Supabase)
-✅ External API อย่างน้อย 1 ตัว
-✅ Serverless Function ซ่อน API Key (ถ้ามี Key)
-✅ Deploy บน Vercel มี URL จริง
-✅ Responsive (ดูดีบน Mobile)
-✅ README บอกวิธี Setup
-```
+- ✅ Authentication (Login/Register)
+- ✅ Database จริง (Firebase หรือ Supabase)
+- ✅ External API อย่างน้อย 1 ตัว
+- ✅ Serverless Function ซ่อน API Key (ถ้ามี Key)
+- ✅ Deploy บน Vercel มี URL จริง
+- ✅ Responsive (ดูดีบน Mobile)
+- ✅ README บอกวิธี Setup
 
 ---
 
@@ -209,25 +177,14 @@ DOCUMENTATION:
 
 **ทำก่อนเขียน Prompt เสมอ:**
 
-```
-Step 1: เลือกโปรเจกต์และ Stack
-
-Step 2: ออกแบบ Data Model
-→ มี Entity อะไร?
-→ Field ของแต่ละ Entity คืออะไร?
-→ Relationship คืออะไร?
-→ วาดออกมาบนกระดาษก่อน
-
-Step 3: วางแผน Component
-→ หน้าไหนมีบ้าง?
-→ แต่ละหน้ามี Component อะไร?
-
-Step 4: ระบุ API ที่ต้องใช้
-→ Endpoint ไหนบ้าง?
-→ ต้องซ่อน Key ไหม?
+| ขั้น | ทำอะไร | ตอบคำถาม |
+| --- | --- | --- |
+| **1** | เลือกโปรเจกต์และ Stack | |
+| **2** | ออกแบบ Data Model (วาดบนกระดาษก่อน) | มี Entity อะไร? Field ของแต่ละ Entity คืออะไร? Relationship คืออะไร? |
+| **3** | วางแผน Component | หน้าไหนมีบ้าง? แต่ละหน้ามี Component อะไร? |
+| **4** | ระบุ API ที่ต้องใช้ | Endpoint ไหนบ้าง? ต้องซ่อน Key ไหม? |
 
 แล้วค่อยเริ่ม Prompt Claude ทีละขั้น
-```
 
 ---
 
@@ -319,13 +276,11 @@ External APIs:
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ เลือกตัวเลือก A, B หรือ C แล้ว
-✅ วาด Data Model บนกระดาษก่อน (Entity + Fields + Relationship)
-✅ วางแผน Component ในหัวว่ามีหน้าไหนบ้าง
-✅ สร้าง GitHub Repo ใหม่สำหรับโปรเจกต์นี้
-✅ สร้าง Firebase หรือ Supabase Project ใหม่พร้อม
-```
+- ✅ เลือกตัวเลือก A, B หรือ C แล้ว
+- ✅ วาด Data Model บนกระดาษก่อน (Entity + Fields + Relationship)
+- ✅ วางแผน Component ในหัวว่ามีหน้าไหนบ้าง
+- ✅ สร้าง GitHub Repo ใหม่สำหรับโปรเจกต์นี้
+- ✅ สร้าง Firebase หรือ Supabase Project ใหม่พร้อม
 
 ---
 
@@ -691,18 +646,16 @@ Error Message: [Copy จาก Console / Terminal]
 
 ## 🏁 Phase 4 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ รู้ความต่าง Firebase (NoSQL) vs Supabase (SQL) เลือกได้ถูกโจทย์
-✅ ใช้ Firestore CRUD + Real-time onSnapshot ได้
-✅ ตั้งค่า Firebase Authentication และ Security Rules ได้
-✅ สร้าง Supabase Table ด้วย SQL + Foreign Key ได้
-✅ เขียน Row Level Security (RLS) Policy ใน Supabase ได้
-✅ สร้าง Serverless Function บน Vercel ซ่อน API Key ได้
-✅ ตั้งค่า Environment Variables บน Vercel Dashboard ได้
-✅ Deploy React App ขึ้น Vercel ได้ มี Auto-deploy จาก GitHub
-✅ ตรวจสอบ Security ก่อน Deploy ด้วย Checklist
-✅ มี App จริงที่ Live บน Internet พร้อม URL แชร์ได้
-```
+- ✅ รู้ความต่าง Firebase (NoSQL) vs Supabase (SQL) เลือกได้ถูกโจทย์
+- ✅ ใช้ Firestore CRUD + Real-time onSnapshot ได้
+- ✅ ตั้งค่า Firebase Authentication และ Security Rules ได้
+- ✅ สร้าง Supabase Table ด้วย SQL + Foreign Key ได้
+- ✅ เขียน Row Level Security (RLS) Policy ใน Supabase ได้
+- ✅ สร้าง Serverless Function บน Vercel ซ่อน API Key ได้
+- ✅ ตั้งค่า Environment Variables บน Vercel Dashboard ได้
+- ✅ Deploy React App ขึ้น Vercel ได้ มี Auto-deploy จาก GitHub
+- ✅ ตรวจสอบ Security ก่อน Deploy ด้วย Checklist
+- ✅ มี App จริงที่ Live บน Internet พร้อม URL แชร์ได้
 
 **Deliverables (ชิ้นงาน) จาก Phase 4:**
 

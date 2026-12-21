@@ -38,49 +38,23 @@ Google Slides แก้ปัญหาทั้งหมดนี้ด้วย
 
 ### 🔗 วิธี Share ใน Google Slides ที่ถูกต้อง
 
-```
-สถานการณ์ที่ 1: แชร์ให้ทีมแก้ไขร่วมกัน
-→ Share → เพิ่ม Email → เลือก "Editor"
-→ เหมาะกับ: ทีมที่ต้องทำงานร่วมกัน
-
-สถานการณ์ที่ 2: ส่งให้หัวหน้าดูและ Comment
-→ Share → เพิ่ม Email → เลือก "Commenter"
-→ เหมาะกับ: ขอ Feedback โดยไม่ให้แก้เนื้อหา
-
-สถานการณ์ที่ 3: แชร์ให้คนทั่วไปดูอย่างเดียว
-→ Share → Change to anyone with the link → "Viewer"
-→ เหมาะกับ: นำเสนอต่อคนที่ไม่มี Google Account
-
-สถานการณ์ที่ 4: นำเสนอ Live ในการประชุม
-→ Present → Full Screen
-→ หรือ Share Screen ใน Zoom/Meet แล้ว Present
-```
+| สถานการณ์ | ตั้งค่า | เหมาะกับ |
+| --- | --- | --- |
+| **1. ทีมแก้ไขร่วมกัน** | Share → เพิ่ม Email → "Editor" | ทีมที่ต้องทำงานร่วมกัน |
+| **2. ให้หัวหน้าดูและ Comment** | Share → เพิ่ม Email → "Commenter" | ขอ Feedback โดยไม่ให้แก้เนื้อหา |
+| **3. ให้คนทั่วไปดูอย่างเดียว** | Share → Change to anyone with the link → "Viewer" | คนที่ไม่มี Google Account |
+| **4. นำเสนอ Live ในการประชุม** | Present → Full Screen หรือ Share Screen ใน Zoom/Meet แล้ว Present | การประชุม |
 
 ---
 
 ### 📤 Export สำหรับสถานการณ์ต่างๆ
 
-```
-Export เป็น PDF:
-File → Download → PDF Document
-→ ใช้เมื่อ: ส่งให้คนที่ไม่มี Google Account
-→ ใช้เมื่อ: พิมพ์เอกสาร
-→ ใช้เมื่อ: เก็บ Archive
-
-Export เป็น PPTX:
-File → Download → Microsoft PowerPoint
-→ ใช้เมื่อ: คนรับต้องการแก้ไขด้วย PowerPoint
-→ ⚠️ ตรวจ Font และ Layout หลัง Export เสมอ
-
-Export เป็น PNG/JPG ทีละหน้า:
-File → Download → PNG Image / JPEG Image
-→ ใช้เมื่อ: นำสไลด์ไปใช้ใน Line/Email/Social Media
-
-Publish to Web:
-File → Share → Publish to web → Embed
-→ ใช้เมื่อ: ต้องการ Embed สไลด์ในเว็บไซต์
-→ สไลด์อัพเดตอัตโนมัติเมื่อแก้ไขต้นฉบับ
-```
+| Export เป็น | เมนู | ใช้เมื่อ |
+| --- | --- | --- |
+| **PDF** | File → Download → PDF Document | ส่งให้คนที่ไม่มี Google Account, พิมพ์เอกสาร, เก็บ Archive |
+| **PPTX** | File → Download → Microsoft PowerPoint | คนรับต้องแก้ด้วย PowerPoint ⚠️ ตรวจ Font และ Layout หลัง Export เสมอ |
+| **PNG / JPG** ทีละหน้า | File → Download → PNG Image / JPEG Image | นำสไลด์ไปใช้ใน Line, Email, Social Media |
+| **Publish to Web** | File → Share → Publish to web → Embed | Embed สไลด์ในเว็บไซต์ สไลด์อัพเดตเองเมื่อแก้ต้นฉบับ |
 
 ---
 
@@ -157,15 +131,13 @@ File → Share → Publish to web → Embed
 
 ## 🏁 Phase 3 Summary
 
-```
-✅ สร้างและใช้ Slide Master กำหนด Style ครั้งเดียวใช้ทั้ง Deck
-✅ สร้าง Template ส่วนตัวที่มีครบ 6 Layouts
-✅ ใช้ Gemini Prompt ขั้นสูงด้วย Iteration Method
-✅ มี Prompt Library สำเร็จรูปสำหรับ Monthly Report, Project Update, Executive Summary
-✅ Share สไลด์ถูกประเภทตามสถานการณ์
-✅ Export ถูกรูปแบบตามการใช้งาน
-✅ ซ้อมนำเสนอด้วย Presenter Mode
-```
+- ✅ สร้างและใช้ Slide Master กำหนด Style ครั้งเดียวใช้ทั้ง Deck
+- ✅ สร้าง Template ส่วนตัวที่มีครบ 6 Layouts
+- ✅ ใช้ Gemini Prompt ขั้นสูงด้วย Iteration Method
+- ✅ มี Prompt Library สำเร็จรูปสำหรับ Monthly Report, Project Update, Executive Summary
+- ✅ Share สไลด์ถูกประเภทตามสถานการณ์
+- ✅ Export ถูกรูปแบบตามการใช้งาน
+- ✅ ซ้อมนำเสนอด้วย Presenter Mode
 
 **Deliverables จาก Phase 3:**
 

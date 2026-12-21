@@ -15,12 +15,8 @@ hours: 3
 
 เปิด Google Slides → ดูที่ Toolbar ว่ามีไอคอน ✨ (Gemini) หรือไม่
 
-```
-ถ้าเห็นไอคอน ✨ = Gemini พร้อมใช้งาน ✅
-ถ้าไม่เห็น = ต้องเปิดใช้ก่อน:
-  Extensions → Add-ons → Get add-ons
-  หรือไปที่ workspace.google.com/intl/th/features/gemini
-```
+- เห็นไอคอน ✨ แปลว่า Gemini พร้อมใช้งาน ✅
+- ไม่เห็น ต้องเปิดใช้ก่อน: Extensions → Add-ons → Get add-ons หรือไปที่ workspace.google.com/intl/th/features/gemini
 
 ---
 
@@ -32,37 +28,24 @@ hours: 3
 
 ลองนึกว่า Gemini คือ "ผู้ช่วยฉลาดๆ" ที่นั่งอยู่ข้างๆ ตอนเราสร้างสไลด์ เราพูดกับมันได้เป็นภาษาไทย แล้วมันจะช่วย:
 
-```
-สิ่งที่ Gemini ทำได้ใน Google Slides:
-✅ สร้างสไลด์ใหม่จากคำอธิบาย
-✅ เขียนเนื้อหาใส่สไลด์
-✅ สรุปข้อความที่ยาวเกินไป
-✅ ปรับโทนการเขียน (ทางการ/ไม่ทางการ)
-✅ แนะนำรูปภาพที่เหมาะสม
-✅ สร้าง Speaker Notes
-
-สิ่งที่ Gemini ยังทำไม่ได้ดี:
-❌ ออกแบบ Visual ที่สวยงามให้ทันที
-❌ วิเคราะห์ข้อมูลซับซ้อน
-❌ รู้บริบทธุรกิจของบริษัทเรา (ต้องบอกมันเอง)
-```
+| Gemini ใน Google Slides ทำได้ ✅ | ยังทำได้ไม่ดี ❌ |
+| --- | --- |
+| สร้างสไลด์ใหม่จากคำอธิบาย | ออกแบบ Visual ที่สวยงามให้ทันที |
+| เขียนเนื้อหาใส่สไลด์ | วิเคราะห์ข้อมูลซับซ้อน |
+| สรุปข้อความที่ยาวเกินไป | รู้บริบทธุรกิจของบริษัทเรา (ต้องบอกเอง) |
+| ปรับโทนการเขียน (ทางการ/ไม่ทางการ) | |
+| แนะนำรูปภาพที่เหมาะสม | |
+| สร้าง Speaker Notes | |
 
 **ความต่างระหว่าง Claude Chat กับ Gemini ใน Slides:**
 
-```
-Claude Chat:
-→ ใช้เพื่อ "คิด" และ "วางแผน"
-→ ช่วยโครงสร้าง SCR, Key Message, Outline
-→ ทำงานนอก Google Slides
+| | Claude Chat | Gemini ใน Slides |
+| --- | --- | --- |
+| ใช้เพื่อ | **คิดและวางแผน** | **ลงมือสร้าง** |
+| ช่วยทำอะไร | วางโครง SCR, Key Message, Outline | สร้างสไลด์ เขียนเนื้อหา สรุปข้อความ |
+| ทำงานที่ไหน | นอก Google Slides | ใน Google Slides |
 
-Gemini ใน Slides:
-→ ใช้เพื่อ "สร้าง" โดยตรงใน Slides
-→ สร้างสไลด์, เขียนเนื้อหา, สรุปข้อความ
-→ ทำงานอยู่ใน Google Slides เลย
-
-วิธีที่ดีที่สุด:
-Claude Chat วางแผน → Gemini ใน Slides ลงมือสร้าง
-```
+วิธีที่ดีที่สุด: วางแผนใน Claude Chat ก่อน แล้วให้ Gemini ใน Slides ลงมือสร้าง
 
 ---
 
@@ -70,16 +53,11 @@ Claude Chat วางแผน → Gemini ใน Slides ลงมือสร้
 
 **3 วิธีเรียก Gemini:**
 
-```
-วิธีที่ 1: ไอคอน ✨ ใน Toolbar
-→ คลิกแล้วพิมพ์คำสั่ง
-
-วิธีที่ 2: Extensions → Gemini for Workspace
-→ เปิด Sidebar Gemini
-
-วิธีที่ 3: คลิกขวาที่ Text Box → "Help me write"
-→ Gemini ช่วยเขียนหรือปรับข้อความ
-```
+| วิธี | ทำอย่างไร | ได้อะไร |
+| --- | --- | --- |
+| **1. ไอคอน ✨** | คลิกไอคอนใน Toolbar แล้วพิมพ์คำสั่ง | สั่งงานได้ทันที |
+| **2. Extensions** | Extensions → Gemini for Workspace | เปิด Sidebar Gemini |
+| **3. คลิกขวา** | คลิกขวาที่ Text Box → "Help me write" | ให้ช่วยเขียนหรือปรับข้อความ |
 
 ---
 
@@ -227,11 +205,9 @@ Key Message: [Key Message จากสัปดาห์ที่ 2]
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ มี Key Message ที่ผ่าน 3 Tests แล้ว
-✅ รู้ว่า Audience คือใคร
-✅ Gemini เปิดใช้งานได้ใน Google Slides
-```
+- ✅ มี Key Message ที่ผ่าน 3 Tests แล้ว
+- ✅ รู้ว่า Audience คือใคร
+- ✅ Gemini เปิดใช้งานได้ใน Google Slides
 
 ---
 
@@ -281,16 +257,14 @@ Key Message: [Key Message จากสัปดาห์ที่ 2]
 
 ## 🏁 Phase 1 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ เข้าใจหลักการ Data Storytelling ว่าต่างจากการนำเสนอทั่วไปยังไง
-✅ ใช้โครงสร้าง SCR (Situation-Complication-Resolution) ได้
-✅ วิเคราะห์ Audience ได้ด้วยคำถาม 4 ข้อ
-✅ สร้าง Key Message ที่ผ่าน So What / Bumper Sticker / Action Tests
-✅ รู้หลัก Pyramid Principle — บอกสรุปก่อน แล้วค่อยอธิบาย
-✅ ใช้ Gemini ใน Google Slides สร้างสไลด์จาก Prompt ได้
-✅ รู้ความต่างระหว่าง Claude Chat กับ Gemini ใน Slides
-✅ สร้าง Speaker Notes ด้วย AI ได้
-```
+- ✅ เข้าใจหลักการ Data Storytelling ว่าต่างจากการนำเสนอทั่วไปยังไง
+- ✅ ใช้โครงสร้าง SCR (Situation-Complication-Resolution) ได้
+- ✅ วิเคราะห์ Audience ได้ด้วยคำถาม 4 ข้อ
+- ✅ สร้าง Key Message ที่ผ่าน So What / Bumper Sticker / Action Tests
+- ✅ รู้หลัก Pyramid Principle — บอกสรุปก่อน แล้วค่อยอธิบาย
+- ✅ ใช้ Gemini ใน Google Slides สร้างสไลด์จาก Prompt ได้
+- ✅ รู้ความต่างระหว่าง Claude Chat กับ Gemini ใน Slides
+- ✅ สร้าง Speaker Notes ด้วย AI ได้
 
 **Deliverables (ชิ้นงาน) จาก Phase 1:**
 

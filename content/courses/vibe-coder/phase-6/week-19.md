@@ -37,19 +37,11 @@ Color Palette: Primary #6366F1, Secondary #10B981
 
 Context Setting คือการให้ "Briefing ครบ" ให้ Claude ก่อนเริ่ม Session ใหม่ทุกครั้ง
 
-```
-ไม่มี Context:
-"สร้าง Button สีน้ำเงิน"
-→ Claude ไม่รู้ว่าใช้ Framework อะไร
-→ ไม่รู้ขนาดหรือ Style ที่ต้องการ
-→ ได้ผลลัพธ์ที่ต้องแก้อีก 5 รอบ
-
-มี Context:
-[บริบทเต็ม + Stack + Design System]
-"สร้าง Button สีน้ำเงิน"
-→ Claude รู้ทุกอย่างแล้ว
-→ ได้ Button ที่ใช้ได้เลยรอบแรก ✅
-```
+| | ไม่มี Context | มี Context |
+| --- | --- | --- |
+| สิ่งที่ส่ง | "สร้าง Button สีน้ำเงิน" | [บริบทเต็ม + Stack + Design System] + "สร้าง Button สีน้ำเงิน" |
+| Claude รู้อะไร | ไม่รู้ Framework ไม่รู้ขนาดหรือ Style | รู้ทุกอย่างแล้ว |
+| ผลลัพธ์ | ต้องแก้อีก 5 รอบ | ใช้ได้เลยรอบแรก ✅ |
 
 ---
 
@@ -173,19 +165,12 @@ src/
 
 ### 🔄 Session Management — จัดการ Conversation อย่างมีประสิทธิภาพ
 
-```
-สิ่งที่ควรทำ:
-✅ เริ่ม Session ใหม่ทุกครั้งที่เปลี่ยน Feature หลัก
-✅ Copy Context Template มาวางต้น Session เสมอ
-✅ Summary โค้ดที่สร้างไปแล้วไว้ใน Context ถ้า Session ยาว
-✅ บอก Claude เมื่อ Requirement เปลี่ยน
-
-สิ่งที่ควรหลีกเลี่ยง:
-❌ Session ยาวเกิน 50 รอบ (Claude เริ่มลืม Context)
-❌ เปลี่ยนเรื่องกลางคัน Session
-❌ ไม่บอก Stack เมื่อเริ่ม Session
-❌ Prompt สั้นเกินไปจนไม่มี Context
-```
+| ควรทำ ✅ | ควรหลีกเลี่ยง ❌ |
+| --- | --- |
+| เริ่ม Session ใหม่ทุกครั้งที่เปลี่ยน Feature หลัก | Session ยาวเกิน 50 รอบ (Claude เริ่มลืม Context) |
+| Copy Context Template มาวางต้น Session เสมอ | เปลี่ยนเรื่องกลาง Session |
+| สรุปโค้ดที่สร้างแล้วไว้ใน Context ถ้า Session ยาว | ไม่บอก Stack เมื่อเริ่ม Session |
+| บอก Claude เมื่อ Requirement เปลี่ยน | Prompt สั้นเกินไปจนไม่มี Context |
 
 ---
 

@@ -71,7 +71,7 @@ function CodeWindow({ kind, label, children }) {
     : (isFile ? `ไฟล์ ${label}` : `โค้ด ${label || ''}`.trim());
   const copyLabel = isObsidian ? 'คัดลอกข้อความไปวางใน Obsidian' : `คัดลอก${isTerm ? 'คำสั่ง' : 'โค้ด'}`;
   return (
-    <div className="code-win">
+    <div className={`code-win${isObsidian ? ' code-win--obsidian' : ''}`}>
       <div className="code-win__bar">
         {logo
           // eslint-disable-next-line @next/next/no-img-element
@@ -165,8 +165,22 @@ const components = {
 // ภาพประกอบที่คลิกขยายได้ (ใช้ทุกคอร์ส): ภาพ SVG / ภาพหน้าจอใน .fig และภาพฉากใน .scene-fig
 const ZOOM = '.fig, .scene-fig';
 
+// ขนาดภาพใน Popup: ใหญ่กว่าที่เห็นในหน้าอย่างน้อย 1.5 เท่า (ภาพที่ละเอียดกว่านั้นขยายได้ถึงขนาดจริง) แต่ไม่เกินจอ
+function fitWidth(fig) {
+  if (typeof window === 'undefined') return undefined;
+  const ratio = fig.h / fig.w;
+  const want = Math.max(fig.w * 1.5, fig.natural || 0);
+  return Math.round(Math.min(want, window.innerWidth - 32, (window.innerHeight - 150) / ratio));
+}
+
 function Lightbox({ fig, onClose }) {
   const closeRef = useRef(null);
+  const [width, setWidth] = useState(() => fitWidth(fig));
+  useEffect(() => {
+    const re = () => setWidth(fitWidth(fig));
+    window.addEventListener('resize', re);
+    return () => window.removeEventListener('resize', re);
+  }, [fig]);
   useEffect(() => {
     const back = document.activeElement;
     const key = (e) => { if (e.key === 'Escape') onClose(); };
@@ -182,9 +196,9 @@ function Lightbox({ fig, onClose }) {
   }, [onClose]);
   return (
     <div className="lightbox" role="dialog" aria-modal="true" aria-label={fig.title} onClick={onClose}>
-      <button ref={closeRef} type="button" className="lightbox-close" aria-label="ปิดภาพ" onClick={onClose}>×</button>
+      <button ref={closeRef} type="button" className="lightbox-close" aria-label="ปิดภาพ" onClick={onClose}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg></button>
       <figure className="lightbox-fig" onClick={(e) => e.stopPropagation()}>
-        <div className="lightbox-media" dangerouslySetInnerHTML={{ __html: fig.media }} />
+        <div className="lightbox-media" style={{ width }} dangerouslySetInnerHTML={{ __html: fig.media }} />
         {fig.caption && <figcaption dangerouslySetInnerHTML={{ __html: fig.caption }} />}
         <p className="lightbox-hint">หมุนจอเป็นแนวนอน หรือใช้สองนิ้วถ่างเพื่อขยาย</p>
       </figure>
@@ -209,10 +223,14 @@ export default function Markdown({ content }) {
   const open = (f) => {
     const m = f.querySelector('img, svg');
     if (!m) return;
+    const box = m.getBoundingClientRect();
     const media = m.cloneNode(true);
     media.removeAttribute('loading');
     setFig({
       media: media.outerHTML,
+      w: box.width || 1,
+      h: box.height || 1,
+      natural: m.tagName === 'IMG' ? m.naturalWidth : 0,
       caption: f.querySelector('figcaption')?.innerHTML || '',
       title: f.querySelector('figcaption b')?.textContent || 'ภาพประกอบ',
     });

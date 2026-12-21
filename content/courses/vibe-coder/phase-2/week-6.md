@@ -34,16 +34,11 @@ npm --version     # ควรขึ้น 10.x.x หรือสูงกว่�
 
 ถ้า HTML คือโครงสร้างบ้าน CSS คือการตกแต่ง JavaScript คือ "ระบบไฟฟ้าและเครื่องใช้ภายในบ้าน"
 
-```
-กดสวิตช์ไฟ (Click Button)
-→ หลอดไฟติด (Element แสดงผล)
-
-ตั้งเวลา (setTimeout)
-→ แอร์ปิดอัตโนมัติ (Function รันหลังเวลาผ่านไป)
-
-เซ็นเซอร์ตรวจจับ (Event Listener)
-→ กริ่งประตูดัง (Alert / Notification แสดง)
-```
+| ในบ้าน | ใน JavaScript |
+| --- | --- |
+| กดสวิตช์ไฟ → หลอดไฟติด | Click Button → Element แสดงผล |
+| ตั้งเวลา → แอร์ปิดเอง | `setTimeout` → Function รันหลังเวลาผ่านไป |
+| เซ็นเซอร์ตรวจจับ → กริ่งประตูดัง | Event Listener → Alert / Notification แสดง |
 
 **npm คืออะไร?**
 
@@ -170,11 +165,11 @@ title.innerHTML = "<span>ข้อความใหม่</span>"
 
 **คำอธิบายแต่ละส่วน:**
 
-```
-"scripts"        → คำสั่งลัด เช่น npm run dev = รัน Development Server
-"dependencies"   → Package ที่ใช้ใน Production (ผู้ใช้ต้องการ)
-"devDependencies"→ Package ที่ใช้ตอน Development เท่านั้น (Build Tools)
-```
+| ส่วน | คืออะไร |
+| --- | --- |
+| `"scripts"` | คำสั่งลัด เช่น `npm run dev` = รัน Development Server |
+| `"dependencies"` | Package ที่ใช้ใน Production (ผู้ใช้ต้องการ) |
+| `"devDependencies"` | Package ที่ใช้ตอน Development เท่านั้น (Build Tools) |
 
 **Commands npm ที่ใช้บ่อย:**
 
@@ -330,11 +325,9 @@ Error Message: [Copy ข้อความ Error จาก Console มาวา�
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ node --version ขึ้นเลข Version
-✅ npm --version ขึ้นเลข Version
-✅ Portfolio จากสัปดาห์ 5 อยู่ใน VS Code พร้อม
-```
+- ✅ node --version ขึ้นเลข Version
+- ✅ npm --version ขึ้นเลข Version
+- ✅ Portfolio จากสัปดาห์ 5 อยู่ใน VS Code พร้อม
 
 ---
 
@@ -456,20 +449,18 @@ git push
 
 ## 🏁 Phase 2 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ รู้ว่า HTML / CSS / JavaScript แต่ละส่วนทำหน้าที่อะไร
-✅ อ่าน HTML Tag และ CSS Property ออก บอก Claude ได้ถูกต้อง
-✅ รู้ชื่อ UI Component ทั้งหมดกว่า 16 ชนิด — Prompt ได้แม่นขึ้น
-✅ ใช้ Flexbox และ CSS Grid จัด Layout ได้
-✅ สร้าง Design System ด้วย CSS Variable ครบชุด
-✅ ทำ Responsive Design ด้วย Mobile-first + Media Query
-✅ ทดสอบ Responsive ด้วย Chrome DevTools
-✅ เข้าใจ JavaScript 5 Concept: Variable, Function, Conditional, Event, DOM
-✅ ใช้ npm ติดตั้ง Package และรัน Script ได้
-✅ ตั้งค่า Vite Development Server ได้
-✅ รู้ความต่างระหว่าง npm และ npx
-✅ รู้ว่า node_modules ต้องอยู่ใน .gitignore เสมอ
-```
+- ✅ รู้ว่า HTML / CSS / JavaScript แต่ละส่วนทำหน้าที่อะไร
+- ✅ อ่าน HTML Tag และ CSS Property ออก บอก Claude ได้ถูกต้อง
+- ✅ รู้ชื่อ UI Component ทั้งหมดกว่า 16 ชนิด — Prompt ได้แม่นขึ้น
+- ✅ ใช้ Flexbox และ CSS Grid จัด Layout ได้
+- ✅ สร้าง Design System ด้วย CSS Variable ครบชุด
+- ✅ ทำ Responsive Design ด้วย Mobile-first + Media Query
+- ✅ ทดสอบ Responsive ด้วย Chrome DevTools
+- ✅ เข้าใจ JavaScript 5 Concept: Variable, Function, Conditional, Event, DOM
+- ✅ ใช้ npm ติดตั้ง Package และรัน Script ได้
+- ✅ ตั้งค่า Vite Development Server ได้
+- ✅ รู้ความต่างระหว่าง npm และ npx
+- ✅ รู้ว่า node_modules ต้องอยู่ใน .gitignore เสมอ
 
 **Deliverables (ชิ้นงาน) จาก Phase 2:**
 

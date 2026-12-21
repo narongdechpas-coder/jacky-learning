@@ -17,20 +17,11 @@ hours: 3
 
 **วิธีเปิด Terminal แยกตาม OS:**
 
-```
-Windows:
-วิธีที่ 1 → กด Windows Key → พิมพ์ "Git Bash" → Enter
-           (Git Bash จะมาพร้อมกับการติดตั้ง Git)
-วิธีที่ 2 → เปิด VS Code → เมนู Terminal → New Terminal
-           → เลือก Git Bash จาก Dropdown
-
-Mac:
-วิธีที่ 1 → กด Cmd + Space → พิมพ์ "Terminal" → Enter
-วิธีที่ 2 → เปิด VS Code → เมนู Terminal → New Terminal
-
-Linux:
-→ กด Ctrl + Alt + T
-```
+| OS | วิธีที่ 1 | วิธีที่ 2 |
+| --- | --- | --- |
+| **Windows** | กด Windows Key → พิมพ์ "Git Bash" → Enter (Git Bash มากับการติดตั้ง Git) | VS Code → เมนู Terminal → New Terminal → เลือก Git Bash จาก Dropdown |
+| **Mac** | กด Cmd + Space → พิมพ์ "Terminal" → Enter | VS Code → เมนู Terminal → New Terminal |
+| **Linux** | กด Ctrl + Alt + T | |
 
 **ทดสอบว่า Terminal พร้อมใช้:**
 
@@ -251,11 +242,9 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ Terminal เปิดได้และพิมพ์ git --version แล้วขึ้นเลข Version
-✅ มี GitHub Account และ Login แล้ว
-✅ มีโฟลเดอร์โปรเจกต์จากสัปดาห์ 2 พร้อม
-```
+- ✅ Terminal เปิดได้และพิมพ์ git --version แล้วขึ้นเลข Version
+- ✅ มี GitHub Account และ Login แล้ว
+- ✅ มีโฟลเดอร์โปรเจกต์จากสัปดาห์ 2 พร้อม
 
 ---
 
@@ -360,21 +349,19 @@ git log --oneline
 
 ## 🏁 Phase 1 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ รู้จัก Claude 3 Module: Chat, Code, Artifacts
-✅ รู้ Mental Model: คิด DATA / LOGIC / OUTPUT ก่อน Prompt ทุกครั้ง
-✅ เขียน Prompt ครบ 4 ส่วน: Context / Task / Spec / Constraint
-✅ ใช้ Prompt Chaining ใน Conversation เดียว ไม่เปิดใหม่กลางทาง
-✅ เปิด Terminal ได้ทุก OS และรัน Command พื้นฐานได้
-✅ รู้ Folder Structure มาตรฐานของโปรเจกต์เว็บ
-✅ Copy โค้ดจาก Artifact ลงไฟล์จริงและดูใน Chrome ได้
-✅ ใช้ Git Commit, Push และ Checkout ย้อน Version ได้
-✅ มี GitHub Repository พร้อม Commit History
-✅ รู้ Commit Message Convention แบบ English
-✅ รู้ .gitignore และ Security Best Practice
-✅ มี Bilingual Vocabulary ใช้ค้นหาข้อมูลต่อได้เอง
-✅ รู้วิธีแก้ Common Errors ที่เจอบ่อยใน Phase นี้
-```
+- ✅ รู้จัก Claude 3 Module: Chat, Code, Artifacts
+- ✅ รู้ Mental Model: คิด DATA / LOGIC / OUTPUT ก่อน Prompt ทุกครั้ง
+- ✅ เขียน Prompt ครบ 4 ส่วน: Context / Task / Spec / Constraint
+- ✅ ใช้ Prompt Chaining ใน Conversation เดียว ไม่เปิดใหม่กลางทาง
+- ✅ เปิด Terminal ได้ทุก OS และรัน Command พื้นฐานได้
+- ✅ รู้ Folder Structure มาตรฐานของโปรเจกต์เว็บ
+- ✅ Copy โค้ดจาก Artifact ลงไฟล์จริงและดูใน Chrome ได้
+- ✅ ใช้ Git Commit, Push และ Checkout ย้อน Version ได้
+- ✅ มี GitHub Repository พร้อม Commit History
+- ✅ รู้ Commit Message Convention แบบ English
+- ✅ รู้ .gitignore และ Security Best Practice
+- ✅ มี Bilingual Vocabulary ใช้ค้นหาข้อมูลต่อได้เอง
+- ✅ รู้วิธีแก้ Common Errors ที่เจอบ่อยใน Phase นี้
 
 **Deliverables (ชิ้นงาน) จาก Phase 1:**
 

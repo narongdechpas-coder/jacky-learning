@@ -29,20 +29,13 @@ hours: 3
 
 **Firebase vs Supabase — เลือกอะไรดี?**
 
-```
-เลือก Firebase เมื่อ:
-✅ ต้องการ Real-time แบบ Millisecond
-✅ ข้อมูลไม่มี Relation ซับซ้อน
-✅ ต้องการ Setup เร็ว ใช้งานง่าย
-✅ ไม่รู้ SQL เลย
-
-เลือก Supabase เมื่อ:
-✅ ข้อมูลมี Relation (User → Posts → Comments)
-✅ ต้องการ SQL และ JOIN Table
-✅ ไม่อยากติด Google Ecosystem
-✅ อยากรู้ SQL ติดตัว (มีประโยชน์ระยะยาว)
-✅ ต้องการ Self-host ได้ในอนาคต
-```
+| เลือก Firebase เมื่อ | เลือก Supabase เมื่อ |
+| --- | --- |
+| ต้องการ Real-time แบบ Millisecond | ข้อมูลมี Relation (User → Posts → Comments) |
+| ข้อมูลไม่มี Relation ซับซ้อน | ต้องการ SQL และ JOIN Table |
+| ต้องการ Setup เร็ว ใช้ง่าย | ไม่อยากติด Google Ecosystem |
+| ไม่รู้ SQL เลย | อยากรู้ SQL ติดตัว (มีประโยชน์ระยะยาว) |
+| | ต้องการ Self-host ได้ในอนาคต |
 
 ---
 
@@ -50,14 +43,12 @@ hours: 3
 
 **ขั้นตอนสร้าง Supabase Project:**
 
-```
 1. ไปที่ supabase.com → New Project
 2. ตั้งชื่อ Project + Database Password (จำไว้!)
 3. เลือก Region: Southeast Asia (Singapore)
 4. รอ ~2 นาที Project พร้อม
 5. ไปที่ Project Settings → API
 6. Copy: Project URL และ anon public Key
-```
 
 **ติดตั้ง Supabase SDK:**
 

@@ -130,22 +130,13 @@ StudentCourse {   ← Junction Table เชื่อมกลาง
 
 ### 📐 วิธีออกแบบ Data Model — 5 ขั้นตอน
 
-```
-ขั้นที่ 1: ระบุ Entity (สิ่งที่ต้องเก็บข้อมูล)
-→ "App ของฉันมีอะไร?" เช่น User, Product, Order, Review
-
-ขั้นที่ 2: กำหนด Fields ของแต่ละ Entity
-→ "แต่ละชิ้นมีข้อมูลอะไร?" พร้อม Type
-
-ขั้นที่ 3: ระบุความสัมพันธ์
-→ "ชิ้นไหนเชื่อมกับชิ้นไหน?" One-to-One / One-to-Many / Many-to-Many
-
-ขั้นที่ 4: หา Fields ที่จำเป็น
-→ "ต้องมี id, createdAt, updatedAt ไหม?"
-
-ขั้นที่ 5: ตั้งคำถาม Validation
-→ "Field ไหน Required? มี Default Value ไหม? มี Unique ไหม?"
-```
+| ขั้น | ทำอะไร | ถามตัวเองว่า |
+| --- | --- | --- |
+| **1** | ระบุ Entity (สิ่งที่ต้องเก็บข้อมูล) | "App ของฉันมีอะไร?" เช่น User, Product, Order, Review |
+| **2** | กำหนด Fields ของแต่ละ Entity | "แต่ละชิ้นมีข้อมูลอะไร?" พร้อม Type |
+| **3** | ระบุความสัมพันธ์ | "ชิ้นไหนเชื่อมกับชิ้นไหน?" One-to-One / One-to-Many / Many-to-Many |
+| **4** | หา Fields ที่จำเป็น | "ต้องมี id, createdAt, updatedAt ไหม?" |
+| **5** | ตั้งคำถาม Validation | "Field ไหน Required? มี Default Value ไหม? มี Unique ไหม?" |
 
 ---
 
@@ -305,11 +296,9 @@ App นี้ทำอะไร: [อธิบายสั้นๆ]
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-✅ เปิดกระดาษหรือ Notepad เพื่อวาด Data Model ก่อน
-✅ ลองตอบคำถาม: App นี้มี Entity อะไรบ้าง?
-✅ เปิด claude.ai พร้อม
-```
+- ✅ เปิดกระดาษหรือ Notepad เพื่อวาด Data Model ก่อน
+- ✅ ลองตอบคำถาม: App นี้มี Entity อะไรบ้าง?
+- ✅ เปิด claude.ai พร้อม
 
 ---
 

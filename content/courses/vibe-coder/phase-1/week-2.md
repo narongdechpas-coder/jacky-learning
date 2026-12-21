@@ -23,23 +23,23 @@ hours: 3
 
 แทนที่จะสั่ง Claude ทำทุกอย่างใน Single Prompt เดียว เราแบ่งงานออกเป็น Sequence (ลำดับ) ของ Prompt ย่อยๆ เหมือนสร้างบ้านทีละขั้น ไม่ใช่สั่ง "สร้างบ้านทั้งหลังเดี๋ยวนี้"
 
-```
-Prompt 1 → HTML Structure (โครงสร้าง)
-Prompt 2 → Real Content (เนื้อหาจริง)
-Prompt 3 → CSS Styling (ตกแต่ง)
-Prompt 4 → JavaScript Interaction (การโต้ตอบ)
-```
+| Prompt | ทำส่วน |
+| --- | --- |
+| 1 | HTML Structure (โครงสร้าง) |
+| 2 | Real Content (เนื้อหาจริง) |
+| 3 | CSS Styling (ตกแต่ง) |
+| 4 | JavaScript Interaction (การโต้ตอบ) |
 
 ---
 
 ### 📐 สูตร Prompt ที่ดี — 4 ส่วนเสมอ
 
-```
-[Context / บริบท]       → กำลังทำอะไร สำหรับใคร
-[Task / งานหลัก]        → ต้องการให้ Claude ทำอะไร
-[Specification / Spec]   → รายละเอียดที่ต้องการ
-[Constraint / ข้อจำกัด] → ห้ามทำอะไร หรือต้องใช้อะไร
-```
+| ส่วน | บอกอะไร |
+| --- | --- |
+| **Context** (บริบท) | กำลังทำอะไร สำหรับใคร |
+| **Task** (งานหลัก) | ต้องการให้ Claude ทำอะไร |
+| **Specification** (Spec) | รายละเอียดที่ต้องการ |
+| **Constraint** (ข้อจำกัด) | ห้ามทำอะไร หรือต้องใช้อะไร |
 
 **เปรียบเทียบ Prompt แย่ vs ดี:**
 
@@ -62,23 +62,12 @@ Prompt 4 → JavaScript Interaction (การโต้ตอบ)
 
 **สิ่งที่ควรเห็นหลังแต่ละ Iteration:**
 
-```
-หลัง Iteration 1 (Structure):
-→ Claude ส่ง HTML โล่งๆ มีแค่โครงสร้าง section เปล่า
-→ Artifact แสดง Layout เทาๆ ไม่มีสีไม่มีเนื้อหา ✅ ถูกต้อง
-
-หลัง Iteration 2 (Content):
-→ Claude เพิ่ม Text จริงเข้าไปใน section
-→ Artifact แสดง Text แต่ยังไม่มีสี ✅ ถูกต้อง
-
-หลัง Iteration 3 (Styling):
-→ Claude เพิ่ม CSS ให้ทั้งหน้า
-→ Artifact แสดงผลสวยงาม มีสี ✅ ถูกต้อง
-
-หลัง Iteration 4 (Interaction):
-→ Claude เพิ่ม JavaScript
-→ Artifact มี Hover Effect, Scroll Effect ✅ ถูกต้อง
-```
+| หลัง Iteration | Claude ทำอะไร | Artifact ✅ |
+| --- | --- | --- |
+| **1 Structure** | ส่ง HTML มีแค่ section เปล่า | Layout เทา ไม่มีสีและเนื้อหา |
+| **2 Content** | เพิ่ม Text จริง | มี Text แต่ไม่มีสี |
+| **3 Styling** | เพิ่ม CSS ทั้งหน้า | สวยงาม มีสี |
+| **4 Interaction** | เพิ่ม JavaScript | มี Hover และ Scroll Effect |
 
 > ⚠️ **สำคัญมาก:** ต้องพิมพ์ทุก Iteration ใน Conversation Window เดิม ถ้าเปิด Chat ใหม่ Claude จะเสีย Context และสร้างโค้ดใหม่จากศูนย์
 
@@ -187,12 +176,10 @@ Iteration 1 — Structure (โครงสร้าง):
 
 **Checkpoint ก่อนเริ่ม Iteration แต่ละรอบ:**
 
-```
-✅ ก่อน Iteration 1: เปิด Conversation ใหม่ใน Claude Chat
-✅ ก่อน Iteration 2: Artifact รอบที่ 1 แสดง Skeleton เปล่าได้
-✅ ก่อน Iteration 3: Artifact รอบที่ 2 มี Text Content แต่ยังไม่มีสี
-✅ ก่อน Iteration 4: Artifact รอบที่ 3 มีสีและ Style สวยงาม
-```
+- ✅ ก่อน Iteration 1: เปิด Conversation ใหม่ใน Claude Chat
+- ✅ ก่อน Iteration 2: Artifact รอบที่ 1 แสดง Skeleton เปล่าได้
+- ✅ ก่อน Iteration 3: Artifact รอบที่ 2 มี Text Content แต่ยังไม่มีสี
+- ✅ ก่อน Iteration 4: Artifact รอบที่ 3 มีสีและ Style สวยงาม
 
 ---
 
@@ -264,13 +251,11 @@ _พิมพ์ต่อใน Conversation เดิม_
 
 **ขั้นตอนหลังได้ Artifact รอบสุดท้าย:**
 
-```
 1. Copy โค้ดจาก Artifact
 2. วางใน VS Code → บันทึกเป็น index.html
 3. ดับเบิลคลิกเปิดใน Chrome ทดสอบ
 4. ทดสอบ Hover Effect ทุกปุ่ม
 5. ย่อหน้าต่าง Browser ดู Responsive
-```
 
 ---
 

@@ -35,18 +35,12 @@ https://sheetdb.io/demo
 -   แบบสอบถามที่ส่งข้อมูลลง Sheet อัตโนมัติ
 -   ข้อมูลที่ต้องให้คนที่ไม่ใช่ Dev แก้ไขได้ง่ายๆ
 
-```
-ข้อดี:
-✅ ทีมแก้ข้อมูลใน Sheet ได้เลย ไม่ต้องรู้โค้ด
-✅ Setup เร็วมาก ไม่ต้องสร้าง DB Schema
-✅ Export เป็น Excel / CSV ได้ทันที
-✅ ฟรีทั้งหมด
-
-ข้อเสีย:
-❌ ไม่เหมาะกับข้อมูลที่ซับซ้อน
-❌ ไม่มี Auth / Security แบบ DB จริง
-❌ Concurrent Write อาจมีปัญหา
-```
+| ข้อดี ✅ | ข้อเสีย ❌ |
+| --- | --- |
+| ทีมแก้ข้อมูลใน Sheet ได้เลย ไม่ต้องรู้โค้ด | ไม่เหมาะกับข้อมูลที่ซับซ้อน |
+| Setup เร็วมาก ไม่ต้องสร้าง DB Schema | ไม่มี Auth / Security แบบ DB จริง |
+| Export เป็น Excel / CSV ได้ทันที | Concurrent Write อาจมีปัญหา |
+| ฟรีทั้งหมด | |
 
 **SheetDB คืออะไร?**
 
@@ -58,29 +52,22 @@ SheetDB คือ Service ที่แปลง Google Sheet ให้กลา�
 
 **วิธีที่ 1: SheetDB (แนะนำสำหรับ Vibe Coder)**
 
-```
-ข้อดี: ไม่ต้องตั้งค่า Google Cloud เลย
-ข้อเสีย: Free Tier มี 500 Requests/เดือน
+- **ข้อดี:** ไม่ต้องตั้งค่า Google Cloud เลย
+- **ข้อเสีย:** Free Tier มี 500 Requests/เดือน
 
-ขั้นตอน:
+ขั้นตอน
+
 1. สร้าง Google Sheet + ตั้งชื่อ Column บน Row แรก
 2. ไปที่ sheetdb.io → Create API
 3. วาง URL ของ Google Sheet
-4. ได้ Endpoint เช่น: https://sheetdb.io/api/v1/abc123
+4. ได้ Endpoint เช่น https://sheetdb.io/api/v1/abc123
 5. ใช้ Endpoint นี้แทน Database API ได้เลย
-```
 
 **วิธีที่ 2: Google Sheets API (Official)**
 
-```
-ข้อดี: ไม่มี Limit, ควบคุมได้เต็มที่
-ข้อเสีย: ต้องตั้งค่า Google Cloud + OAuth ซับซ้อนกว่า
-
-ใช้เมื่อ:
-→ ต้องการ Requests มากกว่า 500/เดือน
-→ ต้องการ Security ระดับ Enterprise
-→ ต้องการ Feature พิเศษเช่น Format Cells
-```
+- **ข้อดี:** ไม่มี Limit ควบคุมได้เต็มที่
+- **ข้อเสีย:** ต้องตั้งค่า Google Cloud + OAuth ซับซ้อนกว่า
+- **ใช้เมื่อ:** ต้องการ Requests มากกว่า 500/เดือน · ต้องการ Security ระดับ Enterprise · ต้องการ Feature พิเศษ เช่น Format Cells
 
 ---
 
@@ -158,28 +145,26 @@ const items = rows.map(row => ({
 
 **กฎสำคัญ:**
 
-```
-Row 1: ชื่อ Column (Header) เท่านั้น — ห้ามว่าง
-Row 2+: ข้อมูลจริง
+| แถว | ใส่อะไร |
+| --- | --- |
+| Row 1 | ชื่อ Column (Header) เท่านั้น ห้ามว่าง |
+| Row 2 ขึ้นไป | ข้อมูลจริง |
 
-ชื่อ Column ที่ดี:
-✅ id, name, email, price, createdAt
-❌ ชื่อ/Name, ราคา (บาท), Date Created
+| ชื่อ Column ที่ดี ✅ | ชื่อที่ไม่ควรใช้ ❌ |
+| --- | --- |
+| id, name, email, price, createdAt | ชื่อ/Name, ราคา (บาท), Date Created |
 
-ห้ามมีแถวว่างกลางตาราง
-ห้าม Merge Cell
-ห้ามมี Formula ใน Column ที่จะ Write ผ่าน API
-```
+- ห้ามมีแถวว่างกลางตาราง
+- ห้าม Merge Cell
+- ห้ามมี Formula ใน Column ที่จะ Write ผ่าน API
 
 **ตัวอย่าง Sheet สำหรับ Product Catalog:**
 
-```
-| id  | name         | price | category | stock | imageUrl          |
-|-----|-------------|-------|----------|-------|-------------------|
-| 001 | กาแฟดำ      | 45    | beverage | 100   | https://...       |
-| 002 | ชาเขียว     | 40    | beverage | 80    | https://...       |
-| 003 | เค้กช็อกโกแลต| 120  | dessert  | 20    | https://...       |
-```
+| id | name | price | category | stock | imageUrl |
+| --- | --- | --- | --- | --- | --- |
+| 001 | กาแฟดำ | 45 | beverage | 100 | https://... |
+| 002 | ชาเขียว | 40 | beverage | 80 | https://... |
+| 003 | เค้กช็อกโกแลต | 120 | dessert | 20 | https://... |
 
 ---
 
@@ -283,13 +268,10 @@ SheetDB Endpoint: ดึงจาก import.meta.env.VITE_SHEETDB_URL
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-1. สร้าง Google Sheet ใหม่ ตั้งชื่อ Column:
-   id | name | description | price | category | imageUrl | stock | isActive
+1. สร้าง Google Sheet ใหม่ ตั้งชื่อ Column: `id` `name` `description` `price` `category` `imageUrl` `stock` `isActive`
 2. ใส่ข้อมูลตัวอย่าง 5–10 แถว (isActive ใส่ TRUE/FALSE)
 3. ไปที่ sheetdb.io → สร้าง API จาก Sheet นี้
-4. Copy Endpoint URL ใส่ใน .env VITE_SHEETDB_URL=...
-```
+4. Copy Endpoint URL ใส่ใน .env `VITE_SHEETDB_URL=...`
 
 ---
 

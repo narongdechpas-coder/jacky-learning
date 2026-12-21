@@ -29,15 +29,15 @@ hours: 3
 
 Visual ทุกอย่างที่ไม่ใช่ข้อความล้วนๆ ช่วยให้สมองเข้าใจได้เร็วขึ้น 60,000 เท่า (จริงๆ) มีหลายประเภท:
 
-```
-1. Chart / Graph     → แสดงข้อมูลเชิงปริมาณ
-2. Icon / Pictogram  → แทนแนวคิดด้วยสัญลักษณ์
-3. Photo / Image     → เพิ่มอารมณ์และบริบท
-4. Diagram           → แสดงกระบวนการหรือความสัมพันธ์
-5. Big Number        → เน้นตัวเลขสำคัญ 1 ตัว
-6. Timeline          → แสดงลำดับเวลา
-7. Comparison Table  → เปรียบเทียบหลายตัวเลือก
-```
+| Visual | ใช้แสดง |
+| --- | --- |
+| 1. Chart / Graph | ข้อมูลเชิงปริมาณ |
+| 2. Icon / Pictogram | แนวคิดด้วยสัญลักษณ์ |
+| 3. Photo / Image | อารมณ์และบริบท |
+| 4. Diagram | กระบวนการหรือความสัมพันธ์ |
+| 5. Big Number | ตัวเลขสำคัญ 1 ตัว |
+| 6. Timeline | ลำดับเวลา |
+| 7. Comparison Table | เปรียบเทียบหลายตัวเลือก |
 
 ---
 
@@ -45,43 +45,35 @@ Visual ทุกอย่างที่ไม่ใช่ข้อความ�
 
 **สิ่งที่ Gemini ช่วยได้:**
 
-```
-✅ แนะนำประเภท Visual ที่เหมาะกับข้อมูล
-✅ สร้าง Icon/Shape Layout ใน Slides
-✅ แนะนำ Stock Photo ที่เหมาะสม
-✅ สร้าง Diagram อธิบายกระบวนการ
-✅ สร้าง Comparison Layout
-✅ แนะนำ Free Image Sources
-
-ต้องทำเองบางส่วน:
-→ เลือก Photo ที่ถูก Tone กับ Brand
-→ ปรับ Chart Color ให้ตรง Palette
-→ ตรวจสอบว่า Visual ตรงกับ Key Message
-```
+| Gemini ช่วยได้ ✅ | ต้องทำเอง |
+| --- | --- |
+| แนะนำประเภท Visual ที่เหมาะกับข้อมูล | เลือก Photo ที่ถูก Tone กับ Brand |
+| สร้าง Icon / Shape Layout ใน Slides | ปรับ Chart Color ให้ตรง Palette |
+| แนะนำ Stock Photo ที่เหมาะสม | ตรวจว่า Visual ตรงกับ Key Message |
+| สร้าง Diagram อธิบายกระบวนการ | |
+| สร้าง Comparison Layout | |
+| แนะนำ Free Image Sources | |
 
 ---
 
 ### 🖼️ แหล่ง Visual ฟรีที่ใช้ใน Slides ได้
 
-```
-รูปภาพ (ฟรี Commercial Use):
-→ unsplash.com      — รูปคุณภาพสูง
-→ pexels.com        — รูปและวิดีโอฟรี
-→ pixabay.com       — รูปหลากหลายประเภท
-
-Icon (ฟรี):
-→ flaticon.com      — Icon หลายล้านแบบ
-→ icons8.com        — Icon + Illustration
-→ thenounproject.com — Icon เรียบง่าย
-
-Illustration:
-→ undraw.co         — Illustration สวยงาม เปลี่ยนสีได้
-→ storyset.com      — Illustration หลายสไตล์
-
-Diagram Tool:
-→ diagrams.net (draw.io) — ฟรี สร้าง Flowchart/Diagram
-→ canva.com         — Template สำเร็จรูป
-```
+| เว็บ | ได้อะไร |
+| --- | --- |
+| **รูปภาพ** (ฟรี Commercial Use) | |
+| unsplash.com | รูปคุณภาพสูง |
+| pexels.com | รูปและวิดีโอฟรี |
+| pixabay.com | รูปหลากหลายประเภท |
+| **Icon** (ฟรี) | |
+| flaticon.com | Icon หลายล้านแบบ |
+| icons8.com | Icon + Illustration |
+| thenounproject.com | Icon เรียบง่าย |
+| **Illustration** | |
+| undraw.co | สวยงาม เปลี่ยนสีได้ |
+| storyset.com | หลายสไตล์ |
+| **Diagram Tool** | |
+| diagrams.net (draw.io) | ฟรี สร้าง Flowchart/Diagram |
+| canva.com | Template สำเร็จรูป |
 
 ---
 
@@ -193,15 +185,13 @@ Diagram Tool:
 
 ## 🏁 Phase 2 Summary — สิ่งที่ได้เรียนรู้ทั้งหมด
 
-```
-✅ ใช้หลัก CARP ออกแบบสไลด์ที่ดูมืออาชีพได้
-✅ เลือก Font และ Color Palette ที่เหมาะกับบริบทธุรกิจ
-✅ เลือก Chart ได้ถูกประเภทตาม Key Message
-✅ ปรับ Chart ให้สื่อสารได้ดีขึ้นด้วยสีเน้นและ Data Label
-✅ ใช้ Gemini สร้าง Visual และ Diagram ใน Slides ได้
-✅ รู้แหล่ง Visual ฟรีที่ใช้ในงานได้ถูกต้อง
-✅ สร้างสไลด์ที่พร้อมนำเสนอจริงในทีม/บริษัทได้
-```
+- ✅ ใช้หลัก CARP ออกแบบสไลด์ที่ดูมืออาชีพได้
+- ✅ เลือก Font และ Color Palette ที่เหมาะกับบริบทธุรกิจ
+- ✅ เลือก Chart ได้ถูกประเภทตาม Key Message
+- ✅ ปรับ Chart ให้สื่อสารได้ดีขึ้นด้วยสีเน้นและ Data Label
+- ✅ ใช้ Gemini สร้าง Visual และ Diagram ใน Slides ได้
+- ✅ รู้แหล่ง Visual ฟรีที่ใช้ในงานได้ถูกต้อง
+- ✅ สร้างสไลด์ที่พร้อมนำเสนอจริงในทีม/บริษัทได้
 
 **Deliverables (ชิ้นงาน) จาก Phase 2:**
 

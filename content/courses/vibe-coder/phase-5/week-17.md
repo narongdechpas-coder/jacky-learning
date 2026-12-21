@@ -27,25 +27,20 @@ hours: 3
 
 Apps Script คือ JavaScript ที่รันได้ใน Google Workspace ทั้งหมด เหมือนมี "รีโมคคอนโทรล" สำหรับควบคุม Sheets, Docs, Gmail, Calendar, Drive ได้ทุกอย่างด้วยโค้ด
 
-```
-ถ้า Google Workspace เป็นบ้าน:
-Apps Script คือ Smart Home Controller
-ที่ตั้งโปรแกรมได้ว่า "เมื่อเกิด A ให้ทำ B"
+ถ้า Google Workspace เป็นบ้าน Apps Script คือ Smart Home Controller ที่ตั้งโปรแกรมได้ว่า "เมื่อเกิด A ให้ทำ B"
 
-ตัวอย่างจริง:
-→ มีคนกรอก Form → ส่ง Email ยืนยันอัตโนมัติ
-→ ทุกวันจันทร์ 8 โมง → สร้าง Report แล้วส่ง Email ทีม
-→ มีข้อมูลใหม่ใน Sheet → สร้าง Slide สรุปอัตโนมัติ
-```
+| เมื่อเกิด | ให้ทำ |
+| --- | --- |
+| มีคนกรอก Form | ส่ง Email ยืนยันอัตโนมัติ |
+| ทุกวันจันทร์ 8 โมง | สร้าง Report แล้วส่ง Email ทีม |
+| มีข้อมูลใหม่ใน Sheet | สร้าง Slide สรุปอัตโนมัติ |
 
 **ข้อดีเหนือ Make.com/Zapier:**
 
-```
-✅ ฟรี 100% ไม่มี Limit (ในขอบเขต Google)
-✅ เข้าถึง Google Services ได้ลึกกว่า
-✅ Logic ซับซ้อนได้เต็มที่เพราะเป็น JavaScript
-✅ ไม่ต้องพึ่ง Third-party Service
-```
+- ✅ ฟรี 100% ไม่มี Limit (ในขอบเขต Google)
+- ✅ เข้าถึง Google Services ได้ลึกกว่า
+- ✅ Logic ซับซ้อนได้เต็มที่เพราะเป็น JavaScript
+- ✅ ไม่ต้องพึ่ง Third-party Service
 
 ---
 
@@ -310,13 +305,13 @@ Sheet Structure:
 
 **Checkpoint ก่อนเริ่ม:**
 
-```
-1. สร้าง Google Form มี Fields:
-   ชื่อ (Short answer) | อีเมล (Short answer) |
-   หัวข้อ (Dropdown: ทั่วไป/ซื้อสินค้า/แจ้งปัญหา) | ข้อความ (Paragraph)
+1. สร้าง Google Form มี Fields
+   - ชื่อ (Short answer)
+   - อีเมล (Short answer)
+   - หัวข้อ (Dropdown: ทั่วไป/ซื้อสินค้า/แจ้งปัญหา)
+   - ข้อความ (Paragraph)
 2. Responses → Link to Sheets → สร้าง Sheet ใหม่
 3. เปิด Sheet ที่ได้ → Extensions → Apps Script
-```
 
 ---
 
@@ -382,17 +377,15 @@ Form Fields ตามลำดับ: Timestamp, ชื่อ, อีเมล, 
 
 **ขั้นตอนหลังได้โค้ดจาก Claude:**
 
-```
 1. Copy โค้ดแต่ละ Script ไปวางใน Script Editor
 2. บันทึก (Ctrl+S)
 3. รัน testOnFormSubmit() ก่อน → ดู Execution Log
 4. ถ้าขอ Permission → Allow ทั้งหมด
 5. ตั้ง Trigger: Triggers → Add Trigger
-   Function: onFormSubmit | Event source: From spreadsheet
-   Event type: On form submit
+   - Function: onFormSubmit | Event source: From spreadsheet
+   - Event type: On form submit
 6. ทดสอบโดยกรอก Google Form จริง
 7. ตรวจ Email ว่าได้รับหรือเปล่า
-```
 
 ---
 
