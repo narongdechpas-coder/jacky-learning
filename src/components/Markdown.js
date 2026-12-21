@@ -10,6 +10,7 @@ import { withBase } from '@/lib/basePath';
 //   ```prompt claude|chatgpt|gemini|claude-code → Prompt ที่นำไปวางใน AI ภายนอก (มี Logo + ชื่อ AI + Copy)
 //   ```terminal / ```git                        → คำสั่งที่พิมพ์ใน Terminal (มี Copy)
 //   ```code <ป้าย>                              → โค้ดที่นำไปวางในไฟล์หรือโปรแกรม (มี Copy)
+//   ```obsidian <ป้าย>                          → ข้อความที่นำไปวางใน Obsidian (มี Logo Obsidian + Copy)
 //   ``` (ไม่ใส่อะไร)                             → ข้อความธรรมดา เช่น ตัวอย่าง เฉลย แบบฟอร์ม (ไม่มี Copy)
 const AI = {
   claude: { name: 'Claude', logo: 'claude' },
@@ -56,13 +57,19 @@ function PromptBox({ ai, children }) {
   );
 }
 
-// โค้ดหรือคำสั่ง Terminal
+// โค้ด คำสั่ง Terminal หรือข้อความที่นำไปวางใน Obsidian
 function CodeWindow({ kind, label, children }) {
   const ref = useRef(null);
   const [copied, copy] = useCopy(ref);
   const isTerm = kind === 'terminal' || kind === 'git';
-  const logo = kind === 'git' ? 'github' : isTerm ? 'terminal' : null;
-  const text = kind === 'git' ? 'Terminal · Git' : isTerm ? 'Terminal' : (/\.\w+$/.test(label) ? `ไฟล์ ${label}` : `โค้ด ${label || ''}`.trim());
+  const isObsidian = kind === 'obsidian';
+  const isFile = /\.\w+$/.test(label);
+  const logo = kind === 'git' ? 'github' : isTerm ? 'terminal' : isObsidian ? 'obsidian' : null;
+  const text = kind === 'git' ? 'Terminal · Git'
+    : isTerm ? 'Terminal'
+    : isObsidian ? <>{label ? `${isFile ? `ไฟล์ ${label}` : label} · ` : ''}<span className="box-dest">วางใน <b>Obsidian</b></span></>
+    : (isFile ? `ไฟล์ ${label}` : `โค้ด ${label || ''}`.trim());
+  const copyLabel = isObsidian ? 'คัดลอกข้อความไปวางใน Obsidian' : `คัดลอก${isTerm ? 'คำสั่ง' : 'โค้ด'}`;
   return (
     <div className="code-win">
       <div className="code-win__bar">
@@ -71,7 +78,7 @@ function CodeWindow({ kind, label, children }) {
           ? <img className="box-logo box-logo--chip" src={withBase(`/logos/${logo}.png`)} alt="" width={22} height={22} />
           : <span className="box-logo box-logo--chip box-logo--code" aria-hidden="true">{'</>'}</span>}
         <span className="code-win__label">{text}</span>
-        <CopyButton copied={copied} onClick={copy} label={`คัดลอก${isTerm ? 'คำสั่ง' : 'โค้ด'}`} />
+        <CopyButton copied={copied} onClick={copy} label={copyLabel} />
       </div>
       <div className="code-win__body">
         <pre ref={ref}>{children}</pre>
@@ -103,7 +110,7 @@ function Pre({ node, children }) {
   const kind = String(cls).replace(/^language-/, '');
   const meta = String(code?.properties?.dataMeta ?? code?.data?.meta ?? '').trim();
   if (kind === 'prompt') return <PromptBox ai={meta}>{children}</PromptBox>;
-  if (kind === 'terminal' || kind === 'git' || kind === 'code') return <CodeWindow kind={kind} label={meta}>{children}</CodeWindow>;
+  if (kind === 'terminal' || kind === 'git' || kind === 'code' || kind === 'obsidian') return <CodeWindow kind={kind} label={meta}>{children}</CodeWindow>;
   return <TextBox>{children}</TextBox>;
 }
 

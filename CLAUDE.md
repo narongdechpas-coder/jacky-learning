@@ -9,6 +9,7 @@
 | Prompt ที่นำไปวางใน AI ภายนอก | ` ```prompt claude ` · ` ```prompt chatgpt ` · ` ```prompt gemini ` · ` ```prompt claude-code ` | กล่องสว่าง มี Logo + "Prompt · วางใน [ชื่อ AI]" + ปุ่ม Copy |
 | คำสั่งที่พิมพ์ใน Terminal | ` ```terminal ` (ถ้าเป็นคำสั่ง git ล้วน ใช้ ` ```git `) | หน้าต่างมืด มี Logo Terminal/GitHub + ปุ่ม Copy |
 | โค้ดที่นำไปวางในไฟล์หรือโปรแกรม | ` ```code <ป้าย> ` เช่น ` ```code src/app.js ` · ` ```code CSS ` · ` ```code Apps Script ` | หน้าต่างมืด มีป้าย "ไฟล์ ..." หรือ "โค้ด ..." + ปุ่ม Copy |
+| ข้อความที่นำไปวางในแอป Obsidian เช่น เนื้อหาโน้ต แม่แบบ Filter ของ Base | ` ```obsidian <ป้าย> ` เช่น ` ```obsidian DRIVANA.md ` · ` ```obsidian Templates/Daily.md ` · ` ```obsidian Filter ของ Base ` (ช่องตั้งค่าของ Web Clipper บนเบราว์เซอร์ใช้ ` ```code `) | หน้าต่างมืด มี Logo Obsidian + "ไฟล์ ... · วางใน Obsidian" + ปุ่ม Copy |
 | อย่างอื่นทั้งหมด: ตัวอย่าง เฉลย ข้อมูลเคส แบบฟอร์ม โครงสร้าง สูตร Prompt ตัวอย่างที่ไม่ดี | ` ``` ` ไม่ใส่อะไร | กล่องข้อความสีเทา ไม่มีปุ่ม Copy |
 
 กติกาเพิ่ม
@@ -16,7 +17,7 @@
 - **หนึ่งกล่องหนึ่ง Prompt** ถ้ามีหลายรอบ (Iteration, Step, ระลอก) ให้แยกเป็นหลายกล่อง มีหัวตัวหนากำกับแต่ละกล่อง
 - คำสั่งให้ผู้เรียนทำ (คลิก เปิด ใช้ Prompt ด้านบน) เขียนเป็นข้อความหรือรายการข้อ ห้ามอยู่ในกล่อง Prompt
 - Prompt ที่ใช้คนละ AI ห้ามอยู่กล่องเดียวกัน
-- Logo อยู่ที่ `public/logos/` (claude, chatgpt, gemini, github, terminal) ตัวแสดงผลอยู่ที่ `src/components/Markdown.js`
+- Logo อยู่ที่ `public/logos/` (claude, chatgpt, gemini, github, terminal, obsidian) ตัวแสดงผลอยู่ที่ `src/components/Markdown.js`
 
 ## ภาพประกอบ SVG (ใช้ทุกคอร์ส ทุกบท)
 

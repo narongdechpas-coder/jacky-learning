@@ -422,10 +422,11 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 
 .code-inline { font-family: var(--font-mono); font-size: 0.86em; background: var(--c-soft-blue); padding: 1px 7px; border-radius: 6px; color: var(--c-vivid-indigo); }
 .code-block { font-family: var(--font-mono); font-size: 0.85em; color: inherit; }
-/* กล่องใน Markdown: Prompt (วางใน AI) · โค้ด/Terminal · ข้อความธรรมดา — กติกาอยู่ใน src/components/Markdown.js */
+/* กล่องใน Markdown: Prompt (วางใน AI) · โค้ด/Terminal/Obsidian · ข้อความธรรมดา — กติกาอยู่ใน src/components/Markdown.js */
 .box-logo { width: 22px; height: 22px; flex-shrink: 0; object-fit: contain; }
 .box-logo--chip { width: 26px; height: 26px; padding: 3px; border-radius: 7px; background: #fff; }
 .box-logo--code { display: inline-flex; align-items: center; justify-content: center; font: 700 11px/1 var(--font-mono); color: #1f2f52; }
+.box-dest { white-space: nowrap; }
 .box-copy { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; border-radius: var(--radius-pill); font-size: 12px; line-height: 1; padding: 6px 12px; cursor: pointer; transition: background .15s; }
 
 .prompt-box { margin: 1.5rem 0; border: 1px solid #2f6bff33; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px #172b4d14; }
