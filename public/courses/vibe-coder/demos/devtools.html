@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome DevTools 4 แท็บ — ลองกดเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .win { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .page { position: relative; padding: 14px; background: #fff; min-height: 120px; border-bottom: 1px solid var(--line); }
+  .page h1 { margin: 0 0 4px; font-size: 22px; }
+  .page p { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
+  .page .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dt { background: #fff; font-size: 13px; }
+  .tabs { display: flex; gap: 0; background: var(--page); border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .tabs span { padding: 6px 12px; color: #9AA1AC; white-space: nowrap; }
+  .tabs span.on { color: var(--hi); background: #fff; border-bottom: 2px solid var(--hi); font-weight: 700; }
+  .panel { padding: 8px 10px; min-height: 140px; font-family: var(--mono); font-size: 12.5px; }
+  .line { padding: 3px 6px; border-bottom: 1px solid #F0F1F3; display: flex; justify-content: space-between; gap: 8px; }
+  .line.err { background: var(--bad-soft); color: var(--bad); }
+  .line a { color: var(--hi); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+  .src { margin-top: 8px; background: var(--page); border-radius: 6px; padding: 4px 0; }
+  .src div { padding: 0 8px; white-space: pre; overflow-x: auto; }
+  .src div.on { background: var(--bad-soft); }
+  .src em { font-style: normal; color: #9AA1AC; display: inline-block; width: 26px; }
+  /* Elements */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 600px) { .split { grid-template-columns: 1fr; } }
+  .tree button { display: block; width: 100%; text-align: left; font-family: var(--mono); font-size: 12.5px; border: 0; background: transparent; padding: 2px 6px; border-radius: 4px; color: #881280; }
+  .tree button span { color: #1A1AA6; }
+  .tree button:hover, .tree button.on { background: var(--hi-soft); }
+  .styles { border-left: 1px solid var(--line); padding-left: 8px; }
+  .styles label { display: flex; gap: 6px; align-items: center; font-family: var(--mono); font-size: 12.5px; font-weight: 400; }
+  .styles label.off span { text-decoration: line-through; color: #9AA1AC; }
+  .ov { position: absolute; pointer-events: none; background: rgba(47,107,255,.25); outline: 2px solid var(--hi); border-radius: 3px; transition: all .15s; }
+  .ov i { position: absolute; top: -20px; left: 0; background: var(--hi); color: #fff; font-style: normal; font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+  /* Network */
+  table.net { width: 100%; border-collapse: collapse; }
+  table.net th { text-align: left; font-weight: 700; color: var(--ink2); border-bottom: 1px solid var(--line); padding: 3px 6px; }
+  table.net td { padding: 3px 6px; border-bottom: 1px solid #F0F1F3; cursor: pointer; }
+  table.net tr.bad td { color: var(--bad); }
+  table.net tr.on td { background: var(--hi-soft); }
+  .resp { margin-top: 8px; background: var(--page); border-radius: 6px; padding: 6px 8px; white-space: pre-wrap; font-family: 'Sarabun', sans-serif; font-size: 13.5px; }
+  .resp b { font-family: var(--mono); }
+  /* Sources */
+  .code2 div { display: flex; gap: 6px; white-space: pre; }
+  .code2 button { width: 30px; border: 0; background: transparent; color: #9AA1AC; font-family: var(--mono); font-size: 12px; text-align: right; padding: 0 4px; border-radius: 3px; flex: none; }
+  .code2 button.bp { background: var(--hi); color: #fff; }
+  .code2 div.paused { background: #FFF4CC; }
+  .scope { margin-top: 8px; background: var(--page); border-radius: 6px; padding: 6px 8px; }
+</style>
+</head>
+<body>
+
+<!-- Console -->
+<section class="demo" id="console">
+  <h2>Console</h2>
+  <div class="win">
+    <div class="page"><h1>รายชื่อลูกค้า</h1><p>หน้าเว็บจำลอง ปุ่มหนึ่งทำงานปกติ อีกปุ่มมี Bug</p>
+      <div class="row"><button class="btn" data-act="ok">นับจำนวน</button><button class="btn ghost" data-act="bug">โหลดรายชื่อ</button></div></div>
+    <div class="dt"><div class="tabs"><span>Elements</span><span class="on">Console</span><span>Network</span><span>Sources</span></div>
+      <div class="panel"><div data-out><div class="line" style="color:#9AA1AC">กดปุ่มในหน้าเว็บด้านบน</div></div><div class="src" data-src hidden></div></div></div>
+  </div>
+  <p class="hint">กด "โหลดรายชื่อ" ให้เกิด Error แล้วกดชื่อไฟล์สีน้ำเงินท้ายบรรทัด</p>
+</section>
+
+<!-- Elements -->
+<section class="demo" id="elements">
+  <h2>Elements</h2>
+  <div class="win">
+    <div class="page" data-page><h1 data-el="h1">ร้านกาแฟของฉัน</h1><p data-el="p">เปิดทุกวัน 8 โมงเช้า</p><div class="row"><button class="btn" data-el="button" tabindex="-1">สั่งเลย</button></div><div class="ov" data-ov hidden><i></i></div></div>
+    <div class="dt"><div class="tabs"><span class="on">Elements</span><span>Console</span><span>Network</span><span>Sources</span></div>
+      <div class="panel split">
+        <div class="tree">
+          <button data-node="h1">&lt;h1&gt;<span>ร้านกาแฟของฉัน</span>&lt;/h1&gt;</button>
+          <button data-node="p">&lt;p&gt;<span>เปิดทุกวัน…</span>&lt;/p&gt;</button>
+          <button data-node="button">&lt;button&gt;<span>สั่งเลย</span>&lt;/button&gt;</button>
+        </div>
+        <div class="styles" data-styles><span style="color:#9AA1AC">เลือกแท็กด้านซ้าย</span></div>
+      </div></div>
+  </div>
+  <p class="hint">กดแท็กในแผง Elements แล้วลองติ๊กปิด CSS ทีละบรรทัด</p>
+</section>
+
+<!-- Network -->
+<section class="demo" id="network">
+  <h2>Network</h2>
+  <div class="win">
+    <div class="page"><h1>แดชบอร์ด</h1><p>หน้านี้ดึงข้อมูลจาก API 4 ตัว</p><div class="row"><button class="btn" data-act="load">โหลดข้อมูล</button></div></div>
+    <div class="dt"><div class="tabs"><span>Elements</span><span>Console</span><span class="on">Network</span><span>Sources</span></div>
+      <div class="panel"><table class="net"><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody data-rows></tbody></table>
+        <div class="resp" data-resp hidden></div></div></div>
+  </div>
+  <p class="hint">กด "โหลดข้อมูล" แล้วกดแต่ละแถวเพื่อดูว่า Status หมายถึงอะไร</p>
+</section>
+
+<!-- Sources -->
+<section class="demo" id="sources">
+  <h2>Sources</h2>
+  <div class="win">
+    <div class="page"><h1>ตะกร้าสินค้า</h1><p>ยอดรวม: <b data-total>?</b> บาท</p><div class="row"><button class="btn" data-act="run">คำนวณยอดรวม</button><button class="btn ghost" data-act="step" disabled>ทำต่อทีละบรรทัด</button></div></div>
+    <div class="dt"><div class="tabs"><span>Elements</span><span>Console</span><span>Network</span><span class="on">Sources</span></div>
+      <div class="panel"><div class="code2" data-code2></div><div class="scope" data-scope>Scope: (ยังไม่ได้หยุด)</div></div></div>
+  </div>
+  <p class="hint">กดเลขบรรทัด 4 เพื่อตั้ง Breakpoint แล้วกด "คำนวณยอดรวม"</p>
+</section>
+
+<script src="demo.js"></script>
+<script>
+(function () {
+  function q(sec, s) { return document.querySelector('#' + sec + ' ' + s); }
+  function qa(sec, s) { return Array.prototype.slice.call(document.querySelectorAll('#' + sec + ' ' + s)); }
+  function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+
+  // ===== Console =====
+  var cOut = q('console', '[data-out]'), started = false, n = 0;
+  function cLine(html, cls) { if (!started) { cOut.innerHTML = ''; started = true; } var d = document.createElement('div'); d.className = 'line ' + (cls || ''); d.innerHTML = html; cOut.appendChild(d); while (cOut.children.length > 5) cOut.removeChild(cOut.firstChild); }
+  document.querySelector('#console').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]'), a = e.target.closest('[data-src-link]');
+    if (b && b.dataset.act === 'ok') { n++; cLine('<span>จำนวนลูกค้า: ' + (3 + n) + '</span><a data-src-link="5">app.js:5</a>'); }
+    if (b && b.dataset.act === 'bug') cLine("<span>✖ TypeError: Cannot read properties of null (reading 'map')</span><a data-src-link=\"12\">app.js:12</a>", 'err');
+    if (a) {
+      var ln = +a.dataset.srcLink, src = q('console', '[data-src]');
+      var code = { 4: 'const customers = getCustomers()', 5: 'console.log("จำนวนลูกค้า:", customers.length)', 11: 'const list = fetchList()   // ได้ null กลับมา', 12: 'list.map(c => c.name)      // ← พังตรงนี้', 13: '' };
+      var lines = ln === 12 ? [11, 12, 13] : [4, 5];
+      src.innerHTML = lines.map(function (i) { return '<div class="' + (i === ln ? 'on' : '') + '"><em>' + i + '</em>' + (code[i] || '').replace(/</g, '&lt;') + '</div>'; }).join('') + (ln === 12 ? '<div style="font-family:Sarabun,sans-serif;white-space:normal;padding-top:4px">บรรทัด 12 เรียก .map() กับค่า null ต้องเช็คก่อนว่ามีข้อมูลไหม</div>' : '');
+      src.hidden = false; flash(src);
+    }
+  });
+
+  // ===== Elements =====
+  var css = {
+    h1: [['font-size', '22px'], ['color', '#1B1F24'], ['margin', '0 0 4px']],
+    p: [['color', '#5F6773'], ['font-size', '14px']],
+    button: [['background', '#2F6BFF'], ['border-radius', '8px'], ['padding', '6px 12px']]
+  };
+  var sel = null;
+  function overlay() {
+    var ov = q('elements', '[data-ov]'); if (!sel) { ov.hidden = true; return; }
+    var el = q('elements', '[data-el="' + sel + '"]'), pg = q('elements', '[data-page]');
+    var r = el.getBoundingClientRect(), pr = pg.getBoundingClientRect();
+    ov.hidden = false; ov.style.left = (r.left - pr.left) + 'px'; ov.style.top = (r.top - pr.top) + 'px'; ov.style.width = r.width + 'px'; ov.style.height = r.height + 'px';
+    ov.querySelector('i').textContent = sel + ' ' + Math.round(r.width) + '×' + Math.round(r.height);
+  }
+  function styles() {
+    var box = q('elements', '[data-styles]');
+    box.innerHTML = '<div style="color:#9AA1AC">' + sel + ' {</div>' + css[sel].map(function (p, i) { return '<label><input type="checkbox" checked data-p="' + i + '"><span>' + p[0] + ': ' + p[1] + ';</span></label>'; }).join('') + '<div style="color:#9AA1AC">}</div>';
+  }
+  document.querySelector('#elements').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-node]'); if (!b) return;
+    sel = b.dataset.node; qa('elements', '[data-node]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    styles(); overlay();
+  });
+  document.querySelector('#elements').addEventListener('change', function (e) {
+    var c = e.target.closest('[data-p]'); if (!c || !sel) return;
+    var p = css[sel][+c.dataset.p], el = q('elements', '[data-el="' + sel + '"]');
+    var prop = p[0].replace(/-([a-z])/g, function (m, x) { return x.toUpperCase(); });
+    el.style[prop] = c.checked ? '' : (prop === 'background' ? '#E1E4E9' : prop === 'color' ? '#C81E1E' : 'initial');
+    c.parentNode.classList.toggle('off', !c.checked);
+    setTimeout(overlay, 20);
+  });
+  addEventListener('resize', overlay);
+
+  // ===== Network =====
+  var reqs = [
+    ['users', 200, 'สำเร็จ ✅', '[{"name":"สมชาย"}, {"name":"สมหญิง"}]'],
+    ['avatar.png', 404, 'ไม่พบไฟล์ ชื่อไฟล์หรือ Path ผิด', 'Not Found'],
+    ['orders', 401, 'Unauthorized: API Key ผิดหรือไม่ได้ส่งมา', '{"error":"invalid api key"}'],
+    ['report', 500, 'Server Error: ฝั่ง Server พัง ไม่ใช่โค้ดหน้าเว็บ', 'Internal Server Error']
+  ];
+  document.querySelector('#network').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act="load"]'), row = e.target.closest('tr[data-i]');
+    if (b) {
+      var tb = q('network', '[data-rows]'); tb.innerHTML = ''; q('network', '[data-resp]').hidden = true;
+      reqs.forEach(function (r, i) {
+        setTimeout(function () {
+          var tr = document.createElement('tr'); tr.dataset.i = i; tr.className = r[1] >= 400 ? 'bad' : ''; tr.tabIndex = 0;
+          tr.innerHTML = '<td>' + r[0] + '</td><td>' + r[1] + '</td>'; tb.appendChild(tr); window.demoSend();
+        }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : i * 250);
+      });
+    }
+    if (row) {
+      var r = reqs[+row.dataset.i];
+      qa('network', 'tr[data-i]').forEach(function (x) { x.classList.toggle('on', x === row); });
+      var box = q('network', '[data-resp]'); box.hidden = false;
+      box.innerHTML = '<b style="color:' + (r[1] >= 400 ? 'var(--bad)' : 'var(--ok)') + '">' + r[1] + '</b> ' + r[2] + '<br><span style="color:var(--ink2)">Response:</span> <b>' + r[3].replace(/</g, '&lt;') + '</b>';
+      flash(box);
+    }
+  });
+  document.querySelector('#network').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('tr[data-i]')) e.target.click(); });
+
+  // ===== Sources =====
+  var src = ['function total(items) {', '  let sum = 0', '  for (const item of items) {', '    sum = sum + item.price', '  }', '  return sum', '}'];
+  var items = [{ n: 'กาแฟ', p: 60 }, { n: 'ขนมปัง', p: 45 }, { n: 'น้ำส้ม', p: 35 }];
+  var bps = {}, run = null;
+  function drawSrc(paused) {
+    q('sources', '[data-code2]').innerHTML = src.map(function (l, i) {
+      var no = i + 1;
+      return '<div class="' + (paused === no ? 'paused' : '') + '"><button class="' + (bps[no] ? 'bp' : '') + '" data-ln="' + no + '" aria-label="Breakpoint บรรทัด ' + no + '">' + no + '</button><span>' + l.replace(/</g, '&lt;') + '</span></div>';
+    }).join('');
+  }
+  function scope(txt) { q('sources', '[data-scope]').innerHTML = txt; }
+  document.querySelector('#sources').addEventListener('click', function (e) {
+    var ln = e.target.closest('[data-ln]'), b = e.target.closest('[data-act]');
+    if (ln) { var no = +ln.dataset.ln; if (no === 4) bps[4] = !bps[4]; else { scope('ลองตั้ง Breakpoint ที่บรรทัด 4 (บรรทัดที่บวกราคา)'); } drawSrc(run ? 4 : 0); return; }
+    if (!b) return;
+    var stepBtn = q('sources', '[data-act="step"]');
+    if (b.dataset.act === 'run') {
+      if (!bps[4]) { q('sources', '[data-total]').textContent = '140'; scope('โค้ดทำงานจบโดยไม่หยุด เพราะยังไม่ได้ตั้ง Breakpoint'); return; }
+      run = { i: 0, sum: 0 }; q('sources', '[data-total]').textContent = '?';
+    } else if (run) {
+      run.sum += items[run.i].p; run.i++;
+      if (run.i >= items.length) { q('sources', '[data-total]').textContent = run.sum; scope('Resume แล้ว · คืนค่า sum = <b>' + run.sum + '</b>'); run = null; stepBtn.disabled = true; drawSrc(0); return; }
+    }
+    if (run) {
+      var it = items[run.i];
+      scope('⏸ หยุดที่บรรทัด 4<br>sum = <b>' + run.sum + '</b> · item = { name: "' + it.n + '", price: <b>' + it.p + '</b> }');
+      stepBtn.disabled = false; drawSrc(4);
+    }
+  });
+  drawSrc(0);
+})();
+</script>
+</body>
+</html>

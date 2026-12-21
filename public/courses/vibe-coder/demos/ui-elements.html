@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Elements 18 ชิ้น — กดลองได้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hi: #2F6BFF;        /* สีเน้น: ชิ้น UI ที่กำลังพูดถึง */
+    --hi-soft: #E6EEFF;
+    --ink: #1B1F24;
+    --ink2: #5F6773;
+    --line: #DDE1E7;
+    --page: #F3F4F6;      /* หน้าจอรอบๆ เป็นสีเทา */
+    --block: #E1E4E9;
+    --ok: #1F9D6B;
+    --bad: #C81E1E;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Sarabun', sans-serif; color: var(--ink); background: #fff; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* หน้าจอจำลอง 1 ชิ้น ขนาดคงที่ 260×195 แล้วย่อขยายให้พอดีกรอบ */
+  .tile { position: relative; width: 260px; height: 195px; overflow: hidden; background: var(--page); border-radius: 10px; font-size: 13px; line-height: 1.4; }
+  .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar .ttl { font-weight: 700; font-size: 13px; }
+  .blk { height: 9px; border-radius: 5px; background: var(--block); }
+  .body { padding: 12px; display: grid; gap: 8px; }
+  .hint { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 11px; color: var(--ink2); pointer-events: none; transition: opacity .2s; }
+  .tile.used .hint { opacity: 0; } /* กดแล้วซ่อนคำแนะนำ ไม่ให้ทับชิ้นที่โผล่มา */
+  .btn { border: 0; border-radius: 8px; padding: 6px 12px; background: var(--hi); color: #fff; font-weight: 600; font-size: 12px; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn.red { background: var(--bad); }
+  .icon-btn { width: 30px; height: 30px; display: inline-grid; place-items: center; border: 0; border-radius: 8px; background: transparent; padding: 0; }
+  .ring { outline: 2px solid var(--hi); outline-offset: 1px; }
+  .fade { transition: opacity .2s, transform .2s; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* 1 Hamburger */
+  .ham { color: var(--hi); background: var(--hi-soft); }
+  .menu-panel { position: absolute; top: 34px; left: 0; bottom: 0; width: 150px; background: #fff; border-right: 1px solid var(--line); padding: 8px; transform: translateX(-100%); transition: transform .25s; }
+  .menu-panel.open { transform: none; }
+  .menu-panel a { display: block; padding: 7px 8px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+  .menu-panel a:first-child { background: var(--hi-soft); color: var(--hi); font-weight: 600; }
+
+  /* 2 Modal + 14 Backdrop */
+  .backdrop { position: absolute; inset: 0; background: rgba(27,31,36,.45); display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .dialog { width: 190px; background: #fff; border-radius: 10px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+  .dialog.hi { outline: 2px solid var(--hi); }
+  .dialog p { margin: 0 0 10px; }
+  .dialog .row { display: flex; justify-content: flex-end; gap: 6px; }
+  .backdrop.hi { background: rgba(47,107,255,.42); }
+  .backdrop.hi .dialog { outline: 0; }
+
+  /* 3 Toast */
+  .toast { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: 12px; white-space: nowrap; transition: opacity .2s, transform .2s; border: 2px solid var(--hi); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 4 Dropdown */
+  .dd { position: relative; width: 150px; }
+  .dd > button { width: 100%; display: flex; justify-content: space-between; align-items: center; background: #fff; border: 2px solid var(--hi); border-radius: 8px; padding: 6px 10px; }
+  .dd ul { position: absolute; top: 36px; left: 0; right: 0; margin: 0; padding: 4px; list-style: none; background: #fff; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+  .dd li button { width: 100%; text-align: left; border: 0; background: transparent; padding: 6px 8px; border-radius: 6px; }
+  .dd li button:hover, .dd li button:focus { background: var(--hi-soft); }
+
+  /* 5 Tooltip */
+  .tip-wrap { position: relative; display: inline-block; }
+  .tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); background: var(--hi); color: #fff; font-size: 12px; padding: 5px 9px; border-radius: 6px; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
+  .tip::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--hi); }
+  .tip-wrap:hover .tip, .tip-wrap:focus-within .tip, .tip-wrap.on .tip { opacity: 1; }
+
+  /* 6 Drawer */
+  .drawer { position: absolute; top: 0; right: 0; bottom: 0; width: 160px; background: #fff; border-left: 2px solid var(--hi); padding: 10px; transform: translateX(100%); transition: transform .25s; box-shadow: -8px 0 20px rgba(0,0,0,.12); }
+  .drawer.open { transform: none; }
+  .drawer label { display: flex; gap: 6px; align-items: center; padding: 4px 0; }
+
+  /* 7 Tabs */
+  .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); background: #fff; padding: 0 8px; }
+  .tabs button { border: 0; background: transparent; padding: 8px 10px; border-bottom: 3px solid transparent; color: var(--ink2); font-weight: 600; font-size: 12px; }
+  .tabs button[aria-selected="true"] { color: var(--hi); border-bottom-color: var(--hi); }
+
+  /* 8 Spinner / Skeleton */
+  .spin { width: 30px; height: 30px; border-radius: 50%; border: 4px solid var(--hi-soft); border-top-color: var(--hi); animation: sp 0.8s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .sk { border-radius: 6px; background: linear-gradient(90deg, var(--hi-soft) 25%, #f4f7ff 50%, var(--hi-soft) 75%); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+
+  /* 9 Progress */
+  .prog { height: 12px; border-radius: 999px; background: var(--block); overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; background: var(--hi); border-radius: 999px; transition: width .1s linear; }
+
+  /* 10 Autocomplete */
+  .ac input { width: 100%; padding: 7px 10px; border: 2px solid var(--hi); border-radius: 8px; background: #fff; }
+  .ac input:focus { outline: none; box-shadow: 0 0 0 3px var(--hi-soft); }
+  .ac ul { margin: 4px 0 0; padding: 4px; list-style: none; background: #fff; border-radius: 8px; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+  .ac li { padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+  .ac li:hover { background: var(--hi-soft); }
+  .ac mark { background: transparent; color: var(--hi); font-weight: 700; }
+
+  /* 11 Carousel */
+  .car { position: relative; height: 120px; border-radius: 10px; overflow: hidden; outline: 2px solid var(--hi); }
+  .car .track { display: flex; height: 100%; transition: transform .35s; }
+  .car .slide { flex: 0 0 100%; display: grid; place-items: center; }
+  .car .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); font-weight: 700; }
+  .dots { display: flex; justify-content: center; gap: 6px; }
+  .dots button { width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--block); }
+  .dots button.on { background: var(--hi); }
+
+  /* 12 Accordion */
+  .acc { background: #fff; border-radius: 8px; border: 1px solid var(--line); overflow: hidden; }
+  .acc button { width: 100%; display: flex; justify-content: space-between; border: 0; background: #fff; padding: 7px 10px; font-weight: 600; text-align: left; }
+  .acc + .acc { margin-top: 5px; }
+  .acc.open { border-color: var(--hi); }
+  .acc.open button { color: var(--hi); }
+  .acc .ans { padding: 0 10px 8px; color: var(--ink2); }
+
+  /* 13 Bottom nav */
+  .bnav { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; background: #fff; border-top: 2px solid var(--hi); }
+  .bnav button { flex: 1; border: 0; background: transparent; display: grid; place-items: center; gap: 0; font-size: 10px; color: var(--ink2); padding: 4px 0; }
+  .bnav button[aria-current="page"] { color: var(--hi); font-weight: 700; }
+
+  /* 15 Badge / Chip */
+  .bell { position: relative; }
+  .badge { position: absolute; top: -2px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--hi); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+  .chip[aria-pressed="true"] { background: var(--hi); border-color: var(--hi); color: #fff; }
+
+  /* 16 FAB */
+  .fab { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--hi); color: #fff; box-shadow: 0 6px 16px rgba(47,107,255,.45); display: grid; place-items: center; }
+  .list .item { background: #fff; border-radius: 8px; padding: 7px 10px; display: flex; gap: 8px; align-items: center; }
+
+  /* 17 Card */
+  .card { width: 130px; background: #fff; border-radius: 10px; overflow: hidden; border: 2px solid var(--hi); box-shadow: 0 6px 16px rgba(0,0,0,.08); transition: transform .15s; }
+  .card:hover { transform: translateY(-3px); }
+  .card .img { height: 62px; background: linear-gradient(135deg, #C6E7FF, #7C8DFF); display: grid; place-items: center; }
+  .card .in { padding: 7px 8px; display: grid; gap: 4px; }
+
+  /* 18 Form */
+  .form { background: #fff; border-radius: 10px; padding: 10px; display: grid; gap: 6px; outline: 2px solid var(--hi); }
+  .form input { width: 100%; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; }
+  .form input.err { border-color: var(--bad); }
+  .msg { font-size: 11px; min-height: 15px; }
+  .msg.err { color: var(--bad); }
+  .msg.ok { color: var(--ok); font-weight: 600; }
+
+  /* โหมดชิ้นเดียว (ฝังในบทเรียน) */
+  body.one { overflow: hidden; background: transparent; }
+  body.one .gallery-head, body.one .label { display: none; }
+  body.one .grid { display: block; margin: 0; padding: 0; max-width: none; }
+  body.one .cell { display: none; }
+  body.one .cell.show { display: block; border: 0; border-radius: 0; }
+  body.one .tile { transform-origin: 0 0; }
+
+  /* โหมดหน้ารวม (เปิดเต็มจอ) */
+  .gallery-head { max-width: 900px; margin: 24px auto 8px; padding: 0 16px; }
+  .gallery-head h1 { font-size: 22px; margin: 0 0 4px; }
+  .gallery-head p { margin: 0; color: var(--ink2); }
+  .grid { max-width: 900px; margin: 16px auto 40px; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fill, 263px); gap: 20px 16px; justify-content: center; }
+  .cell { border: 2px solid #8A94A6; border-radius: 12px; overflow: hidden; background: #fff; }
+  .cell .tile { border-radius: 0; }
+  .label { margin: 0; padding: 6px 10px; background: #EEF3FF; border-top: 1px solid #DDE1E7; font-weight: 700; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="gallery-head">
+  <h1>UI Elements 18 ชิ้น</h1>
+  <p>กดลองเล่นได้ทุกชิ้น สีน้ำเงินคือชิ้นที่ชื่อนั้นหมายถึง ส่วนสีเทาคือหน้าจอรอบๆ</p>
+</div>
+<div class="grid">
+
+<!-- 1 Hamburger Menu -->
+<div class="cell" id="hamburger"><div class="tile">
+  <div class="bar"><button class="icon-btn ham" aria-label="เปิดเมนู" aria-expanded="false" data-act="ham">
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="ttl">MyShop</span></div>
+  <div class="body"><div class="blk" style="width:70%"></div><div class="blk"></div><div class="blk" style="width:55%"></div></div>
+  <nav class="menu-panel" aria-label="เมนู"><a href="#hamburger">หน้าแรก</a><a href="#hamburger">สินค้า</a><a href="#hamburger">ติดต่อ</a></nav>
+  <div class="hint">กดไอคอน ☰ เพื่อเปิดหรือปิดเมนู</div>
+</div><div class="label">Hamburger Menu</div></div>
+
+<!-- 2 Modal / Dialog -->
+<div class="cell" id="modal"><div class="tile">
+  <div class="bar"><span class="ttl">รายการของฉัน</span></div>
+  <div class="body">
+    <div class="list"><div class="item"><span style="flex:1">ไฟล์รายงาน.pdf</span><button class="btn red" data-act="modal-open">ลบ</button></div></div>
+    <div class="blk"></div><div class="blk" style="width:60%"></div>
+  </div>
+  <div class="backdrop" data-role="bd"><div class="dialog hi" role="dialog" aria-modal="true" aria-label="ยืนยันการลบ">
+    <p><b>ลบไฟล์นี้?</b><br><span style="color:var(--ink2);font-size:12px">ลบแล้วกู้คืนไม่ได้</span></p>
+    <div class="row"><button class="btn ghost" data-act="modal-close">ยกเลิก</button><button class="btn red" data-act="modal-close">ลบ</button></div>
+  </div></div>
+  <div class="hint">กด "ลบ" เพื่อเปิด Modal</div>
+</div><div class="label">Modal / Dialog</div></div>
+
+<!-- 3 Toast -->
+<div class="cell" id="toast"><div class="tile">
+  <div class="bar"><span class="ttl">แก้ไขโปรไฟล์</span></div>
+  <div class="body"><div class="blk" style="width:40%"></div><div class="blk"></div><div class="blk" style="width:75%"></div>
+    <div><button class="btn" data-act="toast">บันทึก</button></div></div>
+  <div class="toast" role="status">✓ บันทึกเรียบร้อย</div>
+</div><div class="label">Toast / Snackbar</div></div>
+
+<!-- 4 Dropdown -->
+<div class="cell" id="dropdown"><div class="tile">
+  <div class="bar"><span class="ttl">สินค้าทั้งหมด</span></div>
+  <div class="body">
+    <div class="dd"><button aria-haspopup="listbox" aria-expanded="false" data-act="dd"><span data-role="ddv">เรียง: ใหม่ล่าสุด</span><span aria-hidden="true">▾</span></button>
+      <ul hidden><li><button data-act="ddpick">ใหม่ล่าสุด</button></li><li><button data-act="ddpick">ราคาต่ำไปสูง</button></li><li><button data-act="ddpick">ขายดี</button></li></ul></div>
+    <div class="blk"></div><div class="blk" style="width:70%"></div>
+  </div>
+  <div class="hint">กดปุ่มแล้วเลือก 1 ข้อ</div>
+</div><div class="label">Dropdown Menu</div></div>
+
+<!-- 5 Tooltip -->
+<div class="cell" id="tooltip"><div class="tile">
+  <div class="bar"><span class="ttl">ตั้งค่า</span></div>
+  <div class="body" style="padding-top:40px;justify-items:center">
+    <div style="display:flex;align-items:center;gap:6px">ลบบัญชี
+      <span class="tip-wrap" data-act="tip"><button class="icon-btn" aria-describedby="tip1" style="background:var(--hi-soft);color:var(--hi);width:24px;height:24px;border-radius:50%;font-weight:700">i</button><span class="tip" role="tooltip" id="tip1">ลบแล้วข้อมูลหายทั้งหมด</span></span>
+    </div>
+  </div>
+  <div class="hint">ชี้เมาส์ที่ปุ่ม i (มือถือให้แตะ)</div>
+</div><div class="label">Tooltip</div></div>
+
+<!-- 6 Sidebar / Drawer -->
+<div class="cell" id="drawer"><div class="tile">
+  <div class="bar"><span class="ttl" style="flex:1">ผลการค้นหา</span><button class="btn ghost" style="padding:4px 10px" data-act="drawer" aria-expanded="false">ตัวกรอง</button></div>
+  <div class="body"><div class="blk"></div><div class="blk" style="width:80%"></div><div class="blk" style="width:60%"></div></div>
+  <aside class="drawer" aria-label="ตัวกรอง"><b>ตัวกรอง</b>
+    <label><input type="checkbox" checked> มีของ</label><label><input type="checkbox"> ส่งฟรี</label><label><input type="checkbox"> ลดราคา</label>
+    <button class="btn" style="margin-top:6px" data-act="drawer">ใช้ตัวกรอง</button></aside>
+  <div class="hint">กด "ตัวกรอง" เพื่อเลื่อนแถบเข้าออก</div>
+</div><div class="label">Sidebar / Drawer</div></div>
+
+<!-- 7 Tabs -->
+<div class="cell" id="tabs"><div class="tile">
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-act="tab" data-i="0">ภาพรวม</button><button role="tab" aria-selected="false" data-act="tab" data-i="1">สเปก</button><button role="tab" aria-selected="false" data-act="tab" data-i="2">รีวิว</button></div>
+  <div class="body" role="tabpanel">
+    <div data-pane="0"><b>ภาพรวม</b><div class="blk" style="margin-top:8px"></div><div class="blk" style="margin-top:6px;width:70%"></div></div>
+    <div data-pane="1" hidden><b>สเปก</b><div class="blk" style="margin-top:8px;width:50%"></div><div class="blk" style="margin-top:6px;width:50%"></div><div class="blk" style="margin-top:6px;width:50%"></div></div>
+    <div data-pane="2" hidden><b>รีวิว</b> <span style="color:var(--hi)">★★★★☆</span><div class="blk" style="margin-top:8px;width:85%"></div></div>
+  </div>
+  <div class="hint">กดหัวข้อเพื่อสลับเนื้อหา</div>
+</div><div class="label">Tabs</div></div>
+
+<!-- 8 Spinner / Skeleton -->
+<div class="cell" id="loader"><div class="tile">
+  <div class="bar"><span class="ttl" style="flex:1">ข่าวล่าสุด</span><button class="btn" style="padding:4px 10px" data-act="load">โหลดใหม่</button></div>
+  <div class="body" data-role="stage" style="min-height:120px"></div>
+  <div class="hint">กด "โหลดใหม่" ดู Spinner แล้วตามด้วย Skeleton</div>
+</div><div class="label">Spinner / Skeleton Loader</div></div>
+
+<!-- 9 Progress Bar -->
+<div class="cell" id="progress"><div class="tile">
+  <div class="bar"><span class="ttl">อัปโหลดไฟล์</span></div>
+  <div class="body" style="padding-top:22px">
+    <div style="display:flex;justify-content:space-between"><span>รูปสินค้า.zip</span><b data-role="pct" style="color:var(--hi)">0%</b></div>
+    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div><button class="btn" data-act="upload">เริ่มอัปโหลด</button></div>
+  </div>
+</div><div class="label">Progress Bar</div></div>
+
+<!-- 10 Search Autocomplete -->
+<div class="cell" id="search"><div class="tile">
+  <div class="bar"><span class="ttl">ร้านเสื้อผ้า</span></div>
+  <div class="body ac">
+    <div><input type="search" placeholder="พิมพ์ เสื้อ หรือ กาง" aria-label="ค้นหาสินค้า" data-act="ac" autocomplete="off"><ul hidden></ul></div>
+  </div>
+</div><div class="label">Search Autocomplete</div></div>
+
+<!-- 11 Carousel -->
+<div class="cell" id="carousel"><div class="tile">
+  <div class="body" style="padding-top:14px">
+    <div class="car"><div class="track">
+      <div class="slide" style="background:linear-gradient(135deg,#C6E7FF,#7C8DFF)"><svg width="60" height="40" viewBox="0 0 60 40" aria-hidden="true"><path d="M2 38 22 12l12 14 8-8 16 20z" fill="#fff" opacity=".85"/><circle cx="46" cy="9" r="6" fill="#fff"/></svg></div>
+      <div class="slide" style="background:linear-gradient(135deg,#DFF7EC,#2F6BFF)"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#fff" opacity=".85"/></svg></div>
+      <div class="slide" style="background:linear-gradient(135deg,#7C8DFF,#172B4D)"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="5" width="34" height="34" rx="8" fill="#fff" opacity=".85"/></svg></div>
+    </div>
+    <button class="nav" style="left:6px" aria-label="ภาพก่อนหน้า" data-act="car" data-d="-1">‹</button><button class="nav" style="right:6px" aria-label="ภาพถัดไป" data-act="car" data-d="1">›</button></div>
+    <div class="dots"><button class="on" aria-label="ภาพที่ 1" data-act="dot" data-i="0"></button><button aria-label="ภาพที่ 2" data-act="dot" data-i="1"></button><button aria-label="ภาพที่ 3" data-act="dot" data-i="2"></button></div>
+  </div>
+  <div class="hint">กดลูกศรหรือจุดเพื่อเลื่อนภาพ</div>
+</div><div class="label">Carousel / Slider</div></div>
+
+<!-- 12 Accordion -->
+<div class="cell" id="accordion"><div class="tile">
+  <div class="body">
+    <b>คำถามที่พบบ่อย</b>
+    <div>
+      <div class="acc open"><button aria-expanded="true" data-act="acc">ส่งของกี่วัน <span>−</span></button><div class="ans">2–3 วันทำการ</div></div>
+      <div class="acc"><button aria-expanded="false" data-act="acc">คืนสินค้าได้ไหม <span>+</span></button><div class="ans" hidden>คืนได้ภายใน 7 วัน</div></div>
+      <div class="acc"><button aria-expanded="false" data-act="acc">จ่ายเงินช่องทางไหน <span>+</span></button><div class="ans" hidden>โอน บัตร หรือเก็บปลายทาง</div></div>
+    </div>
+  </div>
+</div><div class="label">Accordion / Collapsible</div></div>
+
+<!-- 13 Bottom Navigation -->
+<div class="cell" id="bottomnav"><div class="tile">
+  <div class="bar"><span class="ttl" data-role="bt">หน้าแรก</span></div>
+  <div class="body"><div class="blk"></div><div class="blk" style="width:65%"></div><div class="blk" style="width:80%"></div></div>
+  <nav class="bnav" aria-label="เมนูล่าง">
+    <button aria-current="page" data-act="bn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8 9 2l7 6v8H11v-5H7v5H2z" fill="currentColor"/></svg>หน้าแรก</button>
+    <button data-act="bn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="m12 12 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ค้นหา</button>
+    <button data-act="bn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 3h2l2 9h9l2-7H5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="7" cy="15.5" r="1.5" fill="currentColor"/><circle cx="14" cy="15.5" r="1.5" fill="currentColor"/></svg>ตะกร้า</button>
+    <button data-act="bn"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="6" r="4" fill="currentColor"/><path d="M1.5 17c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5z" fill="currentColor"/></svg>ฉัน</button>
+  </nav>
+</div><div class="label">Bottom Navigation Bar</div></div>
+
+<!-- 14 Backdrop / Overlay -->
+<div class="cell" id="backdrop"><div class="tile">
+  <div class="bar"><span class="ttl">โปรโมชัน</span></div>
+  <div class="body"><div class="blk"></div><div class="blk" style="width:70%"></div><div><button class="btn" data-act="modal-open">ดูโปรโมชัน</button></div></div>
+  <div class="backdrop hi" data-role="bd" data-closeonbd="1"><div class="dialog" role="dialog" aria-modal="true" aria-label="โปรโมชัน">
+    <p><b>ส่งฟรีทุกออเดอร์</b><br><span style="color:var(--ink2);font-size:12px">กดพื้นสีรอบกล่องเพื่อปิด</span></p></div></div>
+  <div class="hint">เปิดกล่องแล้วกดพื้นรอบๆ เพื่อปิด</div>
+</div><div class="label">Backdrop / Overlay</div></div>
+
+<!-- 15 Badge / Chip -->
+<div class="cell" id="badge"><div class="tile">
+  <div class="bar"><span class="ttl" style="flex:1">กล่องข้อความ</span>
+    <span class="bell"><button class="icon-btn" aria-label="การแจ้งเตือน" data-act="bell"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a5 5 0 0 0-5 5v4l-2 3h14l-2-3V7a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="#5F6773" stroke-width="1.8" stroke-linejoin="round"/></svg></button><span class="badge" data-role="badge">3</span></span></div>
+  <div class="body">
+    <div class="chips" role="group" aria-label="ตัวกรอง"><button class="chip" aria-pressed="true" data-act="chip">ทั้งหมด</button><button class="chip" aria-pressed="false" data-act="chip">ยังไม่อ่าน</button><button class="chip" aria-pressed="false" data-act="chip">สำคัญ</button></div>
+    <div><button class="btn ghost" data-act="notify">+ ข้อความใหม่</button></div>
+  </div>
+  <div class="hint">กด "+ ข้อความใหม่" หรือกดกระดิ่ง · กด Chip เพื่อเลือก</div>
+</div><div class="label">Badge / Chip</div></div>
+
+<!-- 16 FAB -->
+<div class="cell" id="fab"><div class="tile">
+  <div class="bar"><span class="ttl">โน้ตของฉัน</span></div>
+  <div class="body list" data-role="list"><div class="item">โน้ต 1</div></div>
+  <button class="fab" aria-label="เพิ่มโน้ต" data-act="fab"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <div class="hint" style="right:60px">กดปุ่ม + มุมขวาล่าง</div>
+</div><div class="label">FAB (Floating Action Button)</div></div>
+
+<!-- 17 Card -->
+<div class="cell" id="card"><div class="tile">
+  <div class="body" style="justify-items:center;padding-top:10px">
+    <div class="card">
+      <div class="img"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M11 4 4 9l3 6 3-1v16h14V14l3 1 3-6-7-5c-1 3-3 4-6 4s-5-1-6-4z" fill="#fff"/></svg></div>
+      <div class="in"><b style="font-size:12px">เสื้อยืดสีขาว</b><span style="color:var(--ink2);font-size:11px">ราคาตัวอย่าง</span><button class="btn" style="padding:4px 8px" data-act="cart">ใส่ตะกร้า</button></div>
+    </div>
+  </div>
+</div><div class="label">Card</div></div>
+
+<!-- 18 Form -->
+<div class="cell" id="form"><div class="tile">
+  <div class="body">
+    <form class="form" novalidate data-act="form">
+      <input name="n" placeholder="Name" aria-label="ชื่อ">
+      <input name="e" type="email" placeholder="Email" aria-label="อีเมล">
+      <div style="display:flex;align-items:center;gap:8px"><button class="btn" type="submit">Submit</button><span class="msg" role="status"></span></div>
+    </form>
+  </div>
+  <div class="hint">ลองกด Submit ตอนยังไม่กรอก</div>
+</div><div class="label">Form / Input Field</div></div>
+
+</div>
+<script>
+(function () {
+  var $ = function (r, s) { return r.querySelector(s); };
+  var $$ = function (r, s) { return Array.prototype.slice.call(r.querySelectorAll(s)); };
+  var timers = new WeakMap();
+  function later(el, fn, ms) { clearTimeout(timers.get(el)); timers.set(el, setTimeout(fn, ms)); }
+
+  // โหมดชิ้นเดียว: ใส่ #ชื่อ ท้ายลิงก์ เช่น ui-elements.html#modal
+  function mode() {
+    var id = location.hash.slice(1);
+    var cell = id && document.getElementById(id);
+    document.body.classList.toggle('one', !!cell);
+    $$(document, '.cell').forEach(function (c) { c.classList.toggle('show', c === cell); });
+    fit();
+  }
+  function fit() {
+    $$(document, '.tile').forEach(function (t) {
+      t.style.transform = document.body.classList.contains('one') ? 'scale(' + (window.innerWidth / 260) + ')' : '';
+    });
+  }
+  addEventListener('hashchange', mode);
+  addEventListener('resize', fit);
+
+  // สถานะเริ่มต้นของ Loader
+  function loaderContent(stage) {
+    stage.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><div style="width:40px;height:40px;border-radius:8px;background:#C6E7FF"></div><div><b>ข่าววันนี้</b><div style="color:#5F6773;font-size:12px">อ่านต่อ…</div></div></div><div class="blk"></div><div class="blk" style="width:70%"></div>';
+  }
+  $$(document, '[data-role="stage"]').forEach(loaderContent);
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    var tile = e.target.closest('.tile');
+    var bd = e.target.closest('[data-role="bd"]');
+    if (bd && e.target === bd && bd.dataset.closeonbd) { bd.classList.remove('open'); return; }
+    if (!el || !tile) {
+      $$(document, '.tip-wrap.on').forEach(function (t) { if (!t.contains(e.target)) t.classList.remove('on'); });
+      return;
+    }
+    tile.classList.add('used');
+    var act = el.dataset.act;
+    if (act === 'ham') {
+      var p = $(tile, '.menu-panel'); var o = !p.classList.contains('open');
+      p.classList.toggle('open', o); el.setAttribute('aria-expanded', o);
+    } else if (act === 'modal-open') {
+      $(tile, '[data-role="bd"]').classList.add('open');
+    } else if (act === 'modal-close') {
+      $(tile, '[data-role="bd"]').classList.remove('open');
+    } else if (act === 'toast') {
+      var t = $(tile, '.toast'); t.classList.add('show'); later(t, function () { t.classList.remove('show'); }, 2000);
+    } else if (act === 'dd') {
+      var ul = el.nextElementSibling; ul.hidden = !ul.hidden; el.setAttribute('aria-expanded', !ul.hidden);
+    } else if (act === 'ddpick') {
+      $(tile, '[data-role="ddv"]').textContent = 'เรียง: ' + el.textContent;
+      var u = el.closest('ul'); u.hidden = true; u.previousElementSibling.setAttribute('aria-expanded', false);
+    } else if (act === 'tip') {
+      el.classList.toggle('on');
+    } else if (act === 'drawer') {
+      var d = $(tile, '.drawer'); var op = !d.classList.contains('open'); d.classList.toggle('open', op);
+      $(tile, '.bar [data-act="drawer"]').setAttribute('aria-expanded', op);
+    } else if (act === 'tab') {
+      $$(tile, '[role="tab"]').forEach(function (b) { b.setAttribute('aria-selected', b === el); });
+      $$(tile, '[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== el.dataset.i; });
+    } else if (act === 'load') {
+      var st = $(tile, '[data-role="stage"]');
+      st.innerHTML = '<div style="display:grid;place-items:center;height:110px"><div class="spin" role="status" aria-label="กำลังโหลด"></div></div>';
+      later(st, function () {
+        st.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><div class="sk" style="width:40px;height:40px"></div><div style="flex:1;display:grid;gap:6px"><div class="sk" style="height:10px;width:60%"></div><div class="sk" style="height:10px;width:40%"></div></div></div><div class="sk" style="height:10px"></div><div class="sk" style="height:10px;width:70%"></div>';
+        later(st, function () { loaderContent(st); }, 1400);
+      }, 1100);
+    } else if (act === 'upload') {
+      var bar = $(tile, '.prog'), fill = $(bar, 'i'), pct = $(tile, '[data-role="pct"]'), v = 0;
+      el.disabled = true; clearInterval(timers.get(bar));
+      var iv = setInterval(function () {
+        v = Math.min(100, v + 4); fill.style.width = v + '%'; pct.textContent = v + '%'; bar.setAttribute('aria-valuenow', v);
+        if (v >= 100) { clearInterval(iv); pct.textContent = '✓ เสร็จ'; el.disabled = false; el.textContent = 'อัปโหลดอีกครั้ง'; }
+      }, 70);
+      timers.set(bar, iv);
+    } else if (act === 'car' || act === 'dot') {
+      var tr = $(tile, '.track'), cur = +(tr.dataset.i || 0);
+      cur = act === 'dot' ? +el.dataset.i : (cur + +el.dataset.d + 3) % 3;
+      tr.dataset.i = cur; tr.style.transform = 'translateX(' + (-100 * cur) + '%)';
+      $$(tile, '.dots button').forEach(function (b, i) { b.classList.toggle('on', i === cur); });
+    } else if (act === 'acc') {
+      var box = el.parentNode, open = el.getAttribute('aria-expanded') !== 'true';
+      el.setAttribute('aria-expanded', open); box.classList.toggle('open', open);
+      $(box, '.ans').hidden = !open; $(el, 'span').textContent = open ? '−' : '+';
+    } else if (act === 'bn') {
+      $$(tile, '.bnav button').forEach(function (b) { if (b === el) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+      $(tile, '[data-role="bt"]').textContent = el.textContent.trim();
+    } else if (act === 'notify') {
+      var bg = $(tile, '[data-role="badge"]'); bg.hidden = false; bg.textContent = Math.min(99, (+bg.textContent || 0) + 1);
+    } else if (act === 'bell') {
+      var bg2 = $(tile, '[data-role="badge"]'); bg2.textContent = '0'; bg2.hidden = true;
+    } else if (act === 'chip') {
+      $$(tile, '.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === el); });
+    } else if (act === 'fab') {
+      var list = $(tile, '[data-role="list"]'), n = list.children.length;
+      if (n >= 4) { list.innerHTML = ''; n = 0; }
+      var it = document.createElement('div'); it.className = 'item'; it.textContent = 'โน้ต ' + (n + 1); list.appendChild(it);
+    } else if (act === 'cart') {
+      var on = el.dataset.on !== '1'; el.dataset.on = on ? '1' : '';
+      el.textContent = on ? '✓ อยู่ในตะกร้า' : 'ใส่ตะกร้า'; el.style.background = on ? 'var(--ok)' : '';
+    }
+  });
+
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f.matches('[data-act="form"]')) return;
+    e.preventDefault();
+    var n = f.elements.n, em = f.elements.e, msg = $(f, '.msg');
+    var badN = !n.value.trim(), badE = !/^\S+@\S+\.\S+$/.test(em.value);
+    n.classList.toggle('err', badN); em.classList.toggle('err', badE);
+    msg.className = 'msg ' + (badN || badE ? 'err' : 'ok');
+    msg.textContent = badN ? 'กรุณากรอกชื่อ' : badE ? 'อีเมลไม่ถูกต้อง' : '✓ ส่งแล้ว';
+  });
+
+  document.addEventListener('input', function (e) {
+    var inp = e.target; if (!inp.matches('[data-act="ac"]')) return;
+    var items = ['เสื้อยืด', 'เสื้อเชิ้ต', 'เสื้อโปโล', 'เสื้อแจ็กเก็ต', 'กางเกงยีนส์', 'กางเกงขาสั้น'];
+    inp.closest('.tile').classList.add('used');
+    var q = inp.value.trim(), ul = inp.nextElementSibling;
+    var hit = q ? items.filter(function (s) { return s.indexOf(q) === 0; }).slice(0, 3) : [];
+    ul.hidden = !hit.length;
+    ul.innerHTML = hit.map(function (s) { return '<li><mark>' + q + '</mark>' + s.slice(q.length) + '</li>'; }).join('');
+  });
+  document.addEventListener('click', function (e) {
+    var li = e.target.closest('.ac li'); if (!li) return;
+    var ul = li.parentNode; ul.previousElementSibling.value = li.textContent; ul.hidden = true;
+  });
+
+  mode();
+})();
+</script>
+</body>
+</html>

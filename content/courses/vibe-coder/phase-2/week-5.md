@@ -79,6 +79,8 @@ hours: 3
 | `xl` | 1280px | Desktop |
 | `2xl` | 1536px | Large Desktop |
 
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/responsive.html#responsive" title="ตัวอย่าง Media Query" loading="lazy"></iframe><figcaption><b>Media Query</b><span>เลื่อนความกว้างหรือกด 375 / 768 / 1280 แล้วดูว่า Layout และกฎ CSS ข้อไหนทำงาน <a href="/courses/vibe-coder/demos/responsive.html#responsive" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+
 ---
 
 ### 🎨 Design System — ทำให้เว็บดู Consistent
@@ -112,8 +114,8 @@ Design System แก้ปัญหานี้ด้วยการกำหน
   --color-neutral-900: #0F172A;   /* Heading */
 
   /* ===== Typography Scale ===== */
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Poppins', sans-serif;
+  --font-sans: 'Sarabun', sans-serif;   /* มีตัวไทย */
+  --font-display: 'Prompt', sans-serif; /* หัวข้อ มีตัวไทย */
 
   --text-xs:   0.75rem;   /* 12px */
   --text-sm:   0.875rem;  /* 14px */
@@ -148,6 +150,8 @@ Design System แก้ปัญหานี้ด้วยการกำหน
   --shadow-xl: 0 20px 25px rgba(0,0,0,0.10);
 }
 ```
+
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/responsive.html#design" title="ตัวอย่าง Design Token" loading="lazy"></iframe><figcaption><b>Design Token</b><span>กดเปลี่ยนสีหลักหรือความมนของมุม แล้วดูว่าทั้งหน้าเปลี่ยนตามจากค่าเดียว <a href="/courses/vibe-coder/demos/responsive.html#design" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 ---
 

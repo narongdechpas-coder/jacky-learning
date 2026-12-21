@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive และ Design System — ลองปรับเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+  /* Responsive: หน้าเว็บจำลองกว้างตามค่าที่เลือก แล้วย่อให้พอดีพื้นที่ */
+  .viewport { position: relative; margin: 0 auto; }
+  .site { position: absolute; top: 0; left: 0; transform-origin: 0 0; background: #fff; border: 2px solid var(--hi); border-radius: 10px; overflow: hidden; }
+  .site .nav { height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; border-bottom: 1px solid var(--line); }
+  .site .logo { font-weight: 700; font-size: 22px; }
+  .site .links { display: flex; gap: 28px; font-size: 18px; color: var(--ink2); }
+  .site .ham { width: 44px; height: 44px; border-radius: 10px; background: var(--hi); display: grid; place-items: center; }
+  .site .hero { margin: 24px; height: 120px; border-radius: 12px; background: var(--page); }
+  .site .grid { display: grid; gap: 20px; margin: 0 24px 24px; }
+  .site .card { height: 120px; border-radius: 12px; background: var(--block); }
+  .site.is-2 .grid, .site.is-3 .grid { outline: 2px dashed var(--hi); outline-offset: 6px; }
+  .size { font-size: 14px; margin: 8px 0 0; text-align: center; color: var(--ink2); }
+  .size b { color: var(--hi); }
+
+  /* Design System */
+  .ds { --p: #6366F1; --r: 8px; background: #fff; border-radius: 10px; padding: 12px; display: grid; gap: 12px; }
+  .ds .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 3px solid var(--p); }
+  .ds .top b { font-size: 16px; }
+  .ds .top span { background: var(--p); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .ds .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ds .b1 { background: var(--p); color: #fff; border: 0; border-radius: var(--r); padding: 8px 16px; font-weight: 600; }
+  .ds .b2 { background: #fff; color: var(--p); border: 2px solid var(--p); border-radius: var(--r); padding: 6px 14px; font-weight: 600; }
+  .ds .in { border: 2px solid var(--p); border-radius: var(--r); padding: 6px 10px; min-width: 0; flex: 1; color: var(--ink2); font-size: 14px; }
+  .ds .card { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: var(--r); padding: 10px; }
+  .ds .card i { width: 44px; height: 44px; border-radius: var(--r); background: var(--p); opacity: .25; flex: none; }
+  .ds .card a { color: var(--p); font-weight: 700; text-decoration: none; }
+  .sw { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); padding: 0; }
+  .sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+</style>
+</head>
+<body>
+
+<section class="demo" id="responsive">
+  <h2>Responsive</h2>
+  <div class="wrap">
+    <div>
+      <div class="stage"><div class="viewport" data-vp>
+        <div class="site" data-site>
+          <div class="nav"><span class="logo">MyBrand</span>
+            <span class="links" data-links><span>หน้าแรก</span><span>ผลงาน</span><span>ติดต่อ</span></span>
+            <span class="ham" data-ham hidden><svg width="22" height="22" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+          <div class="hero"></div>
+          <div class="grid" data-grid><div class="card"></div><div class="card"></div><div class="card"></div></div>
+        </div></div></div>
+      <p class="size">กว้าง <b data-w>375px</b> · <span data-dev>มือถือ</span></p>
+    </div>
+    <div class="ctrl">
+      <label><span>ความกว้างหน้าจอ <em data-wv>375px</em></span><input type="range" min="320" max="1280" step="1" value="375" data-range aria-label="ความกว้างหน้าจอ"></label>
+      <div class="grp">ลองขนาดยอดนิยม<div class="seg" data-preset><button aria-pressed="true" data-v="375">มือถือ 375</button><button data-v="768">แท็บเล็ต 768</button><button data-v="1280">คอม 1280</button></div></div>
+      <pre class="code" data-code></pre>
+    </div>
+  </div>
+  <p class="hint">ลากแถบความกว้าง แล้วดูว่าเมนูกับจำนวนคอลัมน์เปลี่ยนที่ 768 และ 1024</p>
+</section>
+
+<section class="demo" id="design">
+  <h2>Design System</h2>
+  <div class="wrap">
+    <div class="stage">
+      <div class="ds" data-ds>
+        <div class="top"><b>MyBrand</b><span>ใหม่</span></div>
+        <div class="row"><button class="b1" type="button">สมัครเลย</button><button class="b2" type="button">ดูเพิ่ม</button></div>
+        <div class="row"><span class="in">อีเมลของคุณ</span></div>
+        <div class="card"><i></i><div><b>บทความล่าสุด</b><br><a href="#design">อ่านต่อ →</a></div></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="grp">--color-primary-500<div class="seg" data-color>
+        <button class="sw" style="background:#6366F1" aria-pressed="true" data-v="#6366F1" aria-label="ม่วง #6366F1"></button>
+        <button class="sw" style="background:#2F6BFF" data-v="#2F6BFF" aria-label="น้ำเงิน #2F6BFF"></button>
+        <button class="sw" style="background:#1F9D6B" data-v="#1F9D6B" aria-label="เขียว #1F9D6B"></button>
+        <button class="sw" style="background:#E8622C" data-v="#E8622C" aria-label="ส้ม #E8622C"></button></div></div>
+      <div class="grp">--radius-md<div class="seg mono" data-radius><button data-v="4">4px</button><button aria-pressed="true" data-v="8">8px</button><button data-v="16">16px</button></div></div>
+      <pre class="code" data-dscode></pre>
+    </div>
+  </div>
+  <p class="hint">กดเปลี่ยนสีหรือความโค้ง แล้วดูว่าทุกชิ้นเปลี่ยนพร้อมกัน เพราะใช้ตัวแปรตัวเดียวกัน</p>
+</section>
+
+<script src="demo.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function press(seg, v) { Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute('aria-pressed', b.dataset.v === String(v)); }); }
+
+  // ===== Responsive =====
+  var code = $('[data-code]');
+  paintCode(code, ['/* Default (มือถือ) */', '.grid { grid-template-columns: 1fr; }', '', '@media (min-width: 768px) {', '  .grid { grid-template-columns: repeat(2, 1fr); }', '}', '', '@media (min-width: 1024px) {', '  .grid { grid-template-columns: repeat(3, 1fr); }', '}']);
+  var W = 375;
+  function rs() {
+    var site = $('[data-site]'), vp = $('[data-vp]'), stage = vp.parentNode;
+    var cols = W >= 1024 ? 3 : W >= 768 ? 2 : 1;
+    site.style.width = W + 'px';
+    site.classList.toggle('is-2', cols === 2); site.classList.toggle('is-3', cols === 3);
+    $('[data-grid]').style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    $('[data-links]').hidden = W < 768; $('[data-ham]').hidden = W >= 768;
+    var avail = stage.clientWidth - 28, maxH = 300;
+    var h = site.offsetHeight, s = Math.min(1, avail / W, maxH / h);
+    site.style.transform = 'scale(' + s + ')';
+    vp.style.width = Math.round(W * s) + 'px'; vp.style.height = Math.round(h * s) + 'px';
+    $('[data-w]').textContent = W + 'px'; $('[data-wv]').textContent = W + 'px';
+    $('[data-dev]').textContent = (cols === 1 ? 'ใช้กฎ Default · 1 คอลัมน์ · เมนูเป็น ☰' : cols === 2 ? 'ใช้กฎ ≥ 768px · 2 คอลัมน์' : 'ใช้กฎ ≥ 1024px · 3 คอลัมน์');
+    lightLines(code, cols === 1 ? [1] : cols === 2 ? [3, 4, 5] : [7, 8, 9]);
+    press($('[data-preset]'), W);
+  }
+  $('[data-range]').addEventListener('input', function (e) { W = +e.target.value; rs(); });
+  $('[data-preset]').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; W = +b.dataset.v; $('[data-range]').value = W; rs(); });
+  addEventListener('resize', rs);
+
+  // ===== Design System =====
+  var ds = $('[data-ds]'), dc = $('[data-dscode]'), P = '#6366F1', R = 8;
+  function dsr() {
+    ds.style.setProperty('--p', P); ds.style.setProperty('--r', R + 'px');
+    paintCode(dc, [':root {', '  --color-primary-500: ' + P + ';', '  --radius-md: ' + R + 'px;', '}', '', '.button {', '  background: var(--color-primary-500);', '  border-radius: var(--radius-md);', '}']);
+    lightLines(dc, [1, 2]);
+  }
+  $('[data-color]').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; P = b.dataset.v; press(this, P); dsr(); });
+  $('[data-radius]').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; R = +b.dataset.v; press(this, R); dsr(); });
+
+  rs(); dsr();
+  if (document.fonts) document.fonts.ready.then(rs);
+  addEventListener('hashchange', function () { setTimeout(rs, 0); });
+})();
+</script>
+</body>
+</html>

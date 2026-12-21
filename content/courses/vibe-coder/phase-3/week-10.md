@@ -51,6 +51,11 @@ console.log("DevTools ทำงานได้แล้ว ✅")
 | **Network** | ดู API Request/Response ทั้งหมด · ตรวจว่า API ส่งข้อมูลอะไรมา |
 | **Sources** | ตั้ง Breakpoint หยุดโค้ดเพื่อตรวจ State · Step through ทีละบรรทัด |
 
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/devtools.html#console" title="ตัวอย่าง Console" loading="lazy"></iframe><figcaption><b>Console</b><span>กดปุ่มที่มี Bug ให้เกิด Error แล้วกดชื่อไฟล์เพื่อดูบรรทัดที่พัง <a href="/courses/vibe-coder/demos/devtools.html#console" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/devtools.html#elements" title="ตัวอย่าง Elements" loading="lazy"></iframe><figcaption><b>Elements</b><span>กดแท็ก HTML แล้วติ๊กปิด CSS ทีละบรรทัดเพื่อดูผล <a href="/courses/vibe-coder/demos/devtools.html#elements" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/devtools.html#network" title="ตัวอย่าง Network" loading="lazy"></iframe><figcaption><b>Network</b><span>กดโหลดข้อมูล แล้วกดแต่ละแถวเพื่อดูความหมายของ 200 · 404 · 401 · 500 <a href="/courses/vibe-coder/demos/devtools.html#network" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+<div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/devtools.html#sources" title="ตัวอย่าง Sources" loading="lazy"></iframe><figcaption><b>Sources</b><span>ตั้ง Breakpoint ที่บรรทัด 4 แล้วกดทำต่อทีละรอบ ดูค่า sum เพิ่มขึ้น <a href="/courses/vibe-coder/demos/devtools.html#sources" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
+
 ---
 
 ### 🔍 Debugging Workflow — ทำตามขั้นตอนนี้เสมอ

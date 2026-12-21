@@ -1,0 +1,59 @@
+/* สไตล์กลางของ Mockup แบบมีแผงปรับค่า (demo-frame--auto) ใช้ร่วมกันทุกไฟล์ในโฟลเดอร์นี้ */
+/* ฟอนต์ Sarabun โหลดด้วย <link> ใน <head> ของแต่ละไฟล์ */
+:root {
+  --hi: #2F6BFF; --hi-soft: #E6EEFF; --ink: #1B1F24; --ink2: #5F6773; --line: #DDE1E7;
+  --page: #F3F4F6; --block: #C9CED6; --ok: #1F9D6B; --ok-soft: #DDF5EA; --bad: #C81E1E; --bad-soft: #FDE8E8;
+  --warn: #B45309; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Sarabun', sans-serif; color: var(--ink); background: #fff; font-size: 15px; line-height: 1.5; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+.demo { padding: 14px; background: #fff; }
+.demo + .demo { margin-top: 20px; }
+body:not(.one) { padding: 16px; background: var(--page); }
+body:not(.one) .demo { border: 2px solid #8A94A6; border-radius: 12px; max-width: 980px; margin-left: auto; margin-right: auto; }
+.demo > h2 { font-size: 18px; margin: 0 0 10px; }
+body.one .demo:not(.show) { display: none; }
+body.one .demo { border-top: 0; margin-top: 0; }
+body.one .demo > h2 { display: none; }
+
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+@media (max-width: 600px) { .wrap { grid-template-columns: 1fr; } }
+.stage { background: var(--page); border-radius: 10px; padding: 14px; min-height: 200px; overflow: hidden; }
+.ctrl { display: grid; gap: 12px; align-content: start; }
+.ctrl label { display: grid; gap: 2px; font-weight: 600; font-size: 14px; }
+.ctrl label span { display: flex; justify-content: space-between; }
+.ctrl label em { font-style: normal; color: var(--hi); font-family: var(--mono); font-size: 13px; }
+input[type=range] { width: 100%; accent-color: var(--hi); }
+.grp { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+.seg button[aria-pressed="true"] { background: var(--hi); border-color: var(--hi); color: #fff; }
+.seg.mono button { font-family: var(--mono); }
+
+.btn { border: 0; border-radius: 8px; padding: 6px 12px; background: var(--hi); color: #fff; font-weight: 600; font-size: 14px; }
+.btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.btn:disabled { opacity: .45; cursor: default; }
+.hint { font-size: 13px; color: var(--ink2); margin: 8px 0 0; transition: opacity .2s; }
+.used .hint { opacity: 0; }
+
+/* โค้ดจำลอง: บรรทัดที่กำลังทำงานเป็นสีน้ำเงิน */
+pre.code { margin: 0; background: #142340; color: #F1F5FF; border-radius: 8px; padding: 10px 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.code .ln { display: block; padding: 0 12px; border-left: 3px solid transparent; }
+pre.code .ln.on { background: rgba(47,107,255,.35); border-left-color: #8FB3FF; }
+pre.code .k { color: #8FB3FF; }
+pre.code .c { color: #8A96AD; }
+pre.code .s { color: #A7E3C4; }
+
+/* หน้าต่าง Terminal / Console จำลอง */
+.term { background: #0E1729; color: #E6ECFF; border-radius: 8px; font-family: var(--mono); font-size: 12.5px; padding: 10px 12px; min-height: 110px; max-height: 220px; overflow: auto; }
+.term .p { color: #7DD3A8; }
+.term .e { color: #FF9C9C; }
+.term .m { color: #8A96AD; }
+.flash { animation: fl .6s ease-out; }
+@keyframes fl { from { box-shadow: 0 0 0 4px rgba(47,107,255,.55); } to { box-shadow: 0 0 0 0 rgba(47,107,255,0); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

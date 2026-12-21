@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git ทีละคำสั่ง — ลองกดเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 600px) { .zones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .zone { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; min-height: 132px; }
+  .zone h3 { margin: 0; font-size: 13px; }
+  .zone small { display: block; color: var(--ink2); font-size: 11.5px; line-height: 1.35; margin-bottom: 6px; }
+  .zone.hot { border-color: var(--hi); box-shadow: 0 0 0 2px var(--hi-soft); }
+  .zone.off { opacity: .45; }
+  .f { display: flex; justify-content: space-between; gap: 4px; font-family: var(--mono); font-size: 11.5px; background: var(--page); border-radius: 6px; padding: 3px 6px; margin-top: 4px; }
+  .f b { font-weight: 400; font-family: 'Sarabun', sans-serif; font-size: 11px; color: var(--warn); }
+  .cm { font-family: var(--mono); font-size: 11.5px; background: var(--page); border-radius: 6px; padding: 3px 6px; margin-top: 4px; }
+  .cm i { font-style: normal; color: var(--hi); }
+  .cm.view { outline: 2px solid var(--hi); }
+  .cmds { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+  .cmds button { font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 9px; }
+  .cmds button.edit { font-family: 'Sarabun', sans-serif; background: var(--page); }
+  .cmds button:hover { border-color: var(--hi); color: var(--hi); }
+</style>
+</head>
+<body>
+<section class="demo" id="git">
+  <h2>Git ทีละคำสั่ง</h2>
+  <div class="zones">
+    <div class="zone" data-z="work"><h3>โฟลเดอร์งาน</h3><small>ไฟล์ในเครื่องที่เรากำลังแก้</small><div data-list="work"></div></div>
+    <div class="zone off" data-z="stage"><h3>รอ Commit</h3><small>ไฟล์ที่ git add แล้ว</small><div data-list="stage"></div></div>
+    <div class="zone off" data-z="local"><h3>ประวัติในเครื่อง</h3><small>Snapshot ที่ commit แล้ว</small><div data-list="local"></div></div>
+    <div class="zone off" data-z="remote"><h3>GitHub</h3><small>สำเนาบนอินเทอร์เน็ต</small><div data-list="remote"></div></div>
+  </div>
+  <div class="cmds">
+    <button data-c="init">git init</button>
+    <button data-c="add">git add .</button>
+    <button data-c="commit">git commit -m</button>
+    <button data-c="push">git push</button>
+    <button data-c="log">git log --oneline</button>
+    <button data-c="checkout">git checkout</button>
+    <button data-c="edit" class="edit">✏️ แก้ไฟล์</button>
+  </div>
+  <div class="term" aria-live="polite" data-term><span class="m"># กดปุ่มคำสั่งด้านบน ผลจะขึ้นที่นี่</span></div>
+  <p class="hint">ลองกดตามลำดับ git init → git add . → git commit -m → git push แล้วกด "แก้ไฟล์" เพื่อทำรอบใหม่</p>
+</section>
+<script src="demo.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var S = { init: false, files: { 'index.html': 'ใหม่', 'style.css': 'ใหม่' }, stage: [], commits: [], pushed: 0, view: null, edits: 0 };
+  var msgs = ['feat: add navbar', 'style: navbar color', 'feat: add hero section', 'fix: hero text size'];
+  var editPlan = [['style.css', 'แก้แล้ว'], ['index.html', 'แก้แล้ว'], ['script.js', 'ใหม่'], ['style.css', 'แก้แล้ว']];
+  var term = $('[data-term]');
+  function hash() { var h = ''; for (var i = 0; i < 7; i++) h += '0123456789abcdef'[Math.floor(Math.random() * 16)]; return h; }
+  function out(cmd, lines, cls) {
+    if (term.querySelector('.m') && term.children.length === 1) term.innerHTML = '';
+    var div = document.createElement('div');
+    div.innerHTML = '<span class="p">$</span> ' + cmd + lines.map(function (l) { return '<br><span class="' + (cls || '') + '">' + l + '</span>'; }).join('');
+    term.appendChild(div); term.scrollTop = term.scrollHeight;
+  }
+  function hot(z) {
+    Array.prototype.forEach.call(document.querySelectorAll('.zone'), function (el) { el.classList.toggle('hot', el.dataset.z === z); });
+    var el = z && document.querySelector('.zone[data-z="' + z + '"]');
+    if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  }
+  function render() {
+    var w = Object.keys(S.files).map(function (f) { return '<div class="f">' + f + (S.files[f] ? '<b>' + S.files[f] + '</b>' : '') + '</div>'; }).join('');
+    $('[data-list="work"]').innerHTML = w;
+    $('[data-list="stage"]').innerHTML = S.stage.map(function (f) { return '<div class="f">' + f + '</div>'; }).join('') || '';
+    $('[data-list="local"]').innerHTML = S.commits.slice().reverse().map(function (c) { return '<div class="cm' + (S.view === c.h ? ' view' : '') + '"><i>' + c.h + '</i> ' + c.m + '</div>'; }).join('');
+    $('[data-list="remote"]').innerHTML = S.commits.slice(0, S.pushed).reverse().map(function (c) { return '<div class="cm"><i>' + c.h + '</i> ' + c.m + '</div>'; }).join('');
+    ['stage', 'local', 'remote'].forEach(function (z) { document.querySelector('.zone[data-z="' + z + '"]').classList.toggle('off', !S.init); });
+  }
+  var no = 'fatal: not a git repository (ยังไม่ได้ git init)';
+  var run = {
+    init: function () {
+      if (S.init) return out('git init', ['Reinitialized existing Git repository (ทำไปแล้ว ไม่ต้องทำซ้ำ)'], 'm');
+      S.init = true; out('git init', ['Initialized empty Git repository'], 'p'); hot('local');
+    },
+    add: function () {
+      if (!S.init) return out('git add .', [no], 'e');
+      var ch = Object.keys(S.files).filter(function (f) { return S.files[f]; });
+      if (!ch.length) return out('git add .', ['(ไม่มีไฟล์ที่เปลี่ยน กด "แก้ไฟล์" ก่อน)'], 'm');
+      ch.forEach(function (f) { if (S.stage.indexOf(f) < 0) S.stage.push(f); S.files[f] = ''; });
+      out('git add .', ['เตรียมไฟล์ ' + ch.length + ' ไฟล์: ' + ch.join(', ')], 'p'); hot('stage');
+    },
+    commit: function () {
+      var m = msgs[S.commits.length % msgs.length], cmd = 'git commit -m "' + m + '"';
+      if (!S.init) return out(cmd, [no], 'e');
+      if (!S.stage.length) return out(cmd, ['nothing to commit (ต้อง git add ก่อน)'], 'e');
+      var c = { h: hash(), m: m }; S.commits.push(c);
+      out(cmd, ['[main ' + c.h + '] ' + m, S.stage.length + ' files changed'], 'p'); S.stage = []; S.view = null; hot('local');
+    },
+    push: function () {
+      if (!S.init) return out('git push', [no], 'e');
+      if (!S.commits.length) return out('git push', ['ยังไม่มี Commit ให้ส่ง'], 'e');
+      if (S.pushed === S.commits.length) return out('git push', ['Everything up-to-date (ส่งครบแล้ว)'], 'm');
+      var n = S.commits.length - S.pushed; S.pushed = S.commits.length;
+      out('git push', ['ส่ง ' + n + ' Commit ขึ้น GitHub แล้ว', 'main -> main'], 'p'); hot('remote');
+    },
+    log: function () {
+      if (!S.init) return out('git log --oneline', [no], 'e');
+      if (!S.commits.length) return out('git log --oneline', ['(ยังไม่มี Commit)'], 'm');
+      out('git log --oneline', S.commits.slice().reverse().map(function (c) { return c.h + ' ' + c.m; })); hot('local');
+    },
+    checkout: function () {
+      if (!S.init) return out('git checkout', [no], 'e');
+      if (S.commits.length < 2) return out('git checkout', ['ต้องมีอย่างน้อย 2 Commit ถึงจะย้อนไปดู Version เก่าได้'], 'm');
+      if (S.view) { S.view = null; out('git checkout main', ["Switched to branch 'main' (กลับมาที่ล่าสุด)"], 'p'); hot('local'); return; }
+      var c = S.commits[0]; S.view = c.h;
+      out('git checkout ' + c.h, ['HEAD is now at ' + c.h + ' ' + c.m, '(กด git checkout อีกครั้งเพื่อกลับมาที่ล่าสุด)'], 'p'); hot('local');
+    },
+    edit: function () {
+      var p = editPlan[S.edits % editPlan.length]; S.edits++;
+      if (S.files[p[0]] === undefined) S.files[p[0]] = 'ใหม่'; else S.files[p[0]] = S.files[p[0]] || p[1];
+      out('# แก้ไฟล์ ' + p[0] + ' แล้วกด Save', [], 'm'); hot('work');
+    }
+  };
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; run[b.dataset.c](); render(); window.demoSend(); });
+  render(); hot('work');
+})();
+</script>
+</body>
+</html>
