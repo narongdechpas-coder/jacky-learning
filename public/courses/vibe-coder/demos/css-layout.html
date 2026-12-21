@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Box Model · Flexbox · Grid — ลองปรับเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --hi: #2F6BFF; --hi-soft: #E6EEFF; --ink: #1B1F24; --ink2: #5F6773; --line: #DDE1E7; --page: #F3F4F6; --block: #C9CED6;
+          --margin: #FFE2C7; --padding: #D4F3E3; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Sarabun', sans-serif; color: var(--ink); background: #fff; font-size: 15px; }
+  button, input { font: inherit; color: inherit; }
+  .demo { padding: 14px; border-radius: 12px; background: #fff; }
+  .demo + .demo { margin-top: 28px; }
+  body.one .demo:not(.show) { display: none; }
+  body.one .demo + .demo { margin-top: 0; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  body.one h2 { display: none; }
+  .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
+  @media (max-width: 560px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { background: var(--page); border-radius: 10px; padding: 14px; min-height: 230px; display: grid; place-items: center; overflow: hidden; }
+  .ctrl { display: grid; gap: 12px; }
+  .ctrl label { display: grid; gap: 2px; font-weight: 600; font-size: 14px; }
+  .ctrl label span { display: flex; justify-content: space-between; }
+  .ctrl label em { font-style: normal; color: var(--hi); font-family: var(--mono); font-size: 13px; }
+  input[type=range] { width: 100%; accent-color: var(--hi); }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+  .seg button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 9px; font-size: 13px; font-family: var(--mono); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--hi); border-color: var(--hi); color: #fff; }
+  .grp { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+  pre { margin: 0; background: #142340; color: #F1F5FF; border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre b { color: #8FB3FF; font-weight: 400; }
+
+  /* Box Model */
+  .bm-margin { background: var(--margin); border-radius: 6px; position: relative; }
+  .bm-border { border-style: solid; border-color: var(--ink); background: var(--padding); }
+  .bm-content { background: var(--hi); color: #fff; font-weight: 700; padding: 10px 16px; text-align: center; white-space: nowrap; }
+  .tag { position: absolute; font-size: 11px; font-weight: 700; color: #8A4B12; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--ink2); margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+
+  /* Flex / Grid */
+  .fl, .gr { width: 100%; min-height: 200px; background: #fff; border: 2px dashed var(--hi); border-radius: 8px; padding: 8px; transition: all .2s; }
+  .fl > div, .gr > div { background: var(--block); border-radius: 6px; display: grid; place-items: center; font-weight: 700; color: var(--ink); }
+  .fl > div { width: 56px; }
+  .fl > div:nth-child(1) { height: 40px; } .fl > div:nth-child(2) { height: 64px; } .fl > div:nth-child(3) { height: 50px; }
+  .gr > div { height: 46px; }
+  .fl > div.hi, .gr > div.hi { background: var(--hi); color: #fff; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- Box Model -->
+<section class="demo" id="box">
+  <h2>Box Model</h2>
+  <div class="wrap">
+    <div>
+      <div class="stage"><div class="bm-margin" id="bmM"><span class="tag" style="top:2px;left:6px">margin</span>
+        <div class="bm-border" id="bmB"><div id="bmP"><div class="bm-content">เนื้อหา</div></div></div></div></div>
+      <div class="legend"><span><i style="background:var(--margin)"></i>margin ระยะห่างภายนอก</span><span><i style="background:var(--ink)"></i>border เส้นขอบ</span><span><i style="background:var(--padding)"></i>padding ระยะห่างภายใน</span><span><i style="background:var(--hi)"></i>เนื้อหา</span></div>
+    </div>
+    <div class="ctrl">
+      <label><span>padding <em id="pv">16px</em></span><input type="range" min="0" max="40" value="16" id="p"></label>
+      <label><span>border <em id="bv">2px</em></span><input type="range" min="0" max="12" value="2" id="b"></label>
+      <label><span>margin <em id="mv">24px</em></span><input type="range" min="0" max="40" value="24" id="m"></label>
+      <pre id="bmCode"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Flexbox -->
+<section class="demo" id="flex">
+  <h2>Flexbox</h2>
+  <div class="wrap">
+    <div class="stage"><div class="fl" id="fl"><div class="hi">1</div><div>2</div><div>3</div></div></div>
+    <div class="ctrl">
+      <div class="grp">flex-direction<div class="seg" data-k="flexDirection"><button aria-pressed="true">row</button><button>column</button></div></div>
+      <div class="grp">justify-content<div class="seg" data-k="justifyContent"><button aria-pressed="true">flex-start</button><button>center</button><button>space-between</button></div></div>
+      <div class="grp">align-items<div class="seg" data-k="alignItems"><button>flex-start</button><button aria-pressed="true">center</button><button>flex-end</button></div></div>
+      <pre id="flCode"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Grid -->
+<section class="demo" id="grid">
+  <h2>Grid</h2>
+  <div class="wrap">
+    <div class="stage"><div class="gr" id="gr"><div class="hi">1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div></div></div>
+    <div class="ctrl">
+      <div class="grp">จำนวนคอลัมน์<div class="seg" data-k="cols"><button>1</button><button>2</button><button aria-pressed="true">3</button></div></div>
+      <label><span>gap <em id="gv">12px</em></span><input type="range" min="0" max="32" value="12" id="g"></label>
+      <pre id="grCode"></pre>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function code(el, lines) { el.innerHTML = lines.map(function (l) { return l.replace(/^(\s*)([\w-]+):/, '$1<b>$2</b>:'); }).join('\n'); }
+
+  // Box Model
+  function bm() {
+    var p = +$('#p').value, b = +$('#b').value, m = +$('#m').value;
+    $('#pv').textContent = p + 'px'; $('#bv').textContent = b + 'px'; $('#mv').textContent = m + 'px';
+    $('#bmM').style.padding = Math.max(m, 0) + 'px';
+    $('#bmB').style.borderWidth = b + 'px';
+    $('#bmP').style.padding = p + 'px';
+    code($('#bmCode'), ['.box {', '  padding: ' + p + 'px;', '  border: ' + b + 'px solid;', '  margin: ' + m + 'px;', '}']);
+  }
+  ['#p', '#b', '#m'].forEach(function (s) { $(s).addEventListener('input', bm); });
+
+  // Flexbox
+  var fs = { flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center' };
+  function fl() {
+    var el = $('#fl'); el.style.display = 'flex'; el.style.gap = '10px';
+    Object.keys(fs).forEach(function (k) { el.style[k] = fs[k]; });
+    code($('#flCode'), ['.container {', '  display: flex;', '  flex-direction: ' + fs.flexDirection + ';', '  justify-content: ' + fs.justifyContent + ';', '  align-items: ' + fs.alignItems + ';', '  gap: 10px;', '}']);
+  }
+
+  // Grid
+  var cols = 3;
+  function gr() {
+    var g = +$('#g').value, el = $('#gr');
+    $('#gv').textContent = g + 'px';
+    el.style.display = 'grid'; el.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)'; el.style.gap = g + 'px';
+    code($('#grCode'), ['.container {', '  display: grid;', '  grid-template-columns: repeat(' + cols + ', 1fr);', '  gap: ' + g + 'px;', '}']);
+  }
+  $('#g').addEventListener('input', gr);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.seg button'); if (!b) return;
+    var seg = b.parentNode, k = seg.dataset.k;
+    Array.prototype.forEach.call(seg.children, function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (k === 'cols') { cols = +b.textContent; gr(); } else { fs[k] = b.textContent; fl(); }
+    send();
+  });
+
+  // ฝังในบทเรียน: ใส่ #box #flex หรือ #grid ท้ายลิงก์ แล้วบอกความสูงให้หน้าบทเรียนปรับกรอบ
+  function mode() {
+    var id = location.hash.slice(1), sec = id && document.getElementById(id);
+    document.body.classList.toggle('one', !!sec);
+    Array.prototype.forEach.call(document.querySelectorAll('.demo'), function (d) { d.classList.toggle('show', d === sec); });
+    send();
+  }
+  function send() {
+    if (window.parent === window) return;
+    requestAnimationFrame(function () {
+      window.parent.postMessage({ type: 'demo-height', id: location.hash.slice(1), h: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
+    });
+  }
+  addEventListener('hashchange', mode);
+  addEventListener('resize', send);
+  if (document.fonts) document.fonts.ready.then(send);
+  bm(); fl(); gr(); mode();
+})();
+</script>
+</body>
+</html>

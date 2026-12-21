@@ -152,6 +152,10 @@ const components = {
       {isYoutube(href) && '🎬 '}{children}
     </a>
   ),
+  // Mockup ที่กดเล่นได้ (ไฟล์ HTML ใน public/courses/<slug>/demos/) ฝังในบทด้วย <figure class="demo"><iframe …>
+  iframe: ({ src, title, className, loading }) => (
+    <iframe src={withBase(typeof src === 'string' ? src : '')} title={title || 'ตัวอย่างที่กดลองได้'} className={className} loading={loading || 'lazy'} />
+  ),
   img: ({ src, alt }) => {
     const s = typeof src === 'string' ? src : '';
     if (s.includes('img.youtube.com')) {
@@ -219,6 +223,18 @@ export default function Markdown({ content }) {
       f.setAttribute('aria-label', 'ขยายภาพ: ' + (f.querySelector('figcaption b')?.textContent || 'ภาพประกอบ'));
     });
   }, [content]);
+
+  // Mockup แบบ demo-frame--auto ส่งความสูงของตัวเองมา ให้กรอบสูงพอดีไม่ต้องเลื่อนในกรอบ
+  useEffect(() => {
+    const onMsg = (e) => {
+      if (!e.data || e.data.type !== 'demo-height') return;
+      ref.current?.querySelectorAll('iframe.demo-frame--auto').forEach((f) => {
+        if (f.contentWindow === e.source && e.data.h > 0) f.style.height = `${Math.min(e.data.h, 2000) + 2}px`; // +2 = เส้นขอบบนล่างของกรอบ
+      });
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
 
   const open = (f) => {
     const m = f.querySelector('img, svg');

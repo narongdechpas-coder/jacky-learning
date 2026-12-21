@@ -564,3 +564,17 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .lightbox-close:hover, .lightbox-close:focus-visible { background: #E8622C; outline: none; }
 .lightbox-hint { display: none; margin-top: 8px; color: #8C95A1; font-size: 13px; text-align: center; }
 @media (max-width: 700px) and (orientation: portrait) { .lightbox-hint { display: block; } }
+
+/* ===== Mockup ที่กดเล่นได้ (iframe ไปที่ public/courses/<slug>/demos/) ใช้ทุกคอร์ส ===== */
+.demo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; margin: 1.25rem 0 1.75rem; }
+.demo-row--1 { grid-template-columns: minmax(0, 1fr); }
+.demo { margin: 0; min-width: 0; }
+.demo-frame { display: block; width: 100%; border: 1px solid var(--line, #e4e7ec); border-radius: 10px; background: #F3F4F6; }
+.demo-frame--tile { aspect-ratio: 4 / 3; }
+.demo-frame--auto { height: 380px; background: #fff; }
+.demo figcaption { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+.demo figcaption b { display: block; color: #1B1F24; }
+.demo figcaption span { display: block; color: #5F6773; font-size: 13px; }
+.demo figcaption a { display: inline-block; margin-top: 2px; font-size: 13px; }
+@media (max-width: 760px) { .demo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .demo-row--1 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .demo-row { grid-template-columns: minmax(0, 1fr); } }
