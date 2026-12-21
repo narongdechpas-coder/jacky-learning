@@ -114,8 +114,8 @@ Design System แก้ปัญหานี้ด้วยการกำหน
   --color-neutral-900: #0F172A;   /* Heading */
 
   /* ===== Typography Scale ===== */
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Poppins', sans-serif;
+  --font-sans: 'Sarabun', sans-serif;   /* มีตัวไทย */
+  --font-display: 'Prompt', sans-serif; /* หัวข้อ มีตัวไทย */
 
   --text-xs:   0.75rem;   /* 12px */
   --text-sm:   0.875rem;  /* 14px */

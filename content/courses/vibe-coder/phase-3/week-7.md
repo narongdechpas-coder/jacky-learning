@@ -126,7 +126,7 @@ function App() {
 
 **3\. useState — เก็บและอัพเดต State**
 
-```code CSS
+```code JavaScript
 import { useState } from 'react'
 
 function Counter() {
@@ -154,7 +154,7 @@ function Counter() {
 
 **4\. useEffect — ทำงานหลัง Render**
 
-```code CSS
+```code JavaScript
 import { useState, useEffect } from 'react'
 
 function App() {
