@@ -533,12 +533,11 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
   overflow: auto;
 }
 .lightbox-fig { margin: 0; max-width: min(1600px, 100%); cursor: default; }
+.lightbox-media { max-width: 100%; margin: 0 auto; }
 .lightbox-media img, .lightbox-media svg {
-  display: block; width: auto; height: auto;
-  max-width: 100%; max-height: calc(100vh - 150px);
-  margin: 0 auto; border-radius: 8px; background: #fff;
+  display: block; width: 100%; height: auto; max-width: none;
+  margin: 0; border-radius: 8px; background: #fff;
 }
-.lightbox-media svg { width: min(1200px, 100%); }
 .lightbox-fig figcaption { margin-top: 10px; color: #E9ECF0; font-size: 15px; line-height: 1.5; text-align: center; }
 .lightbox-fig figcaption b { display: block; color: #fff; }
 .lightbox-fig figcaption span { display: block; color: #B9C0CA; font-size: 14px; }
