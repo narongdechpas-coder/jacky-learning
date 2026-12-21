@@ -48,6 +48,10 @@ hours: 2.5
 | ค่าอาหารคิดเป็น 30% ของค่าใช้จ่าย | 1 | 2 | 3 | ✅ ลำดับ 2 |
 | จำนวนบิลเฉลี่ยใกล้เคียงทุกเดือน | 1 | 1 | 2 | ❌ ตัดออก |
 
+<!-- fig:da-w5-priority -->
+<div class="fig-row fig-row--1 fig-row--narrow"><figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Priority" xmlns="http://www.w3.org/2000/svg"><title>Priority</title><rect x="0.0" y="0.0" width="360.0" height="150.0" rx="10" fill="#F3F4F6"/><text x="122.0" y="35.0" font-size="12" fill="#1B1F24" font-weight="600" text-anchor="end">สาขา B โต 20%</text><rect x="132.0" y="18.0" width="102.0" height="24.0" rx="3" fill="#2F6BFF"/><rect x="234.0" y="18.0" width="68.0" height="24.0" rx="3" fill="#7FA4FF"/><text x="310.0" y="35.0" font-size="13" fill="#2F6BFF" font-weight="700" text-anchor="start">5</text><text x="122.0" y="75.0" font-size="12" fill="#1B1F24" font-weight="600" text-anchor="end">ค่าอาหาร 30%</text><rect x="132.0" y="58.0" width="68.0" height="24.0" rx="3" fill="#2F6BFF"/><rect x="200.0" y="58.0" width="34.0" height="24.0" rx="3" fill="#7FA4FF"/><text x="242.0" y="75.0" font-size="13" fill="#2F6BFF" font-weight="700" text-anchor="start">3</text><text x="122.0" y="115.0" font-size="12" fill="#A3AAB4" font-weight="600" text-anchor="end">บิลเฉลี่ยใกล้เคียง</text><rect x="132.0" y="98.0" width="34.0" height="24.0" rx="3" fill="#C9CED6"/><rect x="166.0" y="98.0" width="34.0" height="24.0" rx="3" fill="#DDE1E7"/><text x="208.0" y="115.0" font-size="13" fill="#A3AAB4" font-weight="700" text-anchor="start">2</text><text x="224.0" y="115.0" font-size="11" fill="#C81E1E" font-weight="700" text-anchor="start">ตัดออก</text><line x1="132.0" y1="10.0" x2="132.0" y2="140.0" stroke="#A3AAB4" stroke-width="1.4"/></svg><figcaption><b>เรียง Insight ตามคะแนนรวม</b><span>แท่งเข้ม = มีผลต่อการตัดสินใจ แท่งอ่อน = น่าตกใจ คะแนนรวมสูงสุดนำเสนอก่อน</span></figcaption></figure></div>
+<!-- /fig -->
+
 ### ⚡ Quick Win (ทดสอบได้ใน 5 นาที)
 
 หยิบ Pivot Table จาก Phase 1 ขึ้นมา แล้วลองเขียน **headline แบบข่าว 1 บรรทัด** จากตัวเลขที่เห็น เช่น "ค่าใช้จ่ายหมวดอาหารพุ่ง 30% ในสัปดาห์ที่ 2"

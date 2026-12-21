@@ -494,6 +494,7 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
   margin: 18px 0 26px;
 }
 .fig-row--1 { grid-template-columns: minmax(0, 640px); }
+.fig-row--narrow { grid-template-columns: minmax(0, 440px); }
 .fig-row--2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .fig-row--3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .fig-row--4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
@@ -515,7 +516,7 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
   .fig-row, .fig-row--2, .fig-row--3, .fig-row--4, .fig-row--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .fig-row--1 { grid-template-columns: 1fr; }
   .fig-row--2 { grid-template-columns: 1fr; }
-  .fig-row--m1 { grid-template-columns: 1fr; } /* ภาพที่มีตัวอักษรเยอะ ให้บนมือถือเรียงทีละภาพ */
+  .fig-row--m1, .fig-row--narrow { grid-template-columns: 1fr; } /* ภาพที่มีตัวอักษรเยอะ ให้บนมือถือเรียงทีละภาพ */
 }
 
 /* ===== ภาพฉากประกอบบท (Low Poly) ใต้หัวข้อ "Jacky ขออธิบายเพิ่มเติมว่า" ===== */
