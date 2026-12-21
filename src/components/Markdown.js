@@ -71,7 +71,7 @@ function CodeWindow({ kind, label, children }) {
     : (isFile ? `ไฟล์ ${label}` : `โค้ด ${label || ''}`.trim());
   const copyLabel = isObsidian ? 'คัดลอกข้อความไปวางใน Obsidian' : `คัดลอก${isTerm ? 'คำสั่ง' : 'โค้ด'}`;
   return (
-    <div className="code-win">
+    <div className={`code-win${isObsidian ? ' code-win--obsidian' : ''}`}>
       <div className="code-win__bar">
         {logo
           // eslint-disable-next-line @next/next/no-img-element

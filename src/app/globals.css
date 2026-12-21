@@ -438,11 +438,17 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .prompt-box__label b { color: var(--c-deep-navy); font-weight: 700; }
 .prompt-box .box-copy { background: var(--c-primary); color: #fff; border: 1px solid var(--c-primary); font-weight: 600; }
 .prompt-box .box-copy:hover { background: #1f57e6; }
-.prompt-box .box-copy.is-done { background: #1f9d6b; border-color: #1f9d6b; }
+.prompt-box .box-copy.is-done, .prompt-box .box-copy.is-done:hover { background: #1f9d6b; border-color: #1f9d6b; }
 .prompt-box--claude { border-color: #d9775740; }
 .prompt-box--claude .prompt-box__bar { background: #fbf1ec; border-bottom-color: #d9775733; }
 .prompt-box--chatgpt { border-color: #1b1f2433; }
 .prompt-box--chatgpt .prompt-box__bar { background: #f2f4f6; border-bottom-color: #1b1f2426; }
+.prompt-box--claude .box-copy { background: #c15f3c; border-color: #c15f3c; }
+.prompt-box--claude .box-copy:hover { background: #a84f31; }
+.prompt-box--chatgpt .box-copy { background: #1b1f24; border-color: #1b1f24; }
+.prompt-box--chatgpt .box-copy:hover { background: #000; }
+.prompt-box--gemini .box-copy { background: #1a5fe0; border-color: #1a5fe0; }
+.prompt-box--gemini .box-copy:hover { background: #154fc0; }
 .prompt-box__body { margin: 0; padding: 14px 18px 16px; font-family: inherit; font-size: 0.95rem; line-height: 1.75; color: var(--c-deep-navy); white-space: pre-wrap; word-break: break-word; }
 .prompt-box__body .code-block { font-family: inherit; font-size: inherit; }
 
@@ -452,6 +458,9 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 .code-win .box-copy { background: #ffffff14; color: #fff; border: 1px solid #ffffff24; }
 .code-win .box-copy:hover { background: #ffffff26; }
 .code-win .box-copy.is-done { background: #5be0a02e; color: #5be0a0; border-color: #5be0a073; }
+.code-win--obsidian .box-copy { background: #7c4deb; border-color: #7c4deb; font-weight: 600; }
+.code-win--obsidian .box-copy:hover { background: #6a3bd8; }
+.code-win--obsidian .box-copy.is-done, .code-win--obsidian .box-copy.is-done:hover { background: #5be0a02e; color: #5be0a0; border-color: #5be0a073; }
 .code-win__body { background: #142340; overflow-x: auto; }
 .code-win__body pre { padding: 16px 20px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.75; color: #f1f5ff; margin: 0; white-space: pre; min-width: max-content; }
 
