@@ -1,6 +1,6 @@
 # Jacky Learning Hub
 
-รวมคอร์สออนไลน์ 6 คอร์สกับหน้า E-Book ไว้ในเว็บเดียว ใช้ดีไซน์เดียวกันทั้งหมด (ยึดตามคอร์ส Data Analysis & Viz)
+รวมคอร์สออนไลน์ 8 คอร์สกับหน้า E-Book ไว้ในเว็บเดียว ใช้ดีไซน์เดียวกันทั้งหมด (ยึดตามคอร์ส Data Analysis & Viz)
 
 - Next.js 16.2.9 (static export) → ได้ไฟล์ HTML ทั้งเว็บในโฟลเดอร์ `out/`
 - เนื้อหาทุกบทเป็นไฟล์ Markdown แก้เนื้อหาได้โดยไม่ต้องแตะโค้ด UI
@@ -18,6 +18,8 @@
 | Data Storytelling with AI | https://narongdechpas-coder.github.io/jacky-learning/courses/data-storytelling/ |
 | Vibe Coder Training | https://narongdechpas-coder.github.io/jacky-learning/courses/vibe-coder/ |
 | AI Agent สำหรับงานออฟฟิศ | https://narongdechpas-coder.github.io/jacky-learning/courses/ai-agent-office/ |
+| AI สำหรับนักวางแผนธุรกิจ | https://narongdechpas-coder.github.io/jacky-learning/courses/ai-business-planning/ |
+| Interactive Presentation ด้วย AI | https://narongdechpas-coder.github.io/jacky-learning/courses/interactive-presentation/ |
 | Obsidian สมองที่สองที่ AI อ่านได้ | https://narongdechpas-coder.github.io/jacky-learning/courses/obsidian/ |
 | E-Book | https://narongdechpas-coder.github.io/jacky-learning/ebooks/ |
 
@@ -37,7 +39,7 @@
 | `/courses/<slug>/phase/<n>/week/<w>/` | บทเรียนรายสัปดาห์ |
 | `/ebooks/` | รวม E-Book (Banner แนวนอน) |
 
-slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`, `ai-business-planning`, `obsidian`
+slug ของคอร์ส: `prompt-engineering`, `data-analysis-viz`, `data-storytelling`, `vibe-coder`, `ai-agent-office`, `ai-business-planning`, `interactive-presentation`, `obsidian`
 
 ## โครงโฟลเดอร์
 
@@ -77,7 +79,7 @@ downloads:               # กล่องดาวน์โหลดไฟล�
 
 **เพิ่มสัปดาห์ใหม่** — สร้างไฟล์ `week-M.md` แล้วเพิ่ม `{ "id": M }` ใน `weeks` ของ Phase นั้นใน `course.json`
 
-**เพิ่มคอร์สใหม่** — คัดลอกโฟลเดอร์คอร์สเดิมเป็นต้นแบบ เปลี่ยน `slug`, `order`, `icon` ใน `course.json`
+**เพิ่มคอร์สใหม่** — คัดลอกโฟลเดอร์คอร์สเดิมเป็นต้นแบบ เปลี่ยน `slug`, `order`, `icon` ใน `course.json` แล้วอัปเดต README นี้ 3 จุด: จำนวนคอร์สบรรทัดแรก ตารางลิงก์เว็บ และรายการ slug
 
 **ใส่ภาพประกอบ 3D** — วางไฟล์ `.webp` (หรือ `.png`) ชื่อตามตารางนี้ที่ `public/illustrations/` แล้ว build ใหม่ ถ้ายังไม่มีไฟล์ หน้าเว็บจะใช้ภาพสำรอง (ลูกบาศก์ SVG หรือไอคอน) แทนให้เอง
 

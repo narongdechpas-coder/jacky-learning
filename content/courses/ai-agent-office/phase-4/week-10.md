@@ -37,7 +37,7 @@ hours: 3
 
 เช็คการตั้งค่า 3 จุดในบัญชี Claude ของคุณ
 
-1.  **การนำแชตไปพัฒนาโมเดล** เข้า **Settings** → **Privacy** (หรือเปิด claude.ai/settings/data-privacy-controls) ดูสวิตช์เรื่องการให้ใช้แชตพัฒนา Claude (ชื่อ **Help improve Claude**) แล้วตัดสินใจว่าจะเปิดหรือปิด
+1.  **การนำแชตไปพัฒนาโมเดล** เข้า **Settings** → **Privacy** (หรือเปิด claude.ai/settings/data-privacy-controls) ดูสวิตช์เรื่องการให้ใช้แชตพัฒนา Claude (ชื่อ **Help improve our AI models**) แล้วตัดสินใจว่าจะเปิดหรือปิด
 2.  **ความจำ** เข้า **Settings** → **Your Claude** ดูว่า **Generate memory from chats** เปิดอยู่ไหม แล้วกด **Manage** ข้าง Your memory ดูว่า Claude จำอะไรไว้บ้าง
 3.  **Incognito chat** เปิดแชตใหม่ (นอก Project) กดไอคอนรูปผี มุมขวาบน จะเห็นกรอบสีดำ และป้าย **Incognito chat** ที่มุมซ้ายบน
 
@@ -231,4 +231,4 @@ Anthropic เขียนไว้ชัดว่า **ผู้ใช้ยั�
 
 - **IT / Compliance / DPO:** เกณฑ์จัดชั้นข้อมูล 🟢 🟡 🔴 และตารางคำถามถึง IT ควรปรับให้ตรงกับนโยบายของแต่ละองค์กร
 - **ฝ่ายกฎหมาย:** การกล่าวถึง PDPA ในบทนี้เป็นการแจ้งให้ทราบเท่านั้น ไม่ได้ตีความข้อกฎหมาย
-- **ข้อมูลของ Anthropic:** ชื่อสวิตช์ Help improve Claude และเงื่อนไขของบัญชีบริษัท ควรตรวจกับหน้า Privacy ของ Anthropic อีกครั้งก่อนเปิดคอร์ส
+- **ข้อมูลของ Anthropic:** ชื่อสวิตช์ Help improve our AI models (ชื่อตามคู่มือ [Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile) ที่ตรวจเมื่อ ธ.ค. 2026) และเงื่อนไขของบัญชีบริษัท ควรตรวจกับหน้า Privacy ของ Anthropic อีกครั้งก่อนเปิดคอร์ส
