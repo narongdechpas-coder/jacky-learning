@@ -127,6 +127,10 @@ function Table({ children }) {
       if (!cls) return;
       t.querySelectorAll(`tbody tr td:nth-child(${col})`).forEach((td) => td.classList.add(cls));
     });
+    // ช่องที่เป็นตัวเลขล้วน (เช่น +1,924,660 · 36.22% · 80 px) ห้ามตัดกลางตัวบนมือถือ
+    t.querySelectorAll('tbody td').forEach((td) => {
+      if (/^[−+\-–]?\s*[\d,.]+\s*(%|บาท|px)?$/.test((td.textContent ?? '').trim())) td.classList.add('is-num');
+    });
   }, []);
   return (
     <div className="md-table">
