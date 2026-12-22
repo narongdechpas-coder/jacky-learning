@@ -480,6 +480,10 @@ a.ebook-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover
 @media (max-width: 640px) {
   .md-table th { white-space: normal; }
   .md-table th, .md-table td { padding: 0.6rem 0.625rem; }
+  /* ข้อความยาว (ชื่อไฟล์ URL โค้ด) ตัดขึ้นบรรทัดใหม่ในช่องได้ ตัวเลข (is-num) ไม่ถูกตัดกลางตัว */
+  .md-table td { overflow-wrap: anywhere; }
+  .md-table td code, .md-table td a { word-break: break-all; }
+  .md-table td.is-num { overflow-wrap: normal; }
 }
 .md-tr { transition: background .1s; }
 .md-tr:hover { background: #f7faff; }
