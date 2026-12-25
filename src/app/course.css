@@ -65,14 +65,29 @@
 .cf-cards small { display: block; margin-top: 4px; font-size: 14px; color: var(--gx-soft, #5b5f8c); }
 .cf-results > p { margin: 22px 0 8px; font-size: 16px; color: #5b5f8c; }
 .cf-results ul { list-style: none; }
-.cf-results li + li { border-top: 1px solid #23264f17; }
-.cf-results a { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: center; padding: 12px 6px; border-radius: 16px; }
-.cf-results a:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
-.cf-results a:hover { background: #f4f3fb; }
-.cf-results img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
-.cf-results b { display: block; font-size: 17px; font-weight: 600; line-height: 1.5; }
-.cf-results small { font-size: 14px; color: #5b5f8c; }
-.cf-results__head { display: block; font-size: 15px; line-height: 1.55; color: #474b78; }
+.cf-g { padding: 26px 0 30px; }
+.cf-g + .cf-g { border-top: 1px solid #23264f1f; }
+.cf-g h2 { margin: 0; font-size: 22px; line-height: 1.35; }
+.cf-g h2 a { display: inline-flex; align-items: center; gap: 14px; }
+.cf-g h2 img { width: 60px; height: 60px; object-fit: contain; }
+.cf-g h2 small { display: block; font: 400 15px/1.5 var(--font-sans); color: #474b78; text-decoration: underline; text-underline-offset: 3px; }
+/* เส้นตั้งด้านซ้ายบอกว่าทุกอย่างในนี้อยู่ใต้คอร์สเดียวกัน */
+.cf-p { margin-left: 29px; padding: 12px 0 6px 45px; border-left: 2px solid #dcdaf2; }
+.cf-p h3 { font-size: 16px; font-weight: 600; line-height: 1.5; color: #474b78; }
+.cf-p h3 a { display: inline-block; padding: 4px 0; }
+.cf-p h3 span { margin-right: 6px; color: #3f4dc4; }
+.cf-p h3 small { display: block; font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.cf-l { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; margin-left: -8px; padding: 8px; border-radius: 16px; }
+.cf-l:hover, .cf-h a:hover { background: #f4f3fb; }
+.cf-l img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.cf-l img.is-art { object-fit: contain; padding: 4px; background: #eceaff; }
+.cf-l b { display: block; font-size: 17px; font-weight: 600; line-height: 1.5; }
+.cf-l small { display: block; font-size: 14px; color: #5b5f8c; }
+.cf-h { margin: 0 0 8px 128px; }
+.cf-h a { display: block; margin-left: -10px; padding: 7px 10px; border-radius: 10px; font-size: 15px; line-height: 1.55; color: #474b78; }
+.cf-h a::before { content: "#"; margin-right: 8px; color: #7d86d8; }
+.cf-more { margin: 10px 0 0 74px; min-height: 44px; padding: 0 20px; border-radius: 22px; background: #eceaff; color: #23264f; font: 600 15px/1 var(--font-sans); cursor: pointer; }
+.cf-more:hover { background: #dfdcfb; }
 .cf-results mark { background: #ffe9a8; color: inherit; border-radius: 4px; }
 
 @media (max-width: 860px) {
@@ -100,6 +115,12 @@
   .cf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
   .cf-cards__pic { border-radius: 22px; }
   .cf-cards b { font-size: 17px; }
-  .cf-results a { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; }
-  .cf-results b { font-size: 16px; }
+  .cf-main .cf-g h2 { margin-top: 0; font-size: 20px; }
+  .cf-g h2 img { width: 48px; height: 48px; }
+  .cf-p { margin-left: 8px; padding-left: 18px; }
+  .cf-l { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+  .cf-l b { font-size: 16px; }
+  .cf-h { margin-left: 10px; }
+  .cf-h a { padding: 9px 10px; }
+  .cf-more { margin-left: 28px; }
 }

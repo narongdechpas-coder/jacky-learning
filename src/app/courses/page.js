@@ -5,7 +5,7 @@ import CourseSearch from '@/components/CourseSearch';
 import CourseCards from '@/components/CourseCards';
 import { getAllCourses, getFlatWeeks, fmtHours, lessonKey } from '@/lib/content';
 import { cutout } from '@/lib/illustration';
-import { searchItems } from '@/lib/searchIndex';
+import { searchTree } from '@/lib/searchIndex';
 
 export const metadata = { title: 'ค้นหาบทเรียน' };
 
@@ -19,14 +19,13 @@ export default function CoursesPage() {
     art: cutout(`course-${c.slug}`),
     ids: getFlatWeeks(c).filter((w) => !w.draft).map((w) => lessonKey(c.slug, w.phaseId, w.id)),
   }));
-  const items = searchItems();
   return (
     <div className="ls">
       <SiteHeader />
       <main className="cf-main">
         <h1>อยากเรียนเรื่องอะไร</h1>
-        <p className="cf-main__sub">ค้นได้จากชื่อบทและหัวข้อในบท {items.length} บท {courses.length} คอร์ส</p>
-        <CourseSearch items={items} keepInUrl>
+        <p className="cf-main__sub">ค้นได้จากชื่อบทและหัวข้อในบท {courses.reduce((s, c) => s + c.ids.length, 0)} บท {courses.length} คอร์ส</p>
+        <CourseSearch tree={searchTree()} keepInUrl>
           <h2>คอร์สทั้งหมด</h2>
           <CourseCards courses={courses} />
         </CourseSearch>
