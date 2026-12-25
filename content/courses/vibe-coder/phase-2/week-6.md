@@ -104,45 +104,13 @@ if (hour < 12) {
 
 **4\. Event Listener (การรับ Event) — รอฟังสิ่งที่เกิดขึ้น**
 
-```code JavaScript
-// เมื่อคลิก Button → ทำอะไรบางอย่าง
-const button = document.querySelector('#myButton')
-
-button.addEventListener('click', () => {
-  console.log('ถูกคลิกแล้ว!')
-})
-
-// Events ที่ใช้บ่อย:
-// 'click'       → คลิก
-// 'scroll'      → เลื่อนหน้า
-// 'mouseover'   → Hover เมาส์
-// 'submit'      → Submit Form
-// 'keydown'     → กดคีย์บอร์ด
-```
+รอให้ผู้ใช้ทำบางอย่าง เช่น คลิกปุ่มหรือเลื่อนหน้า แล้วค่อยรันคำสั่งที่เตรียมไว้
 
 <div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/js-basics.html#event" title="ตัวอย่าง Event Listener" loading="lazy"></iframe><figcaption><b>Event Listener</b><span>คลิก ชี้เมาส์ กดคีย์ หรือเลื่อนกล่อง แล้วดู Event ที่ถูกจับได้ <a href="/courses/vibe-coder/demos/js-basics.html#event" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 **5\. DOM Manipulation — แก้ไข HTML ด้วย JavaScript**
 
-```code JavaScript
-// เข้าถึง Element
-const title = document.querySelector('h1')
-const cards = document.querySelectorAll('.card')
-
-// เปลี่ยนข้อความ
-title.textContent = "ชื่อใหม่"
-
-// เปลี่ยน Style
-title.style.color = "red"
-
-// เพิ่ม / ลบ CSS Class
-title.classList.add('active')
-title.classList.remove('hidden')
-title.classList.toggle('dark')  // สลับเปิด/ปิด
-
-// เปลี่ยน HTML ข้างใน
-title.innerHTML = "<span>ข้อความใหม่</span>"
-```
+JavaScript เปลี่ยนข้อความ สี หรือซ่อนและแสดงส่วนต่างๆ ของหน้าได้ โดยไม่ต้องโหลดหน้าใหม่
 
 <div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/js-basics.html#dom" title="ตัวอย่าง DOM Manipulation" loading="lazy"></iframe><figcaption><b>DOM Manipulation</b><span>กดปุ่มแต่ละคำสั่ง แล้วดูหัวข้อในหน้าเว็บเปลี่ยนตามโค้ด <a href="/courses/vibe-coder/demos/js-basics.html#dom" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
@@ -150,34 +118,7 @@ title.innerHTML = "<span>ข้อความใหม่</span>"
 
 ### 📦 Package Management — npm ใช้อย่างไร
 
-**Structure ของ package.json:**
-
-```code JSON
-{
-  "name": "my-portfolio",
-  "version": "1.0.0",
-  "description": "Portfolio website",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^18.2.0"
-  },
-  "devDependencies": {
-    "vite": "^5.0.0"
-  }
-}
-```
-
-**คำอธิบายแต่ละส่วน:**
-
-| ส่วน | คืออะไร |
-| --- | --- |
-| `"scripts"` | คำสั่งลัด เช่น `npm run dev` = รัน Development Server |
-| `"dependencies"` | Package ที่ใช้ใน Production (ผู้ใช้ต้องการ) |
-| `"devDependencies"` | Package ที่ใช้ตอน Development เท่านั้น (Build Tools) |
+ไฟล์ `package.json` คือรายการ Package และคำสั่งลัดของโปรเจกต์ npm สร้างและแก้ให้เอง
 
 **Commands npm ที่ใช้บ่อย:**
 
@@ -189,17 +130,6 @@ npm install -D [package] # ติดตั้งเป็น devDependency
 npm run dev              # รัน Script "dev"
 npm run build            # Build สำหรับ Production
 npx [command]            # รัน Package โดยไม่ต้องติดตั้ง
-```
-
-**npm vs npx ต่างกันยังไง?**
-
-```
-# npm install = ติดตั้งลงเครื่องก่อนใช้
-npm install create-react-app
-create-react-app my-app
-
-# npx = รันเลยโดยไม่ต้องติดตั้ง (แนะนำ)
-npx create-react-app my-app
 ```
 
 ---
@@ -247,31 +177,7 @@ npx create-react-app my-app
 
 ---
 
-**Prompt 1 — สร้าง Interactive Feature ด้วย JavaScript**
-
-```prompt claude
-[Context] ต่อจาก Portfolio ที่มีอยู่แล้ว
-[Task] เพิ่ม Interactive Features ด้วย JavaScript
-[Spec]
-1. Dark Mode Toggle: ปุ่มสลับ Light/Dark Mode
-   - บันทึก Preference ใน localStorage
-   - ใช้ CSS Class Toggle
-
-2. Filter Projects: ปุ่ม Filter Project Cards ตาม Category
-   - All, Web, Design, Other
-   - เมื่อ Filter Cards ที่ไม่ตรงจะ Fade Out
-
-3. Form Validation: ตรวจสอบ Contact Form ก่อน Submit
-   - Email Format ถูกต้องไหม
-   - ช่องว่างไม่ได้ปล่อยว่าง
-   - แสดง Error Message ใต้ช่องที่ผิด
-[Constraint] JavaScript ล้วน ไม่ใช้ Library
-แสดงผลเป็น Artifact
-```
-
----
-
-**Prompt 2 — ให้ Claude อธิบาย JavaScript ที่ไม่เข้าใจ**
+**Prompt — ให้ Claude อธิบาย JavaScript ที่ไม่เข้าใจ**
 
 ```prompt claude
 [Context] ฉันกำลังเรียน JavaScript แต่ไม่เข้าใจ Concept นี้
@@ -281,20 +187,6 @@ npx create-react-app my-app
 - ยกตัวอย่างโค้ดสั้นๆ 3–5 บรรทัด
 - บอกด้วยว่าใช้ตอนไหนในชีวิตจริง
 [Constraint] ไม่ใช้ศัพท์เทคนิคที่ซับซ้อนโดยไม่อธิบาย
-```
-
----
-
-**Prompt 3 — ตั้งค่าโปรเจกต์ด้วย npm (ใช้ใน `Claude Chat`)**
-
-```prompt claude
-[Context] ฉันอยากเปลี่ยนโปรเจกต์ HTML ธรรมดาเป็นโปรเจกต์ที่ใช้ npm
-[Task] เขียน Step-by-step วิธีตั้งค่าโปรเจกต์ด้วย Vite
-[Spec]
-- ติดตั้ง Vite สำหรับ Development Server
-- ย้ายไฟล์เดิมเข้าโครงสร้างใหม่
-- ตั้งค่า npm Scripts: dev, build, preview
-[Constraint] อธิบายทุก Command ที่ต้องรัน ใช้ภาษาไทย
 ```
 
 ---
@@ -479,3 +371,123 @@ git push
 ---
 
 > ⏭️ **Phase 3 ถัดไป:** สร้าง App แบบ Interactive — React, State Management, API & Fetch, Data Modeling, Testing & Debugging
+
+---
+
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**Event Listener: โค้ดเต็ม**
+
+```code JavaScript
+// เมื่อคลิก Button → ทำอะไรบางอย่าง
+const button = document.querySelector('#myButton')
+
+button.addEventListener('click', () => {
+  console.log('ถูกคลิกแล้ว!')
+})
+
+// Events ที่ใช้บ่อย:
+// 'click'       → คลิก
+// 'scroll'      → เลื่อนหน้า
+// 'mouseover'   → Hover เมาส์
+// 'submit'      → Submit Form
+// 'keydown'     → กดคีย์บอร์ด
+```
+
+**DOM Manipulation: โค้ดเต็ม**
+
+```code JavaScript
+// เข้าถึง Element
+const title = document.querySelector('h1')
+const cards = document.querySelectorAll('.card')
+
+// เปลี่ยนข้อความ
+title.textContent = "ชื่อใหม่"
+
+// เปลี่ยน Style
+title.style.color = "red"
+
+// เพิ่ม / ลบ CSS Class
+title.classList.add('active')
+title.classList.remove('hidden')
+title.classList.toggle('dark')  // สลับเปิด/ปิด
+
+// เปลี่ยน HTML ข้างใน
+title.innerHTML = "<span>ข้อความใหม่</span>"
+```
+
+**Structure ของ package.json:**
+
+```code JSON
+{
+  "name": "my-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+```
+
+**คำอธิบายแต่ละส่วน:**
+
+| ส่วน | คืออะไร |
+| --- | --- |
+| `"scripts"` | คำสั่งลัด เช่น `npm run dev` = รัน Development Server |
+| `"dependencies"` | Package ที่ใช้ใน Production (ผู้ใช้ต้องการ) |
+| `"devDependencies"` | Package ที่ใช้ตอน Development เท่านั้น (Build Tools) |
+
+**npm vs npx ต่างกันยังไง?**
+
+```
+# npm install = ติดตั้งลงเครื่องก่อนใช้
+npm install create-react-app
+create-react-app my-app
+
+# npx = รันเลยโดยไม่ต้องติดตั้ง (แนะนำ)
+npx create-react-app my-app
+```
+
+**Prompt เสริม — สร้าง Interactive Feature ด้วย JavaScript**
+
+```prompt claude
+[Context] ต่อจาก Portfolio ที่มีอยู่แล้ว
+[Task] เพิ่ม Interactive Features ด้วย JavaScript
+[Spec]
+1. Dark Mode Toggle: ปุ่มสลับ Light/Dark Mode
+   - บันทึก Preference ใน localStorage
+   - ใช้ CSS Class Toggle
+
+2. Filter Projects: ปุ่ม Filter Project Cards ตาม Category
+   - All, Web, Design, Other
+   - เมื่อ Filter Cards ที่ไม่ตรงจะ Fade Out
+
+3. Form Validation: ตรวจสอบ Contact Form ก่อน Submit
+   - Email Format ถูกต้องไหม
+   - ช่องว่างไม่ได้ปล่อยว่าง
+   - แสดง Error Message ใต้ช่องที่ผิด
+[Constraint] JavaScript ล้วน ไม่ใช้ Library
+แสดงผลเป็น Artifact
+```
+
+**Prompt เสริม — ตั้งค่าโปรเจกต์ด้วย npm (ใช้ใน `Claude Chat`)**
+
+```prompt claude
+[Context] ฉันอยากเปลี่ยนโปรเจกต์ HTML ธรรมดาเป็นโปรเจกต์ที่ใช้ npm
+[Task] เขียน Step-by-step วิธีตั้งค่าโปรเจกต์ด้วย Vite
+[Spec]
+- ติดตั้ง Vite สำหรับ Development Server
+- ย้ายไฟล์เดิมเข้าโครงสร้างใหม่
+- ตั้งค่า npm Scripts: dev, build, preview
+[Constraint] อธิบายทุก Command ที่ต้องรัน ใช้ภาษาไทย
+```

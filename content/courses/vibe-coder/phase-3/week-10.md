@@ -73,54 +73,12 @@ console.log("DevTools ทำงานได้แล้ว ✅")
 
 ### 🐛 Error Types ที่เจอบ่อย
 
-**1\. SyntaxError — โค้ดเขียนผิด**
-
-```code JavaScript
-// ❌ ลืมปิด bracket
-const user = {
-  name: "สมชาย"
-  age: 25        // ← ลืม comma
-
-// ✅ แก้แล้ว
-const user = {
-  name: "สมชาย",
-  age: 25
-}
-```
-
-**2\. ReferenceError — ใช้ตัวแปรที่ไม่มี**
-
-```code JavaScript
-// ❌
-console.log(userName)   // userName ไม่ได้ประกาศ
-
-// ✅
-const userName = "สมชาย"
-console.log(userName)
-```
-
-**3\. TypeError — ใช้ Method กับ Type ที่ไม่รองรับ**
-
-```code JavaScript
-// ❌
-const users = null
-users.map(u => u.name)   // Cannot read property 'map' of null
-
-// ✅ ตรวจก่อนใช้
-const users = null
-users?.map(u => u.name)  // Optional Chaining — ถ้า null จะ Return undefined
-```
-
-**4\. Network Error — API ล้มเหลว**
-
-```code JavaScript
-// ดู Network Tab ใน DevTools:
-// Status 200 = สำเร็จ ✅
-// Status 404 = ไม่พบ Resource
-// Status 401 = Unauthorized (API Key ผิด)
-// Status 500 = Server Error
-// Status 0   = No Network / CORS Error
-```
+| Error | แปลว่า | เช็คอะไรก่อน |
+| --- | --- | --- |
+| **SyntaxError** | โค้ดเขียนผิด | วงเล็บหรือ comma ที่ลืม |
+| **ReferenceError** | ใช้ตัวแปรที่ไม่มี | ชื่อตัวแปรสะกดตรงกันไหม |
+| **TypeError** | ใช้คำสั่งกับข้อมูลผิดประเภท | ข้อมูลว่างอยู่หรือเปล่า (null) |
+| **Network Error** | เรียก API ไม่สำเร็จ | แท็บ Network ขึ้น Status อะไร |
 
 ---
 
@@ -137,25 +95,10 @@ users?.map(u => u.name)  // Optional Chaining — ถ้า null จะ Return u
 
 ### 📝 Console.log อย่างมีประสิทธิภาพ
 
+ใส่ชื่อกำกับทุกครั้ง จะได้รู้ว่าค่าที่เห็นมาจากจุดไหน และลบออกให้หมดก่อน Deploy
+
 ```code JavaScript
-// แบบธรรมดา (บอกแค่ว่าเกิดอะไร)
-console.log(user)
-
-// แบบที่ดีกว่า (บอกด้วยว่าอยู่ตรงไหน)
 console.log("=== UserCard: user data ===", user)
-
-// ดูหลายค่าพร้อมกัน
-console.log({ userId, userName, isLoading, error })
-
-// วัดเวลา
-console.time("fetchData")
-await fetchData()
-console.timeEnd("fetchData")  // fetchData: 245ms
-
-// Stack Trace
-console.trace("ฟังก์ชันนี้ถูกเรียกจากที่ไหน?")
-
-// ✅ ลบ console.log ทั้งหมดก่อน Deploy
 ```
 
 ---
@@ -192,7 +135,7 @@ console.trace("ฟังก์ชันนี้ถูกเรียกจา�
 
 ---
 
-**Prompt 1 — Debug อย่างเป็นระบบ**
+**Prompt — Debug อย่างเป็นระบบ**
 
 ```prompt claude
 [Context] มีปัญหาใน React App
@@ -212,22 +155,6 @@ Error Message จาก Console:
 1. อธิบายสาเหตุของ Error ก่อน
 2. บอก console.log ที่ควรเพิ่มเพื่อตรวจสอบ
 3. แล้วค่อยบอก Solution
-```
-
----
-
-**Prompt 2 — สร้าง Edge Case Test List**
-
-```prompt claude
-[Context] ฉันสร้าง [ชื่อ App / Feature] เสร็จแล้ว
-[Task] ช่วยสร้าง Manual Test Checklist
-[Spec]
-Feature ที่สร้าง: [อธิบาย]
-[Constraint]
-- รวม Happy Path (ทุกอย่างถูกต้อง)
-- รวม Edge Cases (ข้อมูลขอบเขต)
-- รวม Error Cases (ข้อมูลผิดพลาด)
-- เรียงจาก Critical ที่สุดก่อน
 ```
 
 ---
@@ -393,3 +320,95 @@ git push
 ---
 
 > ⏭️ **Phase 4 ถัดไป:** ข้อมูล + Backend + Security — Firebase, Supabase, Serverless Functions และ API Security
+
+---
+
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**1\. SyntaxError — โค้ดเขียนผิด**
+
+```code JavaScript
+// ❌ ลืมปิด bracket
+const user = {
+  name: "สมชาย"
+  age: 25        // ← ลืม comma
+
+// ✅ แก้แล้ว
+const user = {
+  name: "สมชาย",
+  age: 25
+}
+```
+
+**2\. ReferenceError — ใช้ตัวแปรที่ไม่มี**
+
+```code JavaScript
+// ❌
+console.log(userName)   // userName ไม่ได้ประกาศ
+
+// ✅
+const userName = "สมชาย"
+console.log(userName)
+```
+
+**3\. TypeError — ใช้ Method กับ Type ที่ไม่รองรับ**
+
+```code JavaScript
+// ❌
+const users = null
+users.map(u => u.name)   // Cannot read property 'map' of null
+
+// ✅ ตรวจก่อนใช้
+const users = null
+users?.map(u => u.name)  // Optional Chaining — ถ้า null จะ Return undefined
+```
+
+**4\. Network Error — API ล้มเหลว**
+
+```code JavaScript
+// ดู Network Tab ใน DevTools:
+// Status 200 = สำเร็จ ✅
+// Status 404 = ไม่พบ Resource
+// Status 401 = Unauthorized (API Key ผิด)
+// Status 500 = Server Error
+// Status 0   = No Network / CORS Error
+```
+
+**Console.log แบบอื่นๆ**
+
+```code JavaScript
+// แบบธรรมดา (บอกแค่ว่าเกิดอะไร)
+console.log(user)
+
+// แบบที่ดีกว่า (บอกด้วยว่าอยู่ตรงไหน)
+console.log("=== UserCard: user data ===", user)
+
+// ดูหลายค่าพร้อมกัน
+console.log({ userId, userName, isLoading, error })
+
+// วัดเวลา
+console.time("fetchData")
+await fetchData()
+console.timeEnd("fetchData")  // fetchData: 245ms
+
+// Stack Trace
+console.trace("ฟังก์ชันนี้ถูกเรียกจากที่ไหน?")
+
+// ✅ ลบ console.log ทั้งหมดก่อน Deploy
+```
+
+**Prompt เสริม — สร้าง Edge Case Test List**
+
+```prompt claude
+[Context] ฉันสร้าง [ชื่อ App / Feature] เสร็จแล้ว
+[Task] ช่วยสร้าง Manual Test Checklist
+[Spec]
+Feature ที่สร้าง: [อธิบาย]
+[Constraint]
+- รวม Happy Path (ทุกอย่างถูกต้อง)
+- รวม Edge Cases (ข้อมูลขอบเขต)
+- รวม Error Cases (ข้อมูลผิดพลาด)
+- เรียงจาก Critical ที่สุดก่อน
+```

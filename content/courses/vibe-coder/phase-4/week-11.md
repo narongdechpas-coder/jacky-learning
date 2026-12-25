@@ -120,146 +120,31 @@ VITE_FIREBASE_APP_ID=1:123456789:web:abc123
 
 ### 📝 Firestore CRUD Operations
 
-```code CSS
-import {
-  collection, doc,
-  getDocs, getDoc,
-  addDoc, setDoc, updateDoc, deleteDoc,
-  query, where, orderBy, limit,
-  onSnapshot,
-  serverTimestamp
-} from 'firebase/firestore'
-import { db } from './firebase'
+CRUD คืองาน 4 อย่างที่ทำกับข้อมูล ใน Workshop ให้ Claude เขียนโค้ดให้ รู้แค่ว่าคำสั่งไหนทำอะไรก็พอ
 
-// ─── CREATE ───────────────────────────────────────
-// addDoc: Firebase สร้าง ID ให้เอง (แนะนำ)
-const newPost = await addDoc(collection(db, 'posts'), {
-  title:     'บทความแรก',
-  content:   'เนื้อหา...',
-  userId:    'uid_abc123',
-  createdAt: serverTimestamp(),  // ใช้เวลา Server เสมอ
-})
-console.log('Post ID:', newPost.id)
+| งาน | คำสั่งของ Firestore |
+| --- | --- |
+| เพิ่ม (Create) | `addDoc` |
+| อ่าน (Read) | `getDocs` |
+| แก้ (Update) | `updateDoc` |
+| ลบ (Delete) | `deleteDoc` |
 
-// ─── READ ONE ─────────────────────────────────────
-const docRef  = doc(db, 'posts', 'post_001')
-const docSnap = await getDoc(docRef)
-if (docSnap.exists()) {
-  console.log(docSnap.data())   // ข้อมูลใน Document
-}
-
-// ─── READ MANY (พร้อม Filter + Sort) ──────────────
-const q = query(
-  collection(db, 'posts'),
-  where('userId', '==', 'uid_abc123'),   // Filter
-  orderBy('createdAt', 'desc'),          // Sort ใหม่สุดก่อน
-  limit(10)                              // แค่ 10 รายการ
-)
-const querySnap = await getDocs(q)
-const posts = querySnap.docs.map(d => ({ id: d.id, ...d.data() }))
-
-// ─── REAL-TIME LISTENER ───────────────────────────
-// onSnapshot: อัพเดต UI ทันทีเมื่อข้อมูลเปลี่ยน
-const unsubscribe = onSnapshot(
-  collection(db, 'posts'),
-  (snapshot) => {
-    const posts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
-    setPosts(posts)  // อัพเดต React State ทันที
-  }
-)
-// ยกเลิก Listener เมื่อ Component Unmount
-// return () => unsubscribe()  ← ใส่ใน useEffect cleanup
-
-// ─── UPDATE ───────────────────────────────────────
-await updateDoc(doc(db, 'posts', 'post_001'), {
-  title: 'ชื่อใหม่',                    // แก้เฉพาะ Field นี้
-  updatedAt: serverTimestamp(),
-})
-
-// ─── DELETE ───────────────────────────────────────
-await deleteDoc(doc(db, 'posts', 'post_001'))
-```
+ถ้าอยากให้หน้าจออัปเดตทันทีที่ข้อมูลเปลี่ยน ใช้ `onSnapshot`
 
 ---
 
 ### 🔐 Firebase Authentication
 
-```code CSS
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from 'firebase/auth'
-import { auth } from './firebase'
-
-// สมัครสมาชิก
-const register = async (email, password) => {
-  const userCredential = await createUserWithEmailAndPassword(
-    auth, email, password
-  )
-  return userCredential.user
-}
-
-// Login
-const login = async (email, password) => {
-  const userCredential = await signInWithEmailAndPassword(
-    auth, email, password
-  )
-  return userCredential.user
-}
-
-// Logout
-await signOut(auth)
-
-// ตรวจ Auth State — ใช้ใน App.jsx
-useEffect(() => {
-  const unsubscribe = onAuthStateChanged(auth, (user) => {
-    setCurrentUser(user)    // user = null ถ้าไม่ได้ Login
-    setIsLoading(false)
-  })
-  return unsubscribe
-}, [])
-```
+Firebase มีระบบสมัครสมาชิก Login และ Logout ให้พร้อมใช้ แอปแค่คอยฟังว่าตอนนี้มีใคร Login อยู่หรือไม่ ด้วยคำสั่ง `onAuthStateChanged`
 
 ---
 
 ### 🔒 Firebase Security Rules เบื้องต้น
 
-```code JavaScript
-// Firestore → Rules Tab
+Security Rules คือกฎว่าใครอ่านหรือเขียนข้อมูลได้ ตั้งที่แท็บ Rules ใน Firestore
 
-// ❌ อย่าใช้แบบนี้ใน Production (ทุกคนเข้าถึงได้หมด)
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;  // อันตราย!
-    }
-  }
-}
-
-// ✅ แบบปลอดภัยกว่า: Login แล้วถึงเขียนได้
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-
-    // Users อ่านได้เฉพาะข้อมูลตัวเอง
-    match /users/{userId} {
-      allow read, write: if request.auth != null
-                         && request.auth.uid == userId;
-    }
-
-    // Posts อ่านได้ทุกคน เขียนได้เฉพาะเจ้าของ
-    match /posts/{postId} {
-      allow read: if true;
-      allow create: if request.auth != null;
-      allow update, delete: if request.auth != null
-                            && request.auth.uid == resource.data.userId;
-    }
-  }
-}
-```
+- ❌ `allow read, write: if true` แปลว่าใครก็อ่านและแก้ข้อมูลได้ทั้งหมด ห้ามใช้กับแอปที่เปิดให้คนอื่นใช้
+- ✅ ให้เขียนได้เฉพาะคนที่ Login และแก้ได้เฉพาะข้อมูลของตัวเอง
 
 ---
 
@@ -302,45 +187,6 @@ service cloud.firestore {
 ### 💬 Prompt สำเร็จรูป
 
 > 🏷️ **Module ที่ใช้:** `Claude Chat` สำหรับโค้ด ⚠️ Firebase Config ต้องอยู่ใน .env เท่านั้น ห้ามวางใน Prompt
-
----
-
-**Prompt 1 — ตั้งค่า Firebase และ CRUD แรก**
-
-```prompt claude
-[Context] ฉันมี Firebase Project สร้างแล้ว และมี Config พร้อม
-[Task] ช่วย Setup Firebase ในโปรเจกต์ React + Vite
-[Spec]
-1. สร้างไฟล์ src/firebase.js ดึง Config จาก .env
-2. สร้าง Custom Hook: useFirestore(collectionName)
-   - ดึง Documents ทั้งหมดจาก Collection
-   - Return: { data, isLoading, error }
-3. ใช้ Hook นี้ใน Component แสดง List ข้อมูล
-4. เพิ่ม Function addDocument(data)
-[Constraint] ใช้ onSnapshot (Real-time) ไม่ใช่ getDocs
-อธิบาย Security ที่ต้องตั้งค่าด้วย
-```
-
----
-
-**Prompt 2 — Firebase Authentication**
-
-```prompt claude
-[Context] ต่อจาก Firebase Setup ที่มีอยู่
-[Task] เพิ่มระบบ Authentication ด้วย Email/Password
-[Spec]
-Components:
-- AuthContext: Context ที่เก็บ currentUser State
-- LoginForm: Email + Password + ปุ่ม Login
-- RegisterForm: Email + Password + Confirm Password
-- ProtectedRoute: Redirect ไป /login ถ้ายังไม่ Login
-
-Flow:
-- ถ้า Login แล้ว → แสดงหน้า App
-- ถ้ายังไม่ Login → Redirect ไป /login
-- Logout ปุ่มใน Navbar
-[Constraint] ใช้ Firebase Auth + React Context เท่านั้น
-```
 
 ---
 
@@ -497,4 +343,180 @@ git push
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**Firestore CRUD: โค้ดเต็ม**
+
+```code JavaScript
+import {
+  collection, doc,
+  getDocs, getDoc,
+  addDoc, setDoc, updateDoc, deleteDoc,
+  query, where, orderBy, limit,
+  onSnapshot,
+  serverTimestamp
+} from 'firebase/firestore'
+import { db } from './firebase'
+
+// ─── CREATE ───────────────────────────────────────
+// addDoc: Firebase สร้าง ID ให้เอง (แนะนำ)
+const newPost = await addDoc(collection(db, 'posts'), {
+  title:     'บทความแรก',
+  content:   'เนื้อหา...',
+  userId:    'uid_abc123',
+  createdAt: serverTimestamp(),  // ใช้เวลา Server เสมอ
+})
+console.log('Post ID:', newPost.id)
+
+// ─── READ ONE ─────────────────────────────────────
+const docRef  = doc(db, 'posts', 'post_001')
+const docSnap = await getDoc(docRef)
+if (docSnap.exists()) {
+  console.log(docSnap.data())   // ข้อมูลใน Document
+}
+
+// ─── READ MANY (พร้อม Filter + Sort) ──────────────
+const q = query(
+  collection(db, 'posts'),
+  where('userId', '==', 'uid_abc123'),   // Filter
+  orderBy('createdAt', 'desc'),          // Sort ใหม่สุดก่อน
+  limit(10)                              // แค่ 10 รายการ
+)
+const querySnap = await getDocs(q)
+const posts = querySnap.docs.map(d => ({ id: d.id, ...d.data() }))
+
+// ─── REAL-TIME LISTENER ───────────────────────────
+// onSnapshot: อัพเดต UI ทันทีเมื่อข้อมูลเปลี่ยน
+const unsubscribe = onSnapshot(
+  collection(db, 'posts'),
+  (snapshot) => {
+    const posts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }))
+    setPosts(posts)  // อัพเดต React State ทันที
+  }
+)
+// ยกเลิก Listener เมื่อ Component Unmount
+// return () => unsubscribe()  ← ใส่ใน useEffect cleanup
+
+// ─── UPDATE ───────────────────────────────────────
+await updateDoc(doc(db, 'posts', 'post_001'), {
+  title: 'ชื่อใหม่',                    // แก้เฉพาะ Field นี้
+  updatedAt: serverTimestamp(),
+})
+
+// ─── DELETE ───────────────────────────────────────
+await deleteDoc(doc(db, 'posts', 'post_001'))
+```
+
+**Firebase Authentication: โค้ดเต็ม**
+
+```code JavaScript
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from 'firebase/auth'
+import { auth } from './firebase'
+
+// สมัครสมาชิก
+const register = async (email, password) => {
+  const userCredential = await createUserWithEmailAndPassword(
+    auth, email, password
+  )
+  return userCredential.user
+}
+
+// Login
+const login = async (email, password) => {
+  const userCredential = await signInWithEmailAndPassword(
+    auth, email, password
+  )
+  return userCredential.user
+}
+
+// Logout
+await signOut(auth)
+
+// ตรวจ Auth State — ใช้ใน App.jsx
+useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, (user) => {
+    setCurrentUser(user)    // user = null ถ้าไม่ได้ Login
+    setIsLoading(false)
+  })
+  return unsubscribe
+}, [])
+```
+
+**Firebase Security Rules: โค้ดเต็ม**
+
+```code JavaScript
+// Firestore → Rules Tab
+
+// ❌ อย่าใช้แบบนี้ใน Production (ทุกคนเข้าถึงได้หมด)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;  // อันตราย!
+    }
+  }
+}
+
+// ✅ แบบปลอดภัยกว่า: Login แล้วถึงเขียนได้
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users อ่านได้เฉพาะข้อมูลตัวเอง
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+
+    // Posts อ่านได้ทุกคน เขียนได้เฉพาะเจ้าของ
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null
+                            && request.auth.uid == resource.data.userId;
+    }
+  }
+}
+```
+
+**Prompt เสริม — ตั้งค่า Firebase และ CRUD แรก**
+
+```prompt claude
+[Context] ฉันมี Firebase Project สร้างแล้ว และมี Config พร้อม
+[Task] ช่วย Setup Firebase ในโปรเจกต์ React + Vite
+[Spec]
+1. สร้างไฟล์ src/firebase.js ดึง Config จาก .env
+2. สร้าง Custom Hook: useFirestore(collectionName)
+   - ดึง Documents ทั้งหมดจาก Collection
+   - Return: { data, isLoading, error }
+3. ใช้ Hook นี้ใน Component แสดง List ข้อมูล
+4. เพิ่ม Function addDocument(data)
+[Constraint] ใช้ onSnapshot (Real-time) ไม่ใช่ getDocs
+อธิบาย Security ที่ต้องตั้งค่าด้วย
+```
+
+**Prompt เสริม — Firebase Authentication**
+
+```prompt claude
+[Context] ต่อจาก Firebase Setup ที่มีอยู่
+[Task] เพิ่มระบบ Authentication ด้วย Email/Password
+[Spec]
+Components:
+- AuthContext: Context ที่เก็บ currentUser State
+- LoginForm: Email + Password + ปุ่ม Login
+- RegisterForm: Email + Password + Confirm Password
+- ProtectedRoute: Redirect ไป /login ถ้ายังไม่ Login
+
+Flow:
+- ถ้า Login แล้ว → แสดงหน้า App
+- ถ้ายังไม่ Login → Redirect ไป /login
+- Logout ปุ่มใน Navbar
+[Constraint] ใช้ Firebase Auth + React Context เท่านั้น
+```

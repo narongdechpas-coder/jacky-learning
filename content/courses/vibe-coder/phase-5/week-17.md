@@ -46,6 +46,8 @@ Apps Script คือ JavaScript ที่รันได้ใน Google Worksp
 
 ### 🔧 Apps Script — ตัวอย่างโค้ดจริง
 
+ดู 2 ตัวอย่างที่ใช้ใน Workshop ส่วนการส่ง Email ตั้งเวลา และเชื่อม API อยู่ท้ายบท
+
 **1\. อ่านและเขียนข้อมูลใน Google Sheet**
 
 ```code Apps Script
@@ -79,57 +81,7 @@ function writeToSheet(rowData) {
 }
 ```
 
-**2\. ส่ง Email อัตโนมัติ**
-
-```code Apps Script
-function sendEmailReport() {
-  const sheet = SpreadsheetApp.getActiveSheet()
-  const data  = sheet.getRange("A2:C10").getValues()
-
-  // สร้างเนื้อหา Email
-  let body = "สรุปรายการประจำวัน\n\n"
-  data.forEach(row => {
-    body += `• ${row[0]}: ${row[1]} (${row[2]})\n`
-  })
-
-  // ส่ง Email
-  GmailApp.sendEmail(
-    "manager@company.com",           // To
-    "รายงานประจำวัน " + new Date().toLocaleDateString('th-TH'),  // Subject
-    body,                            // Plain Text Body
-    {
-      htmlBody: `<pre>${body}</pre>` // HTML Body (Optional)
-    }
-  )
-
-  Logger.log("ส่ง Email เรียบร้อย")
-}
-```
-
-**3\. Trigger อัตโนมัติตามเวลา**
-
-```code JavaScript
-// ตั้ง Trigger ผ่าน UI: Triggers (นาฬิกา) → Add Trigger
-// หรือสร้างผ่านโค้ด:
-
-function createTimeTrigger() {
-  // รันทุกวันจันทร์เวลา 8:00–9:00
-  ScriptApp.newTrigger('sendEmailReport')
-    .timeBased()
-    .onWeekDay(ScriptApp.WeekDay.MONDAY)
-    .atHour(8)
-    .create()
-}
-
-// Trigger Types:
-// .everyMinutes(n)   → ทุก n นาที (1, 5, 10, 15, 30)
-// .everyHours(n)     → ทุก n ชั่วโมง
-// .everyDays(n)      → ทุก n วัน
-// .onWeekDay(day)    → ทุกวันที่กำหนด
-// .atDate(year,m,d)  → วันที่กำหนด
-```
-
-**4\. รับข้อมูลจาก Google Form (onFormSubmit)**
+**2\. รับข้อมูลจาก Google Form (onFormSubmit)**
 
 ```code Apps Script
 // Trigger: onFormSubmit
@@ -150,26 +102,6 @@ function onFormSubmit(e) {
   const sheet = SpreadsheetApp.getActiveSheet()
   const lastRow = sheet.getLastRow()
   sheet.getRange(lastRow, 5).setValue("Sent ✅")
-}
-```
-
-**5\. เชื่อม API ภายนอกจาก Apps Script**
-
-```code Apps Script
-function fetchExternalData() {
-  // Apps Script ใช้ UrlFetchApp แทน fetch()
-  const url = "https://api.exchangerate-api.com/v4/latest/THB"
-  const response = UrlFetchApp.fetch(url)
-  const data     = JSON.parse(response.getContentText())
-
-  // เขียนอัตราแลกเปลี่ยนลง Sheet
-  const sheet = SpreadsheetApp.getActiveSheet()
-  const rates = data.rates
-
-  Object.entries(rates).forEach(([currency, rate], i) => {
-    sheet.getRange(i + 1, 1).setValue(currency)
-    sheet.getRange(i + 1, 2).setValue(rate)
-  })
 }
 ```
 
@@ -232,7 +164,7 @@ function fetchExternalData() {
 
 ---
 
-**Prompt 1 — สร้าง Apps Script ครั้งแรก**
+**Prompt — สร้าง Apps Script ครั้งแรก**
 
 ```prompt claude
 [Context] ฉันกำลังใช้ Google Sheet เก็บข้อมูล [ประเภทข้อมูล]
@@ -246,24 +178,6 @@ Sheet มี Columns: [รายชื่อ Columns]
 - อธิบายทุกบรรทัดด้วย Comment ภาษาไทย
 - บอกวิธีตั้ง Trigger (ผ่าน UI หรือโค้ด)
 - บอก Permission ที่ต้อง Allow เมื่อรันครั้งแรก
-```
-
----
-
-**Prompt 2 — Form → Sheet → Email อัตโนมัติ**
-
-```prompt claude
-[Context] มี Google Form เชื่อมกับ Sheet แล้ว
-Form Fields: [รายชื่อ Fields ในฟอร์ม]
-[Task] เขียน onFormSubmit Script
-[Spec]
-เมื่อมีคนกรอก Form ให้:
-1. ส่ง Confirmation Email ไปที่ Email ที่กรอกในฟอร์ม
-2. ส่ง Notification Email ไปที่ [admin@email.com]
-3. เขียน Timestamp ลง Column สุดท้ายว่า "Processed at [วันเวลา]"
-[Constraint]
-- อธิบายวิธีเชื่อม Trigger กับ Form
-- Handle กรณีที่ Email ไม่ถูก Format
 ```
 
 ---
@@ -416,4 +330,92 @@ Form Fields ตามลำดับ: Timestamp, ชื่อ, อีเมล, 
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**ส่ง Email อัตโนมัติ**
+
+```code Apps Script
+function sendEmailReport() {
+  const sheet = SpreadsheetApp.getActiveSheet()
+  const data  = sheet.getRange("A2:C10").getValues()
+
+  // สร้างเนื้อหา Email
+  let body = "สรุปรายการประจำวัน\n\n"
+  data.forEach(row => {
+    body += `• ${row[0]}: ${row[1]} (${row[2]})\n`
+  })
+
+  // ส่ง Email
+  GmailApp.sendEmail(
+    "manager@company.com",           // To
+    "รายงานประจำวัน " + new Date().toLocaleDateString('th-TH'),  // Subject
+    body,                            // Plain Text Body
+    {
+      htmlBody: `<pre>${body}</pre>` // HTML Body (Optional)
+    }
+  )
+
+  Logger.log("ส่ง Email เรียบร้อย")
+}
+```
+
+**Trigger อัตโนมัติตามเวลา**
+
+```code JavaScript
+// ตั้ง Trigger ผ่าน UI: Triggers (นาฬิกา) → Add Trigger
+// หรือสร้างผ่านโค้ด:
+
+function createTimeTrigger() {
+  // รันทุกวันจันทร์เวลา 8:00–9:00
+  ScriptApp.newTrigger('sendEmailReport')
+    .timeBased()
+    .onWeekDay(ScriptApp.WeekDay.MONDAY)
+    .atHour(8)
+    .create()
+}
+
+// Trigger Types:
+// .everyMinutes(n)   → ทุก n นาที (1, 5, 10, 15, 30)
+// .everyHours(n)     → ทุก n ชั่วโมง
+// .everyDays(n)      → ทุก n วัน
+// .onWeekDay(day)    → ทุกวันที่กำหนด
+// .atDate(year,m,d)  → วันที่กำหนด
+```
+
+**เชื่อม API ภายนอกจาก Apps Script**
+
+```code Apps Script
+function fetchExternalData() {
+  // Apps Script ใช้ UrlFetchApp แทน fetch()
+  const url = "https://api.exchangerate-api.com/v4/latest/THB"
+  const response = UrlFetchApp.fetch(url)
+  const data     = JSON.parse(response.getContentText())
+
+  // เขียนอัตราแลกเปลี่ยนลง Sheet
+  const sheet = SpreadsheetApp.getActiveSheet()
+  const rates = data.rates
+
+  Object.entries(rates).forEach(([currency, rate], i) => {
+    sheet.getRange(i + 1, 1).setValue(currency)
+    sheet.getRange(i + 1, 2).setValue(rate)
+  })
+}
+```
+
+**Prompt เสริม — Form → Sheet → Email อัตโนมัติ**
+
+```prompt claude
+[Context] มี Google Form เชื่อมกับ Sheet แล้ว
+Form Fields: [รายชื่อ Fields ในฟอร์ม]
+[Task] เขียน onFormSubmit Script
+[Spec]
+เมื่อมีคนกรอก Form ให้:
+1. ส่ง Confirmation Email ไปที่ Email ที่กรอกในฟอร์ม
+2. ส่ง Notification Email ไปที่ [admin@email.com]
+3. เขียน Timestamp ลง Column สุดท้ายว่า "Processed at [วันเวลา]"
+[Constraint]
+- อธิบายวิธีเชื่อม Trigger กับ Form
+- Handle กรณีที่ Email ไม่ถูก Format
+```
