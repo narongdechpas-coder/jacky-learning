@@ -52,22 +52,6 @@ export function getCourse(slug) {
   return course;
 }
 
-// ป้ายสรุปคอร์ส เช่น "4 Phase · 3 สัปดาห์ + 1 Workshop · กำลังเขียนอีก 9 สัปดาห์ + 3 Workshop"
-export function courseTagline({ phases, weeks, workshops, drafts, draftWorkshops }) {
-  const plus = (n) => (n ? ` + ${n} Workshop` : '');
-  const pending = drafts || draftWorkshops
-    ? ` · กำลังเขียนอีก ${[drafts && `${drafts} สัปดาห์`, draftWorkshops && `${draftWorkshops} Workshop`].filter(Boolean).join(' + ')}`
-    : '';
-  return `${phases} Phase · ${weeks} สัปดาห์${plus(workshops)}${pending}`;
-}
-
-// จำนวนบทใน Phase เช่น "3 สัปดาห์ + 1 Workshop" หรือ "3 Workshop"
-export function phaseCount(p) {
-  const workshops = p.weeks.filter((w) => w.isWorkshop).length;
-  const weeks = p.weeks.length - workshops;
-  return [weeks && `${weeks} สัปดาห์`, workshops && `${workshops} Workshop`].filter(Boolean).join(' + ');
-}
-
 export function getAllCourses() {
   return fs.readdirSync(COURSES_DIR)
     .filter((d) => fs.existsSync(path.join(COURSES_DIR, d, 'course.json')))

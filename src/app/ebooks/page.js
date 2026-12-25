@@ -48,7 +48,7 @@ export default function EbooksPage() {
   const ebooks = getEbooks();
   return (
     <div className="page-shell">
-      <SiteHeader active="ebooks" />
+      <SiteHeader />
       <main className="page-main courses-main">
         <Crumbs items={[{ href: '/', label: 'หน้าแรก' }, { label: 'E-Book' }]} />
         <h1 className="doc-title" style={{ marginBottom: '0.75rem' }}>E-Book</h1>

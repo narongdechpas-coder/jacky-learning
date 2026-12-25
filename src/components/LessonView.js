@@ -172,7 +172,7 @@ export default function LessonView({ slug, id, draft, course, label, title, hour
     <div ref={root}>
       <header ref={bar} className="ls-bar">
         <div className="ls-bar__row">
-          <Link href={`/courses/${slug}/`} className="ls-back" aria-label={`กลับไปหน้าคอร์ส ${course}`}><Icon d="M15 5l-7 7 7 7" /><span>{course}</span></Link>
+          <Link href={`/courses/${slug}/#phase-${id.split('/')[1]}`} className="ls-back" aria-label={`กลับไปหน้าคอร์ส ${course}`}><Icon d="M15 5l-7 7 7 7" /><span>{course}</span></Link>
           <LessonList id={id} label={label} title={title} phases={phases} />
           <SiteMenu />
         </div>

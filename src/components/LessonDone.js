@@ -2,9 +2,8 @@
 // ท้ายบทเรียน: กดว่าเรียนจบ แล้ววงแก้วรอบภาพคอร์สเติมขึ้นหนึ่งช่อง (1 ช่อง = 1 บท)
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import ProgressRing from '@/components/ProgressRing';
 import { useProgress, setDone, setLast } from '@/lib/progress';
-
-const R = 92, C = 2 * Math.PI * R;
 
 export default function LessonDone({ slug, id, label, all, next, art }) {
   const { done } = useProgress();
@@ -12,8 +11,6 @@ export default function LessonDone({ slug, id, label, all, next, art }) {
   const count = all.filter((k) => done[k]).length;
   const complete = count === all.length;
   const artRef = useRef(null);
-  const seg = C / all.length;
-  const gap = Math.min(5, seg * 0.25);
 
   useEffect(() => { setLast(slug); }, [slug]);
 
@@ -29,16 +26,7 @@ export default function LessonDone({ slug, id, label, all, next, art }) {
 
   return (
     <section className="ldone" aria-label="ความคืบหน้าของคอร์ส">
-      <div className="ldone__ring">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          {all.map((k, i) => (
-            <circle key={k} cx="100" cy="100" r={R} className={done[k] ? 'is-done' : k === id ? 'is-here' : ''}
-              strokeDasharray={`${seg - gap} ${C - seg + gap}`} transform={`rotate(${-90 + (i * 360) / all.length} 100 100)`} />
-          ))}
-        </svg>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {art && <img ref={artRef} src={art} alt="" />}
-      </div>
+      <ProgressRing ids={all} done={done} here={id} art={art} artRef={artRef} />
       <div className="ldone__text">
         <p className="ldone__count" aria-live="polite">
           {complete ? 'เรียนจบครบทุกบทแล้ว' : `เรียนจบแล้ว ${count} จาก ${all.length} บท`}
