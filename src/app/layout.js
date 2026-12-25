@@ -1,5 +1,6 @@
 import './globals.css';
 import './glass.css';
+import './lesson.css';
 
 export const metadata = {
   title: { default: 'Jacky Learning Hub', template: '%s | Jacky Learning Hub' },

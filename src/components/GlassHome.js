@@ -4,12 +4,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import SiteMenu from '@/components/SiteMenu';
 import { useProgress } from '@/lib/progress';
+import { tintVars } from '@/lib/tints';
 
-// สีพื้น 3 จุดของแต่ละคอร์ส (เรียงตาม order ถ้าคอร์สเกินจะวนสีซ้ำ)
-const TINT = [
-  ['#cfe0ff', '#e9d8ff', '#d5f3ff'], ['#d2f5ea', '#d3e6ff', '#e4fbd9'], ['#ffe1ec', '#dfe4ff', '#ffeed6'], ['#d6dcff', '#f3d6ff', '#cfeeff'],
-  ['#cdeaff', '#d9f6ec', '#e3dcff'], ['#ffe9cf', '#d6ecff', '#d9f7e2'], ['#e0d9ff', '#cde6ff', '#ffdfee'], ['#eed6ff', '#dad9ff', '#ffdcf2'],
-];
 const mod = (a, n) => ((a % n) + n) % n;
 const Arrow = ({ d }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
@@ -122,14 +118,14 @@ export default function GlassHome({ courses }) {
   const step = useCallback((d) => { const s = eng.current; s.tgt = Math.round(s.tgt) + d; s.wake(); }, []);
   const onKey = (e) => { if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); };
 
-  const c = courses[cur], tint = TINT[cur % TINT.length];
+  const c = courses[cur];
   const lessons = c.phases.flatMap((p) => p.weeks).filter((w) => !w.draft);
   const n = lessons.filter((w) => done[w.id]).length;
   const next = lessons.find((w) => !done[w.id]) || lessons[0];
 
   return (
     <>
-      <section ref={hero} className="gx-hero" style={{ '--gx-a': tint[0], '--gx-b': tint[1], '--gx-c': tint[2] }} onKeyDown={onKey} aria-label="เลือกคอร์ส">
+      <section ref={hero} className="gx-hero" style={tintVars(cur)} onKeyDown={onKey} aria-label="เลือกคอร์ส">
         <header className="gx-bar">
           <h1>Jacky Learning Hub</h1>
           <SiteMenu />

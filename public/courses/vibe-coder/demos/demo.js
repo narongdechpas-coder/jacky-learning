@@ -3,7 +3,7 @@
 // - บอกความสูงให้หน้าบทเรียนปรับกรอบให้พอดี ทุกครั้งที่ขนาดเนื้อหาเปลี่ยน
 (function () {
   function mode() {
-    var id = location.hash.slice(1), sec = id && document.getElementById(id);
+    var id = new URLSearchParams(location.search).get('show') || location.hash.slice(1), sec = id && document.getElementById(id);
     document.body.classList.toggle('one', !!sec);
     Array.prototype.forEach.call(document.querySelectorAll('.demo'), function (d) { d.classList.toggle('show', d === sec); });
     send();
