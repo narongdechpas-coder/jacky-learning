@@ -4,9 +4,10 @@
 const RULES = [
   [/เวลาโดยประมาณ/, 'time'],
   [/ทำได้เมื่อจบ/, 'goal'],
+  [/^[^\p{L}]*(Workshop|โจทย์|Final Project Options)|Workflow — วิธีคิด/u, 'do'], // ขึ้นต้นด้วยคำเหล่านี้ = งานที่ต้องทำ ถึงชื่อจะมีคำอื่นปน
   [/วิดีโอประกอบ|Further Reading|อยากรู้เพิ่ม|Glossary/, 'more'],
   [/Acceptance Criteria|Common Error|เฉลย|เกณฑ์ให้คะแนน|Summary/, 'check'],
-  [/Workshop|Prompt สำเร็จรูป|Image Assets|ต้องเตรียม|^📝 โจทย์/, 'do'],
+  [/Workshop|Prompt สำเร็จรูป|Image Assets|ต้องเตรียม/, 'do'],
   [/Jacky ขออธิบาย|Quick Win|เนื้อหาหลัก|ทำไมเรื่องนี้สำคัญ/, 'learn'],
 ];
 const AC_LINE = /^\*\*[^*]*Acceptance Criteria[^*]*\*\*\s*$/;
@@ -45,7 +46,7 @@ export function lessonParts(md) {
     const hit = RULES.find(([re]) => re.test(s.raw))?.[1];
     if (hit === 'time' || hit === 'goal') { parts[hit] += (parts[hit] ? '\n\n' : '') + body; return; }
     if (hit) cur = hit;
-    const kind = /Acceptance Criteria/.test(s.raw) ? 'criteria' : /Common Error/.test(s.raw) ? 'errors' : undefined;
+    const kind = /Acceptance Criteria/.test(s.raw) ? 'criteria' : /Common Error/.test(s.raw) ? 'errors' : /ก่อนอ่าน/.test(s.raw) ? 'answer' : undefined;
     parts[cur].push({ id: `s${i}`, title: plainTitle(s.raw), body, kind });
   });
   return parts;

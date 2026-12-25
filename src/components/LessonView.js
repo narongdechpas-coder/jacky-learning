@@ -70,8 +70,9 @@ const Errors = memo(function Errors({ body }) {
 function Section({ s, id }) {
   return (
     <section id={s.id} className="ls-sec" data-sec={s.title || undefined}>
-      {s.title && <h3>{s.title}</h3>}
-      {s.kind === 'criteria' ? <Criteria id={id} body={s.body} /> : s.kind === 'errors' ? <Errors body={s.body} /> : <Md content={splitLabels(s.body)} />}
+      {s.title && s.kind !== 'answer' && <h3>{s.title}</h3>}
+      {s.kind === 'criteria' ? <Criteria id={id} body={s.body} /> : s.kind === 'errors' ? <Errors body={s.body} /> : s.kind === 'answer'
+        ? <details className="ls-more"><summary><span>{s.title}</span><Icon d="M6 9l6 6 6-6" /></summary><div className="ls-more__in"><Md content={s.body} /></div></details> : <Md content={splitLabels(s.body)} />}
     </section>
   );
 }

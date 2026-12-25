@@ -18,7 +18,7 @@ function Logo() {
   );
 }
 
-// แถบบนสุดของทุกหน้า (ยกเว้นหน้าบทเรียนที่ใช้ Sidebar แทน)
+// แถบบนสุดของทุกหน้า (ยกเว้นหน้าแรกและหน้าบทเรียนที่มีแถบบนของตัวเอง)
 export default function SiteHeader({ active }) {
   return (
     <header className="site-header">
