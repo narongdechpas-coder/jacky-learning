@@ -12,3 +12,6 @@ export function illustration(name) {
   }
   return null;
 }
+
+// ภาพพื้นใส สำหรับวางบนพื้นสี: มีไฟล์ <ชื่อ>-cut ใช้ไฟล์นั้น ไม่มีใช้ภาพปกติ
+export const cutout = (name) => illustration(`${name}-cut`) || illustration(name);

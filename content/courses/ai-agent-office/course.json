@@ -3,6 +3,7 @@
   "order": 5,
   "icon": "🤖",
   "shortTitle": "AI Agent for Office",
+  "subheading": "มอบหมายงานให้ AI ทำต่อเองตั้งแต่ต้นจนจบ",
   "title": "AI Agent สำหรับงานออฟฟิศ",
   "description": "เลิกถามทีละคำถาม แล้วมอบหมายงานให้ AI ทำต่อเองตั้งแต่ต้นจนจบ — 4 Phase · 12 สัปดาห์ · เครื่องมือ: Claude",
   "footer": "AI Agent สำหรับงานออฟฟิศ — มอบหมายงานให้ AI ด้วย Claude",

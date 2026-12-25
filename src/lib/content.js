@@ -21,7 +21,9 @@ function weekSpan(w) {
 function readWeek(slug, phaseId, weekId) {
   const file = path.join(COURSES_DIR, slug, `phase-${phaseId}`, `week-${weekId}.md`);
   const { data, content } = matter(fs.readFileSync(file, 'utf8'));
-  return { id: weekId, ...data, content };
+  // ภาพฉากประจำบท (Low Poly) ใช้เป็นภาพย่อของบทในหน้าแรก
+  const scene = content.match(/class="scene-fig"><img src="([^"]+)"/)?.[1] || null;
+  return { id: weekId, ...data, scene, content };
 }
 
 export function getCourse(slug) {
@@ -50,22 +52,6 @@ export function getCourse(slug) {
   return course;
 }
 
-// ป้ายสรุปคอร์ส เช่น "4 Phase · 3 สัปดาห์ + 1 Workshop · กำลังเขียนอีก 9 สัปดาห์ + 3 Workshop"
-export function courseTagline({ phases, weeks, workshops, drafts, draftWorkshops }) {
-  const plus = (n) => (n ? ` + ${n} Workshop` : '');
-  const pending = drafts || draftWorkshops
-    ? ` · กำลังเขียนอีก ${[drafts && `${drafts} สัปดาห์`, draftWorkshops && `${draftWorkshops} Workshop`].filter(Boolean).join(' + ')}`
-    : '';
-  return `${phases} Phase · ${weeks} สัปดาห์${plus(workshops)}${pending}`;
-}
-
-// จำนวนบทใน Phase เช่น "3 สัปดาห์ + 1 Workshop" หรือ "3 Workshop"
-export function phaseCount(p) {
-  const workshops = p.weeks.filter((w) => w.isWorkshop).length;
-  const weeks = p.weeks.length - workshops;
-  return [weeks && `${weeks} สัปดาห์`, workshops && `${workshops} Workshop`].filter(Boolean).join(' + ');
-}
-
 export function getAllCourses() {
   return fs.readdirSync(COURSES_DIR)
     .filter((d) => fs.existsSync(path.join(COURSES_DIR, d, 'course.json')))
@@ -91,5 +77,8 @@ export function getEbooks() {
   if (!fs.existsSync(file)) return [];
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
+
+// รหัสของบทที่ใช้จำความคืบหน้า (ห้ามเปลี่ยนรูปแบบ ไม่งั้นความคืบหน้าเดิมของผู้เรียนหาย)
+export const lessonKey = (slug, phase, week) => `${slug}/${phase}/${week}`;
 
 export const fmtHours = (h) => (Number.isInteger(h) ? String(h) : h.toFixed(1));

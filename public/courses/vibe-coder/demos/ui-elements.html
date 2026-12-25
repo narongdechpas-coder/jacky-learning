@@ -373,7 +373,7 @@
 
   // โหมดชิ้นเดียว: ใส่ #ชื่อ ท้ายลิงก์ เช่น ui-elements.html#modal
   function mode() {
-    var id = location.hash.slice(1);
+    var id = new URLSearchParams(location.search).get('show') || location.hash.slice(1);
     var cell = id && document.getElementById(id);
     document.body.classList.toggle('one', !!cell);
     $$(document, '.cell').forEach(function (c) { c.classList.toggle('show', c === cell); });

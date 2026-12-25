@@ -157,8 +157,9 @@ const components = {
     </a>
   ),
   // Mockup ที่กดเล่นได้ (ไฟล์ HTML ใน public/courses/<slug>/demos/) ฝังในบทด้วย <figure class="demo"><iframe …>
+  // ส่งชื่อชิ้นเป็น ?show= แทน # เพราะ # ทำให้เบราว์เซอร์เลื่อนหน้าบทเรียนลงไปหากรอบเองตอนเปิดบท
   iframe: ({ src, title, className, loading }) => (
-    <iframe src={withBase(typeof src === 'string' ? src : '')} title={title || 'ตัวอย่างที่กดลองได้'} className={className} loading={loading || 'lazy'} />
+    <iframe src={withBase(typeof src === 'string' ? src.replace(/^(\/courses\/[^#?]*\/demos\/[^#?]+)#(.+)$/, '$1?show=$2') : '')} title={title || 'ตัวอย่างที่กดลองได้'} className={className} loading={loading || 'lazy'} />
   ),
   img: ({ src, alt }) => {
     const s = typeof src === 'string' ? src : '';
@@ -212,6 +213,11 @@ function Lightbox({ fig, onClose }) {
       </figure>
     </div>
   );
+}
+
+// ข้อความสั้นบรรทัดเดียว เช่น ช่องในตาราง (ไม่ครอบ <p>)
+export function InlineMd({ children }) {
+  return <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={{ ...components, p: ({ children: c }) => <>{c}</> }}>{children}</ReactMarkdown>;
 }
 
 export default function Markdown({ content }) {
