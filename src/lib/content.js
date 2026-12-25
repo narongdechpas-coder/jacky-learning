@@ -21,7 +21,9 @@ function weekSpan(w) {
 function readWeek(slug, phaseId, weekId) {
   const file = path.join(COURSES_DIR, slug, `phase-${phaseId}`, `week-${weekId}.md`);
   const { data, content } = matter(fs.readFileSync(file, 'utf8'));
-  return { id: weekId, ...data, content };
+  // ภาพฉากประจำบท (Low Poly) ใช้เป็นภาพย่อของบทในหน้าแรก
+  const scene = content.match(/class="scene-fig"><img src="([^"]+)"/)?.[1] || null;
+  return { id: weekId, ...data, scene, content };
 }
 
 export function getCourse(slug) {
@@ -91,5 +93,8 @@ export function getEbooks() {
   if (!fs.existsSync(file)) return [];
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
+
+// รหัสของบทที่ใช้จำความคืบหน้า (ห้ามเปลี่ยนรูปแบบ ไม่งั้นความคืบหน้าเดิมของผู้เรียนหาย)
+export const lessonKey = (slug, phase, week) => `${slug}/${phase}/${week}`;
 
 export const fmtHours = (h) => (Number.isInteger(h) ? String(h) : h.toFixed(1));

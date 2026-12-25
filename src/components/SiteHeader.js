@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SiteMenu from '@/components/SiteMenu';
 
 // โลโก้: ลูกบาศก์แก้ว (อิงภาพ 3D Glass Cube ใน moodboard)
 function Logo() {
@@ -26,8 +27,8 @@ export default function SiteHeader({ active }) {
         <nav className="site-header__nav">
           <Link href="/" className={active === 'home' ? 'is-active' : ''}>หน้าแรก</Link>
           <Link href="/courses/" className={active === 'courses' ? 'is-active' : ''}>Online Training Course</Link>
-          <Link href="/ebooks/" className={active === 'ebooks' ? 'is-active' : ''}>E-Book</Link>
         </nav>
+        <SiteMenu />
       </div>
     </header>
   );

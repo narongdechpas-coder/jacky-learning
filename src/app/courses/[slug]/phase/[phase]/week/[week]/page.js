@@ -4,9 +4,11 @@ import { notFound } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import SiteFooter from '@/components/SiteFooter';
 import Markdown from '@/components/Markdown';
+import LessonDone from '@/components/LessonDone';
 import ChartTypesDemo from '@/components/ChartTypesDemo';
-import { getAllCourses, getCourse, getPhase, getWeek, getFlatWeeks, weekLabel, fmtHours } from '@/lib/content';
+import { getAllCourses, getCourse, getPhase, getWeek, getFlatWeeks, weekLabel, fmtHours, lessonKey } from '@/lib/content';
 import { withBase } from '@/lib/basePath';
+import { cutout } from '@/lib/illustration';
 
 // คอมโพเนนต์ Interactive ที่เรียกใช้ได้จาก frontmatter: interactive: "<ชื่อ>"
 const INTERACTIVE = { 'chart-types-demo': ChartTypesDemo };
@@ -105,6 +107,17 @@ export default async function WeekPage({ params }) {
 
           <Markdown content={w.content} />
           {Interactive && <Interactive />}
+
+          {!w.draft && (
+            <LessonDone
+              slug={slug}
+              id={lessonKey(slug, p.id, w.id)}
+              label={weekLabel(w)}
+              all={flat.filter((x) => !x.draft).map((x) => lessonKey(slug, x.phaseId, x.id))}
+              next={flat[idx + 1] ? { href: `/courses/${slug}/phase/${flat[idx + 1].phaseId}/week/${flat[idx + 1].id}/`, label: weekLabel(flat[idx + 1]) } : null}
+              art={cutout(`course-${slug}`)}
+            />
+          )}
 
           <div className="doc-nav-row">
             <NavLink w={flat[idx - 1]} slug={slug} dir="prev" />
