@@ -76,56 +76,13 @@ const API_KEY = import.meta.env.VITE_API_KEY
 
 ### 📡 วิธี Fetch ข้อมูลจาก API
 
-**Pattern มาตรฐาน — ใช้ async/await + useState + useEffect:**
+ข้อมูลจาก API ต้องรอ และอาจดึงไม่สำเร็จ หน้าจอจึงต้องมี 3 สถานะเสมอ
 
-```code CSS
-import { useState, useEffect } from 'react'
-
-function UserList() {
-  // 3 State ที่ต้องมีเสมอเมื่อ Fetch API
-  const [users, setUsers]       = useState([])      // ข้อมูล
-  const [isLoading, setIsLoading] = useState(true)  // กำลังโหลด
-  const [error, setError]       = useState(null)    // ข้อผิดพลาด
-
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        setIsLoading(true)
-        const response = await fetch(
-          'https://jsonplaceholder.typicode.com/users'
-        )
-
-        // ตรวจสอบว่า Response สำเร็จหรือเปล่า
-        if (!response.ok) {
-          throw new Error(`HTTP Error: ${response.status}`)
-        }
-
-        const data = await response.json()
-        setUsers(data)
-
-      } catch (err) {
-        setError(err.message)
-      } finally {
-        setIsLoading(false)  // ไม่ว่าจะสำเร็จหรือไม่ก็ปิด Loading
-      }
-    }
-
-    fetchUsers()
-  }, []) // [] = ดึงข้อมูลแค่ครั้งเดียวตอน Mount
-
-  // แสดงผลตาม State
-  if (isLoading) return <p>⏳ กำลังโหลด...</p>
-  if (error)     return <p>❌ เกิดข้อผิดพลาด: {error}</p>
-
-  return (
-    <ul>
-      {users.map(user => (
-        <li key={user.id}>{user.name} — {user.email}</li>
-      ))}
-    </ul>
-  )
-}
-```
+| สถานะ | ผู้ใช้เห็นอะไร |
+| --- | --- |
+| กำลังโหลด (`isLoading`) | ข้อความหรือวงหมุนบอกให้รอ |
+| ผิดพลาด (`error`) | ข้อความบอกว่าเกิดอะไรขึ้น |
+| ได้ข้อมูลแล้ว | รายการข้อมูล |
 
 ---
 
@@ -158,18 +115,6 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL
 const response = await fetch(
   `${BASE_URL}/weather?city=${city}&key=${API_KEY}`
 )
-```
-
-**ความแตกต่างระหว่าง .env ใน Vite vs Next.js:**
-
-```
-# Vite → ต้องขึ้นต้นด้วย VITE_
-VITE_API_KEY=xxx
-# ใช้ใน Code: import.meta.env.VITE_API_KEY
-
-# Next.js → ต้องขึ้นต้นด้วย NEXT_PUBLIC_ (ถ้าใช้ใน Frontend)
-NEXT_PUBLIC_API_KEY=xxx
-# ใช้ใน Code: process.env.NEXT_PUBLIC_API_KEY
 ```
 
 ---
@@ -208,25 +153,7 @@ NEXT_PUBLIC_API_KEY=xxx
 
 ---
 
-**Prompt 1 — สร้าง Data Fetching Component**
-
-```prompt claude
-[Context] กำลังฝึก Fetch API ใน React
-[Task] สร้าง Component ดึงข้อมูลจาก PokeAPI
-[Spec]
-- SearchBar: Input ชื่อ Pokemon + ปุ่ม Search
-- PokemonCard: แสดงรูป, ชื่อ, Type, Stats
-- State ต้องมี: pokemon, isLoading, error
-- Loading State: แสดง Skeleton Loader (กล่องสีเทากระพริบ)
-- Error State: แสดงข้อความ + ปุ่ม "ลองอีกครั้ง"
-- API: https://pokeapi.co/api/v2/pokemon/[ชื่อ]
-[Constraint] React + useEffect + useState เท่านั้น
-แสดงผลเป็น Artifact
-```
-
----
-
-**Prompt 2 — ซ่อน API Key ด้วย .env**
+**Prompt — ซ่อน API Key ด้วย .env**
 
 ```prompt claude
 [Context] ฉันมี API Key ที่ต้องใช้ในโปรเจกต์ Vite + React
@@ -239,28 +166,6 @@ NEXT_PUBLIC_API_KEY=xxx
 5. สร้างไฟล์ .env.example (ตัวอย่างไม่ใส่ Key จริง)
    เพื่อให้คนอื่นรู้ว่าต้องมี Variable อะไรบ้าง
 [Constraint] อธิบาย Security Risk ของแต่ละขั้นตอนด้วย
-```
-
----
-
-**Prompt 3 — จัดการ Loading และ Error State**
-
-```prompt claude
-[Context] ต่อจาก Component ที่ Fetch API แล้ว
-[Task] เพิ่ม Professional Loading และ Error UI
-[Spec]
-Loading State:
-- Skeleton Loader — กล่องสีเทา Pulse Animation
-- แสดงแทน Content จริงระหว่างรอ
-
-Error State:
-- แสดง Error Icon + ข้อความที่อ่านรู้เรื่อง
-- ปุ่ม "ลองใหม่" ที่ Fetch ซ้ำได้
-- แยก Error: Network Error vs API Error vs Not Found
-
-Empty State:
-- ถ้าผลลัพธ์ว่างเปล่าแสดงข้อความ + Icon
-[Constraint] ใช้ CSS Animation เท่านั้น ไม่ใช้ Library
 ```
 
 ---
@@ -413,4 +318,105 @@ git push
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**ตัวอย่างโค้ด Fetch แบบเต็ม**
+
+```code JavaScript
+import { useState, useEffect } from 'react'
+
+function UserList() {
+  // 3 State ที่ต้องมีเสมอเมื่อ Fetch API
+  const [users, setUsers]       = useState([])      // ข้อมูล
+  const [isLoading, setIsLoading] = useState(true)  // กำลังโหลด
+  const [error, setError]       = useState(null)    // ข้อผิดพลาด
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        setIsLoading(true)
+        const response = await fetch(
+          'https://jsonplaceholder.typicode.com/users'
+        )
+
+        // ตรวจสอบว่า Response สำเร็จหรือเปล่า
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status}`)
+        }
+
+        const data = await response.json()
+        setUsers(data)
+
+      } catch (err) {
+        setError(err.message)
+      } finally {
+        setIsLoading(false)  // ไม่ว่าจะสำเร็จหรือไม่ก็ปิด Loading
+      }
+    }
+
+    fetchUsers()
+  }, []) // [] = ดึงข้อมูลแค่ครั้งเดียวตอน Mount
+
+  // แสดงผลตาม State
+  if (isLoading) return <p>⏳ กำลังโหลด...</p>
+  if (error)     return <p>❌ เกิดข้อผิดพลาด: {error}</p>
+
+  return (
+    <ul>
+      {users.map(user => (
+        <li key={user.id}>{user.name} — {user.email}</li>
+      ))}
+    </ul>
+  )
+}
+```
+
+**ความแตกต่างระหว่าง .env ใน Vite vs Next.js:**
+
+```
+# Vite → ต้องขึ้นต้นด้วย VITE_
+VITE_API_KEY=xxx
+# ใช้ใน Code: import.meta.env.VITE_API_KEY
+
+# Next.js → ต้องขึ้นต้นด้วย NEXT_PUBLIC_ (ถ้าใช้ใน Frontend)
+NEXT_PUBLIC_API_KEY=xxx
+# ใช้ใน Code: process.env.NEXT_PUBLIC_API_KEY
+```
+
+**Prompt เสริม — สร้าง Data Fetching Component**
+
+```prompt claude
+[Context] กำลังฝึก Fetch API ใน React
+[Task] สร้าง Component ดึงข้อมูลจาก PokeAPI
+[Spec]
+- SearchBar: Input ชื่อ Pokemon + ปุ่ม Search
+- PokemonCard: แสดงรูป, ชื่อ, Type, Stats
+- State ต้องมี: pokemon, isLoading, error
+- Loading State: แสดง Skeleton Loader (กล่องสีเทากระพริบ)
+- Error State: แสดงข้อความ + ปุ่ม "ลองอีกครั้ง"
+- API: https://pokeapi.co/api/v2/pokemon/[ชื่อ]
+[Constraint] React + useEffect + useState เท่านั้น
+แสดงผลเป็น Artifact
+```
+
+**Prompt เสริม — จัดการ Loading และ Error State**
+
+```prompt claude
+[Context] ต่อจาก Component ที่ Fetch API แล้ว
+[Task] เพิ่ม Professional Loading และ Error UI
+[Spec]
+Loading State:
+- Skeleton Loader — กล่องสีเทา Pulse Animation
+- แสดงแทน Content จริงระหว่างรอ
+
+Error State:
+- แสดง Error Icon + ข้อความที่อ่านรู้เรื่อง
+- ปุ่ม "ลองใหม่" ที่ Fetch ซ้ำได้
+- แยก Error: Network Error vs API Error vs Not Found
+
+Empty State:
+- ถ้าผลลัพธ์ว่างเปล่าแสดงข้อความ + Icon
+[Constraint] ใช้ CSS Animation เท่านั้น ไม่ใช้ Library
+```

@@ -100,38 +100,6 @@ await notifyWebhook('new_order', {
 <div class="fig-row fig-row--1"><figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Webhook flow" xmlns="http://www.w3.org/2000/svg"><title>Webhook flow</title><defs><marker id="vc11on" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6BFF"/></marker><marker id="vc11off" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9CED6"/></marker></defs><rect x="0.0" y="0.0" width="360.0" height="170.0" rx="10" fill="#F3F4F6"/><rect x="12.0" y="65.0" width="76.0" height="40.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="50.0" y="83.0" font-size="12" fill="#1B1F24" font-weight="600" text-anchor="middle">แอปเรา</text><text x="50.0" y="97.0" font-size="11" fill="#5F6773" font-weight="400" text-anchor="middle">มีออเดอร์</text><rect x="128.0" y="60.0" width="92.0" height="50.0" rx="6" fill="#E6EEFF" stroke="#2F6BFF" stroke-width="2"/><text x="174.0" y="83.0" font-size="12" fill="#2F6BFF" font-weight="700" text-anchor="middle">Webhook URL</text><text x="174.0" y="97.0" font-size="11" fill="#2F6BFF" font-weight="400" text-anchor="middle">Scenario</text><rect x="258.0" y="16.0" width="90.0" height="40.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="303.0" y="40.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">บันทึกลงชีต</text><path d="M220.0 85.0 L233.0 85.0 Q239.0 85.0 239.0 79.0 L239.0 42.0 Q239.0 36.0 245.0 36.0 L258.0 36.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#vc11off)"/><rect x="258.0" y="65.0" width="90.0" height="40.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="303.0" y="89.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">แจ้งเตือนแชท</text><path d="M220.0 85.0 L239.0 85.0 Q239.0 85.0 239.0 85.0 L239.0 85.0 Q239.0 85.0 239.0 85.0 L258.0 85.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#vc11off)"/><rect x="258.0" y="114.0" width="90.0" height="40.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="303.0" y="138.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">ส่งอีเมล</text><path d="M220.0 85.0 L233.0 85.0 Q239.0 85.0 239.0 91.0 L239.0 128.0 Q239.0 134.0 245.0 134.0 L258.0 134.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#vc11off)"/><line x1="88.0" y1="85.0" x2="128.0" y2="85.0" stroke="#2F6BFF" stroke-width="2.2" marker-end="url(#vc11on)"/><text x="108.0" y="78.0" font-size="11" fill="#2F6BFF" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">POST</text></svg><figcaption><b>Webhook รับแล้วส่งต่อ</b><span>แอปส่ง POST ไปที่ Webhook URL ครั้งเดียว Scenario ส่งต่อให้ทุกช่องทาง</span></figcaption></figure></div>
 <!-- /fig -->
 
-**รับ Webhook ใน Vercel Serverless:**
-
-```code api/webhook.js
-// api/webhook.js — รับข้อมูลจาก Service ภายนอก
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method Not Allowed' })
-  }
-
-  // Verify Signature (ถ้า Service รองรับ)
-  // เช่น Stripe ส่ง stripe-signature header มาให้ตรวจ
-
-  const payload = req.body
-  const { event, data } = payload
-
-  // ทำงานตาม Event Type
-  switch (event) {
-    case 'payment_success':
-      await handlePaymentSuccess(data)
-      break
-    case 'new_subscriber':
-      await handleNewSubscriber(data)
-      break
-    default:
-      console.log('Unknown event:', event)
-  }
-
-  // ต้อง Return 200 เร็วๆ ไม่งั้น Service จะ Retry
-  return res.status(200).json({ received: true })
-}
-```
-
 ---
 
 ### 🗺️ Scenario ตัวอย่างใน Make.com
@@ -146,28 +114,6 @@ Action 1: Google Sheets → Add Row (บันทึกข้อมูล)
 Action 2: Slack → Send Message (แจ้งทีม)
     ↓
 Action 3: Gmail → Send Email (ส่ง Confirmation ให้ผู้ส่ง)
-```
-
-**Scenario 2: New GitHub Issue → Notion Task**
-
-```
-Trigger: GitHub → Watch Issues (ดู Issue ใหม่)
-    ↓
-Filter: ถ้า Label = "bug"
-    ↓
-Action: Notion → Create Page (สร้าง Task ใน Bug Tracker)
-```
-
-**Scenario 3: RSS Feed → Daily Email Digest**
-
-```
-Trigger: RSS → Watch Items (ดู Article ใหม่)
-    ↓
-Aggregator: รวม Article ทั้งวัน
-    ↓
-Schedule: รอถึง 8:00 น.
-    ↓
-Action: Gmail → Send Email (ส่ง Daily Digest)
 ```
 
 ---
@@ -213,46 +159,6 @@ Action: Gmail → Send Email (ส่ง Daily Digest)
 ### 💬 Prompt สำเร็จรูป
 
 > 🏷️ **Module ที่ใช้:** `Claude Chat` สร้างโค้ด Webhook 🏷️ **Make.com Scenario: ตั้งค่าผ่าน Make.com Dashboard**
-
----
-
-**Prompt 1 — สร้าง Webhook Sender จาก App**
-
-```prompt claude
-[Context] ฉันมี [App ที่สร้างไว้] และต้องการส่ง Event ไป Make.com
-[Task] สร้าง Webhook Integration ใน App
-[Spec]
-Events ที่ต้องการส่ง:
-1. [Event 1 เช่น new_user_registered]
-   Payload: [Field ที่ต้องการ]
-2. [Event 2 เช่น order_placed]
-   Payload: [Field ที่ต้องการ]
-
-Webhook URL: ดึงจาก import.meta.env.VITE_WEBHOOK_URL
-[Constraint]
-- ส่ง Webhook แบบ Fire-and-forget (ไม่รอ Response)
-- Handle Error แบบ Silent (ไม่ให้ UX พัง)
-- อธิบาย วิธีสร้าง Webhook ใน Make.com ด้วย
-```
-
----
-
-**Prompt 2 — สร้าง Webhook Receiver ใน Serverless**
-
-```prompt claude
-[Context] ต้องการรับ Webhook จาก [ชื่อ Service เช่น Stripe, GitHub]
-[Task] สร้าง Vercel Serverless Function รับ Webhook
-[Spec]
-Service: [ชื่อ]
-Events ที่รับ: [รายการ Events]
-เมื่อรับแล้วต้องทำ:
-1. [Action 1]
-2. [Action 2]
-[Constraint]
-- Verify Signature ถ้า Service รองรับ
-- Return 200 ทันที ทำ Heavy Processing แบบ Async
-- Log ทุก Event สำหรับ Debugging
-```
 
 ---
 
@@ -397,3 +303,99 @@ UI:
 ---
 
 > ⏭️ **Phase 6 ถัดไป:** โปรเจกต์จริง + Deploy + Portfolio — Context Setting, System Prompt, Git Branch Strategy, โปรเจกต์จบ และสร้าง Portfolio ที่แชร์ได้
+
+---
+
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**รับ Webhook ใน Vercel Serverless:**
+
+```code api/webhook.js
+// api/webhook.js — รับข้อมูลจาก Service ภายนอก
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method Not Allowed' })
+  }
+
+  // Verify Signature (ถ้า Service รองรับ)
+  // เช่น Stripe ส่ง stripe-signature header มาให้ตรวจ
+
+  const payload = req.body
+  const { event, data } = payload
+
+  // ทำงานตาม Event Type
+  switch (event) {
+    case 'payment_success':
+      await handlePaymentSuccess(data)
+      break
+    case 'new_subscriber':
+      await handleNewSubscriber(data)
+      break
+    default:
+      console.log('Unknown event:', event)
+  }
+
+  // ต้อง Return 200 เร็วๆ ไม่งั้น Service จะ Retry
+  return res.status(200).json({ received: true })
+}
+```
+
+**Scenario 2: New GitHub Issue → Notion Task**
+
+```
+Trigger: GitHub → Watch Issues (ดู Issue ใหม่)
+    ↓
+Filter: ถ้า Label = "bug"
+    ↓
+Action: Notion → Create Page (สร้าง Task ใน Bug Tracker)
+```
+
+**Scenario 3: RSS Feed → Daily Email Digest**
+
+```
+Trigger: RSS → Watch Items (ดู Article ใหม่)
+    ↓
+Aggregator: รวม Article ทั้งวัน
+    ↓
+Schedule: รอถึง 8:00 น.
+    ↓
+Action: Gmail → Send Email (ส่ง Daily Digest)
+```
+
+**Prompt เสริม — สร้าง Webhook Sender จาก App**
+
+```prompt claude
+[Context] ฉันมี [App ที่สร้างไว้] และต้องการส่ง Event ไป Make.com
+[Task] สร้าง Webhook Integration ใน App
+[Spec]
+Events ที่ต้องการส่ง:
+1. [Event 1 เช่น new_user_registered]
+   Payload: [Field ที่ต้องการ]
+2. [Event 2 เช่น order_placed]
+   Payload: [Field ที่ต้องการ]
+
+Webhook URL: ดึงจาก import.meta.env.VITE_WEBHOOK_URL
+[Constraint]
+- ส่ง Webhook แบบ Fire-and-forget (ไม่รอ Response)
+- Handle Error แบบ Silent (ไม่ให้ UX พัง)
+- อธิบาย วิธีสร้าง Webhook ใน Make.com ด้วย
+```
+
+**Prompt เสริม — สร้าง Webhook Receiver ใน Serverless**
+
+```prompt claude
+[Context] ต้องการรับ Webhook จาก [ชื่อ Service เช่น Stripe, GitHub]
+[Task] สร้าง Vercel Serverless Function รับ Webhook
+[Spec]
+Service: [ชื่อ]
+Events ที่รับ: [รายการ Events]
+เมื่อรับแล้วต้องทำ:
+1. [Action 1]
+2. [Action 2]
+[Constraint]
+- Verify Signature ถ้า Service รองรับ
+- Return 200 ทันที ทำ Heavy Processing แบบ Async
+- Log ทุก Event สำหรับ Debugging
+```

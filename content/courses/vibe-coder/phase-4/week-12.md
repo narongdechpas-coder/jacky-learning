@@ -79,115 +79,20 @@ VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5c...
 
 ### 🗃️ Supabase Table + SQL พื้นฐาน
 
-**สร้าง Table ผ่าน Supabase Dashboard (Table Editor):**
-
-```code SQL
--- หรือรันใน SQL Editor ของ Supabase
-
--- Table: profiles (ข้อมูลเพิ่มเติมของ User)
-CREATE TABLE profiles (
-  id        UUID REFERENCES auth.users ON DELETE CASCADE,
-  username  TEXT UNIQUE NOT NULL,
-  bio       TEXT,
-  avatar_url TEXT,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  PRIMARY KEY (id)
-);
-
--- Table: posts
-CREATE TABLE posts (
-  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  user_id    UUID REFERENCES profiles(id) ON DELETE CASCADE,
-  title      TEXT NOT NULL,
-  content    TEXT,
-  is_published BOOLEAN DEFAULT FALSE,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- Table: comments
-CREATE TABLE comments (
-  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  post_id    BIGINT REFERENCES posts(id) ON DELETE CASCADE,
-  user_id    UUID REFERENCES profiles(id) ON DELETE CASCADE,
-  content    TEXT NOT NULL,
-  created_at TIMESTAMPTZ DEFAULT NOW()
-);
-```
+สร้าง Table ได้ 2 ทาง คือกดสร้างใน Table Editor หรือรันคำสั่ง SQL ใน SQL Editor ใน Workshop ให้ Claude เขียน SQL แล้วเรานำไปรัน
 
 ---
 
 ### 📝 Supabase CRUD Operations
 
-```code CSS
-import { supabase } from './supabase'
+| งาน | คำสั่งของ Supabase |
+| --- | --- |
+| อ่าน (Read) | `.select()` |
+| เพิ่ม (Create) | `.insert()` |
+| แก้ (Update) | `.update()` |
+| ลบ (Delete) | `.delete()` |
 
-// ─── READ ──────────────────────────────────────────
-// ดึงทุก Row
-const { data: posts, error } = await supabase
-  .from('posts')
-  .select('*')
-
-// Filter + Sort
-const { data, error } = await supabase
-  .from('posts')
-  .select('*')
-  .eq('user_id', userId)        // WHERE user_id = userId
-  .eq('is_published', true)     // AND is_published = true
-  .order('created_at', { ascending: false })  // ORDER BY
-  .limit(10)
-
-// JOIN — ดึง Post พร้อมข้อมูล Profile ของเจ้าของ
-const { data, error } = await supabase
-  .from('posts')
-  .select(`
-    id, title, content, created_at,
-    profiles (username, avatar_url)
-  `)
-
-// ─── CREATE ────────────────────────────────────────
-const { data, error } = await supabase
-  .from('posts')
-  .insert({
-    title:   'บทความใหม่',
-    content: 'เนื้อหา...',
-    user_id: user.id,
-  })
-  .select()   // Return ข้อมูลที่เพิ่งสร้าง
-
-// ─── UPDATE ────────────────────────────────────────
-const { data, error } = await supabase
-  .from('posts')
-  .update({
-    title:      'ชื่อใหม่',
-    updated_at: new Date().toISOString(),
-  })
-  .eq('id', postId)
-  .eq('user_id', user.id)   // ป้องกันการแก้ของคนอื่น
-
-// ─── DELETE ────────────────────────────────────────
-const { error } = await supabase
-  .from('posts')
-  .delete()
-  .eq('id', postId)
-  .eq('user_id', user.id)
-
-// ─── REAL-TIME ─────────────────────────────────────
-const channel = supabase
-  .channel('posts-changes')
-  .on(
-    'postgres_changes',
-    { event: '*', schema: 'public', table: 'posts' },
-    (payload) => {
-      console.log('ข้อมูลเปลี่ยน:', payload)
-      // อัพเดต State ตาม payload.eventType
-    }
-  )
-  .subscribe()
-
-// Cleanup
-// channel.unsubscribe()
-```
+ตอนแก้หรือลบ ต้องระบุแถวด้วย `.eq()` เสมอ
 
 ---
 
@@ -222,35 +127,7 @@ USING (auth.uid() = user_id);
 
 ### 🔐 Supabase Authentication
 
-```code JavaScript
-// สมัครสมาชิก
-const { data, error } = await supabase.auth.signUp({
-  email: 'user@email.com',
-  password: 'password123',
-})
-
-// Login
-const { data, error } = await supabase.auth.signInWithPassword({
-  email: 'user@email.com',
-  password: 'password123',
-})
-
-// Login ด้วย Google (OAuth)
-const { data, error } = await supabase.auth.signInWithOAuth({
-  provider: 'google',
-})
-
-// Logout
-await supabase.auth.signOut()
-
-// ดู User ปัจจุบัน
-const { data: { user } } = await supabase.auth.getUser()
-
-// ฟัง Auth State เปลี่ยน
-supabase.auth.onAuthStateChange((event, session) => {
-  setUser(session?.user ?? null)
-})
-```
+Supabase มีระบบสมัครสมาชิก Login และ Logout ให้พร้อมใช้ รวมถึง Login ด้วย Google
 
 ---
 
@@ -292,42 +169,6 @@ supabase.auth.onAuthStateChange((event, session) => {
 ### 💬 Prompt สำเร็จรูป
 
 > 🏷️ **Module ที่ใช้:** `Claude Chat` ⚠️ Supabase URL และ Key ต้องอยู่ใน .env เสมอ
-
----
-
-**Prompt 1 — สร้าง Table Schema + RLS**
-
-```prompt claude
-[Context] ฉันกำลังสร้าง [ชื่อ App] ด้วย Supabase
-[Task] ช่วยสร้าง SQL สำหรับ Table และ RLS Policies
-[Spec]
-App Features:
-[บอก Feature ทั้งหมดของ App]
-
-ต้องการ:
-1. SQL สร้าง Table ทั้งหมดพร้อม Constraint
-2. RLS Policies ที่เหมาะสมสำหรับแต่ละ Table
-3. Index ที่ควรสร้างสำหรับ Query ที่ใช้บ่อย
-[Constraint] อธิบาย Design Decision ของแต่ละ Table
-```
-
----
-
-**Prompt 2 — Supabase CRUD ใน React**
-
-```prompt claude
-[Context] ต่อจาก Table Schema ที่สร้างไว้
-[Task] สร้าง Custom Hooks สำหรับ Supabase CRUD
-[Spec]
-สร้าง Hook สำหรับ Table: [ชื่อ Table]
-- use[TableName](): ดึงข้อมูลทั้งหมด (พร้อม Filter ถ้ามี)
-- add[TableName](data): เพิ่มข้อมูลใหม่
-- update[TableName](id, data): แก้ไข
-- delete[TableName](id): ลบ
-- ทุก Hook Return: { data, isLoading, error }
-[Constraint] Handle Error ทุก Operation
-อธิบาย RLS ที่จะ Block Operation ไหนบ้าง
-```
 
 ---
 
@@ -476,4 +317,178 @@ git push
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**สร้าง Table ผ่าน Supabase Dashboard (Table Editor):**
+
+```code SQL
+-- หรือรันใน SQL Editor ของ Supabase
+
+-- Table: profiles (ข้อมูลเพิ่มเติมของ User)
+CREATE TABLE profiles (
+  id        UUID REFERENCES auth.users ON DELETE CASCADE,
+  username  TEXT UNIQUE NOT NULL,
+  bio       TEXT,
+  avatar_url TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  PRIMARY KEY (id)
+);
+
+-- Table: posts
+CREATE TABLE posts (
+  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  user_id    UUID REFERENCES profiles(id) ON DELETE CASCADE,
+  title      TEXT NOT NULL,
+  content    TEXT,
+  is_published BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Table: comments
+CREATE TABLE comments (
+  id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  post_id    BIGINT REFERENCES posts(id) ON DELETE CASCADE,
+  user_id    UUID REFERENCES profiles(id) ON DELETE CASCADE,
+  content    TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+**Supabase CRUD: โค้ดเต็ม**
+
+```code JavaScript
+import { supabase } from './supabase'
+
+// ─── READ ──────────────────────────────────────────
+// ดึงทุก Row
+const { data: posts, error } = await supabase
+  .from('posts')
+  .select('*')
+
+// Filter + Sort
+const { data, error } = await supabase
+  .from('posts')
+  .select('*')
+  .eq('user_id', userId)        // WHERE user_id = userId
+  .eq('is_published', true)     // AND is_published = true
+  .order('created_at', { ascending: false })  // ORDER BY
+  .limit(10)
+
+// JOIN — ดึง Post พร้อมข้อมูล Profile ของเจ้าของ
+const { data, error } = await supabase
+  .from('posts')
+  .select(`
+    id, title, content, created_at,
+    profiles (username, avatar_url)
+  `)
+
+// ─── CREATE ────────────────────────────────────────
+const { data, error } = await supabase
+  .from('posts')
+  .insert({
+    title:   'บทความใหม่',
+    content: 'เนื้อหา...',
+    user_id: user.id,
+  })
+  .select()   // Return ข้อมูลที่เพิ่งสร้าง
+
+// ─── UPDATE ────────────────────────────────────────
+const { data, error } = await supabase
+  .from('posts')
+  .update({
+    title:      'ชื่อใหม่',
+    updated_at: new Date().toISOString(),
+  })
+  .eq('id', postId)
+  .eq('user_id', user.id)   // ป้องกันการแก้ของคนอื่น
+
+// ─── DELETE ────────────────────────────────────────
+const { error } = await supabase
+  .from('posts')
+  .delete()
+  .eq('id', postId)
+  .eq('user_id', user.id)
+
+// ─── REAL-TIME ─────────────────────────────────────
+const channel = supabase
+  .channel('posts-changes')
+  .on(
+    'postgres_changes',
+    { event: '*', schema: 'public', table: 'posts' },
+    (payload) => {
+      console.log('ข้อมูลเปลี่ยน:', payload)
+      // อัพเดต State ตาม payload.eventType
+    }
+  )
+  .subscribe()
+
+// Cleanup
+// channel.unsubscribe()
+```
+
+**Supabase Authentication: โค้ดเต็ม**
+
+```code JavaScript
+// สมัครสมาชิก
+const { data, error } = await supabase.auth.signUp({
+  email: 'user@email.com',
+  password: 'password123',
+})
+
+// Login
+const { data, error } = await supabase.auth.signInWithPassword({
+  email: 'user@email.com',
+  password: 'password123',
+})
+
+// Login ด้วย Google (OAuth)
+const { data, error } = await supabase.auth.signInWithOAuth({
+  provider: 'google',
+})
+
+// Logout
+await supabase.auth.signOut()
+
+// ดู User ปัจจุบัน
+const { data: { user } } = await supabase.auth.getUser()
+
+// ฟัง Auth State เปลี่ยน
+supabase.auth.onAuthStateChange((event, session) => {
+  setUser(session?.user ?? null)
+})
+```
+
+**Prompt เสริม — สร้าง Table Schema + RLS**
+
+```prompt claude
+[Context] ฉันกำลังสร้าง [ชื่อ App] ด้วย Supabase
+[Task] ช่วยสร้าง SQL สำหรับ Table และ RLS Policies
+[Spec]
+App Features:
+[บอก Feature ทั้งหมดของ App]
+
+ต้องการ:
+1. SQL สร้าง Table ทั้งหมดพร้อม Constraint
+2. RLS Policies ที่เหมาะสมสำหรับแต่ละ Table
+3. Index ที่ควรสร้างสำหรับ Query ที่ใช้บ่อย
+[Constraint] อธิบาย Design Decision ของแต่ละ Table
+```
+
+**Prompt เสริม — Supabase CRUD ใน React**
+
+```prompt claude
+[Context] ต่อจาก Table Schema ที่สร้างไว้
+[Task] สร้าง Custom Hooks สำหรับ Supabase CRUD
+[Spec]
+สร้าง Hook สำหรับ Table: [ชื่อ Table]
+- use[TableName](): ดึงข้อมูลทั้งหมด (พร้อม Filter ถ้ามี)
+- add[TableName](data): เพิ่มข้อมูลใหม่
+- update[TableName](id, data): แก้ไข
+- delete[TableName](id): ลบ
+- ทุก Hook Return: { data, isLoading, error }
+[Constraint] Handle Error ทุก Operation
+อธิบาย RLS ที่จะ Block Operation ไหนบ้าง
+```

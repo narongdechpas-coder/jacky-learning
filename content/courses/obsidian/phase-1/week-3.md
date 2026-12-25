@@ -72,21 +72,16 @@ Obsidian มีเครื่องมือจัดระเบียบ 4 �
 <div class="fig-row fig-row--1"><figure class="fig"><svg viewBox="0 0 360 232" role="img" aria-label="โครงโฟลเดอร์" xmlns="http://www.w3.org/2000/svg"><title>โครงโฟลเดอร์</title><rect x="0.5" y="0.5" width="359.0" height="231.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="1.0" y="1.0" width="358.0" height="30.0" rx="8" fill="#F5F6F8"/><line x1="1.0" y1="31.0" x2="359.0" y2="31.0" stroke="#D5D9DF" stroke-width="1"/><circle cx="14" cy="16" r="4" fill="#E6E8EC"/><circle cx="26" cy="16" r="4" fill="#E6E8EC"/><circle cx="38" cy="16" r="4" fill="#E6E8EC"/><text x="56.0" y="20.0" font-size="12" fill="#5F6773" font-weight="400" text-anchor="start">MyVault</text><rect x="8.0" y="41.0" width="344.0" height="22.0" rx="5" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.2"/><path d="M18 48h4l1.5 1.5h5.5v7h-11z" fill="#7C3AED"/><text x="38.0" y="56.0" font-size="12.5" fill="#1B1F24" font-weight="600" text-anchor="start">Inbox</text><text x="344.0" y="56.0" font-size="11" fill="#7C3AED" font-weight="400" text-anchor="end">สร้างบทนี้</text><rect x="8.0" y="68.0" width="344.0" height="22.0" rx="5" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.2"/><path d="M18 75h4l1.5 1.5h5.5v7h-11z" fill="#7C3AED"/><text x="38.0" y="83.0" font-size="12.5" fill="#1B1F24" font-weight="600" text-anchor="start">Meetings</text><text x="344.0" y="83.0" font-size="11" fill="#7C3AED" font-weight="400" text-anchor="end">สร้างบทนี้</text><rect x="8.0" y="95.0" width="344.0" height="22.0" rx="5" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.2"/><path d="M18 102h4l1.5 1.5h5.5v7h-11z" fill="#7C3AED"/><text x="38.0" y="110.0" font-size="12.5" fill="#1B1F24" font-weight="600" text-anchor="start">Market</text><text x="344.0" y="110.0" font-size="11" fill="#7C3AED" font-weight="400" text-anchor="end">สร้างบทนี้</text><path d="M18 129h4l1.5 1.5h5.5v7h-11z" fill="#A3AAB4"/><text x="38.0" y="137.0" font-size="12.5" fill="#A3AAB4" font-weight="400" text-anchor="start">Daily · Templates</text><text x="344.0" y="137.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="end">บทที่ 4</text><path d="M18 156h4l1.5 1.5h5.5v7h-11z" fill="#A3AAB4"/><text x="38.0" y="164.0" font-size="12.5" fill="#A3AAB4" font-weight="400" text-anchor="start">Projects</text><text x="344.0" y="164.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="end">บทที่ 5</text><path d="M18 183h4l1.5 1.5h5.5v7h-11z" fill="#A3AAB4"/><text x="38.0" y="191.0" font-size="12.5" fill="#A3AAB4" font-weight="400" text-anchor="start">Clippings</text><text x="344.0" y="191.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="end">บทที่ 7</text><path d="M19 207h6l3 3v8h-9z" fill="none" stroke="#5F6773" stroke-width="1.2"/><text x="38.0" y="218.0" font-size="12.5" fill="#5F6773" font-weight="400" text-anchor="start">งานสัปดาห์นี้.md</text><text x="344.0" y="218.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="end">วางชั้นนอกได้</text></svg><figcaption><b>โครงโฟลเดอร์ทั้งคอร์ส</b><span>สีม่วงคือ 3 โฟลเดอร์ที่สร้างสัปดาห์นี้ สีเทาสร้างตอนถึงบทนั้น</span></figcaption></figure></div>
 <!-- /fig -->
 
-| โฟลเดอร์ | เก็บอะไร | สร้างตอน |
-| --- | --- | --- |
-| `Inbox` | โน้ตใหม่ที่ยังไม่รู้จะเก็บไหน | บทนี้ |
-| `Meetings` | โน้ตประชุม | บทนี้ |
-| `Market` | คู่แข่ง แบรนด์ และกลุ่มลูกค้า | บทนี้ |
-| `Daily` · `Templates` | บันทึกรายวัน และแม่แบบโน้ต | บทที่ 4 |
-| `Projects` | โปรเจกต์ | บทที่ 5 |
-| `Clippings` | ข่าวและบทความจากเว็บ | บทที่ 7 |
+- **`Inbox`** โน้ตใหม่ที่ยังไม่รู้จะเก็บไหน
+- **`Meetings`** โน้ตประชุม
+- **`Market`** คู่แข่ง แบรนด์ และกลุ่มลูกค้า
+
+วิธีใช้โฟลเดอร์
 
 - **สร้างโฟลเดอร์** กดไอคอน **New folder** ด้านบนรายการไฟล์ใน Sidebar ซ้าย แล้วพิมพ์ชื่อ
 - **ลากโน้ตไปวางในโฟลเดอร์** ได้เลย ลิงก์ไม่พัง เพราะย้ายใน Obsidian
 - **ให้โน้ตใหม่ไปลง Inbox เอง** ตั้งที่ Settings → **Files and links** → **Default location for new notes** เลือก In the folder specified below แล้วเลือก `Inbox` สัปดาห์ละครั้งค่อยย้ายโน้ตใน Inbox ไปโฟลเดอร์ที่ถูก
 - โน้ตที่เปิดทุกวัน เช่น `งานสัปดาห์นี้` วางไว้ชั้นนอกสุดได้ ไม่ต้องอยู่ในโฟลเดอร์ไหน
-
-คอร์สนี้ตั้งชื่อโฟลเดอร์เป็นภาษาอังกฤษ เพราะบางชื่อตรงกับค่าเริ่มต้นของ Obsidian (เช่น `Clippings`) และพิมพ์ใน Prompt ให้ AI ในบทที่ 8 ได้ง่าย
 
 #### 3. Properties: บัตรรายการของโน้ต
 
@@ -111,8 +106,6 @@ Property แต่ละชื่อมี **ชนิด** (Type) เช่น 
 | `type` | Text | ทุกโน้ตใน Market และ Meetings | คู่แข่ง · แบรนด์ · กลุ่มลูกค้า · ประชุม |
 | `threat` | Text | โน้ตคู่แข่ง | สูง · กลาง · ต่ำ |
 | `updated` | Date | โน้ตคู่แข่ง | วันที่แก้ข้อมูลล่าสุด |
-
-> 💡 **รู้หรือไม่:** Obsidian มี Property ที่ใช้ได้ทันที 3 ชื่อ คือ `tags` (แท็ก), `aliases` (ชื่อเล่นของโน้ต) และ `cssclasses` (ปรับหน้าตาโน้ต) ส่วนชื่ออื่นตั้งเองได้หมด
 
 #### 4. Tags: ป้ายที่ใช้ข้ามโฟลเดอร์
 
@@ -160,29 +153,6 @@ Property แต่ละชื่อมี **ชนิด** (Type) เช่น 
 ถ้าข้อมูลในโน้ตไม่พอจะตัดสิน threat ให้ใส่ กลาง แล้วบอกว่าขาดข้อมูลอะไร
 
 [วางเนื้อหาโน้ต]
-```
-
-#### Template 2: ช่วยเขียนคำค้นหาใน Obsidian
-
-```prompt claude
-ช่วยเขียนคำค้นหา (Search) ของ Obsidian ให้หน่อย
-สิ่งที่อยากหา: [เช่น คู่แข่งในโฟลเดอร์ Market ที่ threat สูง และพูดถึง EV]
-Properties ที่มี: type, threat, updated
-แท็กที่ใช้: #followup #idea
-
-ตอบเป็นคำค้นหา 1 บรรทัด แล้วอธิบายทีละส่วนว่าแต่ละส่วนกรองอะไร
-ใช้เฉพาะรูปแบบที่ Search ของ Obsidian รองรับ เช่น path: tag: [property:value] และ "วลี"
-```
-
-#### Template 3: ตรวจโครงโฟลเดอร์ว่าซับซ้อนเกินไหม
-
-```prompt claude
-นี่คือโฟลเดอร์ใน Vault Obsidian ของฉัน และชนิดโน้ตที่อยู่ในแต่ละโฟลเดอร์
-[วางรายชื่อโฟลเดอร์ เช่น Inbox, Meetings, Market, ...]
-
-ช่วยตรวจว่าโครงนี้ซับซ้อนเกินไปไหม
-หลักที่ฉันใช้: โฟลเดอร์แยกแค่ชนิดของโน้ต เรื่องที่เกี่ยวข้องใช้ลิงก์ ค่าที่จะกรองใช้ Property
-ชี้โฟลเดอร์ที่ควรรวมหรือเปลี่ยนเป็น Property แทน ไม่เกิน 3 ข้อ พร้อมเหตุผล
 ```
 
 ---
@@ -275,3 +245,43 @@ updated: 2026-12-14
 - **ซ่อน Properties ในโน้ต** ตั้งที่ Settings → Editor → **Properties in document** เลือก Hidden แล้วไปดูที่ Sidebar ขวาแทน
 - **เก็บคำค้นหาที่ใช้บ่อย** กดไอคอนสามจุดข้างจำนวนผลการค้นหา แล้วเลือก **Bookmark** หรือใช้วิธีจดไว้ในโน้ตแบบใน Workshop ก็พอ
 - **ใส่ลิงก์ใน Property** ทำได้ แต่ต้องมีเครื่องหมายคำพูดครอบ เช่น `brand: "[[Brand B]]"` Obsidian จะใส่ให้เองถ้าพิมพ์ผ่านแถว Property
+
+**โฟลเดอร์ทั้งคอร์ส เก็บอะไร สร้างตอนไหน**
+
+| โฟลเดอร์ | เก็บอะไร | สร้างตอน |
+| --- | --- | --- |
+| `Inbox` | โน้ตใหม่ที่ยังไม่รู้จะเก็บไหน | บทนี้ |
+| `Meetings` | โน้ตประชุม | บทนี้ |
+| `Market` | คู่แข่ง แบรนด์ และกลุ่มลูกค้า | บทนี้ |
+| `Daily` · `Templates` | บันทึกรายวัน และแม่แบบโน้ต | บทที่ 4 |
+| `Projects` | โปรเจกต์ | บทที่ 5 |
+| `Clippings` | ข่าวและบทความจากเว็บ | บทที่ 7 |
+
+**ทำไมชื่อโฟลเดอร์เป็นภาษาอังกฤษ**
+
+คอร์สนี้ตั้งชื่อโฟลเดอร์เป็นภาษาอังกฤษ เพราะบางชื่อตรงกับค่าเริ่มต้นของ Obsidian (เช่น `Clippings`) และพิมพ์ใน Prompt ให้ AI ในบทที่ 8 ได้ง่าย
+
+> 💡 **รู้หรือไม่:** Obsidian มี Property ที่ใช้ได้ทันที 3 ชื่อ คือ `tags` (แท็ก), `aliases` (ชื่อเล่นของโน้ต) และ `cssclasses` (ปรับหน้าตาโน้ต) ส่วนชื่ออื่นตั้งเองได้หมด
+
+**Prompt เสริม: ช่วยเขียนคำค้นหาใน Obsidian**
+
+```prompt claude
+ช่วยเขียนคำค้นหา (Search) ของ Obsidian ให้หน่อย
+สิ่งที่อยากหา: [เช่น คู่แข่งในโฟลเดอร์ Market ที่ threat สูง และพูดถึง EV]
+Properties ที่มี: type, threat, updated
+แท็กที่ใช้: #followup #idea
+
+ตอบเป็นคำค้นหา 1 บรรทัด แล้วอธิบายทีละส่วนว่าแต่ละส่วนกรองอะไร
+ใช้เฉพาะรูปแบบที่ Search ของ Obsidian รองรับ เช่น path: tag: [property:value] และ "วลี"
+```
+
+**Prompt เสริม: ตรวจโครงโฟลเดอร์ว่าซับซ้อนเกินไหม**
+
+```prompt claude
+นี่คือโฟลเดอร์ใน Vault Obsidian ของฉัน และชนิดโน้ตที่อยู่ในแต่ละโฟลเดอร์
+[วางรายชื่อโฟลเดอร์ เช่น Inbox, Meetings, Market, ...]
+
+ช่วยตรวจว่าโครงนี้ซับซ้อนเกินไปไหม
+หลักที่ฉันใช้: โฟลเดอร์แยกแค่ชนิดของโน้ต เรื่องที่เกี่ยวข้องใช้ลิงก์ ค่าที่จะกรองใช้ Property
+ชี้โฟลเดอร์ที่ควรรวมหรือเปลี่ยนเป็น Property แทน ไม่เกิน 3 ข้อ พร้อมเหตุผล
+```

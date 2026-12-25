@@ -67,64 +67,7 @@ Object   → กลุ่มข้อมูล   { id: 1, name: "สมชาย
 
 ### 🔗 ความสัมพันธ์ระหว่างข้อมูล — 3 แบบ
 
-**1\. One-to-One (หนึ่งต่อหนึ่ง)**
-
-```
-User ←→ Profile
-1 User มีแค่ 1 Profile
-1 Profile เป็นของแค่ 1 User
-
-User {
-  id: number
-  email: string
-  profileId: number   ← เชื่อมกับ Profile
-}
-
-Profile {
-  id: number
-  userId: number      ← เชื่อมกลับไป User
-  bio: string
-  avatar: string
-}
-```
-
-**2\. One-to-Many (หนึ่งต่อหลาย) — ใช้บ่อยที่สุด**
-
-```
-User → Posts
-1 User มีได้หลาย Post
-1 Post เป็นของแค่ 1 User
-
-User {
-  id: number
-  name: string
-}
-
-Post {
-  id: number
-  userId: number    ← Foreign Key เชื่อมกลับ User
-  title: string
-  content: string
-  createdAt: Date
-}
-```
-
-**3\. Many-to-Many (หลายต่อหลาย)**
-
-```
-Student ←→ Course
-1 Student เรียนได้หลาย Course
-1 Course มีได้หลาย Student
-
-Student { id, name }
-Course  { id, title }
-
-StudentCourse {   ← Junction Table เชื่อมกลาง
-  studentId: number
-  courseId: number
-  enrolledAt: Date
-}
-```
+ข้อมูลเชื่อมกันได้ 3 แบบ ที่ใช้บ่อยที่สุดคือ One-to-Many ส่วน Many-to-Many ต้องมีตารางกลาง (Junction Table) มาเชื่อม
 
 <!-- fig:w9-rel -->
 <div class="fig-row fig-row--3 fig-row--m1"><figure class="fig"><svg viewBox="0 0 240 200" role="img" aria-label="ความสัมพันธ์ one" xmlns="http://www.w3.org/2000/svg"><title>ความสัมพันธ์ one</title><defs><marker id="vc3on" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6BFF"/></marker><marker id="vc3off" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9CED6"/></marker></defs><rect x="0.0" y="0.0" width="240.0" height="200.0" rx="10" fill="#F3F4F6"/><rect x="24.0" y="85.0" width="64.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="56.0" y="104.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">User</text><rect x="152.0" y="85.0" width="64.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="184.0" y="104.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Profile</text><path d="M88.0 100.0 L152.0 100.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/><text x="98.0" y="92.0" font-size="12" fill="#2F6BFF" font-weight="700" text-anchor="middle">1</text><text x="142.0" y="92.0" font-size="12" fill="#2F6BFF" font-weight="700" text-anchor="middle">1</text><text x="120.0" y="150.0" font-size="12" fill="#5F6773" font-weight="400" text-anchor="middle">1 คน มี 1 โปรไฟล์</text></svg><figcaption><b>One-to-One</b><span>เส้นเดียวจับคู่ 1 ต่อ 1 เช่น User กับ Profile</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 240 200" role="img" aria-label="ความสัมพันธ์ many" xmlns="http://www.w3.org/2000/svg"><title>ความสัมพันธ์ many</title><defs><marker id="vc4on" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6BFF"/></marker><marker id="vc4off" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9CED6"/></marker></defs><rect x="0.0" y="0.0" width="240.0" height="200.0" rx="10" fill="#F3F4F6"/><rect x="18.0" y="85.0" width="64.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="50.0" y="104.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">User</text><rect x="158.0" y="30.0" width="64.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="190.0" y="49.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Post</text><rect x="158.0" y="85.0" width="64.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="190.0" y="104.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Post</text><rect x="158.0" y="140.0" width="64.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="190.0" y="159.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Post</text><path d="M82.0 100.0 L158.0 100.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M158.0 45.0 L126.0 45.0 Q120.0 45.0 120.0 51.0 L120.0 149.0 Q120.0 155.0 126.0 155.0 L158.0 155.0" fill="none" stroke="#2F6BFF" stroke-width="2.2" stroke-linejoin="round"/><text x="92.0" y="92.0" font-size="12" fill="#2F6BFF" font-weight="700" text-anchor="middle">1</text><text x="190.0" y="190.0" font-size="11" fill="#2F6BFF" font-weight="700" text-anchor="middle">หลาย</text></svg><figcaption><b>One-to-Many</b><span>User 1 คนแตกเส้นไปหลาย Post ใช้บ่อยที่สุด</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 240 200" role="img" aria-label="ความสัมพันธ์ mm" xmlns="http://www.w3.org/2000/svg"><title>ความสัมพันธ์ mm</title><defs><marker id="vc5on" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6BFF"/></marker><marker id="vc5off" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C9CED6"/></marker></defs><rect x="0.0" y="0.0" width="240.0" height="200.0" rx="10" fill="#F3F4F6"/><rect x="8.0" y="40.0" width="56.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="36.0" y="59.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Student</text><rect x="176.0" y="40.0" width="56.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="204.0" y="59.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Course</text><rect x="8.0" y="130.0" width="56.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="36.0" y="149.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Student</text><rect x="176.0" y="130.0" width="56.0" height="30.0" rx="6" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1.2"/><text x="204.0" y="149.1" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="middle">Course</text><rect x="88.0" y="78.0" width="64.0" height="44.0" rx="6" fill="#E6EEFF" stroke="#2F6BFF" stroke-width="2"/><text x="120.0" y="98.0" font-size="11" fill="#2F6BFF" font-weight="700" text-anchor="middle">Student</text><text x="120.0" y="112.0" font-size="11" fill="#2F6BFF" font-weight="400" text-anchor="middle">Course</text><path d="M64.0 55.0 L70.0 55.0 Q76.0 55.0 76.0 61.0 L76.0 139.0 Q76.0 145.0 70.0 145.0 L64.0 145.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><path d="M76.0 100.0 L88.0 100.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><path d="M176.0 55.0 L170.0 55.0 Q164.0 55.0 164.0 61.0 L164.0 139.0 Q164.0 145.0 170.0 145.0 L176.0 145.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><path d="M152.0 100.0 L164.0 100.0" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><text x="120.0" y="145.0" font-size="11" fill="#2F6BFF" font-weight="700" text-anchor="middle">ตารางเชื่อมกลาง</text></svg><figcaption><b>Many-to-Many</b><span>มีตารางกลาง StudentCourse จับคู่ทั้งสองฝั่ง</span></figcaption></figure></div>
@@ -221,27 +164,7 @@ OrderItem {    ← Junction ระหว่าง Order กับ Product
 
 ---
 
-**Prompt 1 — ให้ Claude ช่วยออกแบบ Data Model**
-
-```prompt claude
-[Context] ฉันกำลังจะสร้าง [ชื่อ App]
-App นี้ทำอะไร: [อธิบายสั้นๆ]
-ผู้ใช้ทำอะไรได้บ้าง: [List Feature]
-
-[Task] ช่วยออกแบบ Data Model ให้
-[Spec]
-- ระบุ Entity ทั้งหมด
-- กำหนด Fields พร้อม Type และ Constraint (Required/Optional/Unique)
-- วาดความสัมพันธ์แบบ ASCII Diagram
-- ระบุว่า Relationship ไหนเป็น One-to-Many หรือ Many-to-Many
-
-[Constraint] อธิบายว่าทำไมถึงออกแบบแบบนี้
-            และบอกสิ่งที่อาจต้องเพิ่มในอนาคต
-```
-
----
-
-**Prompt 2 — ตรวจสอบ Data Model ก่อนสร้าง**
+**Prompt — ตรวจสอบ Data Model ก่อนสร้าง**
 
 ```prompt claude
 [Context] ฉันออกแบบ Data Model นี้สำหรับ [ชื่อ App]
@@ -255,21 +178,6 @@ App นี้ทำอะไร: [อธิบายสั้นๆ]
 - Relationship ถูกต้องไหม?
 - มีปัญหา Performance ที่คาดได้ล่วงหน้าไหม?
 [Constraint] บอกทั้ง Strong Points และ Weak Points
-```
-
----
-
-**Prompt 3 — แปลง Data Model เป็น TypeScript Types**
-
-```prompt claude
-[Context] มี Data Model นี้แล้ว
-[Task] แปลงเป็น TypeScript Interface
-[Spec]
-[วาง Data Model]
-- สร้าง Interface สำหรับทุก Entity
-- ใช้ Optional Fields (?) สำหรับ Fields ที่ไม่ Required
-- สร้าง Type สำหรับ Status Enum ถ้ามี
-[Constraint] TypeScript เท่านั้น ไม่ใช้ Library
 ```
 
 ---
@@ -409,4 +317,96 @@ git push
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**1\. One-to-One (หนึ่งต่อหนึ่ง)**
+
+```
+User ←→ Profile
+1 User มีแค่ 1 Profile
+1 Profile เป็นของแค่ 1 User
+
+User {
+  id: number
+  email: string
+  profileId: number   ← เชื่อมกับ Profile
+}
+
+Profile {
+  id: number
+  userId: number      ← เชื่อมกลับไป User
+  bio: string
+  avatar: string
+}
+```
+
+**2\. One-to-Many (หนึ่งต่อหลาย) — ใช้บ่อยที่สุด**
+
+```
+User → Posts
+1 User มีได้หลาย Post
+1 Post เป็นของแค่ 1 User
+
+User {
+  id: number
+  name: string
+}
+
+Post {
+  id: number
+  userId: number    ← Foreign Key เชื่อมกลับ User
+  title: string
+  content: string
+  createdAt: Date
+}
+```
+
+**3\. Many-to-Many (หลายต่อหลาย)**
+
+```
+Student ←→ Course
+1 Student เรียนได้หลาย Course
+1 Course มีได้หลาย Student
+
+Student { id, name }
+Course  { id, title }
+
+StudentCourse {   ← Junction Table เชื่อมกลาง
+  studentId: number
+  courseId: number
+  enrolledAt: Date
+}
+```
+
+**Prompt เสริม — ให้ Claude ช่วยออกแบบ Data Model**
+
+```prompt claude
+[Context] ฉันกำลังจะสร้าง [ชื่อ App]
+App นี้ทำอะไร: [อธิบายสั้นๆ]
+ผู้ใช้ทำอะไรได้บ้าง: [List Feature]
+
+[Task] ช่วยออกแบบ Data Model ให้
+[Spec]
+- ระบุ Entity ทั้งหมด
+- กำหนด Fields พร้อม Type และ Constraint (Required/Optional/Unique)
+- วาดความสัมพันธ์แบบ ASCII Diagram
+- ระบุว่า Relationship ไหนเป็น One-to-Many หรือ Many-to-Many
+
+[Constraint] อธิบายว่าทำไมถึงออกแบบแบบนี้
+            และบอกสิ่งที่อาจต้องเพิ่มในอนาคต
+```
+
+**Prompt เสริม — แปลง Data Model เป็น TypeScript Types**
+
+```prompt claude
+[Context] มี Data Model นี้แล้ว
+[Task] แปลงเป็น TypeScript Interface
+[Spec]
+[วาง Data Model]
+- สร้าง Interface สำหรับทุก Entity
+- ใช้ Optional Fields (?) สำหรับ Fields ที่ไม่ Required
+- สร้าง Type สำหรับ Status Enum ถ้ามี
+[Constraint] TypeScript เท่านั้น ไม่ใช้ Library
+```

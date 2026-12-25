@@ -91,112 +91,23 @@ function App() {
 
 **2\. Props — ส่งข้อมูลเข้า Component**
 
-```code JavaScript
-// กำหนด Props ที่รับได้
-function ProfileCard({ name, role, image }) {
-  return (
-    <div className="card">
-      <img src={image} alt={name} />
-      <h2>{name}</h2>
-      <p>{role}</p>
-    </div>
-  )
-}
-
-// ส่ง Props เมื่อใช้งาน
-function App() {
-  return (
-    <div>
-      <ProfileCard
-        name="สมชาย ใจดี"
-        role="Frontend Developer"
-        image="profile1.jpg"
-      />
-      <ProfileCard
-        name="สมหญิง รักดี"
-        role="UI Designer"
-        image="profile2.jpg"
-      />
-    </div>
-  )
-}
-```
+Props คือข้อมูลที่ส่งเข้า Component ทำให้ใช้การ์ดแบบเดียวกันซ้ำได้โดยเปลี่ยนแค่ชื่อและรูป
 
 <div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/react.html#props" title="ตัวอย่าง Props" loading="lazy"></iframe><figcaption><b>Props</b><span>พิมพ์ชื่อหรือตำแหน่ง แล้วดูว่าการ์ดและโค้ดที่ส่ง Props เปลี่ยนตาม <a href="/courses/vibe-coder/demos/react.html#props" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 **3\. useState — เก็บและอัพเดต State**
 
-```code JavaScript
-import { useState } from 'react'
-
-function Counter() {
-  // [ค่าปัจจุบัน, ฟังก์ชันอัพเดต] = useState(ค่าเริ่มต้น)
-  const [count, setCount] = useState(0)
-  const [isVisible, setIsVisible] = useState(true)
-
-  return (
-    <div>
-      <p>นับ: {count}</p>
-      <button onClick={() => setCount(count + 1)}>เพิ่ม</button>
-      <button onClick={() => setCount(count - 1)}>ลด</button>
-      <button onClick={() => setCount(0)}>Reset</button>
-
-      <button onClick={() => setIsVisible(!isVisible)}>
-        {isVisible ? 'ซ่อน' : 'แสดง'}
-      </button>
-      {isVisible && <p>ข้อความนี้ซ่อน/แสดงได้</p>}
-    </div>
-  )
-}
-```
+State คือค่าที่เปลี่ยนได้ เช่น ตัวเลขที่นับอยู่ พอค่าเปลี่ยน React วาดหน้าจอใหม่ให้เอง
 
 <div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/react.html#state" title="ตัวอย่าง useState" loading="lazy"></iframe><figcaption><b>useState</b><span>กดเพิ่ม ลด หรือซ่อน แล้วดูค่า State กับหน้าจอเปลี่ยนพร้อมกัน <a href="/courses/vibe-coder/demos/react.html#state" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 **4\. useEffect — ทำงานหลัง Render**
 
-```code JavaScript
-import { useState, useEffect } from 'react'
-
-function App() {
-  const [time, setTime] = useState(new Date())
-
-  // รันทุกครั้งที่ Component Mount (โหลดครั้งแรก)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(new Date())
-    }, 1000)
-
-    // Cleanup — ทำงานเมื่อ Component ถูกลบออก
-    return () => clearInterval(timer)
-  }, []) // [] = รันแค่ครั้งเดียวตอน Mount
-
-  return <p>เวลาปัจจุบัน: {time.toLocaleTimeString()}</p>
-}
-```
+ใช้สั่งงานหลังหน้าจอแสดงผลแล้ว เช่น ดึงข้อมูล หรือตั้งนาฬิกาให้เดิน
 
 **5\. State Lifting — แชร์ State ระหว่าง Component**
 
-```code JavaScript
-// ปัญหา: 2 Component ต้องการ State เดียวกัน
-// แก้ไข: ยก State ขึ้นไปไว้ที่ Parent แล้วส่งลงผ่าน Props
-
-function Parent() {
-  // State อยู่ที่ Parent
-  const [selectedItem, setSelectedItem] = useState(null)
-
-  return (
-    <div>
-      {/* ส่ง State และ Setter ลงไปทั้งคู่ */}
-      <ItemList
-        onSelect={setSelectedItem}
-      />
-      <ItemDetail
-        item={selectedItem}
-      />
-    </div>
-  )
-}
-```
+ถ้า 2 Component ต้องใช้ค่าเดียวกัน ให้เก็บค่าไว้ที่ Component แม่ แล้วส่งลงไปให้ทั้งคู่
 
 ---
 
@@ -257,67 +168,6 @@ Grandchild Component
 ### 💬 Prompt สำเร็จรูป
 
 > 🏷️ **Module ที่ใช้:** `Claude Chat` สำหรับโค้ด React 🏷️ **npm Commands: รันใน Terminal**
-
----
-
-**Prompt 1 — สร้าง React Project และ Component แรก**
-
-```prompt claude
-[Context] ฉันกำลังเรียน React เป็นครั้งแรก
-[Task] ช่วย Step-by-step สร้าง React Project และ Component แรก
-[Spec]
-1. สร้าง Project ด้วย: npx create-vite@latest my-app -- --template react
-2. อธิบาย Folder Structure ที่ได้
-3. สร้าง Component ชื่อ ProfileCard รับ Props: name, role, bio, imageUrl
-4. แสดง 3 Cards ใน App.jsx ด้วยข้อมูลต่างกัน
-5. Style ด้วย CSS Module หรือ Inline Style
-[Constraint] React + Vite เท่านั้น ยังไม่ใช้ Library อื่น
-อธิบายทุกบรรทัดที่สำคัญด้วย Comment
-```
-
----
-
-**Prompt 2 — สร้าง Interactive Component ด้วย useState**
-
-```prompt claude
-[Context] กำลังฝึก useState ใน React
-[Task] สร้าง Todo List แบบ Interactive
-[Spec]
-State ที่ต้องมี:
-- todos: Array ของ Todo Item (text, id, isDone)
-- inputText: String ข้อความใน Input
-
-Features:
-- เพิ่ม Todo ใหม่เมื่อกด Enter หรือปุ่ม Add
-- Toggle isDone เมื่อคลิกที่ Todo (ขีดฆ่า)
-- ลบ Todo เมื่อกดปุ่ม Delete
-- นับและแสดงจำนวน Todo ที่ยังไม่เสร็จ
-
-[Constraint] ใช้ useState เท่านั้น ยังไม่ต้องใช้ useReducer
-แสดงผลเป็น Artifact (React JSX)
-```
-
----
-
-**Prompt 3 — ฝึก State Lifting**
-
-```prompt claude
-[Context] กำลังฝึก State Lifting และ Props ใน React
-[Task] สร้าง Product Filter App
-[Spec]
-Components:
-- App (Parent): เก็บ State: products[], selectedCategory
-- FilterBar (Child): แสดงปุ่ม Filter รับ onFilter Callback
-- ProductGrid (Child): รับ products Props แสดง Card
-- ProductCard (Child): แสดงข้อมูลสินค้า 1 ชิ้น
-
-Data Flow:
-- FilterBar คลิก → ส่ง Category ขึ้นไป App ผ่าน onFilter
-- App กรองข้อมูล → ส่ง products ที่กรองแล้วลง ProductGrid
-
-[Constraint] ใช้ useState + Props เท่านั้น ไม่ใช้ Context หรือ Redux
-อธิบาย Data Flow ด้วย Comment ในโค้ด
-```
 
 ---
 
@@ -484,4 +334,166 @@ Functions:
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**Props: โค้ดเต็ม**
+
+```code JavaScript
+// กำหนด Props ที่รับได้
+function ProfileCard({ name, role, image }) {
+  return (
+    <div className="card">
+      <img src={image} alt={name} />
+      <h2>{name}</h2>
+      <p>{role}</p>
+    </div>
+  )
+}
+
+// ส่ง Props เมื่อใช้งาน
+function App() {
+  return (
+    <div>
+      <ProfileCard
+        name="สมชาย ใจดี"
+        role="Frontend Developer"
+        image="profile1.jpg"
+      />
+      <ProfileCard
+        name="สมหญิง รักดี"
+        role="UI Designer"
+        image="profile2.jpg"
+      />
+    </div>
+  )
+}
+```
+
+**useState: โค้ดเต็ม**
+
+```code JavaScript
+import { useState } from 'react'
+
+function Counter() {
+  // [ค่าปัจจุบัน, ฟังก์ชันอัพเดต] = useState(ค่าเริ่มต้น)
+  const [count, setCount] = useState(0)
+  const [isVisible, setIsVisible] = useState(true)
+
+  return (
+    <div>
+      <p>นับ: {count}</p>
+      <button onClick={() => setCount(count + 1)}>เพิ่ม</button>
+      <button onClick={() => setCount(count - 1)}>ลด</button>
+      <button onClick={() => setCount(0)}>Reset</button>
+
+      <button onClick={() => setIsVisible(!isVisible)}>
+        {isVisible ? 'ซ่อน' : 'แสดง'}
+      </button>
+      {isVisible && <p>ข้อความนี้ซ่อน/แสดงได้</p>}
+    </div>
+  )
+}
+```
+
+**useEffect: โค้ดเต็ม**
+
+```code JavaScript
+import { useState, useEffect } from 'react'
+
+function App() {
+  const [time, setTime] = useState(new Date())
+
+  // รันทุกครั้งที่ Component Mount (โหลดครั้งแรก)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTime(new Date())
+    }, 1000)
+
+    // Cleanup — ทำงานเมื่อ Component ถูกลบออก
+    return () => clearInterval(timer)
+  }, []) // [] = รันแค่ครั้งเดียวตอน Mount
+
+  return <p>เวลาปัจจุบัน: {time.toLocaleTimeString()}</p>
+}
+```
+
+**State Lifting: โค้ดเต็ม**
+
+```code JavaScript
+// ปัญหา: 2 Component ต้องการ State เดียวกัน
+// แก้ไข: ยก State ขึ้นไปไว้ที่ Parent แล้วส่งลงผ่าน Props
+
+function Parent() {
+  // State อยู่ที่ Parent
+  const [selectedItem, setSelectedItem] = useState(null)
+
+  return (
+    <div>
+      {/* ส่ง State และ Setter ลงไปทั้งคู่ */}
+      <ItemList
+        onSelect={setSelectedItem}
+      />
+      <ItemDetail
+        item={selectedItem}
+      />
+    </div>
+  )
+}
+```
+
+**Prompt เสริม — สร้าง React Project และ Component แรก**
+
+```prompt claude
+[Context] ฉันกำลังเรียน React เป็นครั้งแรก
+[Task] ช่วย Step-by-step สร้าง React Project และ Component แรก
+[Spec]
+1. สร้าง Project ด้วย: npx create-vite@latest my-app -- --template react
+2. อธิบาย Folder Structure ที่ได้
+3. สร้าง Component ชื่อ ProfileCard รับ Props: name, role, bio, imageUrl
+4. แสดง 3 Cards ใน App.jsx ด้วยข้อมูลต่างกัน
+5. Style ด้วย CSS Module หรือ Inline Style
+[Constraint] React + Vite เท่านั้น ยังไม่ใช้ Library อื่น
+อธิบายทุกบรรทัดที่สำคัญด้วย Comment
+```
+
+**Prompt เสริม — สร้าง Interactive Component ด้วย useState**
+
+```prompt claude
+[Context] กำลังฝึก useState ใน React
+[Task] สร้าง Todo List แบบ Interactive
+[Spec]
+State ที่ต้องมี:
+- todos: Array ของ Todo Item (text, id, isDone)
+- inputText: String ข้อความใน Input
+
+Features:
+- เพิ่ม Todo ใหม่เมื่อกด Enter หรือปุ่ม Add
+- Toggle isDone เมื่อคลิกที่ Todo (ขีดฆ่า)
+- ลบ Todo เมื่อกดปุ่ม Delete
+- นับและแสดงจำนวน Todo ที่ยังไม่เสร็จ
+
+[Constraint] ใช้ useState เท่านั้น ยังไม่ต้องใช้ useReducer
+แสดงผลเป็น Artifact (React JSX)
+```
+
+**Prompt เสริม — ฝึก State Lifting**
+
+```prompt claude
+[Context] กำลังฝึก State Lifting และ Props ใน React
+[Task] สร้าง Product Filter App
+[Spec]
+Components:
+- App (Parent): เก็บ State: products[], selectedCategory
+- FilterBar (Child): แสดงปุ่ม Filter รับ onFilter Callback
+- ProductGrid (Child): รับ products Props แสดง Card
+- ProductCard (Child): แสดงข้อมูลสินค้า 1 ชิ้น
+
+Data Flow:
+- FilterBar คลิก → ส่ง Category ขึ้นไป App ผ่าน onFilter
+- App กรองข้อมูล → ส่ง products ที่กรองแล้วลง ProductGrid
+
+[Constraint] ใช้ useState + Props เท่านั้น ไม่ใช้ Context หรือ Redux
+อธิบาย Data Flow ด้วย Comment ในโค้ด
+```

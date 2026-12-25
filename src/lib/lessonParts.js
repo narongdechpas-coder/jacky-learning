@@ -46,7 +46,7 @@ export function lessonParts(md) {
     const hit = RULES.find(([re]) => re.test(s.raw))?.[1];
     if (hit === 'time' || hit === 'goal') { parts[hit] += (parts[hit] ? '\n\n' : '') + body; return; }
     if (hit) cur = hit;
-    const kind = /Acceptance Criteria/.test(s.raw) ? 'criteria' : /Common Error/.test(s.raw) ? 'errors' : /ก่อนอ่าน/.test(s.raw) ? 'answer' : undefined;
+    const kind = /Acceptance Criteria/.test(s.raw) ? 'criteria' : /Common Error/.test(s.raw) ? 'errors' : /ก่อนอ่าน|ตัวเลือก [A-Z] —/.test(s.raw) ? 'answer' : undefined;
     parts[cur].push({ id: `s${i}`, title: plainTitle(s.raw), body, kind });
   });
   return parts;

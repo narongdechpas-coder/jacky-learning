@@ -3,7 +3,7 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import CourseSearch from '@/components/CourseSearch';
-import { searchItems } from '@/lib/searchIndex';
+import { searchTree } from '@/lib/searchIndex';
 import { illustration } from '@/lib/illustration';
 
 export const metadata = { title: 'ไม่พบหน้านี้' };
@@ -20,7 +20,7 @@ export default function NotFound() {
         <span className="home-hero__eyebrow">404 · ไม่พบหน้านี้</span>
         <h1 className="doc-title nf-title">หลงทางนิดหน่อย</h1>
         <p className="lead nf-lead">ลิงก์นี้อาจเปลี่ยนที่อยู่ไปแล้ว ลองค้นชื่อบทที่ต้องการ หรือกลับไปเริ่มจากหน้าหลัก</p>
-        <div className="nf-search"><CourseSearch items={searchItems()} /></div>
+        <div className="nf-search"><CourseSearch tree={searchTree()} /></div>
         <div className="home-hero__actions nf-actions">
           <Link href="/" className="btn-primary">กลับหน้าแรก</Link>
           <Link href="/courses/" className="btn-secondary">ดูคอร์สทั้งหมด</Link>

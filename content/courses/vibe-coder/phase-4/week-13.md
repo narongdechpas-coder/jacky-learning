@@ -155,55 +155,9 @@ WEATHER_API_KEY=abc123   # Server-side เท่านั้น
 # ไม่มีไฟล์ .env บน Server ต้องตั้งผ่าน Dashboard
 ```
 
-**2\. CORS — ควบคุมใครเรียก API เราได้:**
+**2\. CORS** กำหนดว่าเว็บไหนเรียก API ของเราได้ ให้อนุญาตเฉพาะ Domain ของเรา
 
-```code api/weather.js
-// api/weather.js
-export default async function handler(req, res) {
-  // อนุญาตเฉพาะ Domain ของเรา
-  const allowedOrigins = [
-    'https://my-app.vercel.app',
-    'http://localhost:5173',  // Dev
-  ]
-
-  const origin = req.headers.origin
-  if (allowedOrigins.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin)
-  }
-
-  // Handle OPTIONS (Preflight Request)
-  if (req.method === 'OPTIONS') {
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST')
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
-    return res.status(200).end()
-  }
-
-  // ... โค้ดหลัก
-}
-```
-
-**3\. Rate Limiting — ป้องกัน Abuse:**
-
-```code JavaScript
-// ใช้ Vercel KV หรือ Upstash Redis สำหรับ Rate Limit
-// สำหรับมือใหม่ ใช้วิธีง่ายๆ ก่อน:
-// ตรวจว่า Request มาจาก Header ที่ถูกต้อง
-
-export default async function handler(req, res) {
-  // ตรวจ Method
-  if (req.method !== 'GET') {
-    return res.status(405).json({ error: 'Method Not Allowed' })
-  }
-
-  // Validate Input ก่อนใช้เสมอ
-  const { city } = req.query
-  if (!city || city.length > 100 || /[<>{}]/.test(city)) {
-    return res.status(400).json({ error: 'Invalid city name' })
-  }
-
-  // ... โค้ดหลัก
-}
-```
+**3\. ตรวจ Input** เช็คข้อมูลที่ส่งเข้ามาก่อนใช้เสมอ เช่น ชื่อเมืองต้องไม่ว่างและไม่ยาวเกินไป
 
 ---
 
@@ -235,42 +189,6 @@ export default async function handler(req, res) {
 ### 💬 Prompt สำเร็จรูป
 
 > 🏷️ **Module ที่ใช้:** `Claude Chat` สร้างโค้ด 🏷️ **Deploy: ทำผ่าน Vercel Dashboard**
-
----
-
-**Prompt 1 — สร้าง Serverless Function**
-
-```prompt claude
-[Context] ฉันมี React App บน Vercel ต้องการซ่อน API Key
-[Task] สร้าง Serverless Function สำหรับ [ชื่อ API ที่ใช้]
-[Spec]
-API ที่ต้องการเรียก: [URL และ Params ที่ต้องการ]
-Key ที่ต้องซ่อน: [ชื่อ ENV Variable — ไม่ใส่ค่าจริง]
-Input ที่รับจาก Frontend: [Query Params หรือ Body]
-Output ที่ส่งกลับ: [Structure ของ Response]
-[Constraint]
-- Validate Input ก่อนใช้เสมอ
-- Handle Error ทุกกรณี
-- เพิ่ม CORS Header ที่เหมาะสม
-```
-
----
-
-**Prompt 2 — ตรวจสอบความปลอดภัยก่อน Deploy**
-
-```prompt claude
-[Context] App ใกล้พร้อม Deploy แล้ว
-[Task] ช่วย Security Checklist ก่อน Go Live
-[Spec] App ที่สร้าง: [อธิบาย App สั้นๆ]
-โค้ดส่วนที่สงสัย: [วางโค้ดที่ไม่แน่ใจ]
-[Constraint]
-ตรวจสอบ:
-1. API Keys หรือ Secrets โชว์ใน Client Code ไหม?
-2. Input Validation ครบหรือเปล่า?
-3. Error Message เปิดเผยข้อมูล Internal ไหม?
-4. CORS ตั้งค่าถูกต้องไหม?
-5. .env อยู่ใน .gitignore ไหม?
-```
 
 ---
 
@@ -410,4 +328,88 @@ git push
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**2\. CORS — ควบคุมใครเรียก API เราได้:**
+
+```code api/weather.js
+// api/weather.js
+export default async function handler(req, res) {
+  // อนุญาตเฉพาะ Domain ของเรา
+  const allowedOrigins = [
+    'https://my-app.vercel.app',
+    'http://localhost:5173',  // Dev
+  ]
+
+  const origin = req.headers.origin
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+  }
+
+  // Handle OPTIONS (Preflight Request)
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    return res.status(200).end()
+  }
+
+  // ... โค้ดหลัก
+}
+```
+
+**3\. Rate Limiting — ป้องกัน Abuse:**
+
+```code JavaScript
+// ใช้ Vercel KV หรือ Upstash Redis สำหรับ Rate Limit
+// สำหรับมือใหม่ ใช้วิธีง่ายๆ ก่อน:
+// ตรวจว่า Request มาจาก Header ที่ถูกต้อง
+
+export default async function handler(req, res) {
+  // ตรวจ Method
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method Not Allowed' })
+  }
+
+  // Validate Input ก่อนใช้เสมอ
+  const { city } = req.query
+  if (!city || city.length > 100 || /[<>{}]/.test(city)) {
+    return res.status(400).json({ error: 'Invalid city name' })
+  }
+
+  // ... โค้ดหลัก
+}
+```
+
+**Prompt เสริม — สร้าง Serverless Function**
+
+```prompt claude
+[Context] ฉันมี React App บน Vercel ต้องการซ่อน API Key
+[Task] สร้าง Serverless Function สำหรับ [ชื่อ API ที่ใช้]
+[Spec]
+API ที่ต้องการเรียก: [URL และ Params ที่ต้องการ]
+Key ที่ต้องซ่อน: [ชื่อ ENV Variable — ไม่ใส่ค่าจริง]
+Input ที่รับจาก Frontend: [Query Params หรือ Body]
+Output ที่ส่งกลับ: [Structure ของ Response]
+[Constraint]
+- Validate Input ก่อนใช้เสมอ
+- Handle Error ทุกกรณี
+- เพิ่ม CORS Header ที่เหมาะสม
+```
+
+**Prompt เสริม — ตรวจสอบความปลอดภัยก่อน Deploy**
+
+```prompt claude
+[Context] App ใกล้พร้อม Deploy แล้ว
+[Task] ช่วย Security Checklist ก่อน Go Live
+[Spec] App ที่สร้าง: [อธิบาย App สั้นๆ]
+โค้ดส่วนที่สงสัย: [วางโค้ดที่ไม่แน่ใจ]
+[Constraint]
+ตรวจสอบ:
+1. API Keys หรือ Secrets โชว์ใน Client Code ไหม?
+2. Input Validation ครบหรือเปล่า?
+3. Error Message เปิดเผยข้อมูล Internal ไหม?
+4. CORS ตั้งค่าถูกต้องไหม?
+5. .env อยู่ใน .gitignore ไหม?
+```

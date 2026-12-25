@@ -123,19 +123,11 @@ File recovery กู้ได้เฉพาะโน้ตและ Canvas ส�
 
 เก็บกติกาเป็นโน้ตชื่อ `กติกา AI` ในโฟลเดอร์ `AI` แล้วก๊อปไปวางเป็นข้อความแรกทุกครั้งที่เริ่มงานใหม่ Cowork มีที่ใส่ข้อความกำกับประจำโฟลเดอร์ชื่อ **Folder instructions** ใช้แทนการวางทุกครั้งได้ แต่ Claude แก้ข้อความนี้เองได้ระหว่างทำงาน จึงควรเปิดดูเป็นระยะ
 
-Anthropic แนะนำให้สร้างโฟลเดอร์ทำงานเฉพาะสำหรับ Claude แทนการให้เข้าถึงกว้างๆ และให้สำรองไฟล์สำคัญไว้เสมอ Vault ในคอร์สนี้มีแต่ข้อมูลสมมติ จึงเลือกทั้ง Vault ได้ ส่วน Vault งานจริงให้แยกข้อมูลลับออกตามบทที่ 11
-
 #### 5. งานแรก: สรุปประจำสัปดาห์
 
 สรุปประจำสัปดาห์ (Weekly review) ดึงข้อมูลจากโน้ตที่เราจดอยู่แล้ว นี่คือเหตุผลที่บทที่ 4–5 ให้ทุกโน้ตใช้แม่แบบเดียวกัน Claude รู้ทันทีว่าต้องหาอะไรตรงไหน
 
-| หัวข้อในสรุป | Claude เอามาจาก |
-| --- | --- |
-| งานที่เสร็จ | เรื่องที่ติ๊กแล้วใน Daily note และโปรเจกต์ที่ `status` เป็น เสร็จ |
-| สิ่งที่ตัดสินใจ | หัวข้อ ตัดสินใจ ในโน้ตประชุม และใน Daily note |
-| โปรเจกต์ที่ต้องจับตา | `status` และ `due` ของโน้ตใน Projects |
-| งานค้างสัปดาห์หน้า | หัวข้อ งานต่อ ที่ยังไม่ติ๊ก และโน้ตที่มีแท็ก `#followup` |
-| ไม่พบในโน้ต | เรื่องที่ควรมีในสรุป แต่โน้ตไม่มีข้อมูล |
+สรุปมี 5 หัวข้อ: งานที่เสร็จ · สิ่งที่ตัดสินใจ · โปรเจกต์ที่ต้องจับตา · งานค้างสัปดาห์หน้า · ไม่พบในโน้ต
 
 <!-- fig:w8-review -->
 <div class="fig-row fig-row--2"><figure class="fig"><svg viewBox="0 0 360 232" role="img" aria-label="โฟลเดอร์ AI" xmlns="http://www.w3.org/2000/svg"><title>โฟลเดอร์ AI</title><rect x="0.5" y="0.5" width="359.0" height="231.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="2.0" y="2.0" width="100.0" height="228.0" rx="6" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.5"/><path d="M8 15h4l1.5 1.5h5.5v7h-11z" fill="#1B1F24"/><text x="23.0" y="22.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">AI</text><path d="M19 31h6l3 3v8h-9z" fill="none" stroke="#1B1F24" stroke-width="1.2"/><text x="33.0" y="41.0" font-size="11.5" fill="#1B1F24" font-weight="400" text-anchor="start">กติกา AI</text><rect x="4.0" y="48.0" width="96.0" height="17.0" rx="3" fill="#C4B0F7"/><path d="M19 50h6l3 3v8h-9z" fill="none" stroke="#1B1F24" stroke-width="1.2"/><text x="33.0" y="60.0" font-size="11.5" fill="#1B1F24" font-weight="400" text-anchor="start">สรุปสัปดาห์…</text><path d="M8 72h4l1.5 1.5h5.5v7h-11z" fill="#1B1F24"/><text x="23.0" y="79.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Clippings</text><path d="M8 91h4l1.5 1.5h5.5v7h-11z" fill="#1B1F24"/><text x="23.0" y="98.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Daily</text><path d="M8 110h4l1.5 1.5h5.5v7h-11z" fill="#1B1F24"/><text x="23.0" y="117.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Market</text><path d="M8 129h4l1.5 1.5h5.5v7h-11z" fill="#1B1F24"/><text x="23.0" y="136.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Meetings</text><path d="M8 148h4l1.5 1.5h5.5v7h-11z" fill="#1B1F24"/><text x="23.0" y="155.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Projects</text><line x1="6.0" y1="208.0" x2="98.0" y2="208.0" stroke="#E9ECF0" stroke-width="1"/><text x="10.0" y="223.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">▾ MyVault</text><line x1="104.0" y1="1.0" x2="104.0" y2="231.0" stroke="#D5D9DF" stroke-width="1"/><rect x="112.0" y="6.0" width="168.4" height="18.0" rx="4" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><text x="118.0" y="19.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="start">สรุปสัปดาห์ 2026-12-18</text><text x="116.0" y="46.0" font-size="15" fill="#A3AAB4" font-weight="700" text-anchor="start">สรุปสัปดาห์ 2026-12-18</text><text x="116.0" y="70.0" font-size="12" text-anchor="start"><tspan fill="#A3AAB4" font-weight="400">type</tspan><tspan fill="#A3AAB4" font-weight="400">  ร่างจาก AI</tspan></text><text x="116.0" y="88.0" font-size="12" text-anchor="start"><tspan fill="#A3AAB4" font-weight="400">checked</tspan><tspan fill="#A3AAB4" font-weight="400">  ☐</tspan></text><text x="116.0" y="114.0" font-size="13" fill="#A3AAB4" font-weight="700" text-anchor="start">งานที่เสร็จ</text><circle cx="119" cy="128" r="2" fill="#A3AAB4"/><text x="126.0" y="132.0" font-size="12" fill="#A3AAB4" font-weight="400" text-anchor="start">สำรวจราคาคู่แข่ง</text><text x="116.0" y="152.0" font-size="13" fill="#A3AAB4" font-weight="700" text-anchor="start">สิ่งที่ตัดสินใจ</text><circle cx="119" cy="166" r="2" fill="#A3AAB4"/><text x="126.0" y="170.0" font-size="12" fill="#A3AAB4" font-weight="400" text-anchor="start">ยังไม่ตัดสินงบ…</text><line x1="104.0" y1="210.0" x2="359.0" y2="210.0" stroke="#E9ECF0" stroke-width="1"/></svg><figcaption><b>ไฟล์ที่ Claude เขียนอยู่ในโฟลเดอร์ AI</b><span>โน้ตในโฟลเดอร์อื่นไม่ถูกแตะ ชื่อยาวจะถูกย่อด้วย … ใน Sidebar</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 360 232" role="img" aria-label="ทุกข้อมีลิงก์ที่มา" xmlns="http://www.w3.org/2000/svg"><title>ทุกข้อมีลิงก์ที่มา</title><rect x="0.5" y="0.5" width="359.0" height="231.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="1.0" y="1.0" width="358.0" height="28.0" rx="8" fill="#F5F6F8"/><line x1="1.0" y1="29.0" x2="359.0" y2="29.0" stroke="#D5D9DF" stroke-width="1"/><rect x="10.0" y="6.0" width="188.0" height="18.0" rx="4" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="17.0" y="19.0" font-size="11" fill="#5F6773" font-weight="400" text-anchor="start">สรุปสัปดาห์ 2026-12-18</text><path d="M332 21l1-4 8-8 3 3-8 8z" fill="none" stroke="#C9CED6" stroke-width="1.5"/><text x="16.0" y="54.0" font-size="15" fill="#5F6773" font-weight="700" text-anchor="start">สรุปสัปดาห์ 2026-12-18</text><text x="16.0" y="74.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="start">type  ร่างจาก AI</text><text x="150.0" y="74.0" font-size="11" fill="#A3AAB4" font-weight="400" text-anchor="start">checked  ☐</text><rect x="8.0" y="86.0" width="344.0" height="132.0" rx="6" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><text x="16.0" y="106.0" font-size="13" fill="#1B1F24" font-weight="700" text-anchor="start">สิ่งที่ตัดสินใจ</text><circle cx="19" cy="122" r="2" fill="#1B1F24"/><text x="27.0" y="126.0" font-size="12" fill="#1B1F24" font-weight="400" text-anchor="start">ยังไม่ตัดสินงบการตลาด ขอดูกำไรต่อคันก่อน</text><text x="27.0" y="144.0" font-size="12" fill="#7C3AED" font-weight="600" text-anchor="start">(ประชุมงบการตลาด 2026-12-16)</text><text x="16.0" y="170.0" font-size="13" fill="#1B1F24" font-weight="700" text-anchor="start">โปรเจกต์ที่ต้องจับตา</text><circle cx="19" cy="186" r="2" fill="#1B1F24"/><text x="27.0" y="190.0" font-size="12" fill="#1B1F24" font-weight="400" text-anchor="start">งบการตลาดปีหน้า รอตัดสินใจ ครบ 30 ธ.ค.</text><text x="27.0" y="208.0" font-size="12" fill="#7C3AED" font-weight="600" text-anchor="start">(งบการตลาดปีหน้า)</text></svg><figcaption><b>ทุกข้อมีลิงก์กลับไปโน้ตต้นทาง</b><span>ข้อแรกมาจากโน้ตประชุม ข้อสองมาจากโน้ตโปรเจกต์</span></figcaption></figure></div>
@@ -180,6 +172,8 @@ checked: false
 
 #### Template 2: สรุปประจำสัปดาห์ (ทาง B: Cowork)
 
+ถ้าใช้ทาง A ข้ามอันนี้ Prompt ของทาง A อยู่ในอยากรู้เพิ่ม ท้ายบท
+
 วางต่อจาก Template 1 ในงานเดียวกัน
 
 ```prompt claude
@@ -197,21 +191,6 @@ checked: false
 ## งานค้างสัปดาห์หน้า (ใคร ส่งเมื่อไหร่)
 ## ไม่พบในโน้ต
 แต่ละข้อไม่เกิน 2 บรรทัด และมีลิงก์ที่มาท้ายข้อทุกข้อ
-```
-
-#### Template 3: สรุปประจำสัปดาห์ (ทาง A: แนบไฟล์)
-
-แนบโน้ต Daily และโน้ตประชุมของสัปดาห์นั้น แล้ววางตารางโปรเจกต์ต่อท้าย Prompt (เปิด Base `ทะเบียนโปรเจกต์` กดตัวเลขจำนวนแถว เลือก **Copy to clipboard** เหมือนบทที่ 5)
-
-```prompt claude
-ไฟล์ที่แนบเป็นโน้ตจาก Obsidian ชื่อไฟล์คือชื่อโน้ต ส่วนตารางด้านล่างคือโปรเจกต์ทั้งหมด (ชื่อโน้ต status owner due)
-ช่วยร่างสรุปประจำสัปดาห์ [วันแรก] ถึง [วันสุดท้าย] เป็น Markdown ที่วางใน Obsidian ได้ทันที
-- ขึ้นต้นด้วย Properties: type: ร่างจาก AI และ checked: false
-- หัวข้อ: งานที่เสร็จ / สิ่งที่ตัดสินใจ / โปรเจกต์ที่ต้องจับตา / งานค้างสัปดาห์หน้า / ไม่พบในโน้ต
-- ทุกข้อมีลิงก์ที่มาเป็น [[ชื่อโน้ต]] ใช้เฉพาะชื่อไฟล์ที่แนบมาหรือชื่อในตาราง ห้ามตั้งชื่อใหม่
-- ถ้าไม่มีข้อมูล ให้เขียนว่า "ไม่พบในโน้ต" ห้ามเดา
-
-[วางตารางโปรเจกต์]
 ```
 
 ---
@@ -237,7 +216,7 @@ checked: false
 3. **สร้างโฟลเดอร์ `AI`** ที่ชั้นบนสุดของ Vault แล้วสร้างโน้ต `กติกา AI` ข้างใน วางข้อความจาก Template 1
 4. **เลือกทาง**
    - ทาง B: เปิดแอป Claude Desktop เริ่มงานแบบ Cowork (ถ้าช่องข้อความมีตัวเลือก Chat กับ Cowork ให้เลือก **Cowork**) เลือกโฟลเดอร์ `MyVault` ในเครื่อง ตั้งโหมดที่ช่องข้อความเป็น **Manual** (Claude จะถามก่อนทำแต่ละขั้น เราอ่านแล้วเลือก Allow หรือ Deny เอง) แล้ววาง Template 1 ตามด้วย Template 2
-   - ทาง A: เปิด Claude แนบโน้ต Daily 2026-12-14 ถึง 2026-12-16 และโน้ต `ประชุมงบการตลาด 2026-12-16` แล้ววาง Template 3 พร้อมตารางจาก Base `ทะเบียนโปรเจกต์`
+   - ทาง A: เปิด Claude แนบโน้ต Daily 2026-12-14 ถึง 2026-12-16 และโน้ต `ประชุมงบการตลาด 2026-12-16` แล้ววาง Prompt สำหรับทาง A (อยู่ในอยากรู้เพิ่ม ท้ายบท) พร้อมตารางจาก Base `ทะเบียนโปรเจกต์`
 5. **ตรวจแผนก่อนตอบตกลง** (ทาง B) แผนต้องสร้างไฟล์ในโฟลเดอร์ `AI` เท่านั้น ถ้าแผนมีการแก้ไฟล์อื่น ให้ตอบว่าไม่ตกลง และย้ำกติกาข้อ 3
 6. **ได้ไฟล์ `AI/สรุปสัปดาห์ 2026-12-18`** ทาง B Claude สร้างให้ ทาง A สร้างโน้ตชื่อนี้เองแล้ววางคำตอบ
 7. **ตรวจว่าไฟล์อื่นไม่ถูกแก้** (ทาง B) คลิกขวาโฟลเดอร์ `AI` เลือก **New base** ตั้งชื่อ `ตรวจไฟล์` ในเมนู Filter ส่วน All views กดปุ่มรูปโค้ด แล้ววาง
@@ -304,3 +283,32 @@ file.mtime > now() - "1 day" && !file.inFolder("AI")
 - **ตัวกันลบของ Cowork** โดยค่าเริ่มต้น Claude จะถามก่อนลบไฟล์ถาวรในโฟลเดอร์ที่เลือก แต่การแก้เนื้อหาในไฟล์ไม่ใช่การลบ ไฟล์ zip และกติกาจึงยังจำเป็น
 - **File recovery เก็บสำเนาห่างกันอย่างน้อย 5 นาที** ปรับช่วงเวลาและจำนวนวันที่เก็บได้ในหน้าตั้งค่าเดียวกัน
 - **Obsidian CLI** สั่ง Obsidian ผ่าน Terminal ได้ เช่น ค้นโน้ต เปิดที่ Settings → General → Command line interface ต้องเปิดแอป Obsidian ไว้ และใช้กับ AI ที่รันคำสั่งในเครื่องได้ เช่น Claude Code
+
+**Prompt สำหรับทาง A: สรุปประจำสัปดาห์ (แนบไฟล์)**
+
+แนบโน้ต Daily และโน้ตประชุมของสัปดาห์นั้น แล้ววางตารางโปรเจกต์ต่อท้าย Prompt (เปิด Base `ทะเบียนโปรเจกต์` กดตัวเลขจำนวนแถว เลือก **Copy to clipboard** เหมือนบทที่ 5)
+
+```prompt claude
+ไฟล์ที่แนบเป็นโน้ตจาก Obsidian ชื่อไฟล์คือชื่อโน้ต ส่วนตารางด้านล่างคือโปรเจกต์ทั้งหมด (ชื่อโน้ต status owner due)
+ช่วยร่างสรุปประจำสัปดาห์ [วันแรก] ถึง [วันสุดท้าย] เป็น Markdown ที่วางใน Obsidian ได้ทันที
+- ขึ้นต้นด้วย Properties: type: ร่างจาก AI และ checked: false
+- หัวข้อ: งานที่เสร็จ / สิ่งที่ตัดสินใจ / โปรเจกต์ที่ต้องจับตา / งานค้างสัปดาห์หน้า / ไม่พบในโน้ต
+- ทุกข้อมีลิงก์ที่มาเป็น [[ชื่อโน้ต]] ใช้เฉพาะชื่อไฟล์ที่แนบมาหรือชื่อในตาราง ห้ามตั้งชื่อใหม่
+- ถ้าไม่มีข้อมูล ให้เขียนว่า "ไม่พบในโน้ต" ห้ามเดา
+
+[วางตารางโปรเจกต์]
+```
+
+**หัวข้อในสรุปมาจากโน้ตไหน**
+
+| หัวข้อในสรุป | Claude เอามาจาก |
+| --- | --- |
+| งานที่เสร็จ | เรื่องที่ติ๊กแล้วใน Daily note และโปรเจกต์ที่ `status` เป็น เสร็จ |
+| สิ่งที่ตัดสินใจ | หัวข้อ ตัดสินใจ ในโน้ตประชุม และใน Daily note |
+| โปรเจกต์ที่ต้องจับตา | `status` และ `due` ของโน้ตใน Projects |
+| งานค้างสัปดาห์หน้า | หัวข้อ งานต่อ ที่ยังไม่ติ๊ก และโน้ตที่มีแท็ก `#followup` |
+| ไม่พบในโน้ต | เรื่องที่ควรมีในสรุป แต่โน้ตไม่มีข้อมูล |
+
+**ให้ Claude เข้าถึงโฟลเดอร์ไหนดี**
+
+Anthropic แนะนำให้สร้างโฟลเดอร์ทำงานเฉพาะสำหรับ Claude แทนการให้เข้าถึงกว้างๆ และให้สำรองไฟล์สำคัญไว้เสมอ Vault ในคอร์สนี้มีแต่ข้อมูลสมมติ จึงเลือกทั้ง Vault ได้ ส่วน Vault งานจริงให้แยกข้อมูลลับออกตามบทที่ 11

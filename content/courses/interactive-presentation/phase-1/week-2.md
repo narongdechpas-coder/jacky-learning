@@ -72,7 +72,6 @@ deck ที่ดูไม่เป็นมืออาชีพ ส่วน�
 <div class="fig-row fig-row--3"><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-safe.webp" alt="ขอบปลอดภัย" width="1600" height="900" loading="lazy"><figcaption><b>ขอบปลอดภัย</b><span>ส่วนสีส้มอ่อนห้ามวางอะไร · ซ้ายขวา 120 บนล่าง 96</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-cols.webp" alt="Grid 12 คอลัมน์" width="1600" height="900" loading="lazy"><figcaption><b>Grid 12 คอลัมน์</b><span>แถบสีฟ้าคือคอลัมน์ แบ่งได้ 2, 3, 4, 6 ส่วน</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-area.webp" alt="พื้นที่เนื้อหา" width="1600" height="900" loading="lazy"><figcaption><b>พื้นที่เนื้อหา 1680 × 888</b><span>ทุกอย่างต้องอยู่ในกรอบเส้นประ</span></figcaption></figure></div>
 <!-- /fig -->
 
-
 #### 2. Layout 5 แบบ
 
 | Layout | ใช้เมื่อ | วางยังไง |
@@ -87,23 +86,13 @@ deck ที่ดูไม่เป็นมืออาชีพ ส่วน�
 <div class="fig-row fig-row--3"><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-l-ask.webp" alt="สิ่งที่ขอ" width="1600" height="900" loading="lazy"><figcaption><b>สิ่งที่ขอ</b><span>กล่อง 3 ข้อ</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-l-big.webp" alt="ตัวเลขใหญ่" width="1600" height="900" loading="lazy"><figcaption><b>ตัวเลขใหญ่</b><span>ตัวเลขฝั่งซ้าย + ตารางเล็กฝั่งขวา</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-l-chart.webp" alt="กราฟ + ข้อสรุป" width="1600" height="900" loading="lazy"><figcaption><b>กราฟ + ข้อสรุป</b><span>กราฟ 8 คอลัมน์ + ข้อสรุป 4 คอลัมน์</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-l-two.webp" alt="เทียบสองฝั่ง" width="1600" height="900" loading="lazy"><figcaption><b>เทียบสองฝั่ง</b><span>6 + 6 คอลัมน์ เรียงลำดับเดียวกัน</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-l-steps.webp" alt="ขั้นตอน" width="1600" height="900" loading="lazy"><figcaption><b>ขั้นตอน</b><span>กล่องเรียงซ้ายไปขวา</span></figcaption></figure></div>
 <!-- /fig -->
 
-
 ถ้าหน้าไหนใช้ Layout เหล่านี้ไม่ได้ มักแปลว่าหน้านั้นมีมากกว่าหนึ่งความคิด ให้แยกเป็นสองหน้า
 
 #### 3. ตัวอักษรภาษาไทย
 
-| ระดับ | ขนาดบนพื้นที่ 1920×1080 | น้ำหนัก | ใช้กับ |
-| --- | --- | --- | --- |
-| คำถาม | 28 px | ปกติ สีรอง | บรรทัดเหนือหัวสไลด์ |
-| หัวสไลด์ | 60–64 px | หนา | คำตอบ ไม่เกิน 2 บรรทัด |
-| ตัวเลขใหญ่ | 160–200 px | หนา | Layout ตัวเลขใหญ่ |
-| เนื้อหา | 28–32 px | ปกติ | ข้อความ ป้ายกราฟ |
-| ที่มา | 20 px | ปกติ สีรอง | บรรทัดล่างสุด เล็กที่สุดในหน้า |
-
 <!-- fig:w2-type -->
 <div class="fig-row fig-row--3"><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-t-q.webp" alt="คำถาม" width="1600" height="900" loading="lazy"><figcaption><b>คำถาม 28 px</b><span>ปกติ สีรอง</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-t-h.webp" alt="หัวสไลด์" width="1600" height="900" loading="lazy"><figcaption><b>หัวสไลด์ 60–64 px</b><span>หนา ไม่เกิน 2 บรรทัด</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-t-n.webp" alt="ตัวเลขใหญ่" width="1600" height="900" loading="lazy"><figcaption><b>ตัวเลขใหญ่ 160–200 px</b><span>หนา</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-t-b.webp" alt="เนื้อหา" width="1600" height="900" loading="lazy"><figcaption><b>เนื้อหา 28–32 px</b><span>ข้อความ ตาราง ป้ายกราฟ</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-t-s.webp" alt="ที่มา" width="1600" height="900" loading="lazy"><figcaption><b>ที่มา 20 px</b><span>เล็กที่สุดในหน้า</span></figcaption></figure></div>
 <!-- /fig -->
-
 
 **กติกาภาษาไทย**
 
@@ -131,7 +120,6 @@ deck ที่ดูไม่เป็นมืออาชีพ ส่วน�
 <!-- fig:w2-colors -->
 <div class="fig-row fig-row--3"><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-c-bg.webp" alt="พื้นหลัง" width="1600" height="900" loading="lazy"><figcaption><b>พื้นหลัง #F5F6F8</b><span>ทุกหน้า</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-c-ink.webp" alt="ตัวอักษรหลัก" width="1600" height="900" loading="lazy"><figcaption><b>ตัวอักษรหลัก #1B1F24</b><span>หัวสไลด์ เนื้อหา</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-c-ink2.webp" alt="ตัวอักษรรอง" width="1600" height="900" loading="lazy"><figcaption><b>ตัวอักษรรอง #5F6773</b><span>คำถาม ที่มา ป้ายกราฟ</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-c-data.webp" alt="ข้อมูลทั่วไป" width="1600" height="900" loading="lazy"><figcaption><b>ข้อมูลทั่วไป #C9CED6</b><span>แท่งที่ไม่ได้เน้น</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-c-acc.webp" alt="สีเน้น" width="1600" height="900" loading="lazy"><figcaption><b>สีเน้น #E8622C</b><span>หน้าละ 1–2 จุด</span></figcaption></figure><figure class="fig"><img src="/courses/interactive-presentation/shots/w2-c-gb.webp" alt="ดี / ไม่ดี" width="1600" height="900" loading="lazy"><figcaption><b>ดี / ไม่ดี</b><span>#1F9D6B / #D64545 ใช้เมื่อจำเป็น เช่นถึงเกณฑ์ / ไม่ถึงเกณฑ์</span></figcaption></figure></div>
 <!-- /fig -->
-
 
 **ทดสอบสี 2 ข้อ**
 
@@ -219,7 +207,7 @@ Design Spec หน้าเดียวประหยัดเวลาได�
 5.  **วาดบนกระดาษ** แบ่งกระดาษ A4 แนวนอนเป็น 12 คอลัมน์ แล้ววาดหน้า 3 และหน้า 5 ตาม Wireframe
 6.  **เทียบกับไฟล์ตัวอย่าง** และเฉลยด้านล่าง
 
-**เฉลย** (ลองทำเองให้เสร็จก่อนอ่าน)
+### 🔑 เฉลย Workshop 1 (ลองทำเองให้เสร็จก่อนอ่าน)
 
 | หน้า | Layout | จุดที่ใช้สีเน้น |
 | --- | --- | --- |
@@ -299,6 +287,16 @@ Design Spec หน้าเดียวประหยัดเวลาได�
 **วัดความชัดของสีเป็นตัวเลข** ความต่างของสีตัวอักษรกับพื้นหลังวัดได้เป็นค่า contrast ratio ตามมาตรฐาน WCAG ตัวอักษรขนาดปกติต้องได้อย่างน้อย 4.5:1 ตัวอักษรใหญ่และแท่งกราฟอย่างน้อย 3:1 ใส่รหัสสีใน WebAIM Contrast Checker ด้านล่างแล้วจะได้ค่าทันที
 
 ชุดสี DRIVANA บนพื้นหลังได้ประมาณนี้ ตัวอักษรรอง 5.3:1 ผ่าน · สีเน้น 3.1:1 ผ่านเฉพาะตัวใหญ่และแท่งกราฟ
+
+**ตารางขนาดตัวอักษร**
+
+| ระดับ | ขนาดบนพื้นที่ 1920×1080 | น้ำหนัก | ใช้กับ |
+| --- | --- | --- | --- |
+| คำถาม | 28 px | ปกติ สีรอง | บรรทัดเหนือหัวสไลด์ |
+| หัวสไลด์ | 60–64 px | หนา | คำตอบ ไม่เกิน 2 บรรทัด |
+| ตัวเลขใหญ่ | 160–200 px | หนา | Layout ตัวเลขใหญ่ |
+| เนื้อหา | 28–32 px | ปกติ | ข้อความ ป้ายกราฟ |
+| ที่มา | 20 px | ปกติ สีรอง | บรรทัดล่างสุด เล็กที่สุดในหน้า |
 
 ---
 

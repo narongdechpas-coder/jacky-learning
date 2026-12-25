@@ -46,105 +46,18 @@ hours: 3
 
 ### 🏗️ HTML — โครงสร้างพื้นฐาน
 
-**Tags ที่ใช้บ่อยที่สุด — ต้องรู้จักหน้าตา**
+HTML ใช้ Tag บอกว่าแต่ละส่วนของหน้าคืออะไร ใน Workshop จะเจอ 4 ตัวนี้
 
-```code HTML
-<!-- โครงสร้างหลัก (Structure) -->
-<html>        ← ครอบทุกอย่าง
-<head>        ← ข้อมูล Meta ไม่แสดงบนหน้าเว็บ
-<body>        ← เนื้อหาที่แสดงบนหน้าเว็บ
-
-<!-- Heading (หัวข้อ) — h1 ใหญ่สุด h6 เล็กสุด -->
-<h1>หัวข้อหลัก</h1>
-<h2>หัวข้อรอง</h2>
-
-<!-- Text (ข้อความ) -->
-<p>ย่อหน้าข้อความ</p>
-<span>ข้อความ inline</span>
-
-<!-- Container (กล่องครอบ) -->
-<div>กล่องทั่วไป Block element</div>
-
-<!-- Link (ลิงก์) -->
-<a href="https://...">ข้อความลิงก์</a>
-
-<!-- Image (รูปภาพ) -->
-<img src="images/photo.jpg" alt="คำอธิบายรูป">
-
-<!-- List (รายการ) -->
-<ul>                    ← Unordered List (จุด)
-  <li>รายการ 1</li>
-</ul>
-<ol>                    ← Ordered List (ตัวเลข)
-  <li>รายการ 1</li>
-</ol>
-
-<!-- Semantic Tags — บอก "ความหมาย" ของ Section -->
-<header>   ← ส่วนบนของหน้า
-<nav>      ← Navigation Bar
-<main>     ← เนื้อหาหลัก
-<section>  ← แบ่ง Section
-<article>  ← เนื้อหาอิสระ เช่น บทความ
-<footer>   ← ส่วนล่างของหน้า
-```
+| Tag | คือส่วนไหน |
+| --- | --- |
+| `<nav>` | แถบเมนู |
+| `<section>` | เนื้อหาแต่ละช่วงของหน้า |
+| `<h1>` | หัวข้อใหญ่สุด |
+| `<footer>` | ส่วนล่างของหน้า |
 
 ---
 
 ### 🎨 CSS — ตกแต่งหน้าเว็บ
-
-**วิธีเขียน CSS — 3 แบบ รู้ไว้อย่างน้อย 1**
-
-```code CSS
-/* แบบที่ 1: External CSS (แนะนำ) — ไฟล์ style.css แยกต่างหาก */
-/* ใน HTML เรียกใช้ด้วย: <link rel="stylesheet" href="style.css"> */
-
-/* แบบที่ 2: Internal CSS — อยู่ใน <style> tag ใน HTML */
-<style>
-  p { color: red; }
-</style>
-
-/* แบบที่ 3: Inline CSS — อยู่ใน style attribute */
-<p style="color: red;">ข้อความ</p>
-```
-
-**CSS Properties ที่ใช้บ่อยที่สุด:**
-
-```code CSS
-/* สี (Color) */
-color: #333333;                /* สีตัวอักษร */
-background-color: #F0F4FF;     /* สีพื้นหลัง */
-
-/* ขนาดตัวอักษร (Typography) */
-font-size: 16px;               /* ขนาด */
-font-weight: bold;             /* ความหนา */
-font-family: 'Sarabun', sans-serif; /* Font (ต้องโหลดจาก Google Fonts ก่อน ไม่งั้นได้ฟอนต์สำรองของเครื่อง) */
-text-align: center;            /* จัดชิด */
-
-/* กล่อง (Box Model) */
-padding: 16px;                 /* ระยะห่างภายใน */
-margin: 24px auto;             /* ระยะห่างภายนอก / auto = กลาง */
-border: 1px solid #E2E8F0;     /* เส้นขอบ */
-border-radius: 8px;            /* ขอบโค้งมน */
-
-/* ขนาด (Size) */
-width: 100%;                   /* กว้าง */
-max-width: 1200px;             /* กว้างสูงสุด */
-height: 60px;                  /* สูง */
-
-/* เงา (Shadow) */
-box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-
-/* Flexbox — จัด Layout แนวนอนหรือแนวตั้ง */
-display: flex;
-justify-content: space-between; /* จัดแนวนอน */
-align-items: center;            /* จัดแนวตั้ง */
-gap: 16px;                      /* ระยะห่างระหว่าง Item */
-
-/* Grid — จัด Layout แบบตาราง */
-display: grid;
-grid-template-columns: repeat(3, 1fr); /* 3 คอลัมน์เท่ากัน */
-gap: 24px;
-```
 
 **ลองปรับเอง** เลื่อนแถบหรือกดปุ่ม แล้วดูว่าโค้ด CSS ด้านล่างเปลี่ยนตามยังไง
 
@@ -181,35 +94,9 @@ gap: 24px;
 
 > 💡 **รู้ชื่อ = Prompt ได้ถูกต้อง** — เวลาสั่ง Claude ต้องบอกชื่อ Component ที่ต้องการ
 
-| เห็นอะไร | ชื่อที่ถูกต้อง | Prompt Claude ว่า |
-| --- | --- | --- |
-| เมนู ☰ | **Hamburger Menu** | "สร้าง Hamburger Menu ที่เปิด Sidebar" |
-| Popup กลางจอ | **Modal / Dialog** | "สร้าง Modal ยืนยันก่อนลบข้อมูล" |
-| แถบแจ้งเตือน | **Toast / Snackbar** | "แสดง Toast Notification เมื่อ Save สำเร็จ" |
-| เมนู Dropdown | **Dropdown Menu** | "สร้าง Dropdown Menu มี 3 ตัวเลือก" |
-| คำอธิบายเมื่อ Hover | **Tooltip** | "เพิ่ม Tooltip อธิบายปุ่มนี้" |
-| แถบด้านข้าง | **Sidebar / Drawer** | "สร้าง Sidebar Slide เข้าออก" |
-| Tab สลับเนื้อหา | **Tabs** | "สร้าง Tabs มี 3 หัวข้อ" |
-| วงกลมหมุน Loading | **Spinner / Skeleton Loader** | "แสดง Skeleton Loader ขณะดึงข้อมูล" |
-| แถบความคืบหน้า | **Progress Bar** | "สร้าง Progress Bar แสดง % Upload" |
-| ค้นหาพร้อมผลลัพธ์ | **Search Autocomplete** | "สร้าง Search Bar พร้อม Dropdown แนะนำ" |
-| Slide แสดงรูป | **Carousel / Slider** | "สร้าง Image Carousel เลื่อนซ้ายขวา" |
-| พับ/ขยายเนื้อหา | **Accordion / Collapsible** | "สร้าง FAQ Accordion" |
-| Navigation ล่าง Mobile | **Bottom Navigation Bar** | "สร้าง Bottom Nav Bar สำหรับ Mobile" |
-| พื้นมืดหลัง Modal | **Backdrop / Overlay** | "เพิ่ม Backdrop กดแล้วปิด Modal" |
-| ป้ายสถานะ | **Badge / Chip** | "เพิ่ม Badge แจ้ง Notification Count" |
-| ปุ่มลอยมุมจอ | **FAB (Floating Action Button)** | "สร้าง FAB สีน้ำเงิน มุมล่างขวา" |
-| การ์ดข้อมูล | **Card** | "สร้าง Card แสดงข้อมูลสินค้า" |
-| ฟอร์มกรอกข้อมูล | **Form / Input Field** | "สร้าง Form มีช่อง Name, Email, Submit" |
+**เริ่มจาก 6 ชิ้นที่เจอบ่อย** ทุกชิ้นด้านล่างกดได้ สีน้ำเงินคือชิ้นที่ชื่อนั้นหมายถึง ส่วนสีเทาคือหน้าจอรอบๆ อีก 12 ชิ้นอยู่ท้ายบท หรือ[เปิดทั้ง 18 ชิ้นในหน้าเดียว](/courses/vibe-coder/demos/ui-elements.html)
 
-**ลองกดเล่นของจริง** ทุกชิ้นด้านล่างกดได้ สีน้ำเงินคือชิ้นที่ชื่อนั้นหมายถึง ส่วนสีเทาคือหน้าจอรอบๆ ([เปิดทั้ง 18 ชิ้นในหน้าเดียว](/courses/vibe-coder/demos/ui-elements.html))
-
-<div class="demo-row"><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#hamburger" title="ตัวอย่าง Hamburger Menu" loading="lazy"></iframe><figcaption><b>Hamburger Menu</b><span>กด ☰ แล้วเมนูเลื่อนออกมาจากด้านซ้าย</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#modal" title="ตัวอย่าง Modal / Dialog" loading="lazy"></iframe><figcaption><b>Modal / Dialog</b><span>กด "ลบ" แล้วกล่องยืนยันโผล่กลางจอ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#toast" title="ตัวอย่าง Toast / Snackbar" loading="lazy"></iframe><figcaption><b>Toast / Snackbar</b><span>กด "บันทึก" แล้วข้อความแจ้งผลโผล่ด้านล่าง 2 วินาที</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#dropdown" title="ตัวอย่าง Dropdown Menu" loading="lazy"></iframe><figcaption><b>Dropdown Menu</b><span>กดปุ่มแล้วรายการตัวเลือกโผล่ใต้ปุ่ม</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#tooltip" title="ตัวอย่าง Tooltip" loading="lazy"></iframe><figcaption><b>Tooltip</b><span>ชี้ที่ปุ่ม i แล้วคำอธิบายสั้นๆ โผล่ขึ้นมา</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#drawer" title="ตัวอย่าง Sidebar / Drawer" loading="lazy"></iframe><figcaption><b>Sidebar / Drawer</b><span>กด "ตัวกรอง" แล้วแถบเลื่อนเข้ามาจากด้านขวา</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#tabs" title="ตัวอย่าง Tabs" loading="lazy"></iframe><figcaption><b>Tabs</b><span>กดหัวข้อแล้วเนื้อหาด้านล่างสลับตาม</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#loader" title="ตัวอย่าง Spinner / Skeleton Loader" loading="lazy"></iframe><figcaption><b>Spinner / Skeleton Loader</b><span>กด "โหลดใหม่" เห็นวงกลมหมุน แล้วตามด้วยแถบโครงร่าง</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#progress" title="ตัวอย่าง Progress Bar" loading="lazy"></iframe><figcaption><b>Progress Bar</b><span>กด "เริ่มอัปโหลด" แล้วแถบเติมจนครบ 100%</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#search" title="ตัวอย่าง Search Autocomplete" loading="lazy"></iframe><figcaption><b>Search Autocomplete</b><span>พิมพ์คำว่า เสื้อ แล้วคำแนะนำโผล่ใต้ช่องค้นหา</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#carousel" title="ตัวอย่าง Carousel / Slider" loading="lazy"></iframe><figcaption><b>Carousel / Slider</b><span>กดลูกศรหรือจุดด้านล่างเพื่อเลื่อนภาพ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#accordion" title="ตัวอย่าง Accordion / Collapsible" loading="lazy"></iframe><figcaption><b>Accordion / Collapsible</b><span>กดคำถามเพื่อพับหรือขยายคำตอบ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#bottomnav" title="ตัวอย่าง Bottom Navigation Bar" loading="lazy"></iframe><figcaption><b>Bottom Navigation Bar</b><span>แถบเมนูติดขอบล่างของแอปมือถือ กดแล้วเปลี่ยนหน้า</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#backdrop" title="ตัวอย่าง Backdrop / Overlay" loading="lazy"></iframe><figcaption><b>Backdrop / Overlay</b><span>พื้นสีทับหน้าเดิมตอนเปิดกล่อง กดพื้นแล้วกล่องปิด</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#badge" title="ตัวอย่าง Badge / Chip" loading="lazy"></iframe><figcaption><b>Badge / Chip</b><span>Badge คือตัวเลขบนกระดิ่ง Chip คือปุ่มกรองทรงแคปซูล</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#fab" title="ตัวอย่าง FAB (Floating Action Button)" loading="lazy"></iframe><figcaption><b>FAB (Floating Action Button)</b><span>ปุ่มกลมลอยมุมขวาล่าง กดแล้วเพิ่มรายการ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#card" title="ตัวอย่าง Card" loading="lazy"></iframe><figcaption><b>Card</b><span>กล่องที่รวมรูป ชื่อ และปุ่มของสินค้า 1 ชิ้น</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#form" title="ตัวอย่าง Form / Input Field" loading="lazy"></iframe><figcaption><b>Form / Input Field</b><span>กด Submit ตอนยังไม่กรอก จะเห็นข้อความเตือนสีแดง</span></figcaption></figure></div>
-
-**แหล่งดู UI Elements เพิ่มเติม:**
-
--   🔗 [m3.material.io/components](https://m3.material.io/components) — ทุก Component พร้อม Demo
--   🔗 [ui.shadcn.com/docs/components](https://ui.shadcn.com/docs/components) — ดู Live Demo ได้เลย
+<div class="demo-row"><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#hamburger" title="ตัวอย่าง Hamburger Menu" loading="lazy"></iframe><figcaption><b>Hamburger Menu</b><span>กด ☰ แล้วเมนูเลื่อนออกมาจากด้านซ้าย</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#modal" title="ตัวอย่าง Modal / Dialog" loading="lazy"></iframe><figcaption><b>Modal / Dialog</b><span>กด "ลบ" แล้วกล่องยืนยันโผล่กลางจอ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#toast" title="ตัวอย่าง Toast / Snackbar" loading="lazy"></iframe><figcaption><b>Toast / Snackbar</b><span>กด "บันทึก" แล้วข้อความแจ้งผลโผล่ด้านล่าง 2 วินาที</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#dropdown" title="ตัวอย่าง Dropdown Menu" loading="lazy"></iframe><figcaption><b>Dropdown Menu</b><span>กดปุ่มแล้วรายการตัวเลือกโผล่ใต้ปุ่ม</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#card" title="ตัวอย่าง Card" loading="lazy"></iframe><figcaption><b>Card</b><span>กล่องที่รวมรูป ชื่อ และปุ่มของสินค้า 1 ชิ้น</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#form" title="ตัวอย่าง Form / Input Field" loading="lazy"></iframe><figcaption><b>Form / Input Field</b><span>กด Submit ตอนยังไม่กรอก จะเห็นข้อความเตือนสีแดง</span></figcaption></figure></div>
 
 ---
 
@@ -257,25 +144,7 @@ gap: 24px;
 
 ---
 
-**Prompt 1 — ฝึกบอกชื่อ UI Element แล้วขอสร้าง**
-
-```prompt claude
-[Context] ฉันกำลังสร้างเว็บ Portfolio ส่วนตัว
-[Task] สร้าง UI Components ต่อไปนี้แยกทีละชิ้น:
-1. Navbar มีโลโก้และเมนู 4 ข้อ พร้อม Hover Effect
-2. Hero Section พื้นหลัง Gradient มี Headline และ CTA Button
-3. Card Grid แสดง 3 Cards ใน 1 แถว
-[Spec] ใช้ CSS Variable สำหรับสี:
-- --primary: #6366F1 (Indigo)
-- --text: #1E293B
-- --bg: #F8FAFC
-- ฟอนต์: โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
-[Constraint] HTML + CSS ล้วน แสดงผลเป็น Artifact
-```
-
----
-
-**Prompt 2 — ให้ Claude อธิบาย Component ที่ไม่รู้จัก**
+**Prompt — ให้ Claude อธิบาย Component ที่ไม่รู้จัก**
 
 ```prompt claude
 ฉันเห็น UI แบบนี้บนเว็บ: [อธิบายสิ่งที่เห็น]
@@ -461,4 +330,150 @@ Interactions:
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**Tags ที่ใช้บ่อยที่สุด — ต้องรู้จักหน้าตา**
+
+```code HTML
+<!-- โครงสร้างหลัก (Structure) -->
+<html>        ← ครอบทุกอย่าง
+<head>        ← ข้อมูล Meta ไม่แสดงบนหน้าเว็บ
+<body>        ← เนื้อหาที่แสดงบนหน้าเว็บ
+
+<!-- Heading (หัวข้อ) — h1 ใหญ่สุด h6 เล็กสุด -->
+<h1>หัวข้อหลัก</h1>
+<h2>หัวข้อรอง</h2>
+
+<!-- Text (ข้อความ) -->
+<p>ย่อหน้าข้อความ</p>
+<span>ข้อความ inline</span>
+
+<!-- Container (กล่องครอบ) -->
+<div>กล่องทั่วไป Block element</div>
+
+<!-- Link (ลิงก์) -->
+<a href="https://...">ข้อความลิงก์</a>
+
+<!-- Image (รูปภาพ) -->
+<img src="images/photo.jpg" alt="คำอธิบายรูป">
+
+<!-- List (รายการ) -->
+<ul>                    ← Unordered List (จุด)
+  <li>รายการ 1</li>
+</ul>
+<ol>                    ← Ordered List (ตัวเลข)
+  <li>รายการ 1</li>
+</ol>
+
+<!-- Semantic Tags — บอก "ความหมาย" ของ Section -->
+<header>   ← ส่วนบนของหน้า
+<nav>      ← Navigation Bar
+<main>     ← เนื้อหาหลัก
+<section>  ← แบ่ง Section
+<article>  ← เนื้อหาอิสระ เช่น บทความ
+<footer>   ← ส่วนล่างของหน้า
+```
+
+**วิธีเขียน CSS — 3 แบบ รู้ไว้อย่างน้อย 1**
+
+```code CSS
+/* แบบที่ 1: External CSS (แนะนำ) — ไฟล์ style.css แยกต่างหาก */
+/* ใน HTML เรียกใช้ด้วย: <link rel="stylesheet" href="style.css"> */
+
+/* แบบที่ 2: Internal CSS — อยู่ใน <style> tag ใน HTML */
+<style>
+  p { color: red; }
+</style>
+
+/* แบบที่ 3: Inline CSS — อยู่ใน style attribute */
+<p style="color: red;">ข้อความ</p>
+```
+
+**CSS Properties ที่ใช้บ่อยที่สุด:**
+
+```code CSS
+/* สี (Color) */
+color: #333333;                /* สีตัวอักษร */
+background-color: #F0F4FF;     /* สีพื้นหลัง */
+
+/* ขนาดตัวอักษร (Typography) */
+font-size: 16px;               /* ขนาด */
+font-weight: bold;             /* ความหนา */
+font-family: 'Sarabun', sans-serif; /* Font (ต้องโหลดจาก Google Fonts ก่อน ไม่งั้นได้ฟอนต์สำรองของเครื่อง) */
+text-align: center;            /* จัดชิด */
+
+/* กล่อง (Box Model) */
+padding: 16px;                 /* ระยะห่างภายใน */
+margin: 24px auto;             /* ระยะห่างภายนอก / auto = กลาง */
+border: 1px solid #E2E8F0;     /* เส้นขอบ */
+border-radius: 8px;            /* ขอบโค้งมน */
+
+/* ขนาด (Size) */
+width: 100%;                   /* กว้าง */
+max-width: 1200px;             /* กว้างสูงสุด */
+height: 60px;                  /* สูง */
+
+/* เงา (Shadow) */
+box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+/* Flexbox — จัด Layout แนวนอนหรือแนวตั้ง */
+display: flex;
+justify-content: space-between; /* จัดแนวนอน */
+align-items: center;            /* จัดแนวตั้ง */
+gap: 16px;                      /* ระยะห่างระหว่าง Item */
+
+/* Grid — จัด Layout แบบตาราง */
+display: grid;
+grid-template-columns: repeat(3, 1fr); /* 3 คอลัมน์เท่ากัน */
+gap: 24px;
+```
+
+**ชื่อ UI ทั้ง 18 ชิ้น และวิธีสั่ง Claude**
+
+| เห็นอะไร | ชื่อที่ถูกต้อง | Prompt Claude ว่า |
+| --- | --- | --- |
+| เมนู ☰ | **Hamburger Menu** | "สร้าง Hamburger Menu ที่เปิด Sidebar" |
+| Popup กลางจอ | **Modal / Dialog** | "สร้าง Modal ยืนยันก่อนลบข้อมูล" |
+| แถบแจ้งเตือน | **Toast / Snackbar** | "แสดง Toast Notification เมื่อ Save สำเร็จ" |
+| เมนู Dropdown | **Dropdown Menu** | "สร้าง Dropdown Menu มี 3 ตัวเลือก" |
+| คำอธิบายเมื่อ Hover | **Tooltip** | "เพิ่ม Tooltip อธิบายปุ่มนี้" |
+| แถบด้านข้าง | **Sidebar / Drawer** | "สร้าง Sidebar Slide เข้าออก" |
+| Tab สลับเนื้อหา | **Tabs** | "สร้าง Tabs มี 3 หัวข้อ" |
+| วงกลมหมุน Loading | **Spinner / Skeleton Loader** | "แสดง Skeleton Loader ขณะดึงข้อมูล" |
+| แถบความคืบหน้า | **Progress Bar** | "สร้าง Progress Bar แสดง % Upload" |
+| ค้นหาพร้อมผลลัพธ์ | **Search Autocomplete** | "สร้าง Search Bar พร้อม Dropdown แนะนำ" |
+| Slide แสดงรูป | **Carousel / Slider** | "สร้าง Image Carousel เลื่อนซ้ายขวา" |
+| พับ/ขยายเนื้อหา | **Accordion / Collapsible** | "สร้าง FAQ Accordion" |
+| Navigation ล่าง Mobile | **Bottom Navigation Bar** | "สร้าง Bottom Nav Bar สำหรับ Mobile" |
+| พื้นมืดหลัง Modal | **Backdrop / Overlay** | "เพิ่ม Backdrop กดแล้วปิด Modal" |
+| ป้ายสถานะ | **Badge / Chip** | "เพิ่ม Badge แจ้ง Notification Count" |
+| ปุ่มลอยมุมจอ | **FAB (Floating Action Button)** | "สร้าง FAB สีน้ำเงิน มุมล่างขวา" |
+| การ์ดข้อมูล | **Card** | "สร้าง Card แสดงข้อมูลสินค้า" |
+| ฟอร์มกรอกข้อมูล | **Form / Input Field** | "สร้าง Form มีช่อง Name, Email, Submit" |
+
+**Mockup อีก 12 ชิ้น**
+
+<div class="demo-row"><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#tooltip" title="ตัวอย่าง Tooltip" loading="lazy"></iframe><figcaption><b>Tooltip</b><span>ชี้ที่ปุ่ม i แล้วคำอธิบายสั้นๆ โผล่ขึ้นมา</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#drawer" title="ตัวอย่าง Sidebar / Drawer" loading="lazy"></iframe><figcaption><b>Sidebar / Drawer</b><span>กด "ตัวกรอง" แล้วแถบเลื่อนเข้ามาจากด้านขวา</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#tabs" title="ตัวอย่าง Tabs" loading="lazy"></iframe><figcaption><b>Tabs</b><span>กดหัวข้อแล้วเนื้อหาด้านล่างสลับตาม</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#loader" title="ตัวอย่าง Spinner / Skeleton Loader" loading="lazy"></iframe><figcaption><b>Spinner / Skeleton Loader</b><span>กด "โหลดใหม่" เห็นวงกลมหมุน แล้วตามด้วยแถบโครงร่าง</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#progress" title="ตัวอย่าง Progress Bar" loading="lazy"></iframe><figcaption><b>Progress Bar</b><span>กด "เริ่มอัปโหลด" แล้วแถบเติมจนครบ 100%</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#search" title="ตัวอย่าง Search Autocomplete" loading="lazy"></iframe><figcaption><b>Search Autocomplete</b><span>พิมพ์คำว่า เสื้อ แล้วคำแนะนำโผล่ใต้ช่องค้นหา</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#carousel" title="ตัวอย่าง Carousel / Slider" loading="lazy"></iframe><figcaption><b>Carousel / Slider</b><span>กดลูกศรหรือจุดด้านล่างเพื่อเลื่อนภาพ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#accordion" title="ตัวอย่าง Accordion / Collapsible" loading="lazy"></iframe><figcaption><b>Accordion / Collapsible</b><span>กดคำถามเพื่อพับหรือขยายคำตอบ</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#bottomnav" title="ตัวอย่าง Bottom Navigation Bar" loading="lazy"></iframe><figcaption><b>Bottom Navigation Bar</b><span>แถบเมนูติดขอบล่างของแอปมือถือ กดแล้วเปลี่ยนหน้า</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#backdrop" title="ตัวอย่าง Backdrop / Overlay" loading="lazy"></iframe><figcaption><b>Backdrop / Overlay</b><span>พื้นสีทับหน้าเดิมตอนเปิดกล่อง กดพื้นแล้วกล่องปิด</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#badge" title="ตัวอย่าง Badge / Chip" loading="lazy"></iframe><figcaption><b>Badge / Chip</b><span>Badge คือตัวเลขบนกระดิ่ง Chip คือปุ่มกรองทรงแคปซูล</span></figcaption></figure><figure class="demo"><iframe class="demo-frame demo-frame--tile" src="/courses/vibe-coder/demos/ui-elements.html#fab" title="ตัวอย่าง FAB (Floating Action Button)" loading="lazy"></iframe><figcaption><b>FAB (Floating Action Button)</b><span>ปุ่มกลมลอยมุมขวาล่าง กดแล้วเพิ่มรายการ</span></figcaption></figure></div>
+
+**แหล่งดู UI Elements เพิ่มเติม:**
+
+-   🔗 [m3.material.io/components](https://m3.material.io/components) — ทุก Component พร้อม Demo
+-   🔗 [ui.shadcn.com/docs/components](https://ui.shadcn.com/docs/components) — ดู Live Demo ได้เลย
+
+**Prompt เสริม — ฝึกบอกชื่อ UI Element แล้วขอสร้าง**
+
+```prompt claude
+[Context] ฉันกำลังสร้างเว็บ Portfolio ส่วนตัว
+[Task] สร้าง UI Components ต่อไปนี้แยกทีละชิ้น:
+1. Navbar มีโลโก้และเมนู 4 ข้อ พร้อม Hover Effect
+2. Hero Section พื้นหลัง Gradient มี Headline และ CTA Button
+3. Card Grid แสดง 3 Cards ใน 1 แถว
+[Spec] ใช้ CSS Variable สำหรับสี:
+- --primary: #6366F1 (Indigo)
+- --text: #1E293B
+- --bg: #F8FAFC
+- ฟอนต์: โหลดฟอนต์ที่รองรับภาษาไทยจาก Google Fonts ใน <head> เฉพาะน้ำหนักที่ใช้ ห้ามพึ่งฟอนต์ที่ติดตั้งในเครื่อง
+[Constraint] HTML + CSS ล้วน แสดงผลเป็น Artifact
+```

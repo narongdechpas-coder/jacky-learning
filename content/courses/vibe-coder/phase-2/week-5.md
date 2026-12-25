@@ -69,16 +69,6 @@ hours: 3
 }
 ```
 
-**Breakpoints ที่ Tailwind CSS ใช้ (มาตรฐาน):**
-
-| ชื่อ | เริ่มที่ | อุปกรณ์ |
-| --- | --- | --- |
-| `sm` | 640px | Mobile Landscape / Small Tablet |
-| `md` | 768px | Tablet Portrait |
-| `lg` | 1024px | Laptop / Tablet Landscape |
-| `xl` | 1280px | Desktop |
-| `2xl` | 1536px | Large Desktop |
-
 <div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/responsive.html#responsive" title="ตัวอย่าง Media Query" loading="lazy"></iframe><figcaption><b>Media Query</b><span>เลื่อนความกว้างหรือกด 375 / 768 / 1280 แล้วดูว่า Layout และกฎ CSS ข้อไหนทำงาน <a href="/courses/vibe-coder/demos/responsive.html#responsive" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
 ---
@@ -95,61 +85,7 @@ hours: 3
 
 Design System แก้ปัญหานี้ด้วยการกำหนด "กฎ" ตายตัว แล้วทุกอย่างในเว็บใช้กฎเดียวกัน เว็บจึงดู Professional
 
-**Design Token ครบชุด — Copy ไปใช้ได้เลย:**
-
-```code CSS
-:root {
-  /* ===== Color Palette (โทนสี) ===== */
-  --color-primary-50:  #EEF2FF;
-  --color-primary-100: #E0E7FF;
-  --color-primary-500: #6366F1;   /* Primary หลัก */
-  --color-primary-600: #4F46E5;   /* Primary Hover */
-  --color-primary-700: #4338CA;   /* Primary Active */
-
-  --color-neutral-50:  #F8FAFC;   /* Background */
-  --color-neutral-100: #F1F5F9;
-  --color-neutral-200: #E2E8F0;   /* Border */
-  --color-neutral-600: #475569;   /* Text Light */
-  --color-neutral-800: #1E293B;   /* Text Dark */
-  --color-neutral-900: #0F172A;   /* Heading */
-
-  /* ===== Typography Scale ===== */
-  --font-sans: 'Sarabun', sans-serif;   /* มีตัวไทย */
-  --font-display: 'Prompt', sans-serif; /* หัวข้อ มีตัวไทย */
-
-  --text-xs:   0.75rem;   /* 12px */
-  --text-sm:   0.875rem;  /* 14px */
-  --text-base: 1rem;      /* 16px — Body */
-  --text-lg:   1.125rem;  /* 18px */
-  --text-xl:   1.25rem;   /* 20px */
-  --text-2xl:  1.5rem;    /* 24px */
-  --text-3xl:  1.875rem;  /* 30px */
-  --text-4xl:  2.25rem;   /* 36px — Heading */
-
-  /* ===== Spacing Scale (ทวีคูณของ 4px) ===== */
-  --space-1:  4px;
-  --space-2:  8px;
-  --space-3:  12px;
-  --space-4:  16px;
-  --space-6:  24px;
-  --space-8:  32px;
-  --space-12: 48px;
-  --space-16: 64px;
-
-  /* ===== Border Radius ===== */
-  --radius-sm:   4px;
-  --radius-md:   8px;
-  --radius-lg:   16px;
-  --radius-xl:   24px;
-  --radius-full: 9999px;
-
-  /* ===== Shadow ===== */
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
-  --shadow-lg: 0 10px 15px rgba(0,0,0,0.10);
-  --shadow-xl: 0 20px 25px rgba(0,0,0,0.10);
-}
-```
+กฎแต่ละข้อเรียกว่า **Design Token** คือค่าที่ตั้งชื่อไว้ใช้ซ้ำ เช่น สีหลัก ขนาดตัวอักษร ระยะห่าง ใน Workshop ให้ Claude สร้างชุดนี้ให้ ถ้าอยากดูชุดเต็ม อยู่ท้ายบท
 
 <div class="demo-row demo-row--1"><figure class="demo"><iframe class="demo-frame demo-frame--auto" src="/courses/vibe-coder/demos/responsive.html#design" title="ตัวอย่าง Design Token" loading="lazy"></iframe><figcaption><b>Design Token</b><span>กดเปลี่ยนสีหลักหรือความมนของมุม แล้วดูว่าทั้งหน้าเปลี่ยนตามจากค่าเดียว <a href="/courses/vibe-coder/demos/responsive.html#design" target="_blank" rel="noopener">เปิดเต็มจอ</a></span></figcaption></figure></div>
 
@@ -206,43 +142,6 @@ Design System แก้ปัญหานี้ด้วยการกำหน
 ### 💬 Prompt สำเร็จรูป
 
 > 🏷️ **Module ที่ใช้:** `Claude Chat`
-
----
-
-**Prompt 1 — ทำ Portfolio Responsive**
-
-```prompt claude
-[Context] ต่อจาก Portfolio Homepage ที่สร้างไว้แล้ว
-[Task] เพิ่ม Responsive Design ให้ทำงานได้ทุกขนาดหน้าจอ
-[Spec] ใช้ Mobile-first approach:
-Mobile (< 768px):
-- Navbar: ซ่อน Menu แสดง Hamburger Icon แทน
-- Hero: Font เล็กลง, รูปย้ายไปอยู่ด้านบน
-- Projects Grid: เปลี่ยนเป็น 1 คอลัมน์
-
-Tablet (768px–1024px):
-- Navbar: แสดง Menu ปกติ
-- Projects Grid: 2 คอลัมน์
-
-Desktop (> 1024px):
-- ทุกอย่างเหมือนเดิม 3 คอลัมน์
-[Constraint] ใช้ CSS Media Query เท่านั้น ไม่ใช้ Framework
-```
-
----
-
-**Prompt 2 — สร้าง Design System ใหม่ให้โปรเจกต์**
-
-```prompt claude
-[Context] ฉันกำลังสร้าง [ชื่อโปรเจกต์] เว็บสำหรับ [กลุ่มเป้าหมาย]
-[Task] สร้าง CSS Design System ที่เหมาะกับโปรเจกต์นี้
-[Spec]
-- Mood ที่ต้องการ: [เช่น Professional, Playful, Minimal, Bold]
-- Primary Color ที่ชอบ: [ระบุสี หรือบอก Mood แล้วให้ Claude แนะนำ]
-- กำหนด: Color Palette, Typography Scale, Spacing, Border Radius, Shadow
-[Constraint] ใช้ CSS Custom Property (:root) เท่านั้น
-อธิบายด้วยว่าทำไมถึงเลือก Color Palette นี้
-```
 
 ---
 
@@ -383,4 +282,105 @@ Desktop (> 1024px):
 
 ---
 
----
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**Breakpoints ที่ Tailwind CSS ใช้ (มาตรฐาน):**
+
+| ชื่อ | เริ่มที่ | อุปกรณ์ |
+| --- | --- | --- |
+| `sm` | 640px | Mobile Landscape / Small Tablet |
+| `md` | 768px | Tablet Portrait |
+| `lg` | 1024px | Laptop / Tablet Landscape |
+| `xl` | 1280px | Desktop |
+| `2xl` | 1536px | Large Desktop |
+
+**Design Token ครบชุด — Copy ไปใช้ได้เลย:**
+
+```code CSS
+:root {
+  /* ===== Color Palette (โทนสี) ===== */
+  --color-primary-50:  #EEF2FF;
+  --color-primary-100: #E0E7FF;
+  --color-primary-500: #6366F1;   /* Primary หลัก */
+  --color-primary-600: #4F46E5;   /* Primary Hover */
+  --color-primary-700: #4338CA;   /* Primary Active */
+
+  --color-neutral-50:  #F8FAFC;   /* Background */
+  --color-neutral-100: #F1F5F9;
+  --color-neutral-200: #E2E8F0;   /* Border */
+  --color-neutral-600: #475569;   /* Text Light */
+  --color-neutral-800: #1E293B;   /* Text Dark */
+  --color-neutral-900: #0F172A;   /* Heading */
+
+  /* ===== Typography Scale ===== */
+  --font-sans: 'Sarabun', sans-serif;   /* มีตัวไทย */
+  --font-display: 'Prompt', sans-serif; /* หัวข้อ มีตัวไทย */
+
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px — Body */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+  --text-3xl:  1.875rem;  /* 30px */
+  --text-4xl:  2.25rem;   /* 36px — Heading */
+
+  /* ===== Spacing Scale (ทวีคูณของ 4px) ===== */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ===== Border Radius ===== */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ===== Shadow ===== */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.10);
+  --shadow-xl: 0 20px 25px rgba(0,0,0,0.10);
+}
+```
+
+**Prompt เสริม — ทำ Portfolio Responsive**
+
+```prompt claude
+[Context] ต่อจาก Portfolio Homepage ที่สร้างไว้แล้ว
+[Task] เพิ่ม Responsive Design ให้ทำงานได้ทุกขนาดหน้าจอ
+[Spec] ใช้ Mobile-first approach:
+Mobile (< 768px):
+- Navbar: ซ่อน Menu แสดง Hamburger Icon แทน
+- Hero: Font เล็กลง, รูปย้ายไปอยู่ด้านบน
+- Projects Grid: เปลี่ยนเป็น 1 คอลัมน์
+
+Tablet (768px–1024px):
+- Navbar: แสดง Menu ปกติ
+- Projects Grid: 2 คอลัมน์
+
+Desktop (> 1024px):
+- ทุกอย่างเหมือนเดิม 3 คอลัมน์
+[Constraint] ใช้ CSS Media Query เท่านั้น ไม่ใช้ Framework
+```
+
+**Prompt เสริม — สร้าง Design System ใหม่ให้โปรเจกต์**
+
+```prompt claude
+[Context] ฉันกำลังสร้าง [ชื่อโปรเจกต์] เว็บสำหรับ [กลุ่มเป้าหมาย]
+[Task] สร้าง CSS Design System ที่เหมาะกับโปรเจกต์นี้
+[Spec]
+- Mood ที่ต้องการ: [เช่น Professional, Playful, Minimal, Bold]
+- Primary Color ที่ชอบ: [ระบุสี หรือบอก Mood แล้วให้ Claude แนะนำ]
+- กำหนด: Color Palette, Typography Scale, Spacing, Border Radius, Shadow
+[Constraint] ใช้ CSS Custom Property (:root) เท่านั้น
+อธิบายด้วยว่าทำไมถึงเลือก Color Palette นี้
+```

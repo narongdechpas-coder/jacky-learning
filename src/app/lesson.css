@@ -145,6 +145,7 @@
   .ls-sec + .ls-sec { margin-top: 42px; }
   .ls-errors dl div { grid-template-columns: 1fr; gap: 0; }
   .ls-more { padding: 4px 16px; }
+  .ls-more .md-table { margin-inline: -12px; } /* กล่องพับมีขอบใน ตารางตัวเลขจะแคบจนต้องเลื่อนข้าง */
   .ls-resume { bottom: 16px; width: calc(100vw - 32px); justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) { .ls *, .ls *::after { transition: none !important; animation: none !important; } }

@@ -175,7 +175,7 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 
 ---
 
-**Prompt 1 — ถาม Claude Chat วิธีตั้งค่า Git**
+**Prompt — ถาม Claude Chat วิธีตั้งค่า Git**
 
 ```prompt claude
 [Context] ฉันใช้ [Windows / Mac / Linux]
@@ -188,35 +188,6 @@ node_modules/   # Dependencies ที่โหลดได้ใหม่ ไม
 5. Push โค้ดขึ้นครั้งแรก
 [Spec] อธิบายทีละ Command บอกว่าแต่ละ Command ทำอะไร
 [Constraint] ใช้ภาษาไทย อธิบายแบบไม่มีพื้นฐาน Terminal เลย
-```
-
----
-
-**Prompt 2 — สร้าง .gitignore**
-
-```prompt claude
-[Context] โปรเจกต์ของฉันใช้ HTML + CSS + JavaScript
-[Task] สร้างไฟล์ .gitignore ที่เหมาะสม
-[Spec] โปรเจกต์นี้:
-- มีไฟล์ .env เก็บ API Key
-- ใช้ VS Code เป็น Editor
-- ใช้ [Mac / Windows]
-[Constraint] อธิบายสั้นๆ ว่าแต่ละ Entry ป้องกัน Security Risk อะไร
-```
-
----
-
-**Prompt 3 — ใช้ใน `Claude Code`**
-
-```prompt claude-code
-[Context] ฉันมีโปรเจกต์ HTML อยู่ใน Folder นี้แล้ว
-[Task] ช่วย Initialize Repository และทำ First Commit
-[Spec]
-1. สร้างไฟล์ .gitignore ที่เหมาะสม
-2. รัน git init และ git add .
-3. Commit ครั้งแรก Message: "first commit: landing page phase 1"
-4. แสดง Next Steps สำหรับ Push ขึ้น GitHub
-[Constraint] อธิบายทุก Command ที่รัน
 ```
 
 ---
@@ -374,3 +345,34 @@ git log --oneline
 ---
 
 > ⏭️ **Phase 2 ถัดไป:** พื้นฐาน Web — HTML, CSS, Responsive Design, Design System, JavaScript และ Package Management
+
+---
+
+### 🔎 อยากรู้เพิ่ม (ข้ามได้)
+
+เก็บไว้เปิดดูตอนต้องใช้ ไม่ต้องจำ
+
+**Prompt เสริม — สร้าง .gitignore**
+
+```prompt claude
+[Context] โปรเจกต์ของฉันใช้ HTML + CSS + JavaScript
+[Task] สร้างไฟล์ .gitignore ที่เหมาะสม
+[Spec] โปรเจกต์นี้:
+- มีไฟล์ .env เก็บ API Key
+- ใช้ VS Code เป็น Editor
+- ใช้ [Mac / Windows]
+[Constraint] อธิบายสั้นๆ ว่าแต่ละ Entry ป้องกัน Security Risk อะไร
+```
+
+**Prompt เสริม — ใช้ใน `Claude Code`**
+
+```prompt claude-code
+[Context] ฉันมีโปรเจกต์ HTML อยู่ใน Folder นี้แล้ว
+[Task] ช่วย Initialize Repository และทำ First Commit
+[Spec]
+1. สร้างไฟล์ .gitignore ที่เหมาะสม
+2. รัน git init และ git add .
+3. Commit ครั้งแรก Message: "first commit: landing page phase 1"
+4. แสดง Next Steps สำหรับ Push ขึ้น GitHub
+[Constraint] อธิบายทุก Command ที่รัน
+```
