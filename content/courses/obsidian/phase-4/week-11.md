@@ -61,10 +61,6 @@ Obsidian มีส่วนเสริม 2 แบบ
 
 ค่าเริ่มต้นของ Obsidian คือ **Restricted mode** (โหมดจำกัด) ไม่รันโค้ดจากคนนอกเลย ต้องกดเปิดเองก่อนจึงติดตั้งได้ และกดกลับเป็น Restricted mode เมื่อไหร่ก็ได้ Plugin ที่ติดตั้งไว้จะยังอยู่ แต่ไม่ทำงาน
 
-<!-- fig:w11-plugins -->
-<div class="fig-row fig-row--2"><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Restricted mode เปิดอยู่" xmlns="http://www.w3.org/2000/svg"><title>Restricted mode เปิดอยู่</title><rect x="0.5" y="0.5" width="359.0" height="195.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="1.0" y="1.0" width="128.0" height="194.0" rx="8" fill="#F5F6F8"/><line x1="128.0" y1="1.0" x2="128.0" y2="195.0" stroke="#D5D9DF" stroke-width="1"/><text x="12.0" y="24.0" font-size="10.5" fill="#A3AAB4" font-weight="700" text-anchor="start">Options</text><text x="14.0" y="45.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">General</text><text x="14.0" y="66.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Editor</text><text x="14.0" y="87.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Files and links</text><text x="14.0" y="108.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Appearance</text><text x="14.0" y="129.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Hotkeys</text><text x="14.0" y="150.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Core plugins</text><rect x="6.0" y="158.0" width="116.0" height="19.0" rx="4" fill="#E9ECF0"/><text x="14.0" y="171.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Community plugins</text><text x="142.0" y="30.0" font-size="13.5" fill="#1B1F24" font-weight="700" text-anchor="start">Community plugins</text><line x1="142.0" y1="40.0" x2="348.0" y2="40.0" stroke="#E9ECF0" stroke-width="1"/><rect x="142.0" y="56.0" width="196.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="142.0" y="69.0" width="180.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="142.0" y="82.0" width="120.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="142.0" y="106.0" width="196.0" height="30.0" rx="6" fill="#7C3AED"/><text x="240.0" y="125.0" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Turn on community plugins</text></svg><figcaption><b>Restricted mode เปิดอยู่</b><span>ยังไม่รันโค้ดจากคนนอก กดปุ่มนี้เมื่อจะติดตั้ง</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Plugin ที่ติดตั้งแล้ว" xmlns="http://www.w3.org/2000/svg"><title>Plugin ที่ติดตั้งแล้ว</title><rect x="0.5" y="0.5" width="359.0" height="195.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="16.0" y="30.0" font-size="13.5" fill="#1B1F24" font-weight="700" text-anchor="start">Installed plugins</text><line x1="16.0" y1="40.0" x2="344.0" y2="40.0" stroke="#E9ECF0" stroke-width="1"/><text x="16.0" y="70.0" font-size="12.5" fill="#5F6773" font-weight="600" text-anchor="start">Example plugin</text><rect x="16.0" y="79.0" width="120.0" height="6.0" rx="3" fill="#E9ECF0"/><circle cx="196" cy="66" r="4" fill="none" stroke="#C9CED6" stroke-width="1.5"/><line x1="200.0" y1="66.0" x2="202.5" y2="66.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="68.8" x2="200.6" y2="70.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="70.0" x2="196.0" y2="72.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="68.8" x2="191.4" y2="70.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="192.0" y1="66.0" x2="189.5" y2="66.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="63.2" x2="191.4" y2="61.4" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="62.0" x2="196.0" y2="59.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="63.2" x2="200.6" y2="61.4" stroke="#C9CED6" stroke-width="1.8"/><circle cx="196" cy="66" r="1.4" fill="#C9CED6"/><circle cx="222" cy="66" r="6" fill="none" stroke="#C9CED6" stroke-width="1.4"/><line x1="219.0" y1="66.0" x2="225.0" y2="66.0" stroke="#C9CED6" stroke-width="1.4"/><line x1="222.0" y1="63.0" x2="222.0" y2="69.0" stroke="#C9CED6" stroke-width="1.4"/><path d="M243 62h10M246 62v-2h4v2M244 62l1 10h6l1-10" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><rect x="300.0" y="48.0" width="44.0" height="30.0" rx="6" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><rect x="309.0" y="63.0" width="26.0" height="14.0" rx="7" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/><circle cx="328" cy="70" r="5" fill="#FFFFFF"/><text x="16.0" y="122.0" font-size="12.5" fill="#A3AAB4" font-weight="600" text-anchor="start">Another plugin</text><rect x="16.0" y="131.0" width="120.0" height="6.0" rx="3" fill="#E9ECF0"/><circle cx="196" cy="118" r="4" fill="none" stroke="#C9CED6" stroke-width="1.5"/><line x1="200.0" y1="118.0" x2="202.5" y2="118.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="120.8" x2="200.6" y2="122.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="122.0" x2="196.0" y2="124.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="120.8" x2="191.4" y2="122.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="192.0" y1="118.0" x2="189.5" y2="118.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="115.2" x2="191.4" y2="113.4" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="114.0" x2="196.0" y2="111.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="115.2" x2="200.6" y2="113.4" stroke="#C9CED6" stroke-width="1.8"/><circle cx="196" cy="118" r="1.4" fill="#C9CED6"/><circle cx="222" cy="118" r="6" fill="none" stroke="#C9CED6" stroke-width="1.4"/><line x1="219.0" y1="118.0" x2="225.0" y2="118.0" stroke="#C9CED6" stroke-width="1.4"/><line x1="222.0" y1="115.0" x2="222.0" y2="121.0" stroke="#C9CED6" stroke-width="1.4"/><path d="M243 114h10M246 114v-2h4v2M244 114l1 10h6l1-10" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><rect x="309.0" y="115.0" width="26.0" height="14.0" rx="7" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1"/><circle cx="316" cy="122" r="5" fill="#C9CED6"/><line x1="16.0" y1="146.0" x2="344.0" y2="146.0" stroke="#E9ECF0" stroke-width="1"/><text x="16.0" y="170.0" font-size="11.5" fill="#7C3AED" font-weight="700" text-anchor="start">สวิตช์: เปิดหรือปิด</text><text x="166.0" y="170.0" font-size="11.5" fill="#A3AAB4" font-weight="400" text-anchor="start">ถังขยะ: ถอนออก</text></svg><figcaption><b>ปิด Plugin ด้วยสวิตช์</b><span>Plugin ยังอยู่แต่ไม่ทำงาน ถ้าจะถอนออก กดไอคอนถังขยะ</span></figcaption></figure></div>
-<!-- /fig -->
-
 Obsidian เขียนไว้ตรงๆ ว่าจำกัดสิทธิ์ของ Plugin ไม่ได้ Plugin จึงได้สิทธิ์เท่ากับตัว Obsidian เช่น
 
 - อ่านและแก้ไฟล์ในเครื่อง
@@ -78,12 +74,6 @@ Obsidian เขียนไว้ตรงๆ ว่าจำกัดสิท�
 3. **Vault นี้มีข้อมูลงานไหม** ถ้ามี ถามฝ่าย IT ก่อน Obsidian เองแนะนำว่าถ้าใช้กับข้อมูลอ่อนไหว ควรให้ผู้เชี่ยวชาญตรวจ Plugin ก่อน
 4. **สำรองไฟล์แล้วหรือยัง** zip Vault ก่อน แล้วติดตั้งทีละตัว ถ้ามีปัญหาจะรู้ทันทีว่าตัวไหน
 
-วิธีติดตั้ง
-
-1. **Settings** → **Community plugins** → **Turn on community plugins**
-2. กด **Browse** พิมพ์ชื่อ Plugin ในช่องค้นหา แล้วคลิกเลือก
-3. กด **Install** แล้วกด **Enable**
-
 #### 2. Sync ไม่ใช่ Backup
 
 สองคำนี้ฟังคล้ายกัน แต่กันความเสี่ยงคนละแบบ คู่มือของ Obsidian ย้ำไว้ว่า "Syncing is not a backup"
@@ -92,11 +82,7 @@ Obsidian เขียนไว้ตรงๆ ว่าจำกัดสิท�
 <div class="fig-row fig-row--2"><figure class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Sync" xmlns="http://www.w3.org/2000/svg"><title>Sync</title><rect x="0.5" y="0.5" width="359.0" height="189.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="10.0" y="14.0" width="104.0" height="162.0" rx="10" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><text x="62.0" y="36.0" font-size="12" fill="#5F6773" font-weight="700" text-anchor="middle">มือถือ</text><rect x="18.0" y="50.0" width="88.0" height="24.0" rx="5" fill="#FDECEC" stroke="#D64545" stroke-width="1.2" stroke-dasharray="4 3"/><text x="28.0" y="66.0" font-size="11.5" fill="#D64545" font-weight="600" text-anchor="start">ดีลเลอร์ ข</text><line x1="26.0" y1="62.0" x2="82.0" y2="62.0" stroke="#D64545" stroke-width="1.4"/><rect x="18.0" y="82.0" width="88.0" height="24.0" rx="5" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="28.0" y="98.0" font-size="11.5" fill="#A3AAB4" font-weight="400" text-anchor="start">DRIVANA</text><text x="62.0" y="128.0" font-size="11.5" fill="#D64545" font-weight="700" text-anchor="middle">ลบผิด</text><rect x="246.0" y="14.0" width="104.0" height="162.0" rx="10" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><text x="298.0" y="36.0" font-size="12" fill="#5F6773" font-weight="700" text-anchor="middle">คอมพิวเตอร์</text><rect x="254.0" y="50.0" width="88.0" height="24.0" rx="5" fill="#FDECEC" stroke="#D64545" stroke-width="1.2" stroke-dasharray="4 3"/><text x="264.0" y="66.0" font-size="11.5" fill="#D64545" font-weight="600" text-anchor="start">ดีลเลอร์ ข</text><line x1="262.0" y1="62.0" x2="318.0" y2="62.0" stroke="#D64545" stroke-width="1.4"/><rect x="254.0" y="82.0" width="88.0" height="24.0" rx="5" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="264.0" y="98.0" font-size="11.5" fill="#A3AAB4" font-weight="400" text-anchor="start">DRIVANA</text><text x="298.0" y="128.0" font-size="11.5" fill="#D64545" font-weight="700" text-anchor="middle">หายด้วย</text><rect x="138.0" y="70.0" width="84.0" height="46.0" rx="10" fill="#FFFFFF" stroke="#5F6773" stroke-width="1.3"/><text x="180.0" y="90.0" font-size="11.5" fill="#5F6773" font-weight="700" text-anchor="middle">บริการ</text><text x="180.0" y="106.0" font-size="11.5" fill="#5F6773" font-weight="700" text-anchor="middle">ซิงก์</text><line x1="116.0" y1="93.0" x2="136.0" y2="93.0" stroke="#D64545" stroke-width="1.3"/><path d="M136.0 93.0L128.8 96.5L128.8 89.5z" fill="#D64545"/><line x1="224.0" y1="93.0" x2="244.0" y2="93.0" stroke="#D64545" stroke-width="1.3"/><path d="M244.0 93.0L236.8 96.5L236.8 89.5z" fill="#D64545"/></svg><figcaption><b>Sync: ลบที่เครื่องหนึ่ง หายทุกเครื่อง</b><span>บริการซิงก์ทำให้ทุกเครื่องเหมือนกัน รวมถึงการลบผิดด้วย</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Backup" xmlns="http://www.w3.org/2000/svg"><title>Backup</title><rect x="0.5" y="0.5" width="359.0" height="189.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="10.0" y="14.0" width="120.0" height="162.0" rx="10" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><text x="70.0" y="36.0" font-size="12" fill="#5F6773" font-weight="700" text-anchor="middle">MyVault</text><rect x="18.0" y="50.0" width="104.0" height="24.0" rx="5" fill="#FDECEC" stroke="#D64545" stroke-width="1.2" stroke-dasharray="4 3"/><text x="28.0" y="66.0" font-size="11.5" fill="#D64545" font-weight="600" text-anchor="start">ดีลเลอร์ ข</text><line x1="26.0" y1="62.0" x2="82.0" y2="62.0" stroke="#D64545" stroke-width="1.4"/><rect x="18.0" y="82.0" width="104.0" height="24.0" rx="5" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="28.0" y="98.0" font-size="11.5" fill="#A3AAB4" font-weight="400" text-anchor="start">DRIVANA</text><text x="70.0" y="128.0" font-size="11.5" fill="#D64545" font-weight="700" text-anchor="middle">ลบผิด</text><rect x="230.0" y="14.0" width="120.0" height="162.0" rx="10" fill="#F5F6F8" stroke="#D5D9DF" stroke-width="1"/><text x="290.0" y="36.0" font-size="12" fill="#5F6773" font-weight="700" text-anchor="middle">ไฟล์สำรอง zip</text><rect x="238.0" y="50.0" width="104.0" height="24.0" rx="5" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><text x="248.0" y="66.0" font-size="11.5" fill="#7C3AED" font-weight="700" text-anchor="start">ดีลเลอร์ ข</text><rect x="238.0" y="82.0" width="104.0" height="24.0" rx="5" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="248.0" y="98.0" font-size="11.5" fill="#A3AAB4" font-weight="400" text-anchor="start">DRIVANA</text><text x="290.0" y="128.0" font-size="11.5" fill="#7C3AED" font-weight="700" text-anchor="middle">ยังอยู่</text><text x="180.0" y="84.0" font-size="11" fill="#7C3AED" font-weight="700" text-anchor="middle">ก๊อปทางเดียว</text><line x1="134.0" y1="96.0" x2="226.0" y2="96.0" stroke="#7C3AED" stroke-width="1.8"/><path d="M226.0 96.0L218.8 99.5L218.8 92.5z" fill="#7C3AED"/></svg><figcaption><b>Backup: ก๊อปสำเนาทางเดียว</b><span>ลบผิดใน Vault แล้ว ยังเปิดโน้ตเดิมจากไฟล์ zip ได้</span></figcaption></figure></div>
 <!-- /fig -->
 
-| | Sync | Backup |
-| --- | --- | --- |
-| ทำอะไร | ทำให้ไฟล์ทุกเครื่องเหมือนกัน | ก๊อปสำเนาทางเดียวไปเก็บอีกที่ |
-| ลบผิดที่เครื่องหนึ่ง | หายทุกเครื่อง | สำเนายังอยู่ |
-| ใช้เพื่อ | เปิด Vault เดียวกันได้หลายเครื่อง | กู้คืนเมื่อพังหรือหาย |
+ใช้ Sync เพื่อเปิด Vault เดียวกันได้หลายเครื่อง ใช้ Backup เพื่อกู้คืนเมื่อไฟล์พังหรือหาย
 
 #### 3. สำรอง 2 ชั้น
 
@@ -107,9 +93,7 @@ Obsidian เขียนไว้ตรงๆ ว่าจำกัดสิท�
 
 - **เก็บไว้ 3 ชุดล่าสุด** ชุดที่เก่ากว่านั้นลบได้
 - **ไฟล์สำรองที่ไม่เคยลองเปิด ยังไม่นับว่ามี** ลองแตกไฟล์ zip แล้วเปิดโน้ตข้างในอย่างน้อยเดือนละครั้ง
-- **ใช้หลายเครื่อง** เลือกเครื่องหลัก 1 เครื่องเป็นเครื่องที่ทำ Backup
 - **Vault อยู่ที่เดิม แล้วก๊อปสำเนาออกไป** Obsidian ไม่แนะนำให้ย้าย Vault ไปไว้ในโฟลเดอร์ของบริการสำรองข้อมูล
-- **ไดรฟ์ที่มีข้อมูลงาน** เก็บไว้ในที่ปลอดภัย เพราะหายหรือถูกหยิบไปได้
 - **File recovery ไม่ใช่ Backup** เก็บแค่ 7 วัน และอยู่ในเครื่องเดียว (บทที่ 8)
 
 #### 4. ใช้บนมือถือ: ซิงก์ด้วยวิธีเดียว
@@ -128,15 +112,6 @@ Obsidian เขียนไว้ตรงๆ ว่าจำกัดสิท�
 - **End-to-end encryption** คือการเข้ารหัสตั้งแต่ก่อนข้อมูลออกจากเครื่อง ไม่มีใครอ่านได้ แม้แต่ทีม Obsidian แต่ถ้าลืมรหัส ข้อมูลบนเซิร์ฟเวอร์จะเปิดไม่ได้อีกเลย
 - **ห้ามซิงก์ Vault เดียวกันด้วยหลายบริการพร้อมกัน** Obsidian เตือนว่าไฟล์อาจชนกันหรือเสียหาย เช่น Vault อยู่ใน Documents ที่ OneDrive ซิงก์อยู่แล้ว แล้วเปิด Obsidian Sync เพิ่ม
 - **มือถือของบริษัท หรือ Vault งาน** ถามนโยบายบริษัทก่อนซิงก์ลงมือถือ
-
-หน้าจอบนมือถือต่างจากคอมพิวเตอร์ 2 จุด
-
-1. **ไม่มี Ribbon** ปุ่มที่เคยอยู่บน Ribbon ย้ายไปอยู่ในปุ่ม **Open menu** ซึ่งเป็นปุ่มสุดท้ายของแถบด้านล่าง
-2. **ดึงหน้าจอลงจากด้านบน** จะเปิด Command palette เหมือนกด Ctrl+P บนคอมพิวเตอร์
-
-<!-- fig:w11-mobile -->
-<div class="fig-row fig-row--2"><figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="แถบด้านล่างบนมือถือ" xmlns="http://www.w3.org/2000/svg"><title>แถบด้านล่างบนมือถือ</title><rect x="0.5" y="0.5" width="359.0" height="235.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="22.0" y="10.0" width="136.0" height="216.0" rx="18" fill="#FFFFFF" stroke="#5F6773" stroke-width="1.4"/><rect x="72.0" y="17.0" width="36.0" height="5.0" rx="3" fill="#C9CED6"/><text x="36.0" y="50.0" font-size="12.5" fill="#5F6773" font-weight="700" text-anchor="start">ดีลเลอร์ ข</text><rect x="36.0" y="66.0" width="100.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="80.0" width="86.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="94.0" width="104.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="108.0" width="70.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="122.0" width="92.0" height="6.0" rx="3" fill="#E9ECF0"/><line x1="23.0" y1="190.0" x2="157.0" y2="190.0" stroke="#D5D9DF" stroke-width="1"/><path d="M41 203l-5 5 5 5" fill="none" stroke="#C9CED6" stroke-width="1.6"/><path d="M61 203l5 5-5 5" fill="none" stroke="#C9CED6" stroke-width="1.6"/><circle cx="90" cy="208" r="6" fill="none" stroke="#C9CED6" stroke-width="1.4"/><line x1="87.0" y1="208.0" x2="93.0" y2="208.0" stroke="#C9CED6" stroke-width="1.4"/><line x1="90.0" y1="205.0" x2="90.0" y2="211.0" stroke="#C9CED6" stroke-width="1.4"/><rect x="110.0" y="202.0" width="12.0" height="12.0" rx="2" fill="none" stroke="#C9CED6" stroke-width="1.4"/><text x="116.0" y="212.0" font-size="9" fill="#A3AAB4" font-weight="700" text-anchor="middle">2</text><rect x="132.0" y="198.0" width="20.0" height="20.0" rx="5" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><line x1="137.0" y1="204.0" x2="147.0" y2="204.0" stroke="#7C3AED" stroke-width="1.6"/><line x1="137.0" y1="208.0" x2="147.0" y2="208.0" stroke="#7C3AED" stroke-width="1.6"/><line x1="137.0" y1="212.0" x2="147.0" y2="212.0" stroke="#7C3AED" stroke-width="1.6"/><line x1="154.0" y1="208.0" x2="186.0" y2="208.0" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3 3"/><text x="192.0" y="202.0" font-size="12.5" fill="#7C3AED" font-weight="700" text-anchor="start">Open menu</text><text x="192.0" y="220.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">ปุ่มที่เคยอยู่บน Ribbon</text></svg><figcaption><b>ปุ่ม Open menu แทน Ribbon</b><span>ปุ่มสุดท้ายของแถบด้านล่าง กดแล้วเห็นคำสั่งที่เคยอยู่บน Ribbon</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="ดึงลงเปิด Command palette" xmlns="http://www.w3.org/2000/svg"><title>ดึงลงเปิด Command palette</title><rect x="0.5" y="0.5" width="359.0" height="235.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="22.0" y="10.0" width="136.0" height="216.0" rx="18" fill="#FFFFFF" stroke="#5F6773" stroke-width="1.4"/><rect x="72.0" y="17.0" width="36.0" height="5.0" rx="3" fill="#C9CED6"/><text x="36.0" y="142.0" font-size="12.5" fill="#5F6773" font-weight="700" text-anchor="start">ดีลเลอร์ ข</text><rect x="36.0" y="158.0" width="100.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="172.0" width="86.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="186.0" width="104.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="30.0" y="32.0" width="120.0" height="96.0" rx="8" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><rect x="38.0" y="40.0" width="104.0" height="20.0" rx="5" fill="#FFFFFF" stroke="#C4B0F7" stroke-width="1"/><rect x="40.0" y="74.0" width="88.0" height="6.0" rx="3" fill="#C4B0F7"/><rect x="40.0" y="90.0" width="72.0" height="6.0" rx="3" fill="#C4B0F7"/><rect x="40.0" y="106.0" width="96.0" height="6.0" rx="3" fill="#C4B0F7"/><line x1="176.0" y1="26.0" x2="176.0" y2="84.0" stroke="#7C3AED" stroke-width="1.8"/><path d="M176.0 84.0L172.5 76.8L179.5 76.8z" fill="#7C3AED"/><text x="192.0" y="48.0" font-size="12.5" fill="#7C3AED" font-weight="700" text-anchor="start">Command palette</text><text x="192.0" y="66.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">ดึงลงจากด้านบน</text></svg><figcaption><b>ดึงลงเพื่อเปิด Command palette</b><span>แล้วพิมพ์ชื่อคำสั่งได้เหมือนบนคอมพิวเตอร์</span></figcaption></figure></div>
-<!-- /fig -->
 
 #### 5. ข้อมูลลับกับ AI: แบ่ง 3 ระดับ
 
@@ -171,35 +146,7 @@ Obsidian เขียนไว้ตรงๆ ว่าจำกัดสิท�
 
 รวมทุกเรื่องในบทนี้เป็นโน้ตเดียวชื่อ `กติกา Vault` วางไว้ชั้นบนสุดของ Vault เปิดดูก่อนติดตั้ง Plugin ก่อนให้ AI ทำงานใหญ่ และทุกครั้งที่ไฟล์หาย
 
-ตัวอย่างกติกาของผู้เรียนคนหนึ่ง
-
-```
-# กติกา Vault
-
-## 1. เก็บอะไร
-- เก็บข้อมูลระดับสาธารณะและภายในเท่านั้น
-- ข้อมูลลับเก็บใน Vault งานลับ ห้ามคัดลอกมาที่นี่
-- ไม่เก็บรหัสผ่าน
-
-## 2. AI
-- Cowork เชื่อมเฉพาะโฟลเดอร์ MyVault ใช้บัญชีที่บริษัทอนุญาต
-- ทำตาม [[กติกา AI]] ทุกครั้ง
-
-## 3. Plugin
-- ใช้ Core plugins เท่านั้น
-
-## 4. สำรองไฟล์
-- ชั้น 1: zip ทุกวันศุกร์ เก็บใน Documents 3 ชุดล่าสุด
-- ชั้น 2: ก๊อปไป Hard disk ภายนอก ทุกสิ้นเดือน
-
-## 5. ซิงก์
-- Obsidian Sync กับคอมพิวเตอร์และมือถือ ไม่ใช้บริการอื่นซ้อน
-
-## 6. ถ้าไฟล์หาย
-- ไฟล์เดียว ไม่เกิน 7 วัน: File recovery
-- ไฟล์เยอะ หรือนานกว่านั้น: แตก zip ล่าสุด ก๊อปไฟล์ที่หายกลับมา
-- ซ้อมกู้ล่าสุด: 2026-12-21 กู้สำเร็จ
-```
+กติกามี 6 หัวข้อ: เก็บอะไร · AI · Plugin · สำรองไฟล์ · ซิงก์ · ถ้าไฟล์หาย ใน Workshop ใช้ Template 1 ให้ Claude ถามทีละข้อแล้วร่างให้ ตัวอย่างเต็มอยู่ท้ายบท
 
 ---
 
@@ -321,3 +268,71 @@ Vault นี้มีข้อมูลระดับ [สาธารณะ �
 - **Plugin ไม่อัปเดตเอง** Obsidian ตั้งไว้แบบนี้เพื่อความปลอดภัย ต้องกด **Check for updates** ในหน้า Community plugins เอง นอกจากนี้ Obsidian ตรวจรายชื่อ Plugin เวอร์ชันที่มีปัญหาเป็นระยะ และปิดเวอร์ชันนั้นให้จากระยะไกล
 - **Obsidian ทำงานได้โดยไม่ต่ออินเทอร์เน็ต** จะเชื่อมต่อเฉพาะตอนใช้บริการที่ต้องใช้ เช่น Sync, Publish, ตรวจอัปเดต และ Plugin ที่เปิดไว้
 - **ใช้ในบริษัทได้ฟรี** Commercial license ของ Obsidian เป็นแบบสมัครใจ ไม่บังคับซื้อสำหรับใช้ในงาน (obsidian.md/pricing ตรวจเมื่อ ธ.ค. 2026)
+
+**หน้าตั้งค่า Community plugins**
+
+<!-- fig:w11-plugins -->
+<div class="fig-row fig-row--2"><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Restricted mode เปิดอยู่" xmlns="http://www.w3.org/2000/svg"><title>Restricted mode เปิดอยู่</title><rect x="0.5" y="0.5" width="359.0" height="195.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="1.0" y="1.0" width="128.0" height="194.0" rx="8" fill="#F5F6F8"/><line x1="128.0" y1="1.0" x2="128.0" y2="195.0" stroke="#D5D9DF" stroke-width="1"/><text x="12.0" y="24.0" font-size="10.5" fill="#A3AAB4" font-weight="700" text-anchor="start">Options</text><text x="14.0" y="45.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">General</text><text x="14.0" y="66.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Editor</text><text x="14.0" y="87.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Files and links</text><text x="14.0" y="108.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Appearance</text><text x="14.0" y="129.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Hotkeys</text><text x="14.0" y="150.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">Core plugins</text><rect x="6.0" y="158.0" width="116.0" height="19.0" rx="4" fill="#E9ECF0"/><text x="14.0" y="171.0" font-size="11.5" fill="#1B1F24" font-weight="600" text-anchor="start">Community plugins</text><text x="142.0" y="30.0" font-size="13.5" fill="#1B1F24" font-weight="700" text-anchor="start">Community plugins</text><line x1="142.0" y1="40.0" x2="348.0" y2="40.0" stroke="#E9ECF0" stroke-width="1"/><rect x="142.0" y="56.0" width="196.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="142.0" y="69.0" width="180.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="142.0" y="82.0" width="120.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="142.0" y="106.0" width="196.0" height="30.0" rx="6" fill="#7C3AED"/><text x="240.0" y="125.0" font-size="11.5" fill="#FFFFFF" font-weight="700" text-anchor="middle">Turn on community plugins</text></svg><figcaption><b>Restricted mode เปิดอยู่</b><span>ยังไม่รันโค้ดจากคนนอก กดปุ่มนี้เมื่อจะติดตั้ง</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 360 196" role="img" aria-label="Plugin ที่ติดตั้งแล้ว" xmlns="http://www.w3.org/2000/svg"><title>Plugin ที่ติดตั้งแล้ว</title><rect x="0.5" y="0.5" width="359.0" height="195.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><text x="16.0" y="30.0" font-size="13.5" fill="#1B1F24" font-weight="700" text-anchor="start">Installed plugins</text><line x1="16.0" y1="40.0" x2="344.0" y2="40.0" stroke="#E9ECF0" stroke-width="1"/><text x="16.0" y="70.0" font-size="12.5" fill="#5F6773" font-weight="600" text-anchor="start">Example plugin</text><rect x="16.0" y="79.0" width="120.0" height="6.0" rx="3" fill="#E9ECF0"/><circle cx="196" cy="66" r="4" fill="none" stroke="#C9CED6" stroke-width="1.5"/><line x1="200.0" y1="66.0" x2="202.5" y2="66.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="68.8" x2="200.6" y2="70.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="70.0" x2="196.0" y2="72.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="68.8" x2="191.4" y2="70.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="192.0" y1="66.0" x2="189.5" y2="66.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="63.2" x2="191.4" y2="61.4" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="62.0" x2="196.0" y2="59.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="63.2" x2="200.6" y2="61.4" stroke="#C9CED6" stroke-width="1.8"/><circle cx="196" cy="66" r="1.4" fill="#C9CED6"/><circle cx="222" cy="66" r="6" fill="none" stroke="#C9CED6" stroke-width="1.4"/><line x1="219.0" y1="66.0" x2="225.0" y2="66.0" stroke="#C9CED6" stroke-width="1.4"/><line x1="222.0" y1="63.0" x2="222.0" y2="69.0" stroke="#C9CED6" stroke-width="1.4"/><path d="M243 62h10M246 62v-2h4v2M244 62l1 10h6l1-10" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><rect x="300.0" y="48.0" width="44.0" height="30.0" rx="6" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><rect x="309.0" y="63.0" width="26.0" height="14.0" rx="7" fill="#7C3AED" stroke="#7C3AED" stroke-width="1"/><circle cx="328" cy="70" r="5" fill="#FFFFFF"/><text x="16.0" y="122.0" font-size="12.5" fill="#A3AAB4" font-weight="600" text-anchor="start">Another plugin</text><rect x="16.0" y="131.0" width="120.0" height="6.0" rx="3" fill="#E9ECF0"/><circle cx="196" cy="118" r="4" fill="none" stroke="#C9CED6" stroke-width="1.5"/><line x1="200.0" y1="118.0" x2="202.5" y2="118.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="120.8" x2="200.6" y2="122.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="122.0" x2="196.0" y2="124.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="120.8" x2="191.4" y2="122.6" stroke="#C9CED6" stroke-width="1.8"/><line x1="192.0" y1="118.0" x2="189.5" y2="118.0" stroke="#C9CED6" stroke-width="1.8"/><line x1="193.2" y1="115.2" x2="191.4" y2="113.4" stroke="#C9CED6" stroke-width="1.8"/><line x1="196.0" y1="114.0" x2="196.0" y2="111.5" stroke="#C9CED6" stroke-width="1.8"/><line x1="198.8" y1="115.2" x2="200.6" y2="113.4" stroke="#C9CED6" stroke-width="1.8"/><circle cx="196" cy="118" r="1.4" fill="#C9CED6"/><circle cx="222" cy="118" r="6" fill="none" stroke="#C9CED6" stroke-width="1.4"/><line x1="219.0" y1="118.0" x2="225.0" y2="118.0" stroke="#C9CED6" stroke-width="1.4"/><line x1="222.0" y1="115.0" x2="222.0" y2="121.0" stroke="#C9CED6" stroke-width="1.4"/><path d="M243 114h10M246 114v-2h4v2M244 114l1 10h6l1-10" fill="none" stroke="#C9CED6" stroke-width="1.4" stroke-linejoin="round"/><rect x="309.0" y="115.0" width="26.0" height="14.0" rx="7" fill="#FFFFFF" stroke="#C9CED6" stroke-width="1"/><circle cx="316" cy="122" r="5" fill="#C9CED6"/><line x1="16.0" y1="146.0" x2="344.0" y2="146.0" stroke="#E9ECF0" stroke-width="1"/><text x="16.0" y="170.0" font-size="11.5" fill="#7C3AED" font-weight="700" text-anchor="start">สวิตช์: เปิดหรือปิด</text><text x="166.0" y="170.0" font-size="11.5" fill="#A3AAB4" font-weight="400" text-anchor="start">ถังขยะ: ถอนออก</text></svg><figcaption><b>ปิด Plugin ด้วยสวิตช์</b><span>Plugin ยังอยู่แต่ไม่ทำงาน ถ้าจะถอนออก กดไอคอนถังขยะ</span></figcaption></figure></div>
+<!-- /fig -->
+
+**วิธีติดตั้ง Community plugin**
+
+1. **Settings** → **Community plugins** → **Turn on community plugins**
+2. กด **Browse** พิมพ์ชื่อ Plugin ในช่องค้นหา แล้วคลิกเลือก
+3. กด **Install** แล้วกด **Enable**
+
+**Sync เทียบกับ Backup**
+
+| | Sync | Backup |
+| --- | --- | --- |
+| ทำอะไร | ทำให้ไฟล์ทุกเครื่องเหมือนกัน | ก๊อปสำเนาทางเดียวไปเก็บอีกที่ |
+| ลบผิดที่เครื่องหนึ่ง | หายทุกเครื่อง | สำเนายังอยู่ |
+| ใช้เพื่อ | เปิด Vault เดียวกันได้หลายเครื่อง | กู้คืนเมื่อพังหรือหาย |
+
+**สำรองไฟล์: ข้อควรรู้เพิ่ม**
+
+- **ใช้หลายเครื่อง** เลือกเครื่องหลัก 1 เครื่องเป็นเครื่องที่ทำ Backup
+- **ไดรฟ์ที่มีข้อมูลงาน** เก็บไว้ในที่ปลอดภัย เพราะหายหรือถูกหยิบไปได้
+
+**หน้าจอบนมือถือ**
+
+หน้าจอบนมือถือต่างจากคอมพิวเตอร์ 2 จุด
+
+1. **ไม่มี Ribbon** ปุ่มที่เคยอยู่บน Ribbon ย้ายไปอยู่ในปุ่ม **Open menu** ซึ่งเป็นปุ่มสุดท้ายของแถบด้านล่าง
+2. **ดึงหน้าจอลงจากด้านบน** จะเปิด Command palette เหมือนกด Ctrl+P บนคอมพิวเตอร์
+
+<!-- fig:w11-mobile -->
+<div class="fig-row fig-row--2"><figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="แถบด้านล่างบนมือถือ" xmlns="http://www.w3.org/2000/svg"><title>แถบด้านล่างบนมือถือ</title><rect x="0.5" y="0.5" width="359.0" height="235.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="22.0" y="10.0" width="136.0" height="216.0" rx="18" fill="#FFFFFF" stroke="#5F6773" stroke-width="1.4"/><rect x="72.0" y="17.0" width="36.0" height="5.0" rx="3" fill="#C9CED6"/><text x="36.0" y="50.0" font-size="12.5" fill="#5F6773" font-weight="700" text-anchor="start">ดีลเลอร์ ข</text><rect x="36.0" y="66.0" width="100.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="80.0" width="86.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="94.0" width="104.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="108.0" width="70.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="122.0" width="92.0" height="6.0" rx="3" fill="#E9ECF0"/><line x1="23.0" y1="190.0" x2="157.0" y2="190.0" stroke="#D5D9DF" stroke-width="1"/><path d="M41 203l-5 5 5 5" fill="none" stroke="#C9CED6" stroke-width="1.6"/><path d="M61 203l5 5-5 5" fill="none" stroke="#C9CED6" stroke-width="1.6"/><circle cx="90" cy="208" r="6" fill="none" stroke="#C9CED6" stroke-width="1.4"/><line x1="87.0" y1="208.0" x2="93.0" y2="208.0" stroke="#C9CED6" stroke-width="1.4"/><line x1="90.0" y1="205.0" x2="90.0" y2="211.0" stroke="#C9CED6" stroke-width="1.4"/><rect x="110.0" y="202.0" width="12.0" height="12.0" rx="2" fill="none" stroke="#C9CED6" stroke-width="1.4"/><text x="116.0" y="212.0" font-size="9" fill="#A3AAB4" font-weight="700" text-anchor="middle">2</text><rect x="132.0" y="198.0" width="20.0" height="20.0" rx="5" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><line x1="137.0" y1="204.0" x2="147.0" y2="204.0" stroke="#7C3AED" stroke-width="1.6"/><line x1="137.0" y1="208.0" x2="147.0" y2="208.0" stroke="#7C3AED" stroke-width="1.6"/><line x1="137.0" y1="212.0" x2="147.0" y2="212.0" stroke="#7C3AED" stroke-width="1.6"/><line x1="154.0" y1="208.0" x2="186.0" y2="208.0" stroke="#7C3AED" stroke-width="1.2" stroke-dasharray="3 3"/><text x="192.0" y="202.0" font-size="12.5" fill="#7C3AED" font-weight="700" text-anchor="start">Open menu</text><text x="192.0" y="220.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">ปุ่มที่เคยอยู่บน Ribbon</text></svg><figcaption><b>ปุ่ม Open menu แทน Ribbon</b><span>ปุ่มสุดท้ายของแถบด้านล่าง กดแล้วเห็นคำสั่งที่เคยอยู่บน Ribbon</span></figcaption></figure><figure class="fig"><svg viewBox="0 0 360 236" role="img" aria-label="ดึงลงเปิด Command palette" xmlns="http://www.w3.org/2000/svg"><title>ดึงลงเปิด Command palette</title><rect x="0.5" y="0.5" width="359.0" height="235.0" rx="8" fill="#FFFFFF" stroke="#D5D9DF" stroke-width="1"/><rect x="22.0" y="10.0" width="136.0" height="216.0" rx="18" fill="#FFFFFF" stroke="#5F6773" stroke-width="1.4"/><rect x="72.0" y="17.0" width="36.0" height="5.0" rx="3" fill="#C9CED6"/><text x="36.0" y="142.0" font-size="12.5" fill="#5F6773" font-weight="700" text-anchor="start">ดีลเลอร์ ข</text><rect x="36.0" y="158.0" width="100.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="172.0" width="86.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="36.0" y="186.0" width="104.0" height="6.0" rx="3" fill="#E9ECF0"/><rect x="30.0" y="32.0" width="120.0" height="96.0" rx="8" fill="#F1EBFF" stroke="#7C3AED" stroke-width="1.4"/><rect x="38.0" y="40.0" width="104.0" height="20.0" rx="5" fill="#FFFFFF" stroke="#C4B0F7" stroke-width="1"/><rect x="40.0" y="74.0" width="88.0" height="6.0" rx="3" fill="#C4B0F7"/><rect x="40.0" y="90.0" width="72.0" height="6.0" rx="3" fill="#C4B0F7"/><rect x="40.0" y="106.0" width="96.0" height="6.0" rx="3" fill="#C4B0F7"/><line x1="176.0" y1="26.0" x2="176.0" y2="84.0" stroke="#7C3AED" stroke-width="1.8"/><path d="M176.0 84.0L172.5 76.8L179.5 76.8z" fill="#7C3AED"/><text x="192.0" y="48.0" font-size="12.5" fill="#7C3AED" font-weight="700" text-anchor="start">Command palette</text><text x="192.0" y="66.0" font-size="11.5" fill="#5F6773" font-weight="400" text-anchor="start">ดึงลงจากด้านบน</text></svg><figcaption><b>ดึงลงเพื่อเปิด Command palette</b><span>แล้วพิมพ์ชื่อคำสั่งได้เหมือนบนคอมพิวเตอร์</span></figcaption></figure></div>
+<!-- /fig -->
+
+**ตัวอย่างกติกา Vault 1 หน้า**
+
+ตัวอย่างกติกาของผู้เรียนคนหนึ่ง
+
+```
+# กติกา Vault
+
+## 1. เก็บอะไร
+- เก็บข้อมูลระดับสาธารณะและภายในเท่านั้น
+- ข้อมูลลับเก็บใน Vault งานลับ ห้ามคัดลอกมาที่นี่
+- ไม่เก็บรหัสผ่าน
+
+## 2. AI
+- Cowork เชื่อมเฉพาะโฟลเดอร์ MyVault ใช้บัญชีที่บริษัทอนุญาต
+- ทำตาม [[กติกา AI]] ทุกครั้ง
+
+## 3. Plugin
+- ใช้ Core plugins เท่านั้น
+
+## 4. สำรองไฟล์
+- ชั้น 1: zip ทุกวันศุกร์ เก็บใน Documents 3 ชุดล่าสุด
+- ชั้น 2: ก๊อปไป Hard disk ภายนอก ทุกสิ้นเดือน
+
+## 5. ซิงก์
+- Obsidian Sync กับคอมพิวเตอร์และมือถือ ไม่ใช้บริการอื่นซ้อน
+
+## 6. ถ้าไฟล์หาย
+- ไฟล์เดียว ไม่เกิน 7 วัน: File recovery
+- ไฟล์เยอะ หรือนานกว่านั้น: แตก zip ล่าสุด ก๊อปไฟล์ที่หายกลับมา
+- ซ้อมกู้ล่าสุด: 2026-12-21 กู้สำเร็จ
+```
